@@ -3,12 +3,13 @@
      #/explore?layers=states,state-labels,districts,rivers&shade=area_km2
                 &theme=atlas&label=1.25&s=kerala&z=4.7&c=78.4,21.2
      #/world?metric=pop&bloc=brics&ref=cancer,equator&iso=IND&z=2.1&c=20,10
+     #/practice?topic=rivers&type=map-click
 
    Hash routing is deliberate: GitHub Pages serves static files, so anything
    after `#` stays out of the server's way. MapLibre's own `hash: true` is off,
    because two things cannot own the same fragment. */
 
-const MODES = ['explore', 'mapsplus', 'economy', 'history', 'world'];
+const MODES = ['explore', 'mapsplus', 'economy', 'history', 'practice', 'world'];
 
 /* `history.replaceState` keeps the address bar in step without filling the
    back button with every pan and zoom. */
