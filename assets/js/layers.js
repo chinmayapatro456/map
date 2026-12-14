@@ -11,6 +11,25 @@ let eventsBound = false;
 let hoverPopup = null;
 
 /* ------------------------------------------------------------------ paint */
+/* Choropleth stops come from quantiles, not from min/max: a series like
+   population density is so skewed that a linear ramp leaves four fifths of the
+   country in the same pale first step. The legend prints the four quantiles it
+   actually used, so the reader still sees real numbers. */
+function quantileStops(vals) {
+  const sorted = [...vals].sort((a, b) => a - b);
+  const at = (t) => sorted[Math.min(sorted.length - 1, Math.max(0, Math.round(t * (sorted.length - 1))))];
+  const ticks = [at(0), at(1 / 3), at(2 / 3), at(1)];
+  const span = ticks[3] - ticks[0] || 1;
+  const stops = [];
+  ticks.forEach((v, i) => {
+    let x = v;
+    /* interpolate needs strictly increasing inputs, and small series repeat values */
+    if (i && x <= stops[i - 1]) x = stops[i - 1] + span * 0.001;
+    stops.push(x);
+  });
+  return { ticks, stops };
+}
+
 function shadeRange() {
   const key = app.shade;
   if (key === 'none') return null;
@@ -18,26 +37,34 @@ function shadeRange() {
     .map((e) => app.indicators[e.st_code] && app.indicators[e.st_code][key])
     .filter((v) => typeof v === 'number');
   if (!vals.length) return null;
-  return { min: Math.min(...vals), max: Math.max(...vals), key };
+  const { ticks, stops } = quantileStops(vals);
+  return { min: ticks[0], max: ticks[ticks.length - 1], ticks, stops, key };
 }
 
 function shadeColor() {
   const P = pal();
+  /* a categorical series (soil order, forest type) paints one colour per class */
+  if (app.shadeKind === 'category') {
+    const classes = app.categoryClasses || [];
+    if (!classes.length) return P.nodata;
+    const expr = ['match', ['get', '__c']];
+    classes.forEach((c) => expr.push(c.label, c.color));
+    expr.push(P.nodata);
+    return expr;
+  }
   const r = shadeRange();
   if (!r) return P.fill;
-  const span = r.max - r.min || 1;
-  const s = (t) => Math.round((r.min + span * t) * 100) / 100;
   return [
     'case',
     ['==', ['coalesce', ['get', '__v'], null], null], P.nodata,
     ['interpolate', ['linear'], ['get', '__v'],
-      s(0), P.ramp[0], s(0.34), P.ramp[1], s(0.67), P.ramp[2], s(1), P.ramp[3]],
+      r.stops[0], P.ramp[0], r.stops[1], P.ramp[1], r.stops[2], P.ramp[2], r.stops[3], P.ramp[3]],
   ];
 }
 
 function fillPaint() {
   const P = pal();
-  const shaded = app.shade !== 'none';
+  const shaded = app.shadeKind !== 'none';
   return {
     'fill-color': [
       'case',
@@ -210,6 +237,8 @@ export function loadStates(geo) {
   geo.features.forEach((f) => {
     const rec = app.indicators[f.properties.st_code] || {};
     f.properties.__v = typeof rec[app.shade] === 'number' ? rec[app.shade] : null;
+    const cat = app.categories[f.properties.st_code] || {};
+    f.properties.__c = typeof cat[app.categoryKey] === 'string' ? cat[app.categoryKey] : null;
   });
   addStateLayers();
 }
@@ -386,10 +415,11 @@ export function focusDistrict(name) {
 export function applyVisibility() {
   const m = app.map;
   if (!m) return;
-  /* the India layers belong to Explore; another mode must never inherit them */
-  const explore = app.mode === 'explore';
+  /* the India layers belong to the four India modes; World must never inherit
+     them, but Maps+, Economy and History all paint on top of them */
+  const india = app.mode !== 'world';
   const set = (id, on) => {
-    if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', on && explore ? 'visible' : 'none');
+    if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', on && india ? 'visible' : 'none');
   };
   set('states-fill', app.layers.states);
   set('states-line', app.layers.states);
@@ -426,17 +456,50 @@ export function setVisibility(key, on) {
 
 /* ------------------------------------------------------------------ shade */
 export function setShade(kind) {
-  app.shade = kind;
-  if (app.statesGeo) {
-    app.statesGeo.features.forEach((f) => {
-      const rec = app.indicators[f.properties.st_code] || {};
-      f.properties.__v = kind === 'none' ? null : (typeof rec[kind] === 'number' ? rec[kind] : null);
-    });
-    const src = app.map.getSource('states');
-    if (src) src.setData(app.statesGeo);
-  }
+  setNumeric(kind);
+}
+
+/* paint one numeric indicator from data/meta/indicators.json */
+export function setNumeric(key, map) {
+  app.shadeKind = key && key !== 'none' ? 'numeric' : 'none';
+  app.shade = app.shadeKind === 'numeric' ? key : 'none';
+  app.categoryKey = null;
+  app.categoryClasses = null;
+  if (map !== undefined) app.activeMap = map;
+  if (!app.shadeKind) app.activeMap = null;
+  recomputeProps();
   applyPaints();
   renderLegend();
+}
+
+/* paint one categorical series: classes is [{label, color}] */
+export function setCategory(key, classes, map) {
+  app.shadeKind = key ? 'category' : 'none';
+  app.categoryKey = key || null;
+  app.categoryClasses = key ? classes || [] : null;
+  app.shade = 'none';
+  if (map !== undefined) app.activeMap = map;
+  if (!app.shadeKind) app.activeMap = null;
+  recomputeProps();
+  applyPaints();
+  renderLegend();
+}
+
+/* write __v / __c back onto the boundary features and push them to the source */
+function recomputeProps() {
+  if (!app.statesGeo) return;
+  app.statesGeo.features.forEach((f) => {
+    const rec = app.indicators[f.properties.st_code] || {};
+    f.properties.__v =
+      app.shadeKind === 'numeric' && typeof rec[app.shade] === 'number' ? rec[app.shade] : null;
+    const cat = app.categories[f.properties.st_code] || {};
+    f.properties.__c =
+      app.shadeKind === 'category' && typeof cat[app.categoryKey] === 'string'
+        ? cat[app.categoryKey]
+        : null;
+  });
+  const src = app.map && app.map.getSource('states');
+  if (src) src.setData(app.statesGeo);
 }
 
 export function applyPaints() {
@@ -482,16 +545,54 @@ export function applyPaints() {
 export function renderLegend() {
   const el = document.getElementById('legend');
   if (!el) return;
-  const r = shadeRange();
-  if (!r) { el.hidden = true; el.innerHTML = ''; return; }
   const P = pal();
-  const label = r.key === 'districts' ? 'Districts per state / UT' : 'Mapped area (km²)';
-  const fmtv = (v) => (r.key === 'districts' ? Math.round(v) : Math.round(v).toLocaleString('en-IN'));
+  const map = app.activeMap;
+
+  if (app.shadeKind === 'category') {
+    const classes = app.categoryClasses || [];
+    if (!classes.length) {
+      el.hidden = true;
+      el.innerHTML = '';
+      return;
+    }
+    el.hidden = false;
+    el.innerHTML =
+      '<strong>' + (map ? map.title : 'Categories') + '</strong>' +
+      '<div class="legend-classes">' +
+      classes
+        .map((c) => '<span class="legend-class"><i style="background:' + c.color + '"></i>' + c.label + '</span>')
+        .join('') +
+      '</div>' +
+      sourceLine(map);
+    return;
+  }
+
+  const r = shadeRange();
+  if (!r) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+  const label = map ? map.title : r.key === 'districts' ? 'Districts per state / UT' : 'Mapped area (km²)';
+  const unit = map && map.unit ? ' (' + map.unit + ')' : '';
+  const digits = r.max - r.min < 12 ? 2 : 0;
+  const fmtv = (v) => (digits ? Number(v).toFixed(2) : Math.round(v).toLocaleString('en-IN'));
   el.hidden = false;
   el.innerHTML =
-    '<strong>' + label + '</strong>' +
+    '<strong>' + label + unit + '</strong>' +
     '<div class="ramp" style="background:linear-gradient(90deg,' + P.ramp.join(',') + ')"></div>' +
-    '<div class="ticks"><span>' + fmtv(r.min) + '</span><span>' + fmtv((r.min + r.max) / 2) + '</span><span>' + fmtv(r.max) + '</span></div>';
+    '<div class="ticks four">' + r.ticks.map((v) => '<span>' + fmtv(v) + '</span>').join('') + '</div>' +
+    sourceLine(map);
+}
+
+/* the small grey line under a legend: where the numbers come from */
+function sourceLine(map) {
+  if (!map) return '';
+  const bits = [];
+  if (map.year) bits.push(String(map.year));
+  if (map.source) bits.push(map.source);
+  if (map.coverage) bits.push(map.coverage);
+  return bits.length ? '<p class="legend-source">' + bits.join(' · ') + '</p>' : '';
 }
 
 /* --------------------------------------------------------------- capitals */

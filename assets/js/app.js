@@ -6,6 +6,7 @@ import { app, getJSON, setStatus, DEFAULT_LAYERS } from './state.js';
 import * as layers from './layers.js';
 import * as study from './study-panel.js';
 import * as world from './world.js';
+import * as thematic from './thematic.js';
 import * as router from './router.js';
 import { initSearch } from './search.js';
 import { initTools, toggleMeasure, toggleNotes, notesCanvas } from './tools.js';
@@ -89,6 +90,7 @@ async function boot() {
       app.notes = notes;
       app.indicators = indicators;
       layers.loadStates(statesGeo);
+      await thematic.initCatalog();
       app.ready = true;
       if (typeof window.__bmBooted === 'function') window.__bmBooted();
       /* a phone cannot show the country at the desktop framing — fit it */
@@ -188,6 +190,7 @@ async function selectState(name, opts = {}) {
   if (idx === null) return;
   await layers.selectState(name, opts);
   const props = app.statesGeo.features[idx].properties;
+  app.lastDossier = { kind: 'state', props };
   study.openState(props);
   renderCrumbs('state', { state: name });
 }
@@ -235,13 +238,6 @@ async function setMode(mode, opts = {}) {
   const modes = ['explore', 'mapsplus', 'economy', 'history', 'world'];
   if (!modes.includes(mode)) mode = 'explore';
 
-  if (mode !== 'explore' && mode !== 'world') {
-    setStatus(document.querySelector('.mode[data-mode="' + mode + '"]')?.textContent +
-      ' mode is not built yet — Explore and World come first.');
-    setTimeout(() => setStatus(''), 3400);
-    return;
-  }
-
   const changed = app.mode !== mode;
   app.mode = mode;
   document.documentElement.dataset.mode = mode;
@@ -252,11 +248,28 @@ async function setMode(mode, opts = {}) {
 
   const layersEl = document.getElementById('layers');
   const worldEl = document.getElementById('world');
+  const thematicMode = mode === 'mapsplus' || mode === 'economy' || mode === 'history';
   const crumbs = document.getElementById('crumbs');
   const pills = document.getElementById('world-pills');
   const isWorld = mode === 'world';
 
   if (layersEl) layersEl.hidden = isWorld;
+  document.querySelectorAll('[data-mode-panel]').forEach((el) => {
+    el.hidden = el.dataset.modePanel !== (thematicMode ? mode : 'explore');
+  });
+  const drawerTitle = document.getElementById('drawer-title');
+  const drawerBlurb = document.getElementById('drawer-blurb');
+  const MODE_TEXT = {
+    explore: ['Layers', 'States, districts, rivers and grids.'],
+    mapsplus: ['Maps+', 'Physical and thematic maps of India.'],
+    economy: ['Economy', 'Crops, minerals, power and people.'],
+    history: ['History & Art', 'Sites, eras and heritage collections.'],
+  };
+  const text = MODE_TEXT[mode];
+  if (drawerTitle && text) drawerTitle.textContent = text[0];
+  if (drawerBlurb && text) drawerBlurb.textContent = text[1];
+  const picker = document.getElementById('mode-select');
+  if (picker) picker.value = mode;
   if (worldEl) worldEl.hidden = !isWorld;
   if (crumbs) crumbs.hidden = isWorld;
   if (pills) pills.hidden = !isWorld;
@@ -287,6 +300,13 @@ async function setMode(mode, opts = {}) {
     }
   } else {
     world.leave();
+    /* leaving a thematic mode takes its paint and its pins with it */
+    if (changed) {
+      thematic.clearSites();
+      layers.setNumeric('none', null);
+      thematic.renderActiveBar();
+    }
+    if (thematicMode) renderThematicPanel(mode);
     layers.applyVisibility();
     if (changed && !opts.keepCamera) {
       app.map.fitBounds(INDIA_BOUNDS, { padding: layers.fitPadding(20), duration: 700 });
@@ -382,12 +402,23 @@ function setLabelScale(n) {
   layers.applyPaints();
 }
 
+/* the Explore drawer's two computed series, shaped like catalog maps so the
+   legend, the active-map strip and the study tables read the same object */
+const EXPLORE_MAPS = {
+  districts: { id: 'explore-districts', kind: 'numeric', key: 'districts', title: 'Districts per state / UT', unit: 'districts' },
+  area_km2: { id: 'explore-area', kind: 'numeric', key: 'area_km2', title: 'Mapped area', unit: 'km²' },
+};
+
 function setShadeUI(kind) {
-  app.shade = kind;
   document.querySelectorAll('input[name="shade"]').forEach((r) => {
     r.checked = r.value === kind;
   });
-  layers.setShade(kind);
+  const map = EXPLORE_MAPS[kind] || null;
+  if (map) thematic.applyMap(map);
+  else {
+    layers.setNumeric('none', null);
+    thematic.renderActiveBar();
+  }
 }
 
 /* ------------------------------------------------------------- deep links */
@@ -411,7 +442,8 @@ function shareParams() {
     if (w.iso) p.iso = w.iso;
   } else {
     p.layers = activeLayers().join(',');
-    if (app.shade !== 'none') p.shade = app.shade;
+    if (app.activeMap) p.map = app.activeMap.id;
+    else if (app.shade !== 'none') p.shade = app.shade;
     const entry = app.districtState && app.index.find((e) => e.name === app.districtState);
     if (entry) p.s = entry.slug;
   }
@@ -489,10 +521,29 @@ async function applyHash(parsed, opts = {}) {
       const f = app.world.geo.features.find((x) => x.properties.iso3 === q.get('iso'));
       if (f) study.openCountry(f.properties);
     }
+  } else if (parsed.mode !== 'explore') {
+    await setMode(parsed.mode, { keepCamera: true, silent: true });
+    const mapId = q.get('map');
+    if (mapId) {
+      const m = thematic.mapById(mapId);
+      if (m) {
+        thematic.applyMap(m);
+        thematic.markActive(document.querySelector('[data-mode-panel="' + parsed.mode + '"]'));
+      }
+    }
+    if (parsed.mode === 'history' && q.get('sets')) {
+      const sets = q.get('sets').split(',').filter(Boolean);
+      thematic.setSiteCollections(sets);
+      thematic.renderHistoryPanel(document.getElementById('history-panel'));
+    }
   } else {
     await setMode('explore', { keepCamera: true, silent: true });
     if (q.has('layers')) await applyLayers(q.get('layers') ? q.get('layers').split(',') : []);
     if (q.get('shade')) setShadeUI(q.get('shade'));
+    if (q.get('map')) {
+      const m = thematic.mapById(q.get('map'));
+      if (m) thematic.applyMap(m);
+    }
     const slug = q.get('s');
     if (slug) {
       const entry = app.index.find((e) => e.slug === slug);
@@ -551,6 +602,17 @@ function wireGuide() {
       if (!localStorage.getItem(KEY)) open();
     }, 1200);
   }
+}
+
+/* --------------------------------------------------- thematic mode panels */
+function renderThematicPanel(mode) {
+  if (mode === 'history') {
+    thematic.renderHistoryPanel(document.getElementById('history-panel'));
+    return;
+  }
+  const panel = document.querySelector('[data-mode-panel="' + mode + '"]');
+  thematic.renderCatalog(panel, mode);
+  thematic.markActive(panel);
 }
 
 /* -------------------------------------------------------------- layer keys */
@@ -668,7 +730,10 @@ function wireUI() {
     else document.exitFullscreen?.();
   });
   on('layers-toggle', () => collapseLayers(!document.getElementById('layers').classList.contains('is-collapsed')));
-  on('study-close', () => study.close());
+  on('study-close', () => { study.close(); app.lastDossier = null; });
+
+  const picker = document.getElementById('mode-select');
+  if (picker) picker.addEventListener('change', () => setMode(picker.value));
 
   /* geographical relief */
   const relief = document.getElementById('relief-toggle');
@@ -734,10 +799,20 @@ function wireUI() {
     selectState(props.st_nm);
   };
   app.hooks.clickDistrict = (props) => {
+    app.lastDossier = { kind: 'district', props };
     study.openDistrict(props);
     renderCrumbs('district', { state: props.st_nm, district: props.district });
   };
   app.hooks.screenshot = screenshot;
+  app.hooks.studyRefresh = () => {
+    const d = app.lastDossier;
+    if (!d) return;
+    if (d.kind === 'state') study.openState(d.props);
+    else if (d.kind === 'district') study.openDistrict(d.props);
+  };
+  app.hooks.refreshHash = () => {
+    if (app.map) writeHash();
+  };
   app.hooks.link = () => { writeHash(); return router.link(); };
   app.hooks.hashChanged = writeHash;
   app.hooks.worldReset = worldReset;
