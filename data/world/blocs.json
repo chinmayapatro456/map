@@ -1,0 +1,1183 @@
+{
+ "as_of": "2026-12-15",
+ "blocs": {
+  "brics": {
+   "title": "BRICS+",
+   "members": [
+    "BRA",
+    "RUS",
+    "IND",
+    "CHN",
+    "ZAF",
+    "EGY",
+    "ETH",
+    "IRN",
+    "IDN",
+    "ARE",
+    "SAU"
+   ],
+   "members_named": [
+    {
+     "iso3": "BRA",
+     "name": "Brazil"
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia"
+    },
+    {
+     "iso3": "IND",
+     "name": "India"
+    },
+    {
+     "iso3": "CHN",
+     "name": "China"
+    },
+    {
+     "iso3": "ZAF",
+     "name": "South Africa"
+    },
+    {
+     "iso3": "EGY",
+     "name": "Egypt"
+    },
+    {
+     "iso3": "ETH",
+     "name": "Ethiopia"
+    },
+    {
+     "iso3": "IRN",
+     "name": "Iran"
+    },
+    {
+     "iso3": "IDN",
+     "name": "Indonesia"
+    },
+    {
+     "iso3": "ARE",
+     "name": "United Arab Emirates"
+    },
+    {
+     "iso3": "SAU",
+     "name": "Saudi Arabia"
+    }
+   ],
+   "supranational_members": [],
+   "source_name": "Government of India, BRICS India Chairship 2026 — official summit site (FAQ: 'Who are BRICS member countries?')",
+   "source_url": "https://www.brics2026.gov.in/",
+   "note": "11 full members per the 2026 chair (India): Brazil, Russia, India, China, South Africa (original five), Egypt, Ethiopia, Iran, UAE (joined 1 Jan 2024) and Indonesia (joined Jan 2025). Saudi Arabia is listed as a full member by the 2026 chair and by India's PIB note of 10 Sep 2026, but Riyadh has never publicly confirmed accepting the 2023 Johannesburg invitation — some references still describe it as 'invited/unsettled' and count 10 members. Kept in members here because the current chair lists it. Partner countries (NOT members), created as a tier at the Kazan 2024 summit, are ten: Belarus, Bolivia, Cuba, Kazakhstan, Malaysia, Nigeria, Thailand, Uganda, Uzbekistan, Vietnam. No new members were admitted at the 18th summit, New Delhi, 12-13 Sep 2026."
+  },
+  "quad": {
+   "title": "QUAD",
+   "members": [
+    "AUS",
+    "IND",
+    "JPN",
+    "USA"
+   ],
+   "members_named": [
+    {
+     "iso3": "AUS",
+     "name": "Australia"
+    },
+    {
+     "iso3": "IND",
+     "name": "India"
+    },
+    {
+     "iso3": "JPN",
+     "name": "Japan"
+    },
+    {
+     "iso3": "USA",
+     "name": "United States"
+    }
+   ],
+   "supranational_members": [],
+   "source_name": "Wikipedia — Quadrilateral Security Dialogue (infobox 'Members', read 15 Dec 2026)",
+   "source_url": "https://en.wikipedia.org/wiki/Quadrilateral_Security_Dialogue",
+   "note": "Four members only since the 2017 revival; no accession mechanism, no secretariat, not a treaty alliance. 'Quad Plus' invitees used during COVID-19 (Brazil, Israel, New Zealand, South Korea, Vietnam) are ad hoc guests, not members. No membership change in 2025-2026."
+  },
+  "sco": {
+   "title": "SCO",
+   "members": [
+    "BLR",
+    "CHN",
+    "IND",
+    "IRN",
+    "KAZ",
+    "KGZ",
+    "PAK",
+    "RUS",
+    "TJK",
+    "UZB"
+   ],
+   "members_named": [
+    {
+     "iso3": "BLR",
+     "name": "Belarus"
+    },
+    {
+     "iso3": "CHN",
+     "name": "China"
+    },
+    {
+     "iso3": "IND",
+     "name": "India"
+    },
+    {
+     "iso3": "IRN",
+     "name": "Iran"
+    },
+    {
+     "iso3": "KAZ",
+     "name": "Kazakhstan"
+    },
+    {
+     "iso3": "KGZ",
+     "name": "Kyrgyzstan"
+    },
+    {
+     "iso3": "PAK",
+     "name": "Pakistan"
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia"
+    },
+    {
+     "iso3": "TJK",
+     "name": "Tajikistan"
+    },
+    {
+     "iso3": "UZB",
+     "name": "Uzbekistan"
+    }
+   ],
+   "supranational_members": [],
+   "source_name": "SCO Secretariat — 26th Meeting of the Council of Heads of State, Bishkek, 1 Sep 2026",
+   "source_url": "https://eng.sectsco.org/20260901/2493609.html",
+   "note": "Ten member states. Iran joined July 2023, Belarus 4 July 2024 (10th member); no admissions at the Bishkek summit of 1 Sep 2026, which marked the 25th anniversary and passed the 2026-27 chairmanship to Pakistan. Observer states (NOT members): Afghanistan, Mongolia. 15 dialogue partners (NOT members): Armenia, Azerbaijan, Bahrain, Cambodia, Egypt, Kuwait, Laos, Maldives, Myanmar, Nepal, Qatar, Saudi Arabia, Sri Lanka, Turkey, UAE."
+  },
+  "bimstec": {
+   "title": "BIMSTEC",
+   "members": [
+    "BGD",
+    "BTN",
+    "IND",
+    "MMR",
+    "NPL",
+    "LKA",
+    "THA"
+   ],
+   "members_named": [
+    {
+     "iso3": "BGD",
+     "name": "Bangladesh"
+    },
+    {
+     "iso3": "BTN",
+     "name": "Bhutan"
+    },
+    {
+     "iso3": "IND",
+     "name": "India"
+    },
+    {
+     "iso3": "MMR",
+     "name": "Myanmar"
+    },
+    {
+     "iso3": "NPL",
+     "name": "Nepal"
+    },
+    {
+     "iso3": "LKA",
+     "name": "Sri Lanka"
+    },
+    {
+     "iso3": "THA",
+     "name": "Thailand"
+    }
+   ],
+   "supranational_members": [],
+   "source_name": "Wikipedia — BIMSTEC (infobox 'Membership', read 15 Dec 2026)",
+   "source_url": "https://en.wikipedia.org/wiki/BIMSTEC",
+   "note": "Seven members; unchanged since Nepal and Bhutan joined in Feb 2004. No observers are currently listed as members. Bangladesh holds the chairmanship since March 2025; secretariat in Dhaka."
+  },
+  "asean": {
+   "title": "ASEAN",
+   "members": [
+    "BRN",
+    "KHM",
+    "IDN",
+    "LAO",
+    "MYS",
+    "MMR",
+    "PHL",
+    "SGP",
+    "THA",
+    "VNM",
+    "TLS"
+   ],
+   "members_named": [
+    {
+     "iso3": "BRN",
+     "name": "Brunei Darussalam"
+    },
+    {
+     "iso3": "KHM",
+     "name": "Cambodia"
+    },
+    {
+     "iso3": "IDN",
+     "name": "Indonesia"
+    },
+    {
+     "iso3": "LAO",
+     "name": "Laos"
+    },
+    {
+     "iso3": "MYS",
+     "name": "Malaysia"
+    },
+    {
+     "iso3": "MMR",
+     "name": "Myanmar"
+    },
+    {
+     "iso3": "PHL",
+     "name": "Philippines"
+    },
+    {
+     "iso3": "SGP",
+     "name": "Singapore"
+    },
+    {
+     "iso3": "THA",
+     "name": "Thailand"
+    },
+    {
+     "iso3": "VNM",
+     "name": "Vietnam"
+    },
+    {
+     "iso3": "TLS",
+     "name": "Timor-Leste"
+    }
+   ],
+   "supranational_members": [],
+   "source_name": "Wikipedia — ASEAN (infobox 'Membership', 11 members, read 15 Dec 2026); accession date confirmed by 2025 Declaration on the Admission of Timor-Leste (47th ASEAN Summit)",
+   "source_url": "https://en.wikipedia.org/wiki/ASEAN",
+   "note": "CHANGE: Timor-Leste acceded on 26 October 2025 at the 47th ASEAN Summit in Kuala Lumpur, becoming the 11th member (up from 10). Papua New Guinea is an observer, not a member. ASEAN's dialogue partners (e.g. Australia, China, India, Japan, South Korea, US, EU, Russia, New Zealand, Canada) and the ASEAN+3/EAS formats are NOT members. Myanmar remains a member despite the post-2021 crisis; no suspension."
+  },
+  "g7": {
+   "title": "G7",
+   "members": [
+    "CAN",
+    "FRA",
+    "DEU",
+    "ITA",
+    "JPN",
+    "GBR",
+    "USA"
+   ],
+   "members_named": [
+    {
+     "iso3": "CAN",
+     "name": "Canada"
+    },
+    {
+     "iso3": "FRA",
+     "name": "France"
+    },
+    {
+     "iso3": "DEU",
+     "name": "Germany"
+    },
+    {
+     "iso3": "ITA",
+     "name": "Italy"
+    },
+    {
+     "iso3": "JPN",
+     "name": "Japan"
+    },
+    {
+     "iso3": "GBR",
+     "name": "United Kingdom"
+    },
+    {
+     "iso3": "USA",
+     "name": "United States"
+    }
+   ],
+   "supranational_members": [
+    "EU"
+   ],
+   "source_name": "Wikipedia — G7 (lead and infobox, read 15 Dec 2026)",
+   "source_url": "https://en.wikipedia.org/wiki/G7",
+   "note": "Seven sovereign members. The EU attends as a 'non-enumerated member' (listed in supranational_members). Russia suspended/expelled from the then-G8 in 2014. France held the 2026 presidency; the June 2026 summit was hosted in France. No membership change in 2025-2026."
+  },
+  "g20": {
+   "title": "G20",
+   "members": [
+    "ARG",
+    "AUS",
+    "BRA",
+    "CAN",
+    "CHN",
+    "FRA",
+    "DEU",
+    "IND",
+    "IDN",
+    "ITA",
+    "JPN",
+    "MEX",
+    "RUS",
+    "SAU",
+    "ZAF",
+    "KOR",
+    "TUR",
+    "GBR",
+    "USA"
+   ],
+   "members_named": [
+    {
+     "iso3": "ARG",
+     "name": "Argentina"
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia"
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil"
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada"
+    },
+    {
+     "iso3": "CHN",
+     "name": "China"
+    },
+    {
+     "iso3": "FRA",
+     "name": "France"
+    },
+    {
+     "iso3": "DEU",
+     "name": "Germany"
+    },
+    {
+     "iso3": "IND",
+     "name": "India"
+    },
+    {
+     "iso3": "IDN",
+     "name": "Indonesia"
+    },
+    {
+     "iso3": "ITA",
+     "name": "Italy"
+    },
+    {
+     "iso3": "JPN",
+     "name": "Japan"
+    },
+    {
+     "iso3": "MEX",
+     "name": "Mexico"
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia"
+    },
+    {
+     "iso3": "SAU",
+     "name": "Saudi Arabia"
+    },
+    {
+     "iso3": "ZAF",
+     "name": "South Africa"
+    },
+    {
+     "iso3": "KOR",
+     "name": "South Korea"
+    },
+    {
+     "iso3": "TUR",
+     "name": "Turkey"
+    },
+    {
+     "iso3": "GBR",
+     "name": "United Kingdom"
+    },
+    {
+     "iso3": "USA",
+     "name": "United States"
+    }
+   ],
+   "supranational_members": [
+    "AU",
+    "EU"
+   ],
+   "source_name": "Wikipedia — G20 (infobox 'Members', 21 members, read 15 Dec 2026)",
+   "source_url": "https://en.wikipedia.org/wiki/G20",
+   "note": "19 sovereign member states plus the African Union (admitted as 21st member at the 2023 New Delhi summit) and the European Union, both recorded in supranational_members. Spain is a permanent guest, not a member. No membership change in 2025-2026; the US holds the 2026 presidency."
+  },
+  "eu": {
+   "title": "EU-27",
+   "members": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "HRV",
+    "CYP",
+    "CZE",
+    "DNK",
+    "EST",
+    "FIN",
+    "FRA",
+    "DEU",
+    "GRC",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LVA",
+    "LTU",
+    "LUX",
+    "MLT",
+    "NLD",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVK",
+    "SVN",
+    "ESP",
+    "SWE"
+   ],
+   "members_named": [
+    {
+     "iso3": "AUT",
+     "name": "Austria"
+    },
+    {
+     "iso3": "BEL",
+     "name": "Belgium"
+    },
+    {
+     "iso3": "BGR",
+     "name": "Bulgaria"
+    },
+    {
+     "iso3": "HRV",
+     "name": "Croatia"
+    },
+    {
+     "iso3": "CYP",
+     "name": "Cyprus"
+    },
+    {
+     "iso3": "CZE",
+     "name": "Czechia"
+    },
+    {
+     "iso3": "DNK",
+     "name": "Denmark"
+    },
+    {
+     "iso3": "EST",
+     "name": "Estonia"
+    },
+    {
+     "iso3": "FIN",
+     "name": "Finland"
+    },
+    {
+     "iso3": "FRA",
+     "name": "France"
+    },
+    {
+     "iso3": "DEU",
+     "name": "Germany"
+    },
+    {
+     "iso3": "GRC",
+     "name": "Greece"
+    },
+    {
+     "iso3": "HUN",
+     "name": "Hungary"
+    },
+    {
+     "iso3": "IRL",
+     "name": "Ireland"
+    },
+    {
+     "iso3": "ITA",
+     "name": "Italy"
+    },
+    {
+     "iso3": "LVA",
+     "name": "Latvia"
+    },
+    {
+     "iso3": "LTU",
+     "name": "Lithuania"
+    },
+    {
+     "iso3": "LUX",
+     "name": "Luxembourg"
+    },
+    {
+     "iso3": "MLT",
+     "name": "Malta"
+    },
+    {
+     "iso3": "NLD",
+     "name": "Netherlands"
+    },
+    {
+     "iso3": "POL",
+     "name": "Poland"
+    },
+    {
+     "iso3": "PRT",
+     "name": "Portugal"
+    },
+    {
+     "iso3": "ROU",
+     "name": "Romania"
+    },
+    {
+     "iso3": "SVK",
+     "name": "Slovakia"
+    },
+    {
+     "iso3": "SVN",
+     "name": "Slovenia"
+    },
+    {
+     "iso3": "ESP",
+     "name": "Spain"
+    },
+    {
+     "iso3": "SWE",
+     "name": "Sweden"
+    }
+   ],
+   "supranational_members": [],
+   "source_name": "Wikipedia — European Union (infobox 'Membership', 27 members, read 15 Dec 2026)",
+   "source_url": "https://en.wikipedia.org/wiki/European_Union",
+   "note": "27 member states. The UK left on 31 January 2020 — the only departure. Croatia (2013) was the last accession; no accession in 2025-2026. Candidate states (e.g. Ukraine, Moldova, Montenegro, Serbia, Turkey, Albania, North Macedonia, Bosnia and Herzegovina, Georgia) are NOT members."
+  },
+  "nato": {
+   "title": "NATO",
+   "members": [
+    "ALB",
+    "BEL",
+    "BGR",
+    "CAN",
+    "HRV",
+    "CZE",
+    "DNK",
+    "EST",
+    "FIN",
+    "FRA",
+    "DEU",
+    "GRC",
+    "HUN",
+    "ISL",
+    "ITA",
+    "LVA",
+    "LTU",
+    "LUX",
+    "MNE",
+    "NLD",
+    "MKD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVK",
+    "SVN",
+    "ESP",
+    "SWE",
+    "TUR",
+    "GBR",
+    "USA"
+   ],
+   "members_named": [
+    {
+     "iso3": "ALB",
+     "name": "Albania"
+    },
+    {
+     "iso3": "BEL",
+     "name": "Belgium"
+    },
+    {
+     "iso3": "BGR",
+     "name": "Bulgaria"
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada"
+    },
+    {
+     "iso3": "HRV",
+     "name": "Croatia"
+    },
+    {
+     "iso3": "CZE",
+     "name": "Czechia"
+    },
+    {
+     "iso3": "DNK",
+     "name": "Denmark"
+    },
+    {
+     "iso3": "EST",
+     "name": "Estonia"
+    },
+    {
+     "iso3": "FIN",
+     "name": "Finland"
+    },
+    {
+     "iso3": "FRA",
+     "name": "France"
+    },
+    {
+     "iso3": "DEU",
+     "name": "Germany"
+    },
+    {
+     "iso3": "GRC",
+     "name": "Greece"
+    },
+    {
+     "iso3": "HUN",
+     "name": "Hungary"
+    },
+    {
+     "iso3": "ISL",
+     "name": "Iceland"
+    },
+    {
+     "iso3": "ITA",
+     "name": "Italy"
+    },
+    {
+     "iso3": "LVA",
+     "name": "Latvia"
+    },
+    {
+     "iso3": "LTU",
+     "name": "Lithuania"
+    },
+    {
+     "iso3": "LUX",
+     "name": "Luxembourg"
+    },
+    {
+     "iso3": "MNE",
+     "name": "Montenegro"
+    },
+    {
+     "iso3": "NLD",
+     "name": "Netherlands"
+    },
+    {
+     "iso3": "MKD",
+     "name": "North Macedonia"
+    },
+    {
+     "iso3": "NOR",
+     "name": "Norway"
+    },
+    {
+     "iso3": "POL",
+     "name": "Poland"
+    },
+    {
+     "iso3": "PRT",
+     "name": "Portugal"
+    },
+    {
+     "iso3": "ROU",
+     "name": "Romania"
+    },
+    {
+     "iso3": "SVK",
+     "name": "Slovakia"
+    },
+    {
+     "iso3": "SVN",
+     "name": "Slovenia"
+    },
+    {
+     "iso3": "ESP",
+     "name": "Spain"
+    },
+    {
+     "iso3": "SWE",
+     "name": "Sweden"
+    },
+    {
+     "iso3": "TUR",
+     "name": "Turkey"
+    },
+    {
+     "iso3": "GBR",
+     "name": "United Kingdom"
+    },
+    {
+     "iso3": "USA",
+     "name": "United States"
+    }
+   ],
+   "supranational_members": [],
+   "source_name": "Wikipedia — NATO (infobox 'Members', 32 states, read 15 Dec 2026)",
+   "source_url": "https://en.wikipedia.org/wiki/NATO",
+   "note": "32 members. Finland joined 4 April 2023 and Sweden 7 March 2024 — the two most recent accessions; no accession in 2025-2026. Bosnia and Herzegovina, Ukraine and Georgia are recognised as aspiring members, NOT members. 2025-2026 saw an internal political crisis over US pressure on Canada and Denmark, but no member has left."
+  },
+  "opec": {
+   "title": "OPEC+",
+   "members": [
+    "DZA",
+    "COG",
+    "GNQ",
+    "GAB",
+    "IRN",
+    "IRQ",
+    "KWT",
+    "LBY",
+    "NGA",
+    "SAU",
+    "VEN",
+    "AZE",
+    "BHR",
+    "BRN",
+    "KAZ",
+    "MYS",
+    "MEX",
+    "OMN",
+    "RUS",
+    "SSD",
+    "SDN"
+   ],
+   "members_named": [
+    {
+     "iso3": "DZA",
+     "name": "Algeria"
+    },
+    {
+     "iso3": "COG",
+     "name": "Republic of the Congo"
+    },
+    {
+     "iso3": "GNQ",
+     "name": "Equatorial Guinea"
+    },
+    {
+     "iso3": "GAB",
+     "name": "Gabon"
+    },
+    {
+     "iso3": "IRN",
+     "name": "Iran"
+    },
+    {
+     "iso3": "IRQ",
+     "name": "Iraq"
+    },
+    {
+     "iso3": "KWT",
+     "name": "Kuwait"
+    },
+    {
+     "iso3": "LBY",
+     "name": "Libya"
+    },
+    {
+     "iso3": "NGA",
+     "name": "Nigeria"
+    },
+    {
+     "iso3": "SAU",
+     "name": "Saudi Arabia"
+    },
+    {
+     "iso3": "VEN",
+     "name": "Venezuela"
+    },
+    {
+     "iso3": "AZE",
+     "name": "Azerbaijan"
+    },
+    {
+     "iso3": "BHR",
+     "name": "Bahrain"
+    },
+    {
+     "iso3": "BRN",
+     "name": "Brunei Darussalam"
+    },
+    {
+     "iso3": "KAZ",
+     "name": "Kazakhstan"
+    },
+    {
+     "iso3": "MYS",
+     "name": "Malaysia"
+    },
+    {
+     "iso3": "MEX",
+     "name": "Mexico"
+    },
+    {
+     "iso3": "OMN",
+     "name": "Oman"
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia"
+    },
+    {
+     "iso3": "SSD",
+     "name": "South Sudan"
+    },
+    {
+     "iso3": "SDN",
+     "name": "Sudan"
+    }
+   ],
+   "supranational_members": [],
+   "source_name": "Wikipedia — OPEC (infobox: 11 OPEC members + 11 non-OPEC OPEC+ participants, read 15 Dec 2026); UAE exit confirmed by WAM/Reuters, 28 Apr 2026",
+   "source_url": "https://en.wikipedia.org/wiki/OPEC",
+   "note": "Listed as the full OPEC+ alliance = 11 OPEC members (Algeria, Congo, Equatorial Guinea, Gabon, Iran, Iraq, Kuwait, Libya, Nigeria, Saudi Arabia, Venezuela) + 10 non-OPEC participants (Azerbaijan, Bahrain, Brunei, Kazakhstan, Malaysia, Mexico, Oman, Russia, South Sudan, Sudan) = 21. CHANGE: the UAE left both OPEC and OPEC+ on 1 May 2026 (announced 28 Apr 2026), so the alliance fell from 22 to 21; the countries making voluntary cuts shrank from eight to seven (Saudi Arabia, Russia, Iraq, Kuwait, Kazakhstan, Algeria, Oman). Iran, Libya and Venezuela hold no quotas. Brazil joined the Charter of Cooperation (dialogue forum, no quota) in 2025 and is counted by some sources, which is why totals of 21 or 22 appear — the EIA's November 2026 table gives 21. OPEC alone is 11."
+  },
+  "mercosur": {
+   "title": "Mercosur",
+   "members": [
+    "ARG",
+    "BOL",
+    "BRA",
+    "PRY",
+    "URY"
+   ],
+   "members_named": [
+    {
+     "iso3": "ARG",
+     "name": "Argentina"
+    },
+    {
+     "iso3": "BOL",
+     "name": "Bolivia"
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil"
+    },
+    {
+     "iso3": "PRY",
+     "name": "Paraguay"
+    },
+    {
+     "iso3": "URY",
+     "name": "Uruguay"
+    }
+   ],
+   "supranational_members": [],
+   "source_name": "Wikipedia — Mercosur (infobox 'Membership', read 15 Dec 2026)",
+   "source_url": "https://en.wikipedia.org/wiki/Mercosur",
+   "note": "Five full members; Bolivia completed accession in 2024 (6 Dec 2024), becoming the fifth. Venezuela is a full member but has been SUSPENDED since 1 December 2016, so it is excluded from members. Seven associated states (NOT members): Chile, Colombia, Ecuador, Guyana, Panama, Peru, Suriname. December 2026: Brazil announced it would break with the joint-negotiation rule and pursue trade deals unilaterally, following Argentina and Uruguay doing the same — a political strain on the bloc, not a membership change."
+  },
+  "african_union": {
+   "title": "African Union",
+   "members": [
+    "DZA",
+    "AGO",
+    "BEN",
+    "BWA",
+    "BFA",
+    "BDI",
+    "CPV",
+    "CMR",
+    "CAF",
+    "TCD",
+    "COM",
+    "COG",
+    "COD",
+    "CIV",
+    "DJI",
+    "EGY",
+    "GNQ",
+    "ERI",
+    "ETH",
+    "GAB",
+    "GMB",
+    "GHA",
+    "GIN",
+    "GNB",
+    "KEN",
+    "LSO",
+    "LBR",
+    "LBY",
+    "MDG",
+    "MWI",
+    "MLI",
+    "MRT",
+    "MUS",
+    "MAR",
+    "MOZ",
+    "NAM",
+    "NER",
+    "NGA",
+    "RWA",
+    "STP",
+    "SEN",
+    "SYC",
+    "SLE",
+    "SOM",
+    "ZAF",
+    "SSD",
+    "SDN",
+    "SWZ",
+    "TZA",
+    "TGO",
+    "TUN",
+    "UGA",
+    "ZMB",
+    "ZWE"
+   ],
+   "members_named": [
+    {
+     "iso3": "DZA",
+     "name": "Algeria"
+    },
+    {
+     "iso3": "AGO",
+     "name": "Angola"
+    },
+    {
+     "iso3": "BEN",
+     "name": "Benin"
+    },
+    {
+     "iso3": "BWA",
+     "name": "Botswana"
+    },
+    {
+     "iso3": "BFA",
+     "name": "Burkina Faso"
+    },
+    {
+     "iso3": "BDI",
+     "name": "Burundi"
+    },
+    {
+     "iso3": "CPV",
+     "name": "Cabo Verde"
+    },
+    {
+     "iso3": "CMR",
+     "name": "Cameroon"
+    },
+    {
+     "iso3": "CAF",
+     "name": "Central African Republic"
+    },
+    {
+     "iso3": "TCD",
+     "name": "Chad"
+    },
+    {
+     "iso3": "COM",
+     "name": "Comoros"
+    },
+    {
+     "iso3": "COG",
+     "name": "Republic of the Congo"
+    },
+    {
+     "iso3": "COD",
+     "name": "Democratic Republic of the Congo"
+    },
+    {
+     "iso3": "CIV",
+     "name": "Cote d'Ivoire"
+    },
+    {
+     "iso3": "DJI",
+     "name": "Djibouti"
+    },
+    {
+     "iso3": "EGY",
+     "name": "Egypt"
+    },
+    {
+     "iso3": "GNQ",
+     "name": "Equatorial Guinea"
+    },
+    {
+     "iso3": "ERI",
+     "name": "Eritrea"
+    },
+    {
+     "iso3": "ETH",
+     "name": "Ethiopia"
+    },
+    {
+     "iso3": "GAB",
+     "name": "Gabon"
+    },
+    {
+     "iso3": "GMB",
+     "name": "Gambia"
+    },
+    {
+     "iso3": "GHA",
+     "name": "Ghana"
+    },
+    {
+     "iso3": "GIN",
+     "name": "Guinea"
+    },
+    {
+     "iso3": "GNB",
+     "name": "Guinea-Bissau"
+    },
+    {
+     "iso3": "KEN",
+     "name": "Kenya"
+    },
+    {
+     "iso3": "LSO",
+     "name": "Lesotho"
+    },
+    {
+     "iso3": "LBR",
+     "name": "Liberia"
+    },
+    {
+     "iso3": "LBY",
+     "name": "Libya"
+    },
+    {
+     "iso3": "MDG",
+     "name": "Madagascar"
+    },
+    {
+     "iso3": "MWI",
+     "name": "Malawi"
+    },
+    {
+     "iso3": "MLI",
+     "name": "Mali"
+    },
+    {
+     "iso3": "MRT",
+     "name": "Mauritania"
+    },
+    {
+     "iso3": "MUS",
+     "name": "Mauritius"
+    },
+    {
+     "iso3": "MAR",
+     "name": "Morocco"
+    },
+    {
+     "iso3": "MOZ",
+     "name": "Mozambique"
+    },
+    {
+     "iso3": "NAM",
+     "name": "Namibia"
+    },
+    {
+     "iso3": "NER",
+     "name": "Niger"
+    },
+    {
+     "iso3": "NGA",
+     "name": "Nigeria"
+    },
+    {
+     "iso3": "RWA",
+     "name": "Rwanda"
+    },
+    {
+     "iso3": "STP",
+     "name": "Sao Tome and Principe"
+    },
+    {
+     "iso3": "SEN",
+     "name": "Senegal"
+    },
+    {
+     "iso3": "SYC",
+     "name": "Seychelles"
+    },
+    {
+     "iso3": "SLE",
+     "name": "Sierra Leone"
+    },
+    {
+     "iso3": "SOM",
+     "name": "Somalia"
+    },
+    {
+     "iso3": "ZAF",
+     "name": "South Africa"
+    },
+    {
+     "iso3": "SSD",
+     "name": "South Sudan"
+    },
+    {
+     "iso3": "SDN",
+     "name": "Sudan"
+    },
+    {
+     "iso3": "SWZ",
+     "name": "Eswatini"
+    },
+    {
+     "iso3": "TZA",
+     "name": "Tanzania"
+    },
+    {
+     "iso3": "TGO",
+     "name": "Togo"
+    },
+    {
+     "iso3": "TUN",
+     "name": "Tunisia"
+    },
+    {
+     "iso3": "UGA",
+     "name": "Uganda"
+    },
+    {
+     "iso3": "ZMB",
+     "name": "Zambia"
+    },
+    {
+     "iso3": "ZWE",
+     "name": "Zimbabwe"
+    }
+   ],
+   "supranational_members": [],
+   "source_name": "African Union — official 'Member States of the AU' page (55 member states, alphabetical list with joining dates)",
+   "source_url": "https://www.au.int/en/AU_Member_States",
+   "note": "54 UN member states listed here out of the AU's nominal 55. The 55th AU member is the Sahrawi Arab Democratic Republic (Western Sahara, joined 22 Feb 1982), which is not a UN member state and is excluded under the 'UN member states only, no territories' rule. Six members are currently SUSPENDED after coups and are counted in the 54: Mali (since Jun 2021), Sudan (Oct 2021), Burkina Faso (Jan 2022), Niger (Aug 2023), Madagascar (Oct 2025), Guinea-Bissau (Nov 2025). CHANGE: Guinea's suspension was lifted 22 Jan 2026 (after the 28 Dec 2025 presidential election) and Gabon's on 30 Apr 2025 — both are back as active members. Morocco is a member (returned 2017). Note: the AU page's closing remark that Morocco is not a member is stale, though its list includes Morocco."
+  }
+ },
+ "unavailable": []
+}

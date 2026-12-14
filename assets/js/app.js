@@ -5,15 +5,18 @@ import { DATA, STYLES, INDIA_BOUNDS, INDIA_CENTER } from './config.js';
 import { app, getJSON, setStatus } from './state.js';
 import * as layers from './layers.js';
 import * as study from './study-panel.js';
+import * as thematic from './thematic.js';
+import * as modes from './modes.js';
 import { initSearch } from './search.js';
 import { initTools, toggleMeasure, toggleNotes, notesCanvas } from './tools.js';
+import { initGuide } from './guide.js';
 
 /* ------------------------------------------------------------------ theme */
 const savedTheme = localStorage.getItem('bm-theme');
 if (savedTheme && STYLES[savedTheme]) {
   app.theme = savedTheme;
-  document.documentElement.dataset.theme = savedTheme;
 }
+document.documentElement.dataset.theme = app.theme;
 
 /* ------------------------------------------------------------- border fix */
 async function fixedStyle(name) {
@@ -42,9 +45,9 @@ async function boot() {
     style,
     center: INDIA_CENTER,
     zoom: 3.6,
-    minZoom: 2.6,
+    minZoom: 2.2,
     maxZoom: 12,
-    hash: true,
+    hash: false,
     preserveDrawingBuffer: true,
     attributionControl: { compact: true },
   });
@@ -72,13 +75,17 @@ async function boot() {
       app.notes = notes;
       app.indicators = indicators;
       layers.loadStates(statesGeo);
+      await thematic.initCatalog();
       app.ready = true;
       /* a phone cannot show the country at the desktop framing — fit it */
       if (window.innerWidth <= 700) {
         map.fitBounds(INDIA_BOUNDS, { padding: { top: 54, bottom: 62, left: 6, right: 6 }, duration: 0 });
       }
       setStatus('');
-      openFromUrl();
+      /* the URL decides the first view; otherwise open Explore as it stands */
+      const restored = await modes.applyHash();
+      if (!restored && location.search.includes('s=')) openFromUrl();
+      syncCamera();
     } catch (err) {
       console.error(err);
       setStatus('Could not load boundary data: ' + err.message, true);
@@ -86,11 +93,25 @@ async function boot() {
   });
 
   map.on('style.load', () => {
-    if (app.ready) layers.rebuild();
+    if (!app.ready) return;
+    layers.rebuild();
+    if (app.hooks.rebuildMode) app.hooks.rebuildMode();
+  });
+
+  /* keep the camera in the shareable URL without flooding history */
+  let camTimer = null;
+  const syncCamera = () => {
+    if (app.hooks.syncHash) app.hooks.syncHash();
+  };
+  map.on('moveend', () => {
+    clearTimeout(camTimer);
+    camTimer = setTimeout(syncCamera, 400);
   });
 
   wireUI();
   initTools();
+  initGuide();
+  modes.initModes();
   await initSearch();
 }
 
@@ -123,6 +144,7 @@ async function selectState(name, opts = {}) {
   if (idx === null) return;
   await layers.selectState(name, opts);
   const props = app.statesGeo.features[idx].properties;
+  app.lastDossier = { kind: 'state', props };
   study.openState(props);
   renderCrumbs('state', { state: name });
 }
@@ -130,7 +152,9 @@ async function selectState(name, opts = {}) {
 function resetView() {
   layers.clearSelection();
   study.close();
+  app.lastDossier = null;
   renderCrumbs('india');
+  if (app.hooks.syncHash) app.hooks.syncHash();
 
   /* on a phone the drawer would cover the map — start it collapsed */
   if (window.innerWidth <= 700) {
@@ -155,10 +179,11 @@ function screenshot() {
 
   const pad = Math.round(out.width * 0.014);
   const fs = Math.max(14, Math.round(out.width * 0.0125));
-  ctx.font = '600 ' + fs + 'px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
+  const family = '"DM Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
+  ctx.font = '600 ' + fs + 'px ' + family;
   ctx.fillStyle = 'rgba(15,23,42,0.82)';
   ctx.fillText('Bharat Map — Educational Atlas', pad, out.height - pad - Math.round(fs * 0.5));
-  ctx.font = Math.round(fs * 0.78) + 'px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
+  ctx.font = Math.round(fs * 0.78) + 'px ' + family;
   ctx.fillStyle = 'rgba(15,23,42,0.55)';
   ctx.fillText(
     'Boundaries from open data — not an authoritative depiction. Basemap © OpenStreetMap contributors.',
@@ -173,6 +198,11 @@ function screenshot() {
 }
 
 /* ------------------------------------------------------------------ wiring */
+const EXPLORE_MAPS = {
+  districts: { id: 'explore-districts', kind: 'numeric', key: 'districts', title: 'Districts per state / UT', unit: 'districts' },
+  area_km2: { id: 'explore-area', kind: 'numeric', key: 'area_km2', title: 'Mapped area', unit: 'km²' },
+};
+
 function wireUI() {
   /* theme */
   document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
@@ -202,15 +232,6 @@ function wireUI() {
     });
   });
 
-  /* modes */
-  document.querySelectorAll('.mode').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.mode === 'explore') return;
-      setStatus(btn.textContent + ' mode is not built yet — the Explore atlas comes first.');
-      setTimeout(() => setStatus(''), 3200);
-    });
-  });
-
   /* layer checkboxes */
   document.querySelectorAll('[data-layer]').forEach((box) => {
     box.addEventListener('change', async () => {
@@ -221,6 +242,7 @@ function wireUI() {
         layers.ensureGrid();
       }
       layers.setVisibility(key, box.checked);
+      if (app.hooks.syncHash) app.hooks.syncHash();
     });
   });
 
@@ -248,10 +270,18 @@ function wireUI() {
     });
   });
 
-  /* data shading */
+  /* data shading — the two series the boundary file can compute itself */
   document.querySelectorAll('input[name="shade"]').forEach((radio) => {
     radio.addEventListener('change', () => {
-      if (radio.checked) layers.setShade(radio.value);
+      if (!radio.checked) return;
+      const map = EXPLORE_MAPS[radio.value] || null;
+      if (!map) {
+        layers.setNumeric('none', null);
+        thematic.renderActiveBar();
+      } else {
+        thematic.applyMap(map);
+      }
+      if (app.hooks.studyRefresh) app.hooks.studyRefresh();
     });
   });
 
@@ -273,22 +303,33 @@ function wireUI() {
     document.getElementById('layers-toggle').textContent = collapsed ? '+' : '–';
     document.getElementById('layers-toggle').setAttribute('aria-expanded', String(!collapsed));
   });
-  on('study-close', () => study.close());
+  on('study-close', () => {
+    study.close();
+    app.lastDossier = null;
+  });
 
-  /* hooks used by the layer and panel modules */
+  /* hooks used by the layer, mode and panel modules */
   app.hooks.crumbs = renderCrumbs;
   app.hooks.resetView = resetView;
   app.hooks.focusDistrict = layers.focusDistrict;
   app.hooks.selectState = (name, opts) => selectState(name, opts);
   app.hooks.clickState = (props) => {
     if (app.measure && app.measure.active) return;
+    app.lastDossier = { kind: 'state', props };
     selectState(props.st_nm);
   };
   app.hooks.clickDistrict = (props) => {
+    app.lastDossier = { kind: 'district', props };
     study.openDistrict(props);
     renderCrumbs('district', { state: props.st_nm, district: props.district });
   };
   app.hooks.screenshot = screenshot;
+  app.hooks.studyRefresh = () => {
+    const d = app.lastDossier;
+    if (!d) return;
+    if (d.kind === 'state') study.openState(d.props);
+    else if (d.kind === 'district') study.openDistrict(d.props);
+  };
 
   renderCrumbs('india');
 
@@ -301,7 +342,7 @@ function wireUI() {
   }
 }
 
-/* deep link: ?s=<state-slug> */
+/* legacy deep link: ?s=<state-slug> */
 function openFromUrl() {
   const slug = new URLSearchParams(location.search).get('s');
   if (!slug) return;

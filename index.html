@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="atlas">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Bharat Map — India educational atlas</title>
-<meta name="description" content="Interactive map of India: 28 states and 8 union territories with district drill-down, study notes, search, distance measurement and notes overlay. Built for exam revision." />
+<meta name="description" content="Interactive atlas of India and the world: 28 states and 8 union territories with district drill-down, thematic maps, heritage collections, study dossiers, search, distance measurement and a notes overlay. Built for exam revision." />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 6l4 6-4 2 3 5-3 7-4-6 3-3-3-4z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239a5b18'/%3E%3Cpath d='M16 6l4 6-4 2 3 5-3 7-4-6 3-3-3-4z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
 <link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet" />
-<link href="./assets/css/style.css" rel="stylesheet" />
+<link href="./assets/css/style.css?v=2.0.0" rel="stylesheet" />
 </head>
 <body>
 
@@ -41,8 +44,8 @@
     </div>
 
     <div class="seg" id="theme-switch" role="group" aria-label="Map theme">
-      <button data-theme-btn="light" class="is-active" title="Light">Light</button>
-      <button data-theme-btn="atlas" title="Atlas">Atlas</button>
+      <button data-theme-btn="light" title="Light">Light</button>
+      <button data-theme-btn="atlas" class="is-active" title="Atlas">Atlas</button>
       <button data-theme-btn="dark" title="Dark">Dark</button>
     </div>
 
@@ -62,7 +65,7 @@
 </header>
 
 <!-- ─────────────────────────────  map  ───────────────────────────── -->
-<div id="map" aria-label="Interactive map of India"></div>
+<div id="map" aria-label="Interactive map"></div>
 <canvas id="notes-canvas" hidden></canvas>
 
 <!-- breadcrumb -->
@@ -70,65 +73,102 @@
   <button data-crumb="india" class="crumb is-current">India</button>
 </div>
 
+<!-- world reference pills -->
+<div id="world-pills" class="pill-row" hidden></div>
+
 <!-- ─────────────────────  layer drawer (left)  ───────────────────── -->
 <aside id="layers" class="panel drawer">
   <header class="drawer-head">
-    <h2>Layers</h2>
+    <div>
+      <h2 id="drawer-title">Layers</h2>
+      <p id="drawer-blurb" class="drawer-blurb">States, districts, rivers and grids.</p>
+      <select id="mode-select" aria-label="Atlas mode">
+        <option value="explore">Explore</option>
+        <option value="mapsplus">Maps+</option>
+        <option value="economy">Economy</option>
+        <option value="history">History &amp; Art</option>
+        <option value="world">World</option>
+      </select>
+    </div>
     <button id="layers-toggle" class="ghost" aria-expanded="true" title="Collapse">–</button>
   </header>
 
   <div class="drawer-body">
-    <div class="presets" role="group" aria-label="Layer presets">
-      <button class="chip" data-preset="political">Political</button>
-      <button class="chip" data-preset="physical">Physical</button>
-      <button class="chip" data-preset="grids">Grids</button>
-      <button class="chip" data-preset="clear">Clear</button>
+    <div id="active-map" class="active-map" hidden></div>
+
+    <!-- Explore -->
+    <div class="mode-panel" data-mode-panel="explore">
+      <div class="presets" role="group" aria-label="Layer presets">
+        <button class="chip" data-preset="political">Political</button>
+        <button class="chip" data-preset="physical">Physical</button>
+        <button class="chip" data-preset="grids">Grids</button>
+        <button class="chip" data-preset="clear">Clear</button>
+      </div>
+
+      <section class="group" data-group="admin">
+        <h3><span class="dot"></span>States, Cities &amp; Highways</h3>
+        <label class="row"><input type="checkbox" data-layer="states" checked /> State &amp; UT boundaries</label>
+        <label class="row"><input type="checkbox" data-layer="state-labels" checked /> State names</label>
+        <label class="row"><input type="checkbox" data-layer="districts" checked /> Districts (on click)</label>
+        <label class="row"><input type="checkbox" data-layer="capitals" /> Capitals <span class="tag">36</span></label>
+        <label class="row is-off"><input type="checkbox" data-layer="highways" disabled /> Highways — NH / SH <span class="tag soon">soon</span></label>
+      </section>
+
+      <section class="group" data-group="water">
+        <h3><span class="dot"></span>Rivers, Dams &amp; Lakes</h3>
+        <label class="row"><input type="checkbox" data-layer="rivers" /> Rivers &amp; lake centrelines <span class="tag">1:10m</span></label>
+        <p class="layer-note"><span class="swatch river"></span> Major rivers and lake centrelines from Natural Earth 1:10m, clipped to India. Hover one for its length inside the country.</p>
+        <label class="row is-off"><input type="checkbox" disabled /> Dams &amp; canals <span class="tag soon">soon</span></label>
+      </section>
+
+      <section class="group" data-group="relief">
+        <h3><span class="dot"></span>Mountains &amp; Relief</h3>
+        <label class="row is-off"><input type="checkbox" disabled /> Ranges &amp; peaks <span class="tag soon">soon</span></label>
+        <label class="row is-off"><input type="checkbox" disabled /> Passes &amp; glaciers <span class="tag soon">soon</span></label>
+      </section>
+
+      <section class="group" data-group="parks">
+        <h3><span class="dot"></span>Parks, Ramsar &amp; UNESCO</h3>
+        <label class="row is-off"><input type="checkbox" disabled /> National parks &amp; reserves <span class="tag soon">soon</span></label>
+        <label class="row is-off"><input type="checkbox" disabled /> Ramsar &amp; UNESCO sites <span class="tag soon">soon</span></label>
+      </section>
+
+      <section class="group" data-group="grid">
+        <h3><span class="dot"></span>Borders &amp; Grids</h3>
+        <label class="row"><input type="checkbox" data-layer="tropic" /> Tropic of Cancer 23.5°N</label>
+        <label class="row"><input type="checkbox" data-layer="ist" /> IST meridian 82.5°E</label>
+        <label class="row"><input type="checkbox" data-layer="graticule" /> Lat / lon graticule</label>
+      </section>
+
+      <section class="group">
+        <h3><span class="dot"></span>Data shading</h3>
+        <label class="row radio"><input type="radio" name="shade" value="none" checked /> No shading</label>
+        <label class="row radio"><input type="radio" name="shade" value="districts" /> Districts per state</label>
+        <label class="row radio"><input type="radio" name="shade" value="area_km2" /> Mapped area (km²)</label>
+        <p class="foot-note">Shading numbers are computed from the boundary file itself. The richer series live in Maps+ and Economy.</p>
+      </section>
     </div>
 
-    <section class="group" data-group="admin">
-      <h3><span class="dot"></span>States, Cities &amp; Highways</h3>
-      <label class="row"><input type="checkbox" data-layer="states" checked /> State &amp; UT boundaries</label>
-      <label class="row"><input type="checkbox" data-layer="state-labels" checked /> State names</label>
-      <label class="row"><input type="checkbox" data-layer="districts" checked /> Districts (on click)</label>
-      <label class="row"><input type="checkbox" data-layer="capitals" /> Capitals <span class="tag">36</span></label>
-      <label class="row is-off"><input type="checkbox" data-layer="highways" disabled /> Highways — NH / SH <span class="tag soon">soon</span></label>
-    </section>
+    <!-- Maps+ / Economy: filled by thematic.js -->
+    <div class="mode-panel" data-mode-panel="mapsplus" hidden></div>
+    <div class="mode-panel" data-mode-panel="economy" hidden></div>
 
-    <section class="group" data-group="water">
-      <h3><span class="dot"></span>Rivers, Dams &amp; Lakes</h3>
-      <label class="row"><input type="checkbox" data-layer="rivers" /> Rivers &amp; lake centrelines <span class="tag">1:10m</span></label>
-      <p class="layer-note"><span class="swatch river"></span> Major rivers and lake centrelines from Natural Earth 1:10m, clipped to India. Hover one for its length inside the country.</p>
-      <label class="row is-off"><input type="checkbox" disabled /> Dams &amp; canals <span class="tag soon">soon</span></label>
-    </section>
+    <!-- History & Art: filled by modes.js -->
+    <div class="mode-panel" data-mode-panel="history" hidden>
+      <div id="history-panel"></div>
+    </div>
 
-    <section class="group" data-group="relief">
-      <h3><span class="dot"></span>Mountains &amp; Relief</h3>
-      <label class="row is-off"><input type="checkbox" disabled /> Ranges &amp; peaks <span class="tag soon">soon</span></label>
-      <label class="row is-off"><input type="checkbox" disabled /> Passes &amp; glaciers <span class="tag soon">soon</span></label>
-    </section>
-
-    <section class="group" data-group="parks">
-      <h3><span class="dot"></span>Parks, Ramsar &amp; UNESCO</h3>
-      <label class="row is-off"><input type="checkbox" disabled /> National parks &amp; reserves <span class="tag soon">soon</span></label>
-      <label class="row is-off"><input type="checkbox" disabled /> Ramsar &amp; UNESCO sites <span class="tag soon">soon</span></label>
-    </section>
-
-    <section class="group" data-group="grid">
-      <h3><span class="dot"></span>Borders &amp; Grids</h3>
-      <label class="row"><input type="checkbox" data-layer="tropic" /> Tropic of Cancer 23.5°N</label>
-      <label class="row"><input type="checkbox" data-layer="ist" /> IST meridian 82.5°E</label>
-      <label class="row"><input type="checkbox" data-layer="graticule" /> Lat / lon graticule</label>
-    </section>
-
-    <section class="group">
-      <h3><span class="dot"></span>Data shading</h3>
-      <label class="row radio"><input type="radio" name="shade" value="none" checked /> No shading</label>
-      <label class="row radio"><input type="radio" name="shade" value="districts" /> Districts per state</label>
-      <label class="row radio"><input type="radio" name="shade" value="area_km2" /> Mapped area (km²)</label>
-    </section>
+    <!-- World: filled by world.js -->
+    <div class="mode-panel" data-mode-panel="world" hidden>
+      <div id="world-panel"></div>
+    </div>
 
     <div id="legend" class="legend" hidden></div>
-    <p class="foot-note">Shading numbers are computed from the boundary file itself.</p>
+
+    <div class="drawer-foot">
+      <button id="btn-share" class="chip primary">Share current map link</button>
+      <button id="guide-open" class="chip">User guide</button>
+    </div>
   </div>
 </aside>
 
@@ -148,28 +188,55 @@
 <div id="zoom-readout" class="pill mono">3.4×</div>
 <div id="status" class="pill status" hidden></div>
 
+<div id="notes-pill" class="pill notes-pill" hidden>
+  <span>Notes Mode · map locked for drawing</span>
+  <button id="notes-done">Done</button>
+</div>
+
 <div id="notes-bar" class="panel" hidden>
   <span class="label">Notes</span>
-  <div class="seg" id="ink-tools">
+  <div class="seg" id="ink-tools" role="group" aria-label="Ink tool">
     <button data-ink="pen" class="is-active" title="Pen">Pen</button>
     <button data-ink="highlighter" title="Highlighter">Highlighter</button>
     <button data-ink="eraser" title="Eraser">Eraser</button>
   </div>
-  <input type="color" id="ink-color" value="#e11d48" title="Ink colour" />
-  <input type="range" id="ink-size" min="1" max="18" value="3" title="Stroke size" />
+  <div class="seg swatches" id="ink-swatches" role="group" aria-label="Ink colour"></div>
+  <input type="color" id="ink-color" value="#e11d48" title="Custom ink colour" />
+  <div class="seg" id="ink-sizes" role="group" aria-label="Stroke size"></div>
+  <div class="seg" id="ink-patterns" role="group" aria-label="Stroke pattern"></div>
   <button id="ink-undo" class="chip">Undo</button>
+  <button id="ink-redo" class="chip">Redo</button>
   <button id="ink-clear" class="chip">Clear</button>
   <button id="ink-save" class="chip primary">Save PNG</button>
+</div>
+
+<!-- ─────────────────────  user guide  ───────────────────── -->
+<div id="guide" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <header class="modal-head">
+      <div>
+        <p class="eyebrow">Bharat Map · Educational Atlas</p>
+        <h2 id="guide-title">How to use this atlas</h2>
+      </div>
+      <button id="guide-close" class="ghost" title="Close">×</button>
+    </header>
+    <div class="modal-body" id="guide-body"></div>
+    <footer class="modal-foot">
+      <label class="row"><input type="checkbox" id="guide-hide" /> Hide on startup</label>
+      <span class="build-stamp mono">build 2.0.0 · 15 Dec 2026</span>
+    </footer>
+  </div>
 </div>
 
 <footer id="attrib">
   <span>Boundaries: <a href="https://github.com/udit-001/india-maps-data" target="_blank" rel="noopener">india-maps-data</a> (derived from public sources; not an authoritative depiction).
   Basemap: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © OpenMapTiles, data © OpenStreetMap contributors.
   Border depiction corrected with <a href="https://bharatmap.vkrishna04.me/" target="_blank" rel="noopener">bharatmap</a>.
+  World layer: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.
   Study notes: NCERT, MoEFCC, UNESCO. Personal educational project — the Survey of India publishes the authoritative boundary.</span>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bharatmap@0.2.0/dist/bharatmap.iife.js"></script>
-<script type="module" src="./assets/js/app.js"></script>
+<script type="module" src="./assets/js/app.js?v=2.0.0"></script>
 </body>
 </html>

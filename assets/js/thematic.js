@@ -1,0 +1,349 @@
+/* thematic.js — the catalog of thematic maps (Maps+, Economy, History & Art),
+   painting one of them on the state polygons or as a point overlay, and the
+   rankings the study drawer reads.
+
+   Nothing here invents a number: every series is a key in
+   data/meta/indicators.json (numeric) or data/meta/categories.json
+   (categorical), and each catalog entry carries the source it came from. */
+
+import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
+import { DATA } from './config.js';
+import { app, getJSON, setStatus } from './state.js';
+import * as layers from './layers.js';
+import * as study from './study-panel.js';
+
+const esc = (s) =>
+  String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+  );
+
+/* one colour per category, reused across every categorical series */
+const CLASS_COLORS = [
+  '#0f766e', '#b45309', '#4f46e5', '#059669', '#7c3aed',
+  '#c2410c', '#0284c7', '#a16207', '#be185d', '#475569',
+];
+
+/* --------------------------------------------------------------- loading */
+async function optionalJSON(url) {
+  try {
+    return await getJSON(url);
+  } catch (err) {
+    return null;
+  }
+}
+
+export async function initCatalog() {
+  const [catalog, categories, sites] = await Promise.all([
+    optionalJSON(DATA + '/meta/catalog.json'),
+    optionalJSON(DATA + '/meta/categories.json'),
+    optionalJSON(DATA + '/history/sites.json'),
+  ]);
+  app.catalog = catalog || { maps: [] };
+  app.categories = categories || {};
+  app.siteData = sites || { collections: {} };
+
+  /* a category series may carry its class list in the catalog; if it does not,
+     derive it from the data so the legend can never drift from the paint */
+  app.catalog.maps.forEach((m) => {
+    if (m.kind !== 'category') return;
+    if (!m.classes || !m.classes.length) {
+      const seen = new Set();
+      Object.values(app.categories).forEach((rec) => {
+        if (rec && typeof rec[m.key] === 'string') seen.add(rec[m.key]);
+      });
+      m.classes = [...seen].sort().map((label) => ({ label }));
+    }
+    m.classes.forEach((c, i) => {
+      if (!c.color) c.color = CLASS_COLORS[i % CLASS_COLORS.length];
+    });
+  });
+}
+
+export const mapsFor = (mode) => (app.catalog.maps || []).filter((m) => m.mode === mode);
+export const mapById = (id) => (app.catalog.maps || []).find((m) => m.id === id) || null;
+
+/* ------------------------------------------------------------- the paint */
+export function applyMap(map) {
+  if (!map) {
+    clearThematic();
+    return;
+  }
+  if (map.kind === 'numeric') {
+    if (!hasNumericSeries(map.key)) {
+      setStatus('No data bundled for “' + map.title + '” yet.', true);
+      setTimeout(() => setStatus(''), 2600);
+      return;
+    }
+    layers.setNumeric(map.key, map);
+  } else if (map.kind === 'category') {
+    layers.setCategory(map.key, map.classes, map);
+  } else if (map.kind === 'sites') {
+    layers.setNumeric('none', null);
+    setSiteCollections([map.collection]);
+  }
+  app.activeMap = map;
+  renderActiveBar();
+  if (app.hooks.syncHash) app.hooks.syncHash();
+  if (app.hooks.studyRefresh) app.hooks.studyRefresh();
+}
+
+export function clearThematic() {
+  layers.setNumeric('none', null);
+  app.activeMap = null;
+  renderActiveBar();
+  if (app.hooks.studyRefresh) app.hooks.studyRefresh();
+}
+
+function hasNumericSeries(key) {
+  return Object.values(app.indicators).some((rec) => rec && typeof rec[key] === 'number');
+}
+
+/* --------------------------------------------------------------- site pins */
+function siteCollection(key) {
+  const c = app.siteData && app.siteData.collections && app.siteData.collections[key];
+  return c || null;
+}
+
+function siteFeatures(keys) {
+  const feats = [];
+  keys.forEach((key) => {
+    const c = siteCollection(key);
+    if (!c) return;
+    (c.sites || []).forEach((s) => {
+      if (typeof s.lat !== 'number' || typeof s.lon !== 'number') return;
+      feats.push({
+        type: 'Feature',
+        properties: {
+          name: s.name,
+          state: s.state || '',
+          note: s.note || '',
+          in_india: s.in_india !== false,
+          collection: key,
+          era: c.era || '',
+          title: c.title || key,
+        },
+        geometry: { type: 'Point', coordinates: [s.lon, s.lat] },
+      });
+    });
+  });
+  return { type: 'FeatureCollection', features: feats };
+}
+
+let sitePopup = null;
+
+/* paint every active collection as one point layer */
+export function setSiteCollections(keys) {
+  app.sitesActive = keys || [];
+  const m = app.map;
+  if (!m) return;
+  const data = siteFeatures(app.sitesActive);
+
+  if (m.getSource('sites')) {
+    m.getSource('sites').setData(data);
+  } else {
+    m.addSource('sites', { type: 'geojson', data });
+  }
+
+  const P = app.theme === 'dark' ? '#fbbf24' : app.theme === 'atlas' ? '#7a4712' : '#b45309';
+  const before = m.getLayer('states-label') ? 'states-label' : undefined;
+
+  if (!m.getLayer('sites-dot')) {
+    m.addLayer(
+      {
+        id: 'sites-dot',
+        type: 'circle',
+        source: 'sites',
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 3.4, 6, 5.4, 9, 7],
+          'circle-color': ['case', ['==', ['get', 'in_india'], false], '#94a3b8', P],
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-width': 1.4,
+          'circle-opacity': 0.95,
+        },
+      },
+      before
+    );
+  }
+  if (!m.getLayer('sites-label')) {
+    m.addLayer(
+      {
+        id: 'sites-label',
+        type: 'symbol',
+        source: 'sites',
+        minzoom: 4.6,
+        layout: {
+          'text-field': ['get', 'name'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 4.6, 9.5 * app.labelScale, 8, 12 * app.labelScale],
+          'text-font': ['Noto Sans Regular'],
+          'text-offset': [0, 0.7],
+          'text-anchor': 'top',
+          'text-max-width': 8,
+          'text-padding': 2,
+        },
+        paint: {
+          'text-color': app.theme === 'dark' ? '#e2e8f0' : '#3a2c1c',
+          'text-halo-color': app.theme === 'dark' ? '#0b1220' : '#fdf8ee',
+          'text-halo-width': 1.4,
+        },
+      },
+      before
+    );
+  }
+
+  if (!m.__siteEvents) {
+    m.on('mousemove', 'sites-dot', (e) => {
+      const f = e.features && e.features[0];
+      if (!f) return;
+      m.getCanvas().style.cursor = 'pointer';
+      if (!sitePopup) sitePopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8 });
+      const p = f.properties;
+      sitePopup
+        .setLngLat(e.lngLat)
+        .setHTML('<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' + esc(p.state) + '</span>')
+        .addTo(m);
+    });
+    m.on('mouseleave', 'sites-dot', () => {
+      m.getCanvas().style.cursor = '';
+      if (sitePopup) sitePopup.remove();
+    });
+    m.on('click', 'sites-dot', (e) => {
+      const f = e.features && e.features[0];
+      if (f) study.openSite(f.properties);
+    });
+    m.__siteEvents = true;
+  }
+}
+
+export function clearSites() {
+  const m = app.map;
+  app.sitesActive = [];
+  if (!m) return;
+  ['sites-label', 'sites-dot'].forEach((id) => {
+    if (m.getLayer(id)) m.removeLayer(id);
+  });
+  if (m.getSource('sites')) m.removeSource('sites');
+}
+
+/* --------------------------------------------------------------- the panel */
+function mapRow(m) {
+  const tag = [m.year, m.unit].filter(Boolean).join(' · ');
+  const unavailable = m.kind === 'unavailable';
+  return `
+    <button class="map-row ${unavailable ? 'is-off' : ''}" data-map="${esc(m.id)}"
+            ${unavailable ? 'disabled' : ''} aria-pressed="false">
+      <span class="map-title">${esc(m.title)}</span>
+      ${tag ? '<span class="map-tag">' + esc(tag) + '</span>' : ''}
+      ${unavailable ? '<span class="map-tag warn">not bundled</span>' : ''}
+    </button>`;
+}
+
+/* one catalog panel: a filter box, then one accordion per group */
+export function renderCatalog(container, mode) {
+  if (!container) return;
+  const maps = mapsFor(mode);
+  const groups = [];
+  maps.forEach((m) => {
+    let g = groups.find((x) => x.title === m.group);
+    if (!g) groups.push((g = { title: m.group, maps: [] }));
+    g.maps.push(m);
+  });
+
+  container.innerHTML =
+    '<div class="catalog-filter"><input type="search" placeholder="Filter maps…" aria-label="Filter maps" /></div>' +
+    (groups.length
+      ? groups
+          .map(
+            (g, i) =>
+              `<details class="catalog-group" ${i === 0 ? 'open' : ''}>
+                 <summary><span>${esc(g.title)}</span><em>${g.maps.filter((m) => m.kind !== 'unavailable').length}</em></summary>
+                 ${g.maps.map(mapRow).join('')}
+               </details>`
+          )
+          .join('')
+      : '<p class="foot-note">No maps in this mode yet.</p>') +
+    '<p class="foot-note">Each map is a published state-level series; the source and year sit under the legend.</p>';
+
+  const input = container.querySelector('.catalog-filter input');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    container.querySelectorAll('.catalog-group').forEach((grp) => {
+      let shown = 0;
+      grp.querySelectorAll('.map-row').forEach((row) => {
+        const hit = !q || row.textContent.toLowerCase().includes(q);
+        row.hidden = !hit;
+        if (hit) shown++;
+      });
+      grp.hidden = shown === 0;
+      if (q && shown) grp.open = true;
+    });
+  });
+
+  container.querySelectorAll('.map-row').forEach((row) => {
+    row.addEventListener('click', () => {
+      const m = mapById(row.dataset.map);
+      if (!m) return;
+      const on = app.activeMap && app.activeMap.id === m.id;
+      container.querySelectorAll('.map-row').forEach((r) => r.classList.remove('is-active'));
+      if (on) {
+        applyMap(null);
+        row.setAttribute('aria-pressed', 'false');
+      } else {
+        applyMap(m);
+        row.classList.add('is-active');
+        row.setAttribute('aria-pressed', 'true');
+      }
+    });
+  });
+
+  markActive(container);
+}
+
+/* keep the tick on whichever map is painted, after a mode switch or a deep link */
+export function markActive(container) {
+  if (!container) return;
+  const id = app.activeMap && app.activeMap.id;
+  container.querySelectorAll('.map-row').forEach((row) => {
+    const on = !!id && row.dataset.map === id;
+    row.classList.toggle('is-active', on);
+    row.setAttribute('aria-pressed', String(on));
+  });
+}
+
+/* the strip under the drawer title: what is painted, and where it comes from */
+export function renderActiveBar() {
+  const el = document.getElementById('active-map');
+  if (!el) return;
+  const m = app.activeMap;
+  if (!m) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+  el.hidden = false;
+  el.innerHTML =
+    '<div class="active-head"><span class="eyebrow">Now showing</span>' +
+    '<button id="active-clear" class="ghost" title="Clear this map">×</button></div>' +
+    '<strong>' + esc(m.title) + '</strong>' +
+    '<p class="active-meta">' +
+    esc([m.year, m.unit, m.coverage].filter(Boolean).join(' · ')) +
+    '</p>' +
+    (m.source ? '<p class="active-source">' + esc(m.source) + '</p>' : '');
+  const clear = document.getElementById('active-clear');
+  if (clear) clear.addEventListener('click', () => applyMap(null));
+}
+
+/* --------------------------------------------------------- history helpers */
+export function collectionSites(key) {
+  const c = siteCollection(key);
+  return (c && c.sites) || [];
+}
+
+export function historyCollections() {
+  return Object.entries((app.siteData && app.siteData.collections) || {}).map(([key, c]) => ({
+    key,
+    title: c.title || key,
+    era: c.era || '',
+    count: (c.sites || []).length,
+    source: c.source_name || '',
+  }));
+}

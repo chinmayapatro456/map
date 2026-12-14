@@ -1,0 +1,7 @@
+{
+ "_meta": {
+  "note": "Categorical series, keyed by Census st_code, for maps that are classes rather than numbers (soil order, forest type, climate region). Empty today: no verifiable state-level table was found for the maps the report asks for, so nothing is filled in rather than guessed.",
+  "shape": { "23": { "soil_order": "Alfisols", "forest_type": "Tropical dry deciduous" } },
+  "add_one": "Put the classes here, add {id, mode, group, title, kind: 'category', key: 'soil_order', classes: [{label: 'Alfisols'}, ...]} to data/meta/catalog.json, and the drawer, the paint and the legend all follow."
+ }
+}
