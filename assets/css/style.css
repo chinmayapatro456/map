@@ -1057,3 +1057,44 @@ body.is-blank #scalebar { opacity: .35; }
 .upsc-tt-row span { color: var(--muted); }
 .upsc-tt-row b { font-weight: 600; text-align: right; }
 .upsc-tt-src { margin-top: 7px; font-size: 10px; color: var(--muted); }
+
+/* ------------------------------------------ Agent 4 takeover: search + PSC */
+/* Eight chips do not fit beside a result count in a 340px popover, so the
+   chip row scrolls sideways instead of stacking into three lines. */
+#search-results .head { gap: 10px; align-items: flex-start; }
+#search-results .head > span:first-child { flex: none; padding-top: 3px; }
+#search-results .head .chips {
+  display: flex; gap: 4px; flex: 1; min-width: 0;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  text-transform: none; letter-spacing: 0;
+}
+#search-results .head .chips::-webkit-scrollbar { display: none; }
+#search-results .head .chip {
+  flex: none; min-height: 24px; padding: 3px 9px; font-size: 11px;
+  border-radius: 999px; white-space: nowrap;
+}
+#search-results .hit b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#search-results .hit span { flex: none; max-width: 52%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* the state-PSC pack tab */
+.study-actions button.primary {
+  background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
+}
+.study-actions button.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+.psc-list, .psc-sources {
+  margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.55; color: var(--ink);
+}
+.psc-list li, .psc-sources li { margin-bottom: 6px; }
+.psc-sources { color: var(--muted); font-size: 11.5px; }
+.psc-section { padding-bottom: 2px; }
+
+@media (max-width: 700px) {
+  #search-results { width: calc(100vw - 16px); left: 0; }
+  #search-results .head .chip { min-height: 32px; padding: 5px 11px; font-size: 11.5px; }
+}
+
+/* four tabs belong on one row: a wrapped fourth tab stretched to full width
+   reads like a button, not a tab */
+.study-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.study-tabs::-webkit-scrollbar { display: none; }
+.study-tabs button { flex: 0 0 auto; }

@@ -2,7 +2,8 @@
    Overview & Top States, State-Wise Data and Exam Notes. A state, a district,
    a heritage site and a country each open the same drawer. */
 
-import { app, fmt, valueOf, labelOf, ranking, effectiveMap } from './state.js';
+import { app, fmt, valueOf, labelOf, ranking, effectiveMap, getJSON } from './state.js';
+import { DATA } from './config.js';
 
 const esc = (s) =>
   String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, (c) =>
@@ -19,6 +20,99 @@ export function close() {
 
 function open() {
   panel().hidden = false;
+}
+
+/* ------------------------------------------------------- state PSC packs */
+/* data/notes/state-psc/_index.json lists the packs that exist, so a state with
+   no pack never gets a dead tab. The pack itself is fetched the first time its
+   tab is opened — the Rajasthan pack is 12 KB of prose that most visits never
+   ask for. */
+let pscIndex = null;
+
+export async function initStudy() {
+  try {
+    const data = await getJSON(DATA + '/notes/state-psc/_index.json');
+    pscIndex = {};
+    (data.packs || []).forEach((p) => {
+      pscIndex[String(p.st_code)] = p;
+    });
+  } catch (err) {
+    /* no packs on disk: the tab simply never appears */
+    pscIndex = {};
+  }
+}
+
+const pscPack = (code) => (pscIndex ? pscIndex[String(code)] || null : null);
+
+function pscBlock(code) {
+  return (
+    '<div class="psc-body" data-psc-body="' + esc(code) + '">' +
+    '<p class="tab-note">Loading the state PSC pack…</p></div>'
+  );
+}
+
+function renderPsc(pack) {
+  const exams = (pack.exam || [])
+    .map((e) => '<span class="chip plain">' + esc(String(e).toUpperCase()) + '</span>')
+    .join('');
+  const sections = (pack.sections || [])
+    .map(
+      (s) =>
+        '<div class="field psc-section"><h4>' +
+        esc(s.title) +
+        '</h4><ul class="psc-list">' +
+        (s.items || []).map((i) => '<li>' + esc(i) + '</li>').join('') +
+        '</ul></div>'
+    )
+    .join('');
+  const sources = (pack.sources || [])
+    .map((s) => '<li>' + esc(typeof s === 'string' ? s : s.name || s.url || '') + '</li>')
+    .join('');
+
+  return (
+    '<div class="field"><h4>Written for</h4><div class="chips">' +
+    (exams || '<span class="chip plain">PSC</span>') +
+    '</div></div>' +
+    sections +
+    (sources ? '<div class="field"><h4>Sources</h4><ul class="psc-sources">' + sources + '</ul></div>' : '') +
+    '<div class="study-actions"><button class="primary" id="psc-quiz">Quiz this State</button></div>' +
+    '<p class="foot-note">Pack written for this atlas; every claim is attributed in Sources.</p>'
+  );
+}
+
+function wirePsc(code, activeNow) {
+  let loaded = false;
+  const load = async () => {
+    if (loaded) return;
+    loaded = true;
+    const el = document.querySelector('[data-psc-body="' + code + '"]');
+    if (!el) return;
+    try {
+      const pack = await getJSON(DATA + '/notes/state-psc/' + code + '.json');
+      el.innerHTML = renderPsc(pack);
+      const quiz = document.getElementById('psc-quiz');
+      if (quiz) quiz.addEventListener('click', () => startQuiz(code, pack.name));
+    } catch (err) {
+      console.warn('state-psc pack ' + code, err);
+      el.innerHTML = '<p class="tab-note">This pack could not be loaded.</p>';
+      loaded = false;
+    }
+  };
+  const tabBtn = document.querySelector('[data-tab="psc"]');
+  if (tabBtn) tabBtn.addEventListener('click', load);
+  if (activeNow) load();
+}
+
+/* The drill engine is Agent 3's; until it ships, the CTA still lands on the
+   Practice route with the state in the query, which is where it will look. */
+function startQuiz(code, name) {
+  if (app.hooks.startPractice) {
+    app.hooks.startPractice({ state: code, topic: name });
+    return;
+  }
+  const q = new URLSearchParams({ state: code });
+  if (name) q.set('topic', name);
+  location.hash = '#/practice?' + q.toString();
 }
 
 /* --------------------------------------------------------------- tab shell */
@@ -213,19 +307,29 @@ export function openState(props) {
     </div>
     <div class="study-actions">
       <button id="back-india">Back to India</button>
+      <button id="quiz-state" class="primary">Quiz this State</button>
       <button id="copy-link">Copy link</button>
     </div>
     <p class="foot-note">Area is computed from the boundary file, so it differs slightly from Census figures. Notes: NCERT, MoEFCC, UNESCO.</p>
   `;
 
-  body().innerHTML = shell(TABS, app.studyTab || 'overview', {
+  const pack = pscPack(code);
+  const tabs = pack ? TABS.concat([{ key: 'psc', label: 'State PSC' }]) : TABS;
+  const active = tabs.some((t) => t.key === app.studyTab) ? app.studyTab : 'overview';
+
+  body().innerHTML = shell(tabs, active, {
     overview,
     data: dataTable(code),
     notes: examNotesBlock(note),
+    psc: pscBlock(code),
   });
 
   wireTabs();
   wireGoto();
+  if (pack) wirePsc(code, active === 'psc');
+
+  const quiz = document.getElementById('quiz-state');
+  if (quiz) quiz.addEventListener('click', () => startQuiz(code, name));
 
   body().querySelectorAll('[data-district]').forEach((btn) => {
     btn.addEventListener('click', () => {

@@ -18,7 +18,7 @@
  * Bump VERSION on every release. Old caches are dropped in `activate`.
  */
 
-const VERSION = 'v5';
+const VERSION = 'v6';
 const SHELL = 'bm-shell-' + VERSION;
 const DATA = 'bm-data-' + VERSION;
 const KEEP = [SHELL, DATA];
@@ -31,9 +31,9 @@ const SHELL_FILES = [
   './index.html',
   './manifest.json',
   './404.html',
-  './assets/css/style.css?v=5',
-  './assets/js/app.js?v=5',
-  './assets/js/router.js?v=5',
+  './assets/css/style.css?v=6',
+  './assets/js/app.js?v=6',
+  './assets/js/router.js?v=6',
   './assets/js/config.js',
   './assets/js/state.js',
   './assets/js/layers.js',
@@ -48,6 +48,8 @@ const SHELL_FILES = [
   './data/meta/indicators.json',
   './data/meta/categories.json',
   './data/meta/search-index.json',
+  './data/meta/search-layers.json',
+  './data/notes/state-psc/_index.json',
   './data/meta/capitals.json',
   './data/meta/provenance.json',
   './data/notes/states-notes.json',

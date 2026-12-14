@@ -131,6 +131,7 @@ async function boot() {
   initTools();
   updateScalebar();
   await initSearch();
+  study.initStudy();
   map.on('moveend', queueHash);
 }
 
@@ -452,6 +453,7 @@ function shareParams() {
   if (app.mode === 'practice') {
     if (practiceParams.topic) p.topic = practiceParams.topic;
     if (practiceParams.type) p.type = practiceParams.type;
+    if (practiceParams.state) p.state = practiceParams.state;
   } else if (app.mode === 'world') {
     const w = app.world;
     if (w.metric && w.metric !== 'none') p.metric = w.metric;
@@ -540,7 +542,7 @@ async function applyHash(parsed, opts = {}) {
       if (f) study.openCountry(f.properties);
     }
   } else if (parsed.mode === 'practice') {
-    practiceParams = { topic: q.get('topic') || '', type: q.get('type') || '' };
+    practiceParams = { topic: q.get('topic') || '', type: q.get('type') || '', state: q.get('state') || '' };
     await setMode('practice', { keepCamera: true, silent: true });
   } else if (parsed.mode !== 'explore') {
     await setMode(parsed.mode, { keepCamera: true, silent: true });
@@ -957,7 +959,7 @@ function registerServiceWorker() {
 /* The drill engine is Agent 3's assets/js/practice.js. The shell owns the tab,
    the hash route and this mounting point; when the module is not there yet the
    panel says so instead of showing a dead tab. */
-let practiceParams = { topic: '', type: '' };
+let practiceParams = { topic: '', type: '', state: '' };
 let practiceSignature = '';
 let practiceMount = null;
 
@@ -1290,6 +1292,9 @@ function wireUI() {
   /* hooks used by the layer and panel modules */
   app.hooks.crumbs = renderCrumbs;
   app.hooks.resetView = resetView;
+  /* search.js and study-panel.js need to ask for a mode change without
+     importing this module (which would be a cycle) */
+  app.hooks.setMode = (mode, opts) => setMode(mode, opts);
   app.hooks.focusDistrict = layers.focusDistrict;
   app.hooks.selectState = (name, opts) => selectState(name, opts);
   app.hooks.clickState = (props) => {
