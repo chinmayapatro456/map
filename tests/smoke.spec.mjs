@@ -26,7 +26,8 @@ test('the atlas loads with all 36 states and no console errors', async ({ page }
 });
 
 test('the user guide opens on a first visit and closes again', async ({ page }) => {
-  await openAtlas(page);
+  /* guide: true — this is the one test that must see the first-visit overlay */
+  await openAtlas(page, { guide: true });
   const guide = page.locator('#guide');
   await expect(guide).toBeVisible({ timeout: 10_000 });
   await page.locator('#guide-start').click();

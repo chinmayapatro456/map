@@ -45,19 +45,41 @@ export function watchConsole(page) {
 
 /* Replace the basemap style with the stub, then open the site and wait until the
    app says it is ready (`window.BM.ready`), which happens after the boundary
-   file, the notes, the indicators and the district index have all loaded. */
-export async function openAtlas(page, { hash = '' } = {}) {
+   file, the notes, the indicators and the district index have all loaded.
+
+   The user guide opens by itself 1.2 s after a first visit and its overlay
+   swallows every click — so unless a test asks for the guide, the "don't show
+   this again" flag is seeded before the page loads. That is the same thing a
+   returning user has in localStorage; it is not a test-only code path. */
+export async function openAtlas(page, { hash = '', guide = false } = {}) {
   await page.route('**/tiles.openfreemap.org/**', (route) =>
     route.fulfill({
       status: 200,
-      contentType: 'application/json',
+      headers: {
+        'content-type': 'application/json',
+        /* the style is fetched cross-origin; a synthesized response needs the
+           header or the fetch is blocked before MapLibre ever sees it */
+        'access-control-allow-origin': '*',
+      },
       body: JSON.stringify(STUB_STYLE),
     })
   );
 
+  if (!guide) {
+    await page.addInitScript(() => {
+      try { localStorage.setItem('bm-guide-hidden', '1'); } catch (err) { /* first load */ }
+    });
+  }
+
   const logs = watchConsole(page);
   await page.goto('/' + hash, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.BM && window.BM.ready === true, null, { timeout: 45_000 });
+
+  /* a boot failure is the one thing worth reporting instead of timing out */
+  const bootError = page.locator('#boot-error');
+  if (await bootError.isVisible()) {
+    throw new Error('The map reported a boot failure: ' + (await page.locator('#boot-error-msg').textContent()));
+  }
   return logs;
 }
 

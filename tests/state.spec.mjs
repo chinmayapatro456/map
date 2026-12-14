@@ -8,19 +8,26 @@ import { openAtlas, expectCleanConsole } from './helpers.mjs';
 test('clicking a state on the map opens its study notes', async ({ page }) => {
   const logs = await openAtlas(page);
 
-  /* project the centre of Madhya Pradesh to screen coordinates */
+  /* Ask the map which screen points actually hit Madhya Pradesh rather than
+     guessing from a centroid: the average of a concave boundary's vertices can
+     land in a neighbouring state. */
   const point = await page.evaluate(() => {
-    const f = window.BM.statesGeo.features.find((x) => x.properties.st_nm === 'Madhya Pradesh');
-    const coords = f.geometry.type === 'Polygon' ? f.geometry.coordinates[0] : f.geometry.coordinates[0][0];
-    const ring = coords;
-    let x = 0; let y = 0;
-    ring.forEach((c) => { x += c[0]; y += c[1]; });
-    const centre = [x / ring.length, y / ring.length];
-    const p = window.BM.map.project(centre);
-    return { x: p.x, y: p.y };
+    const map = window.BM.map;
+    const canvas = map.getCanvas();
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    for (let i = 1; i < 14; i += 1) {
+      for (let j = 1; j < 14; j += 1) {
+        const pt = { x: (w * i) / 14, y: (h * j) / 14 };
+        const hits = map.queryRenderedFeatures(pt, { layers: ['states-fill'] });
+        if (hits.length && hits[0].properties.st_nm === 'Madhya Pradesh') return pt;
+      }
+    }
+    return null;
   });
+  expect(point, 'a screen point over Madhya Pradesh').not.toBeNull();
 
-  await page.locator('#map canvas').click({ position: { x: point.x, y: point.y } });
+  await page.locator('#map canvas').click({ position: point });
 
   await expect(page.locator('#study')).toBeVisible();
   await expect(page.locator('#study-title')).toContainText('Madhya Pradesh');

@@ -72,12 +72,15 @@ test('the preset chips turn on the right sets of layers', async ({ page }) => {
 test('the layer filter narrows the panel', async ({ page }) => {
   const logs = await openAtlas(page);
   await openLayersPanel(page);
-  const rows = page.locator('#layers .row');
-  const before = await rows.count();
+  /* count what is visible both times: the panel also holds the shading radios and
+     the roadmap rows, and the roadmap is a collapsed <details> until opened */
+  const visibleRows = () => page.locator('#layers .row:visible').count();
+  const before = await visibleRows();
+  expect(before).toBeGreaterThan(5);
   await page.locator('#layer-filter').fill('ramsar');
-  await expect.poll(() => page.locator('#layers .row:visible').count()).toBeLessThan(before);
+  await expect.poll(visibleRows).toBeLessThan(before);
   await page.locator('#layer-filter').fill('');
-  await expect.poll(() => page.locator('#layers .row:visible').count()).toBe(before);
+  await expect.poll(visibleRows).toBe(before);
   expectCleanConsole(logs);
 });
 
