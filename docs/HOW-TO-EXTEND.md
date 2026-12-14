@@ -40,29 +40,27 @@ const rec = (app.districtNotes || {})[props.dt_code];
 
 and load the file next to the other `getJSON` calls in `app.js` (`map.on('load')`).
 
-## 3. Add a whole new thematic layer (rivers, parks, heritage)
+## 3. Add a whole new thematic layer (parks, heritage, soils)
 
 1. Get a simplified GeoJSON in WGS 84, under ~2 MB. `npx mapshaper in.shp -simplify 10% keep-shapes -o out.geojson format=geojson`
    converts a shapefile; Mapshaper's web version does the same by drag and drop.
 2. Drop it in `data/themes/`.
-3. In `assets/js/layers.js`, copy the pattern from `ensureGrid()`:
+3. In `assets/js/layers.js`, copy `ensureRivers()` — it is the full pattern: lazy
+   `getJSON`, source, a wide invisible hit line so hover is easy, the visible line,
+   labels, and `applyVisibility()` at the end. Two things it demonstrates that cost
+   an afternoon to learn the hard way:
 
-```js
-export async function ensureRivers() {
-  if (!app.rivers) app.rivers = await getJSON(DATA + '/themes/rivers.geojson');
-  if (!app.map.getSource('rivers')) {
-    app.map.addSource('rivers', { type: 'geojson', data: app.rivers });
-    app.map.addLayer({ id: 'rivers-line', type: 'line', source: 'rivers',
-      paint: { 'line-color': '#2563eb', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.7, 8, 2] } });
-  }
-  applyVisibility();
-}
-```
+   - **`zoom` must be the outermost expression.** `['case', …, ['interpolate', …, ['zoom'], …]]`
+     throws *"zoom expression may only be used as input to a top-level step or interpolate"*
+     and the layer silently never appears. Wrap the case inside the interpolate instead.
+   - **Line labels need a wide `text-max-angle`.** With `symbol-placement: 'line'` and a
+     tight angle limit, a meandering river places zero labels; 60–70° with
+     `symbol-spacing` around 300 works.
 
-4. In `index.html`, give the checkbox a real key: `data-layer="rivers"`, drop `disabled`
-   and the `soon` tag. Add `rivers: false` to `app.layers` in `state.js`, call
-   `ensureRivers()` from the checkbox handler in `app.js`, and add one line to
-   `applyVisibility()`.
+4. In `index.html`, give the checkbox a real key: `data-layer="parks"`, drop `disabled`
+   and the `soon` tag. Add `parks: false` to `app.layers` in `state.js`, call
+   `ensureParks()` from the checkbox handler in `app.js`, add the line to
+   `applyVisibility()`, and add the key to every preset in `PRESETS`.
 5. Add a legend row and a source note for the layer. A layer without its classification
    and its year is decoration, not study material.
 

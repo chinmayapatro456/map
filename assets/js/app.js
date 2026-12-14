@@ -216,6 +216,7 @@ function wireUI() {
     box.addEventListener('change', async () => {
       const key = box.dataset.layer;
       if (key === 'capitals' && box.checked) await layers.ensureCapitals();
+      if (key === 'rivers' && box.checked) await layers.ensureRivers();
       if ((key === 'tropic' || key === 'ist' || key === 'graticule') && box.checked) {
         layers.ensureGrid();
       }
@@ -225,10 +226,10 @@ function wireUI() {
 
   /* presets */
   const PRESETS = {
-    political: { states: true, 'state-labels': true, districts: true, capitals: true, tropic: false, ist: false, graticule: false },
-    physical: { states: true, 'state-labels': true, districts: true, capitals: false, tropic: true, ist: false, graticule: false },
-    grids: { states: true, 'state-labels': true, districts: true, capitals: false, tropic: true, ist: true, graticule: true },
-    clear: { states: true, 'state-labels': false, districts: true, capitals: false, tropic: false, ist: false, graticule: false },
+    political: { states: true, 'state-labels': true, districts: true, capitals: true, rivers: false, tropic: false, ist: false, graticule: false },
+    physical: { states: true, 'state-labels': true, districts: true, capitals: false, rivers: true, tropic: true, ist: false, graticule: false },
+    grids: { states: true, 'state-labels': true, districts: true, capitals: false, rivers: false, tropic: true, ist: true, graticule: true },
+    clear: { states: true, 'state-labels': false, districts: true, capitals: false, rivers: false, tropic: false, ist: false, graticule: false },
   };
 
   document.querySelectorAll('[data-preset]').forEach((btn) => {
@@ -236,6 +237,7 @@ function wireUI() {
       const preset = PRESETS[btn.dataset.preset];
       if (!preset) return;
       if (preset.capitals) await layers.ensureCapitals();
+      if (preset.rivers) await layers.ensureRivers();
       if (preset.tropic || preset.ist || preset.graticule) layers.ensureGrid();
       Object.entries(preset).forEach(([k, v]) => {
         app.layers[k] = v;

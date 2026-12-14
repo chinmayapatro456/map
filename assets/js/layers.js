@@ -45,16 +45,26 @@ function fillPaint() {
       ['boolean', ['feature-state', 'hover'], false], P.hover,
       shadeColor(),
     ],
+    /* zoom must be the outermost expression, so it wraps the feature-state cases */
     'fill-opacity': shaded
-      ? ['case',
-          ['boolean', ['feature-state', 'selected'], false], 0.95,
-          ['boolean', ['feature-state', 'hover'], false], 0.82,
-          0.74]
-      : ['case',
-          ['boolean', ['feature-state', 'selected'], false],
-            ['interpolate', ['linear'], ['zoom'], 4, 0.44, 8, 0.16],
-          ['boolean', ['feature-state', 'hover'], false], 0.26,
-          0.12],
+      ? ['interpolate', ['linear'], ['zoom'],
+          4, ['case',
+              ['boolean', ['feature-state', 'selected'], false], 0.95,
+              ['boolean', ['feature-state', 'hover'], false], 0.82,
+              0.74],
+          9, ['case',
+              ['boolean', ['feature-state', 'selected'], false], 0.88,
+              ['boolean', ['feature-state', 'hover'], false], 0.78,
+              0.68]]
+      : ['interpolate', ['linear'], ['zoom'],
+          4, ['case',
+              ['boolean', ['feature-state', 'selected'], false], 0.44,
+              ['boolean', ['feature-state', 'hover'], false], 0.26,
+              0.12],
+          9, ['case',
+              ['boolean', ['feature-state', 'selected'], false], 0.14,
+              ['boolean', ['feature-state', 'hover'], false], 0.16,
+              0.10]],
   };
 }
 
@@ -385,6 +395,10 @@ export function applyVisibility() {
   set('districts-fill', app.layers.districts);
   set('districts-line', app.layers.districts);
   set('districts-label', app.layers.districts);
+  set('rivers-line', app.layers.rivers);
+  set('rivers-hit', app.layers.rivers);
+  set('rivers-label', app.layers.rivers);
+  set('rivers-label-pt', app.layers.rivers);
   set('capitals-dot', app.layers.capitals);
   set('capitals-label', app.layers.capitals);
   set('grid-tropic', app.layers.tropic);
@@ -427,6 +441,10 @@ export function applyPaints() {
   if (m.getLayer('districts-line')) m.setPaintProperty('districts-line', 'line-color', P.districtLine);
   if (m.getLayer('districts-fill')) m.setPaintProperty('districts-fill', 'fill-color', P.districtFill);
   if (m.getLayer('districts-label')) m.setPaintProperty('districts-label', 'text-color', P.districtLabel);
+  if (m.getLayer('rivers-line')) m.setPaintProperty('rivers-line', 'line-color', P.river);
+  ['rivers-label', 'rivers-label-pt'].forEach((id) => {
+    if (m.getLayer(id)) m.setPaintProperty(id, 'text-color', P.riverLabel);
+  });
   if (m.getLayer('capitals-dot')) m.setPaintProperty('capitals-dot', 'circle-color', P.selected);
   if (m.getLayer('capitals-label')) m.setPaintProperty('capitals-label', 'text-color', P.label);
 }
@@ -554,6 +572,112 @@ export function ensureGrid() {
   applyVisibility();
 }
 
+/* ----------------------------------------------------------------- rivers */
+/* Natural Earth 1:10m centrelines, clipped to the India outline by
+   scripts/build-rivers.py. rank 2 = major river, 9 = minor. */
+export async function ensureRivers() {
+  const m = app.map;
+  if (!app.rivers) app.rivers = await getJSON(DATA + '/themes/rivers.geojson');
+  if (!m.getSource('rivers')) {
+    m.addSource('rivers', { type: 'geojson', data: app.rivers });
+  }
+  const P = pal();
+  const before = m.getLayer('states-label') ? 'states-label' : undefined;
+  const width = (a, b, c) => [
+    'interpolate', ['linear'], ['zoom'],
+    3, ['case', ['<=', ['get', 'rank'], 3], a, ['<=', ['get', 'rank'], 6], b, c],
+    7, ['case', ['<=', ['get', 'rank'], 3], a * 2, ['<=', ['get', 'rank'], 6], b * 2, c * 1.6],
+    10, ['case', ['<=', ['get', 'rank'], 3], a * 3, ['<=', ['get', 'rank'], 6], b * 2.8, c * 2.2],
+  ];
+  if (!m.getLayer('rivers-hit')) {
+    m.addLayer({
+      id: 'rivers-hit',
+      type: 'line',
+      source: 'rivers',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#000000', 'line-width': 14, 'line-opacity': 0 },
+    }, before);
+  }
+  if (!m.getLayer('rivers-line')) {
+    m.addLayer({
+      id: 'rivers-line',
+      type: 'line',
+      source: 'rivers',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': P.river,
+        'line-width': width(1.5, 1.0, 0.6),
+        'line-opacity': 0.9,
+      },
+    }, before);
+  }
+  /* Two label layers: at country zoom the rivers are so compressed that a label
+     cannot follow their bends, so names sit flat at the midpoint of the line;
+     from z6.3 the text follows the river itself. */
+  if (!m.getLayer('rivers-label-pt')) {
+    m.addLayer({
+      id: 'rivers-label-pt',
+      type: 'symbol',
+      source: 'rivers',
+      minzoom: 4.2,
+      maxzoom: 6.4,
+      filter: ['all', ['has', 'name'], ['<=', ['get', 'rank'], 4]],
+      layout: {
+        'text-field': ['get', 'name'],
+        'symbol-placement': 'point',
+        'text-size': ['interpolate', ['linear'], ['zoom'], 4.2, 9.5 * app.labelScale, 6.4, 11.5 * app.labelScale],
+        'text-font': LABEL_FONT,
+        'text-letter-spacing': 0.04,
+        'text-padding': 6,
+      },
+      paint: { 'text-color': P.riverLabel, 'text-halo-color': P.halo, 'text-halo-width': 1.5 },
+    }, before);
+  }
+  if (!m.getLayer('rivers-label')) {
+    m.addLayer({
+      id: 'rivers-label',
+      type: 'symbol',
+      source: 'rivers',
+      minzoom: 6.4,
+      filter: ['all', ['has', 'name'], ['<=', ['get', 'rank'], 7]],
+      layout: {
+        'text-field': ['get', 'name'],
+        'symbol-placement': 'line',
+        'text-size': ['interpolate', ['linear'], ['zoom'], 6.4, 10 * app.labelScale, 9, 13 * app.labelScale],
+        'text-font': LABEL_FONT,
+        'symbol-spacing': 300,
+        'text-letter-spacing': 0.05,
+        'text-max-angle': 70,
+      },
+      paint: { 'text-color': P.riverLabel, 'text-halo-color': P.halo, 'text-halo-width': 1.5 },
+    }, before);
+  }
+  if (!m.__riverEvents) {
+    m.on('mousemove', 'rivers-hit', (e) => {
+      const r = e.features && e.features[0];
+      if (!r) return;
+      m.getCanvas().style.cursor = 'pointer';
+      if (!hoverPopup) {
+        hoverPopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8 });
+      }
+      const p = r.properties;
+      hoverPopup
+        .setLngLat(e.lngLat)
+        .setHTML(
+          '<strong>' + (p.name || 'Unnamed river') + '</strong><br>' +
+          '<span style="opacity:.7">' + (p.length_km ? p.length_km.toLocaleString('en-IN') + ' km inside India' : 'Natural Earth 1:10m') + '</span>'
+        )
+        .addTo(m);
+    });
+    m.on('mouseleave', 'rivers-hit', () => {
+      m.getCanvas().style.cursor = '';
+      if (hoverPopup) hoverPopup.remove();
+    });
+    m.__riverEvents = true;
+  }
+  applyVisibility();
+}
+
 /* --------------------------------------------------- restore after setStyle */
 export function rebuild() {
   const m = app.map;
@@ -564,6 +688,9 @@ export function rebuild() {
   }
   if (app.capitals) {
     ensureCapitals().catch(() => {});
+  }
+  if (app.rivers) {
+    ensureRivers().catch(() => {});
   }
   if (app.gridGeo) ensureGrid();
   if (app.selectedId !== null) {

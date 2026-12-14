@@ -22,14 +22,15 @@ This is an independent personal study project, not affiliated with that site.
 | Instant search over 36 states and 724 districts, with filter chips and match counts | `assets/js/search.js` |
 | Data shading: districts per state, mapped area (choropleth + legend) | `data/meta/indicators.json` |
 | Capitals layer (42 points, including second/winter capitals) | `data/meta/capitals.json` |
+| Rivers layer: 40 rivers as one merged line per name, labels at two zoom bands, hover shows length inside India | `data/themes/rivers.geojson` |
 | Tropic of Cancer 23.5°N, IST meridian 82.5°E, lat/lon graticule | generated in `assets/js/layers.js` |
 | Three themes (Light / Atlas / Dark), label sizes A / A+ / A++ | `assets/css/style.css`, `assets/js/app.js` |
 | Measure distance (great-circle, multi-point) and freehand notes (pen, highlighter, eraser, undo, save PNG) | `assets/js/tools.js` |
 | Shareable view (`hash` in the URL) and `?s=<state-slug>` deep links | `assets/js/app.js` |
 
-Layer groups for rivers, mountains and parks are in the drawer but marked **soon**:
-the UI is ready, the data files are not in the repo yet. Adding one is one GeoJSON
-file and one `addLayer` call — see *Adding a thematic layer* below.
+The mountains and parks groups are in the drawer but marked **soon**: the UI is ready,
+the data files are not in the repo yet. Adding one is one GeoJSON file and one
+`addLayer` call — see *Adding a thematic layer* below.
 
 ## Repository layout
 
@@ -58,8 +59,12 @@ map/
 │   │   ├── indicators.json       districts + mapped area, computed from geometry
 │   │   ├── capitals.json         42 capital points
 │   │   └── search-index.json     760 search rows
+│   ├── themes/
+│   │   └── rivers.geojson        40 rivers, clipped to India (97 KB)
 │   └── raw/india-districts.geojson   the one download everything derives from
-└── scripts/build-data.py         the whole data layer, in one command
+└── scripts/
+    ├── build-data.py             the boundary + notes data layer, in one command
+    └── build-rivers.py           Natural Earth rivers → clipped, merged, simplified
 ```
 
 The split is deliberate: geometry lives in `data/`, facts live in `data/notes/` and
@@ -93,6 +98,21 @@ The script:
 
 A new district in 2027 means: replace `data/raw/india-districts.geojson`, re-run the
 script, commit. No code change.
+
+## Rebuilding the rivers layer
+
+```bash
+curl -sL -o /tmp/ne-rivers.json \
+  https://cdn.jsdelivr.net/gh/martynafford/natural-earth-geojson/10m/physical/ne_10m_rivers_lake_centerlines.json
+python3 scripts/build-rivers.py /tmp/ne-rivers.json
+```
+
+The script clips the global 12 MB file to the India outline in
+`data/india-states.geojson` (so the rivers always agree with the boundary layer),
+simplifies to about 400 m, drops fragments under 25 km, and merges the segments of
+one river into a single `MultiLineString` — without that merge Natural Earth's split
+segments put the word "Ganga" on the map three times. It also records `length_km`,
+the drawn length inside India, which is what the hover tooltip reports.
 
 ## Run it locally
 
@@ -154,6 +174,9 @@ its own source note — a soil map without its classification is decoration.
   redraws India's boundary in the basemap's own line style. Without it an OSM-derived
   basemap draws the LoC, the LAC and the China side of Arunachal Pradesh differently from
   the Survey of India depiction.
+- **Rivers** — Natural Earth 1:10m rivers and lake centrelines, public domain (CC0),
+  clipped to India and simplified by `scripts/build-rivers.py`. Major rivers only: at
+  this scale the layer is for location and drainage pattern, not for tributary detail.
 - **Study notes** — NCERT *India Physical Environment*, MoEFCC / Wildlife Institute of
   India protected-area lists, UNESCO World Heritage List, Government of India state
   profiles. Figures are qualitative on purpose; add your own sourced numbers to

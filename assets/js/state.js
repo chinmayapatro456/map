@@ -20,6 +20,7 @@ export const app = {
     'state-labels': true,
     districts: true,
     capitals: false,
+    rivers: false,
     tropic: false,
     ist: false,
     graticule: false,
