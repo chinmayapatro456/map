@@ -30,7 +30,7 @@
     "UZB",
     "VNM"
    ],
-   "note": "Saudi Arabia is counted as a full member by the 2026 chair, though Riyadh has not always confirmed accession.",
+   "note": "Caveat on Saudi Arabia: the 2026 chair counts it as a full member, but Riyadh has not formally ratified accession and its status is described differently by different members. Eleven full members, with ten partner countries.",
    "source": "https://www.brics2026.gov.in/about-us/"
   },
   {
@@ -101,9 +101,10 @@
     "SGP",
     "THA",
     "VNM",
-    "MMR"
+    "MMR",
+    "TLS"
    ],
-   "note": "Ten members; Timor-Leste is an observer pending accession.",
+   "note": "Eleven members. Timor-Leste acceded as the 11th member on 26 October 2025 at the 47th ASEAN Summit in Kuala Lumpur, the bloc's first expansion since Cambodia joined in 1999.",
    "source": "https://asean.org/",
    "partners": []
   },
@@ -261,7 +262,7 @@
     "SSD",
     "SDN"
    ],
-   "note": "11 OPEC members plus 10 non-OPEC producers. The UAE left both OPEC and OPEC+ on 1 May 2026; Iran, Libya and Venezuela hold no OPEC+ production target.",
+   "note": "OPEC has eleven full members since the UAE left OPEC and OPEC+ on 1 May 2026 (announced 28 April 2026); ten non-OPEC producers take part in OPEC+. Iran, Libya and Venezuela hold no OPEC+ production target. Do not count the UAE as a member for any date after 1 May 2026.",
    "source": "https://www.opec.org/"
   },
   {
@@ -336,10 +337,111 @@
     "ESH",
     "ZMB",
     "ZWE",
-    "SWZ"
+    "SWZ",
+    "MUS",
+    "SYC"
    ],
-   "note": "Every African state in this geometry set, including Western Sahara; Somaliland is not a member. The AU lists 55 members \u2014 Seychelles is too small to draw at 1:50m.",
+   "note": "Fifty-five member states. Every African state in this geometry set is included, with Western Sahara; Somaliland is not a member. Mauritius and Seychelles are added explicitly because Natural Earth files them under \"Seven seas (open ocean)\" rather than Africa.",
    "source": "https://au.int/en/member_states/countryprofiles2",
+   "partners": []
+  },
+  {
+   "id": "saarc",
+   "name": "SAARC",
+   "full": "South Asian Association for Regional Cooperation",
+   "members": [
+    "AFG",
+    "BGD",
+    "BTN",
+    "IND",
+    "MDV",
+    "NPL",
+    "PAK",
+    "LKA"
+   ],
+   "note": "Eight members, founded in Dhaka in 1985; secretariat in Kathmandu. Afghanistan joined in 2007. No summit has been held since the 18th summit at Kathmandu in 2014.",
+   "source": "https://www.saarc-sec.org/",
+   "partners": []
+  },
+  {
+   "id": "i2u2",
+   "name": "I2U2",
+   "full": "India-Israel-UAE-United States grouping",
+   "members": [
+    "IND",
+    "ISR",
+    "ARE",
+    "USA"
+   ],
+   "note": "Four members, first called the \"West Asian Quad\"; announced in October 2021 and named I2U2 in 2022. No secretariat and no treaty \u2014 it works through joint projects in water, energy, food security and transport.",
+   "source": "https://www.mea.gov.in/",
+   "partners": []
+  },
+  {
+   "id": "iora",
+   "name": "IORA",
+   "full": "Indian Ocean Rim Association",
+   "members": [
+    "AUS",
+    "BGD",
+    "COM",
+    "FRA",
+    "IND",
+    "IDN",
+    "IRN",
+    "KEN",
+    "MDG",
+    "MYS",
+    "MDV",
+    "MUS",
+    "MOZ",
+    "OMN",
+    "SYC",
+    "SGP",
+    "SOM",
+    "ZAF",
+    "LKA",
+    "TZA",
+    "THA",
+    "ARE",
+    "YEM"
+   ],
+   "note": "Twenty-three member states of the Indian Ocean rim, with the secretariat in Ebene, Mauritius. India is a founding member. France counts through R\u00e9union.",
+   "source": "https://www.iora.int/",
+   "partners": []
+  },
+  {
+   "id": "arctic",
+   "name": "Arctic Council",
+   "full": "Arctic Council",
+   "members": [
+    "CAN",
+    "DNK",
+    "FIN",
+    "ISL",
+    "NOR",
+    "RUS",
+    "SWE",
+    "USA"
+   ],
+   "note": "Eight Arctic states; six indigenous peoples' organisations sit as Permanent Participants. India has been an observer since 2013, which is why the council appears in Indian current affairs.",
+   "source": "https://arctic-council.org/about/states/",
+   "partners": []
+  },
+  {
+   "id": "mgc",
+   "name": "MGC",
+   "full": "Mekong-Ganga Cooperation",
+   "members": [
+    "IND",
+    "MMR",
+    "THA",
+    "KHM",
+    "LAO",
+    "VNM"
+   ],
+   "note": "Six members, launched at Vientiane in 2000; India plus five Mekong riparian states. Works on tourism, culture, education and transport linkages, and is the older of India's two Mekong groupings (the other is the ACMECS-linked Mekong-Ganga initiative).",
+   "source": "https://www.mea.gov.in/",
    "partners": []
   }
  ]

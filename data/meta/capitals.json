@@ -5,10 +5,12 @@
   },
   "35": [
     {
-      "name": "Port Blair",
+      "name": "Sri Vijaya Puram (formerly Port Blair)",
       "state": "Andaman and Nicobar Islands",
       "lat": 11.6234,
-      "lon": 92.7265
+      "lon": 92.7265,
+      "former_name": "Port Blair",
+      "renamed": "September 2024 (Government of India)"
     }
   ],
   "37": [

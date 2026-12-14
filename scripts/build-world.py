@@ -64,8 +64,10 @@ BLOCS = [
                     'SAU', 'ARE', 'IDN'],
         'partners': ['BLR', 'BOL', 'CUB', 'KAZ', 'MYS', 'NGA', 'THA', 'UGA',
                      'UZB', 'VNM'],
-        'note': ('Saudi Arabia is counted as a full member by the 2026 chair, '
-                 'though Riyadh has not always confirmed accession.'),
+        'note': ('Caveat on Saudi Arabia: the 2026 chair counts it as a full member, '
+                 'but Riyadh has not formally ratified accession and its status is '
+                 'described differently by different members. Eleven full members, '
+                 'with ten partner countries.'),
         'source': 'https://www.brics2026.gov.in/about-us/',
     },
     {
@@ -99,8 +101,10 @@ BLOCS = [
         'name': 'ASEAN',
         'full': 'Association of Southeast Asian Nations',
         'members': ['BRN', 'KHM', 'IDN', 'LAO', 'MYS', 'PHL', 'SGP', 'THA',
-                    'VNM', 'MMR'],
-        'note': 'Ten members; Timor-Leste is an observer pending accession.',
+                    'VNM', 'MMR', 'TLS'],
+        'note': ('Eleven members. Timor-Leste acceded as the 11th member on 26 October '
+                 '2025 at the 47th ASEAN Summit in Kuala Lumpur, the bloc\'s first '
+                 'expansion since Cambodia joined in 1999.'),
         'source': 'https://asean.org/',
     },
     {
@@ -146,9 +150,11 @@ BLOCS = [
                     'NGA', 'SAU', 'VEN'],
         'partners': ['AZE', 'BHR', 'BRN', 'KAZ', 'MYS', 'MEX', 'OMN', 'RUS',
                      'SSD', 'SDN'],
-        'note': ('11 OPEC members plus 10 non-OPEC producers. The UAE left both '
-                 'OPEC and OPEC+ on 1 May 2026; Iran, Libya and Venezuela hold '
-                 'no OPEC+ production target.'),
+        'note': ('OPEC has eleven full members since the UAE left OPEC and OPEC+ on '
+                 '1 May 2026 (announced 28 April 2026); ten non-OPEC producers take '
+                 'part in OPEC+. Iran, Libya and Venezuela hold no OPEC+ production '
+                 'target. Do not count the UAE as a member for any date after '
+                 '1 May 2026.'),
         'source': 'https://www.opec.org/',
     },
     {
@@ -165,10 +171,66 @@ BLOCS = [
         'name': 'African Union',
         'full': 'African Union',
         'members': [],          # filled from the country list: every African state
-        'note': ('Every African state in this geometry set, including Western '
-                 'Sahara; Somaliland is not a member. The AU lists 55 members — '
-                 'Seychelles is too small to draw at 1:50m.'),
+        'extra': ['MUS', 'SYC'],  # Natural Earth tags these "Seven seas", not Africa
+        'note': ('Fifty-five member states. Every African state in this geometry set '
+                 'is included, with Western Sahara; Somaliland is not a member. '
+                 'Mauritius and Seychelles are added explicitly because Natural Earth '
+                 'files them under "Seven seas (open ocean)" rather than Africa.'),
         'source': 'https://au.int/en/member_states/countryprofiles2',
+    },
+    {
+        'id': 'saarc',
+        'name': 'SAARC',
+        'full': 'South Asian Association for Regional Cooperation',
+        'members': ['AFG', 'BGD', 'BTN', 'IND', 'MDV', 'NPL', 'PAK', 'LKA'],
+        'note': ('Eight members, founded in Dhaka in 1985; secretariat in Kathmandu. '
+                 'Afghanistan joined in 2007. No summit has been held since the 18th '
+                 'summit at Kathmandu in 2014.'),
+        'source': 'https://www.saarc-sec.org/',
+    },
+    {
+        'id': 'i2u2',
+        'name': 'I2U2',
+        'full': 'India-Israel-UAE-United States grouping',
+        'members': ['IND', 'ISR', 'ARE', 'USA'],
+        'note': ('Four members, first called the "West Asian Quad"; announced in '
+                 'October 2021 and named I2U2 in 2022. No secretariat and no treaty — '
+                 'it works through joint projects in water, energy, food security and '
+                 'transport.'),
+        'source': 'https://www.mea.gov.in/',
+    },
+    {
+        'id': 'iora',
+        'name': 'IORA',
+        'full': 'Indian Ocean Rim Association',
+        'members': ['AUS', 'BGD', 'COM', 'FRA', 'IND', 'IDN', 'IRN', 'KEN', 'MDG',
+                    'MYS', 'MDV', 'MUS', 'MOZ', 'OMN', 'SYC', 'SGP', 'SOM', 'ZAF',
+                    'LKA', 'TZA', 'THA', 'ARE', 'YEM'],
+        'note': ('Twenty-three member states of the Indian Ocean rim, with the '
+                 'secretariat in Ebene, Mauritius. India is a founding member. '
+                 'France counts through Réunion.'),
+        'source': 'https://www.iora.int/',
+    },
+    {
+        'id': 'arctic',
+        'name': 'Arctic Council',
+        'full': 'Arctic Council',
+        'members': ['CAN', 'DNK', 'FIN', 'ISL', 'NOR', 'RUS', 'SWE', 'USA'],
+        'note': ('Eight Arctic states; six indigenous peoples\' organisations sit as '
+                 'Permanent Participants. India has been an observer since 2013, which '
+                 'is why the council appears in Indian current affairs.'),
+        'source': 'https://arctic-council.org/about/states/',
+    },
+    {
+        'id': 'mgc',
+        'name': 'MGC',
+        'full': 'Mekong-Ganga Cooperation',
+        'members': ['IND', 'MMR', 'THA', 'KHM', 'LAO', 'VNM'],
+        'note': ('Six members, launched at Vientiane in 2000; India plus five Mekong '
+                 'riparian states. Works on tourism, culture, education and transport '
+                 'linkages, and is the older of India\'s two Mekong groupings (the '
+                 'other is the ACMECS-linked Mekong-Ganga initiative).'),
+        'source': 'https://www.mea.gov.in/',
     },
 ]
 
@@ -224,10 +286,51 @@ def simplify(geom):
     return MultiPolygon(kept)
 
 
+def blocs_only():
+    """Rewrite data/world/blocs.json from BLOCS without touching the country layer."""
+    with open(os.path.join(OUT, 'countries.geojson'), encoding='utf-8') as fh:
+        feats = json.load(fh)['features']
+    codes = [f['properties']['iso3'] for f in feats]
+    blocs = []
+    for b in BLOCS:
+        entry = dict(b)
+        if entry['id'] == 'au':
+            entry['members'] = [f['properties']['iso3'] for f in feats
+                                if f['properties']['continent'] == 'Africa'
+                                and f['properties']['iso3'] != 'SOL']
+            entry['members'] += [c for c in entry.get('extra', []) if c in codes]
+        entry.pop('extra', None)
+        entry['members'] = [c for c in entry['members'] if c in codes]
+        entry['partners'] = [c for c in entry.get('partners', []) if c in codes]
+        missing = [c for c in b['members'] if c not in codes]
+        if missing:
+            log('  %-9s not in this geometry set: %s' % (b['id'], ', '.join(missing)))
+        blocs.append(entry)
+    with open(os.path.join(OUT, 'blocs.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'built': str(date.today()), 'blocs': blocs}, fh, indent=1)
+    meta_path = os.path.join(OUT, 'meta.json')
+    if os.path.exists(meta_path):
+        with open(meta_path, encoding='utf-8') as fh:
+            meta = json.load(fh)
+        meta['blocs'] = len(blocs)
+        with open(meta_path, 'w', encoding='utf-8') as fh:
+            json.dump(meta, fh, indent=1)
+    log('wrote %d blocs' % len(blocs))
+    for b in blocs:
+        log('  %-9s %2d members' % (b['id'], len(b['members'])))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', help='local Natural Earth countries GeoJSON')
+    ap.add_argument('--blocs-only', action='store_true',
+                    help='rebuild blocs.json from the countries already on disk, '
+                         'no download and no change to countries.geojson')
     args = ap.parse_args()
+
+    if args.blocs_only:
+        blocs_only()
+        return
 
     raw = load(args.src)
     feats = []
@@ -278,6 +381,7 @@ def main():
             entry['members'] = [f['properties']['iso3'] for f in feats
                                 if f['properties']['continent'] == 'Africa'
                                 and f['properties']['iso3'] != 'SOL']
+            entry['members'] += [c for c in entry.get('extra', []) if c in codes]
         entry['members'] = [c for c in entry['members'] if c in codes]
         entry['partners'] = [c for c in entry.get('partners', []) if c in codes]
         missing = [c for c in b['members'] if c not in codes]
