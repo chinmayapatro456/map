@@ -10,6 +10,7 @@ import * as thematic from './thematic.js';
 import * as router from './router.js';
 import { initSearch } from './search.js';
 import { initTools, toggleMeasure, toggleNotes, notesCanvas } from './tools.js';
+import * as sources from './sources.js';   /* PHASE-3: data & sources modal */
 
 /* ------------------------------------------------------------------ theme */
 const savedTheme = localStorage.getItem('bm-theme');
@@ -80,14 +81,17 @@ async function boot() {
   map.on('load', async () => {
     app.mapLoaded = true;
     try {
-      const [index, notes, indicators, statesGeo] = await Promise.all([
+      const [index, notes, indicators, statesGeo, districtNotes] = await Promise.all([
         getJSON(DATA + '/districts/_index.json'),
         getJSON(DATA + '/notes/states-notes.json'),
         getJSON(DATA + '/meta/indicators.json'),
         getJSON(DATA + '/india-states.geojson'),
+        /* PHASE-2: optional — a missing file must not stop the map booting */
+        getJSON(DATA + '/notes/districts-notes.json').catch(() => ({})),
       ]);
       app.index = index;
       app.notes = notes;
+      app.districtNotes = districtNotes || {};
       app.indicators = indicators;
       layers.loadStates(statesGeo);
       await thematic.initCatalog();
@@ -824,6 +828,7 @@ function wireUI() {
 
   renderCrumbs('india');
   wireOptionsMenu();
+  sources.init();   /* PHASE-3: wire the "Data & sources" buttons */
   document.querySelectorAll('#layers .group').forEach((g) => {
     const count = g.querySelector('.count');
     if (count) {

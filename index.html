@@ -71,8 +71,8 @@
         <button class="menu-item" id="opt-guide" role="menuitem">User guide</button>
         <button class="menu-item" id="opt-link" role="menuitem">Copy link to this view</button>
         <a class="menu-item" href="./docs/HOW-TO-EXTEND.md" role="menuitem">How to extend the atlas</a>
-        <a class="menu-item" href="https://github.com/chinmayapatro456/map#data-sources-and-attribution" role="menuitem" target="_blank" rel="noopener">Data sources &amp; licences</a>
-        <p class="build-stamp">Build 3 · 15 Dec 2026</p>
+        <button class="menu-item" id="opt-sources" role="menuitem" data-open-sources>Data sources &amp; licences</button>
+        <p class="build-stamp">Build 4 · 15 Dec 2026 · 787 districts, 337 questions</p>
       </div>
     </div>
   </div>
@@ -137,8 +137,9 @@
       <label class="row"><input type="checkbox" data-layer="states" checked /> State &amp; UT boundaries</label>
       <label class="row"><input type="checkbox" data-layer="state-labels" checked /> State names</label>
       <label class="row"><input type="checkbox" data-layer="districts" checked /> Districts (on click)</label>
-      <label class="row"><input type="checkbox" data-layer="capitals" /> Capitals <span class="tag">36</span></label>
+      <label class="row"><input type="checkbox" data-layer="capitals" /> Capitals <span class="tag">36 states</span></label>
       <label class="row"><input type="checkbox" data-layer="highways" /> National Highways <span class="tag">MoRTH</span></label>
+      <p class="layer-note"><span class="swatch highway"></span> 8,105 mapped road segments from the MoRTH layer — not a count of numbered highways. India has several hundred numbered NHs.</p>
     </section>
 
     <section class="group" data-group="water">
@@ -146,6 +147,7 @@
       <label class="row"><input type="checkbox" data-layer="rivers" /> Rivers &amp; lake centrelines <span class="tag">1:10m</span></label>
       <label class="row"><input type="checkbox" data-layer="ramsar" /> Ramsar wetlands <span class="tag">99</span></label>
       <p class="layer-note"><span class="swatch river"></span> Major rivers from Natural Earth 1:10m; wetlands of international importance from Bharatmaps. Hover one for its name.</p>
+      <p class="layer-note"><b>99 mapped of 103 designated.</b> India had 103 sites on 15 Oct 2026 (PIB); this layer is a snapshot at 99 and is four designations behind.</p>
     </section>
 
     <section class="group" data-group="relief">
@@ -159,6 +161,7 @@
       <h3><span class="dot"></span>Parks &amp; Sanctuaries <span class="count"></span></h3>
       <label class="row"><input type="checkbox" data-layer="parks" /> National parks &amp; sanctuaries <span class="tag">615</span></label>
       <p class="layer-note"><span class="swatch park"></span> MoEFCC boundaries via PM GatiShakti. Hover a park for its area and the year it was notified.</p>
+      <p class="layer-note"><b>615 mapped</b> of the 683 national parks and sanctuaries in the ministry's 2024-25 count — a subset of the published layer, excluding conservation, community, biosphere and tiger reserves.</p>
     </section>
 
     <section class="group" data-group="grid">
@@ -195,6 +198,7 @@
 
     <div id="legend" class="legend" hidden></div>
     <p class="foot-note">Shading numbers are computed from the boundary file itself.</p>
+    <p class="foot-note" id="vintage-badge">Districts: <b>787</b> mapped · Local Government Directory listed 790 on 13 Dec 2026 · boundaries 2026 vintage, OSM-derived. <button class="linkish" data-open-sources>Data &amp; sources</button></p>
   </div>
 </aside>
 
@@ -360,6 +364,20 @@
   <button id="notes-done">Done</button>
 </div>
 
+<!-- PHASE-3: data & sources — filled from data/meta/provenance.json -->
+<div id="sources" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="sources-title">
+  <div class="modal-card panel wide">
+    <header class="drawer-head">
+      <div>
+        <p class="eyebrow">Provenance</p>
+        <h2 id="sources-title">Data &amp; sources</h2>
+      </div>
+      <button id="sources-close" class="ghost" title="Close">×</button>
+    </header>
+    <div id="sources-body" class="prov-body"></div>
+  </div>
+</div>
+
 <div id="notes-bar" class="panel" hidden>
   <span class="label">Notes</span>
   <div class="seg" id="ink-tools" role="group" aria-label="Ink tool">
@@ -378,11 +396,10 @@
 </div>
 
 <footer id="attrib">
-  <span>Boundaries: <a href="https://github.com/udit-001/india-maps-data" target="_blank" rel="noopener">india-maps-data</a> (derived from public sources; not an authoritative depiction).
-  Basemap: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © OpenMapTiles, data © OpenStreetMap contributors.
-  Highways, parks: PM GatiShakti (MoRTH, MoEFCC), CC0. Rivers, ranges, glaciers: Natural Earth. Wetlands: Bharatmaps.
-  Border depiction corrected with <a href="https://bharatmap.vkrishna04.me/" target="_blank" rel="noopener">bharatmap</a>.
-  Personal educational project — the Survey of India publishes the authoritative boundary.</span>
+  <span>Boundaries: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, ODbL 1.0, via vardhan-maps; GoI-aligned border patches by <a href="https://bharatmap.vkrishna04.me/" target="_blank" rel="noopener">bharatmap</a>.
+  Basemap: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © OpenMapTiles. Highways, parks: PM GatiShakti (MoRTH, MoEFCC), CC0. Rivers, ranges, glaciers, world: Natural Earth. Wetlands: Bharatmaps.
+  <b>Not an authoritative depiction of India's boundary</b> — the Survey of India publishes that.
+  <button class="linkish" data-open-sources>All sources, licences &amp; vintages</button></span>
 </footer>
 
 <script>

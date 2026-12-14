@@ -22,6 +22,8 @@ export const app = {
   statesGeo: null,
   index: [],
   notes: {},
+  /* PHASE-2: district study notes, keyed by dt_code (data/notes/districts-notes.json) */
+  districtNotes: {},
   indicators: {},
   categories: {},
   catalog: { maps: [] },

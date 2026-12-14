@@ -112,6 +112,15 @@ def main():
     os.makedirs("data/districts", exist_ok=True)
     os.makedirs("data/meta", exist_ok=True)
 
+    # `districts` and `area_km2` are the only indicators this script owns. Anything
+    # else already in the file (literacy, forest cover, power capacity …) is carried
+    # over untouched, so a boundary rebuild never silently drops an indicator.
+    try:
+        with open("data/meta/indicators.json", encoding="utf-8") as fh:
+            prior_indicators = json.load(fh)
+    except (OSError, ValueError):
+        prior_indicators = {}
+
     index, search, indicators, state_features = [], [], {}, []
 
     for name in sorted(groups):
@@ -184,10 +193,10 @@ def main():
                 "bbox": [round(v, 4) for v in sb],
             }
         )
-        indicators[st_code] = {
-            "districts": len(items),
-            "area_km2": geom_area_km2(geom),
-        }
+        rec = dict(prior_indicators.get(st_code) or {})
+        rec["districts"] = len(items)
+        rec["area_km2"] = geom_area_km2(geom)
+        indicators[st_code] = rec
 
         search.append(
             {

@@ -259,6 +259,11 @@ export function openState(props) {
 export function openDistrict(props) {
   const name = props.district || 'District';
   const state = props.st_nm || app.districtState || '';
+  /* PHASE-2: district notes are keyed by dt_code, like every other record. A district
+     with no notes shows a short, honest empty state instead of a broken-looking panel. */
+  const rec = (app.districtNotes || {})[String(props.dt_code || '')] || null;
+  const notes = (rec && rec.notes) || [];
+
   document.getElementById('study-eyebrow').textContent = 'District · ' + esc(state);
   document.getElementById('study-title').innerHTML = esc(name);
 
@@ -267,12 +272,18 @@ export function openDistrict(props) {
       <div class="stat"><dt>State / UT</dt><dd>${esc(state)}</dd></div>
       <div class="stat"><dt>District code</dt><dd>${esc(props.dt_code || '—')}</dd></div>
     </div>
-    <div class="field">
-      <h4>Study notes</h4>
-      <p>District-level notes are not in this dataset yet. Add them in
-      <code>data/notes/districts-notes.json</code> keyed by <code>dt_code</code>, and the panel picks
-      them up without touching the geometry.</p>
-    </div>
+    ${
+      notes.length
+        ? `<div class="field"><h4>Study notes</h4><ul class="notes">${notes
+            .map((n) => '<li>' + esc(n) + '</li>')
+            .join('')}</ul></div>
+           ${rec.source ? `<p class="foot-note">Sources: ${esc(rec.source)}</p>` : ''}`
+        : `<div class="field"><h4>Study notes</h4>
+             <p>No notes for this district yet — the atlas carries them for the districts that
+             host a state capital, a Ramsar site, a mapped park, a UNESCO site, a major dam or a
+             GI-tagged product. Notes live in <code>data/notes/districts-notes.json</code>, keyed
+             by <code>dt_code</code>.</p></div>`
+    }
     <div class="study-actions">
       <button id="back-state">Back to ${esc(state)}</button>
     </div>

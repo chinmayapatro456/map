@@ -1,0 +1,1635 @@
+{
+ "640": {
+  "name": "South Andaman",
+  "st_nm": "Andaman and Nicobar Islands",
+  "st_code": "35",
+  "notes": [
+   "Port Blair — capital of Andaman and Nicobar Islands.",
+   "National Park: Mount Harriet National Park (notified 1987).",
+   "Sanctuary: Defence (notified 1987).",
+   "Sanctuary: KYD (notified 1987).",
+   "Sanctuary: Pitman (notified 1987).",
+   "Sanctuary: Belle (notified 1987)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9161": {
+  "name": "Eluru",
+  "st_nm": "Andhra Pradesh",
+  "st_code": "37",
+  "notes": [
+   "Ramsar site: Kolleru Lake (wetland of international importance).",
+   "Sanctuary: Kolleru Old Bird Sanctuary (notified 1953).",
+   "Sanctuary: Kolleru +5 Contour Bird Sanctuary (notified 1953).",
+   "Sanctuary: Kolleru +3 Contour Bird Sanctuary (notified 1953)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "548": {
+  "name": "Guntur",
+  "st_nm": "Andhra Pradesh",
+  "st_code": "37",
+  "notes": [
+   "Amaravati — capital of Andhra Pradesh."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "248": {
+  "name": "Papum Pare",
+  "st_nm": "Arunachal Pradesh",
+  "st_code": "12",
+  "notes": [
+   "Itanagar — capital of Arunachal Pradesh.",
+   "Sanctuary: Itanagar WLS (notified 1978)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "755": {
+  "name": "Charaideo",
+  "st_nm": "Assam",
+  "st_code": "18",
+  "notes": [
+   "Moidams of the Ahom dynasty — UNESCO, 2024."
+  ],
+  "source": "UNESCO World Heritage List, whc.unesco.org"
+ },
+ "313": {
+  "name": "Golaghat",
+  "st_nm": "Assam",
+  "st_code": "18",
+  "notes": [
+   "Kaziranga National Park — UNESCO, 1985; the world's largest one-horned rhinoceros population.",
+   "National Park: Kaziranga National Park Core (notified 1974).",
+   "Sanctuary: Nambar Doigurung Wildlife Sanctuary (notified 2003).",
+   "Sanctuary: Nambar Wildlife Sanctuary (notified 2000)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "322": {
+  "name": "Kamrup Metropolitan",
+  "st_nm": "Assam",
+  "st_code": "18",
+  "notes": [
+   "Dispur — capital of Assam.",
+   "Ramsar site: Deepor Beel (wetland of international importance).",
+   "Guwahati, with Dispur as the seat of government, sits on the Brahmaputra.",
+   "Sanctuary: Amchang Wildlife Santuary (notified 2004).",
+   "Sanctuary: Deepor Beel Wildlife Sanctuary (notified 1989)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; Government of India state profiles; MoEFCC protected areas via PM GatiShakti; NCERT, India Physical Environment"
+ },
+ "222": {
+  "name": "Begusarai",
+  "st_nm": "Bihar",
+  "st_code": "10",
+  "notes": [
+   "Ramsar site: Kabartal (wetland of international importance).",
+   "Sanctuary: Kanwar Lake Sanctuary (notified 1989)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "236": {
+  "name": "Gaya",
+  "st_nm": "Bihar",
+  "st_code": "10",
+  "notes": [
+   "Mahabodhi Temple complex at Bodh Gaya — UNESCO, 2002.",
+   "Sanctuary: Gautam Buddha Wildlife Sanctuary (notified 1976).",
+   "Sanctuary: Goutam Buddha Wildlife Sanctuary (notified 1976)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "207": {
+  "name": "Madhubani",
+  "st_nm": "Bihar",
+  "st_code": "10",
+  "notes": [
+   "Madhubani (Mithila) painting carries a Geographical Indication."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in)"
+ },
+ "229": {
+  "name": "Nalanda",
+  "st_nm": "Bihar",
+  "st_code": "10",
+  "notes": [
+   "Nalanda Mahavihara ruins — UNESCO, 2016.",
+   "Sanctuary: Rajgir Wildlife Sanctuary (notified 1978)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "230": {
+  "name": "Patna",
+  "st_nm": "Bihar",
+  "st_code": "10",
+  "notes": [
+   "Patna — capital of Bihar."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "055": {
+  "name": "Chandigarh",
+  "st_nm": "Chandigarh",
+  "st_code": "04",
+  "notes": [
+   "Chandigarh — capital of Chandigarh."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "410": {
+  "name": "Raipur",
+  "st_nm": "Chhattisgarh",
+  "st_code": "22",
+  "notes": [
+   "Raipur — capital of Chhattisgarh."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "496": {
+  "name": "Dadra and Nagar Haveli",
+  "st_nm": "Dadra and Nagar Haveli and Daman and Diu",
+  "st_code": "26",
+  "notes": [
+   "Silvassa — capital of Dadra and Nagar Haveli and Daman and Diu.",
+   "Sanctuary: Wildlife Sanctuary (notified 2000)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "495": {
+  "name": "Daman",
+  "st_nm": "Dadra and Nagar Haveli and Daman and Diu",
+  "st_code": "26",
+  "notes": [
+   "Daman — capital of Dadra and Nagar Haveli and Daman and Diu."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "9019": {
+  "name": "New Delhi",
+  "st_nm": "Delhi",
+  "st_code": "07",
+  "notes": [
+   "New Delhi — capital of Delhi."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "9139": {
+  "name": "Kushavati",
+  "st_nm": "Goa",
+  "st_code": "30",
+  "notes": [
+   "Ramsar site: Nanda (wetland of international importance).",
+   "Sanctuary: Netravali Wildlife Sanctuary (notified 1999).",
+   "Sanctuary: Bhagwan Mahavir Wildlife Sanctuary (notified 1967).",
+   "National Park: Bhagwan Mahavir National Park (notified 1992).",
+   "Sanctuary: Cotigaon Wildlife Sanctuary (notified 1968).",
+   "Sanctuary: Bondla Wildlife Sanctuary (notified 1969)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "585": {
+  "name": "North Goa",
+  "st_nm": "Goa",
+  "st_code": "30",
+  "notes": [
+   "Panaji — capital of Goa.",
+   "Churches and Convents of Goa at Old Goa — UNESCO, 1986.",
+   "Feni, the cashew and coconut spirit, carries a Geographical Indication.",
+   "Sanctuary: Madei Wildlife Sanctuary (notified 1999).",
+   "Sanctuary: Dr.Salim Ali Bird-Chorao Wildlife Sanctuary (notified 1988)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "474": {
+  "name": "Ahmedabad",
+  "st_nm": "Gujarat",
+  "st_code": "24",
+  "notes": [
+   "Historic City of Ahmedabad — UNESCO, 2017.",
+   "Lothal, the Harappan dockyard, lies in Dholka taluka of this district."
+  ],
+  "source": "UNESCO World Heritage List, whc.unesco.org"
+ },
+ "473": {
+  "name": "Gandhinagar",
+  "st_nm": "Gujarat",
+  "st_code": "24",
+  "notes": [
+   "Gandhinagar — capital of Gujarat."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "477": {
+  "name": "Jamnagar",
+  "st_nm": "Gujarat",
+  "st_code": "24",
+  "notes": [
+   "Ramsar site: Khijadiya (wetland of international importance).",
+   "National Park: Marine National Park (notified 1982).",
+   "Sanctuary: Khijadiya Bird Sanctuary (notified 1981)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "468": {
+  "name": "Kutch",
+  "st_nm": "Gujarat",
+  "st_code": "24",
+  "notes": [
+   "Dholavira, a Harappan city on Khadir island — UNESCO, 2021.",
+   "Kutch embroidery and Ajrakh block printing carry Geographical Indications.",
+   "The Great Rann floods every monsoon and dries to a salt flat.",
+   "Sanctuary: Kachchh Desert Sanctuary (notified 1986).",
+   "Sanctuary: Wild Ass Sanctuary (notified 1973).",
+   "Sanctuary: Narayan Sarovar Wildlife Sanctuary (notified 1995).",
+   "Sanctuary: Kachchh Bustard Sanctuary (notified 1995)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "9111": {
+  "name": "Mahesana",
+  "st_nm": "Gujarat",
+  "st_code": "24",
+  "notes": [
+   "Ramsar site: Thol (wetland of international importance).",
+   "Sanctuary: Thol Bird Sasnctuary (notified 1988)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "484": {
+  "name": "Panchmahal",
+  "st_nm": "Gujarat",
+  "st_code": "24",
+  "notes": [
+   "Champaner-Pavagadh Archaeological Park — UNESCO, 2004.",
+   "Sanctuary: Jambughoda Wildlife Sanctuary (notified 1990)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "470": {
+  "name": "Patan",
+  "st_nm": "Gujarat",
+  "st_code": "24",
+  "notes": [
+   "Rani ki Vav, a stepwell of the Solanki period — UNESCO, 2014."
+  ],
+  "source": "UNESCO World Heritage List, whc.unesco.org"
+ },
+ "475": {
+  "name": "Surendranagar",
+  "st_nm": "Gujarat",
+  "st_code": "24",
+  "notes": [
+   "Ramsar site: Nalsarovar (wetland of international importance).",
+   "Sanctuary: Nalsarovar Bird Sanctuary (notified 1969)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "486": {
+  "name": "Vadodara",
+  "st_nm": "Gujarat",
+  "st_code": "24",
+  "notes": [
+   "Ramsar site: Wadhwana (wetland of international importance)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer"
+ },
+ "086": {
+  "name": "Gurugram",
+  "st_nm": "Haryana",
+  "st_code": "06",
+  "notes": [
+   "Ramsar site: Sultanpur (wetland of international importance).",
+   "National Park: Sultanpur National Park (notified 1989)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "083": {
+  "name": "Jhajjar",
+  "st_nm": "Haryana",
+  "st_code": "06",
+  "notes": [
+   "Ramsar site: Bhindawas (wetland of international importance).",
+   "Sanctuary: Bhindawas Wildlife Sanctuary (notified 1986).",
+   "Sanctuary: Khaparwas Wildlife Sanctuary Lake (notified 1991)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "030": {
+  "name": "Bilaspur",
+  "st_nm": "Himachal Pradesh",
+  "st_code": "02",
+  "notes": [
+   "Bhakra dam, India's highest gravity dam, impounds the Govind Sagar."
+  ],
+  "source": "Central Water Commission, National Register of Large Dams"
+ },
+ "024": {
+  "name": "Kangra",
+  "st_nm": "Himachal Pradesh",
+  "st_code": "02",
+  "notes": [
+   "Dharamshala (winter) — winter capital of Himachal Pradesh.",
+   "Ramsar site: Pong Dam Lake (wetland of international importance).",
+   "Sanctuary: Dhauladhar Wildlife Sanctuary (notified 1994).",
+   "Sanctuary: Pong Dam Wildlife Sanctuary (notified 1982)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "026": {
+  "name": "Kullu",
+  "st_nm": "Himachal Pradesh",
+  "st_code": "02",
+  "notes": [
+   "Great Himalayan National Park — UNESCO, 2014.",
+   "National Park: Great Himalayan National Park (notified 1984).",
+   "National Park: Khir Ganga National Park (notified 2010).",
+   "Sanctuary: Nargu Wildlife Sanctuary (notified 1962).",
+   "Sanctuary: Kanawar Wildlife Santuary (notified 1954).",
+   "National Park: Inderkila National Park (notified 2010).",
+   "Sanctuary: Manali Wildlife Sanctuary (notified 1954).",
+   "Sanctuary: Khokhanwl Sanctuary (notified 1954).",
+   "Sanctuary: Kais Wildlife Santuary (notified 1954)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "025": {
+  "name": "Lahaul and Spiti",
+  "st_nm": "Himachal Pradesh",
+  "st_code": "02",
+  "notes": [
+   "Ramsar site: Chandertal Wetland (wetland of international importance).",
+   "Sanctuary: Kibber Wildlife Sanctuary (notified 1992).",
+   "National Park: Pin Valley National Park (notified 1987).",
+   "Sanctuary: Chandartal Wildlife Sanctuary (notified 2007)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "033": {
+  "name": "Shimla",
+  "st_nm": "Himachal Pradesh",
+  "st_code": "02",
+  "notes": [
+   "Shimla — capital of Himachal Pradesh.",
+   "Kalka-Shimla Railway — UNESCO, 2008.",
+   "Sanctuary: Dharanghati Wildlife Sanctuary (notified 1962).",
+   "Sanctuary: Tarla Wildlife Sanctuary (notified 1962).",
+   "Sanctuary: Shimla Water Catchment Sanctuary (notified 1958)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "032": {
+  "name": "Sirmaur",
+  "st_nm": "Himachal Pradesh",
+  "st_code": "02",
+  "notes": [
+   "Ramsar site: Renuka Wetland (wetland of international importance).",
+   "Sanctuary: Churdhar Wildlife Sanctuary (notified 1985).",
+   "National Park: Simbalbara National Park (notified 2010).",
+   "Sanctuary: Renuka Ji Wildlife Sanctuary (notified 2013)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9000": {
+  "name": "Bandipore",
+  "st_nm": "Jammu and Kashmir",
+  "st_code": "01",
+  "notes": [
+   "Ramsar site: Wular Lake (wetland of international importance).",
+   "Sanctuary: Kishan Ganga Wildlife Sanctuary."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "008": {
+  "name": "Baramulla",
+  "st_nm": "Jammu and Kashmir",
+  "st_code": "01",
+  "notes": [
+   "Ramsar site: Hygam (wetland of international importance).",
+   "Sanctuary: Gulmarg Wildlife Sanctuary (notified 1987).",
+   "National Park: Kazinag National Park (notified 2000).",
+   "Sanctuary: Lachipora Wildlife Sanctuary (notified 1987).",
+   "Sanctuary: Limber Wildlife Sanctuary (notified 1987)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9001": {
+  "name": "Jammu district",
+  "st_nm": "Jammu and Kashmir",
+  "st_code": "01",
+  "notes": [
+   "Jammu (winter) — winter capital of Jammu and Kashmir.",
+   "Ramsar site: Surinsar (Surinsar-Mansar Lake) (wetland of international importance).",
+   "Sanctuary: Surinsar Mansar Wildlife Sanctuary (notified 1981).",
+   "Sanctuary: Nandni Wildlife Sanctuary (notified 1981).",
+   "Sanctuary: Ramnagar Wildlife Sanctuary (notified 1981)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9008": {
+  "name": "Samba district",
+  "st_nm": "Jammu and Kashmir",
+  "st_code": "01",
+  "notes": [
+   "Ramsar site: Mansar (Surinsar-Mansar Lake) (wetland of international importance)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer"
+ },
+ "010": {
+  "name": "Srinagar",
+  "st_nm": "Jammu and Kashmir",
+  "st_code": "01",
+  "notes": [
+   "Srinagar (summer) — summer capital of Jammu and Kashmir.",
+   "Ramsar site: Hokera Wetland (wetland of international importance).",
+   "Ramsar site: Shallbugh (wetland of international importance).",
+   "National Park: Dachigam National Park (notified 1981).",
+   "Sanctuary: Hokersar Wildlife Sanctuary (notified 1992).",
+   "National Park: Salim Ali City Forest National Park (notified 1992)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "364": {
+  "name": "Ranchi",
+  "st_nm": "Jharkhand",
+  "st_code": "20",
+  "notes": [
+   "Ranchi — capital of Jharkhand."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "556": {
+  "name": "Bagalkote",
+  "st_nm": "Karnataka",
+  "st_code": "29",
+  "notes": [
+   "Pattadakal group of monuments — UNESCO, 1987.",
+   "Badami, the early Chalukya capital, is in this district.",
+   "Sanctuary: Yadahalli Chinkara Wildlife sanctuary (notified 2015)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "572": {
+  "name": "Bengaluru Urban",
+  "st_nm": "Karnataka",
+  "st_code": "29",
+  "notes": [
+   "Bengaluru — capital of Karnataka."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "561": {
+  "name": "Gadag",
+  "st_nm": "Karnataka",
+  "st_code": "29",
+  "notes": [
+   "Ramsar site: Magadi Kere (wetland of international importance).",
+   "Sanctuary: Kappathgudda Wildlife Sanctuary (notified 2019)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "574": {
+  "name": "Hassan",
+  "st_nm": "Karnataka",
+  "st_code": "29",
+  "notes": [
+   "Belur and Halebidu, the Hoysala temple towns — UNESCO, 2023."
+  ],
+  "source": "UNESCO World Heritage List, whc.unesco.org"
+ },
+ "560": {
+  "name": "Koppal",
+  "st_nm": "Karnataka",
+  "st_code": "29",
+  "notes": [
+   "Tungabhadra dam, a joint Karnataka-Andhra Pradesh project."
+  ],
+  "source": "Central Water Commission, National Register of Large Dams"
+ },
+ "573": {
+  "name": "Mandya",
+  "st_nm": "Karnataka",
+  "st_code": "29",
+  "notes": [
+   "Ramsar site: Ranganathittu (wetland of international importance).",
+   "Sanctuary: Melukote Wildlife Sanctuary (notified 1974).",
+   "Sanctuary: Adichunchunagiri Wildlife Sanctuary (notified 1981).",
+   "Sanctuary: Ranganathittu Bird Sanctuary (notified 1940)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9137": {
+  "name": "Mysuru District",
+  "st_nm": "Karnataka",
+  "st_code": "29",
+  "notes": [
+   "Mysore silk and Mysore sandalwood soap carry Geographical Indications.",
+   "Sanctuary: Nugu Wildlife Sanctuary (notified 1974).",
+   "Sanctuary: Arabithittu Wildlife Santuary (notified 1985)."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in); MoEFCC protected areas via PM GatiShakti"
+ },
+ "563": {
+  "name": "Uttara Kannada",
+  "st_nm": "Karnataka",
+  "st_code": "29",
+  "notes": [
+   "Ramsar site: Aghanashini (wetland of international importance).",
+   "Sanctuary: Dandeli Wildlife Sanctuary (notified 1987).",
+   "National Park: Anshi National Park (notified 1987).",
+   "Sanctuary: Shravathy Valley LTM Wildlife Sanctuary."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9138": {
+  "name": "Vijayanagara",
+  "st_nm": "Karnataka",
+  "st_code": "29",
+  "notes": [
+   "Ramsar site: Ankasamudra (wetland of international importance).",
+   "Hampi, the Vijayanagara capital — UNESCO, 1986.",
+   "The district was carved out of Ballari in 2021.",
+   "Sanctuary: Daroji Wildlife Sanctuary (notified 1992).",
+   "Sanctuary: Gudekote Sloth Bear Sanctuary (notified 2013)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "598": {
+  "name": "Alappuzha",
+  "st_nm": "Kerala",
+  "st_code": "32",
+  "notes": [
+   "Ramsar site: Vembanad-Kol Wetland (wetland of international importance).",
+   "Coir and coir products carry a Geographical Indication.",
+   "Vembanad lake, India's longest lake, borders the district."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; Geographical Indications Registry, Chennai (ipindia.gov.in)"
+ },
+ "596": {
+  "name": "Idukki",
+  "st_nm": "Kerala",
+  "st_code": "32",
+  "notes": [
+   "Idukki arch dam, Asia's first arch dam, on the Periyar.",
+   "Sanctuary: Periyar Wildlife Sanctuary Tiger Reserve (notified 1950).",
+   "National Park: Eravikulam National Park (notified 1978).",
+   "Sanctuary: Chinnar Wildlife Sanctuary (notified 1984).",
+   "Sanctuary: Idukki Wildlife Sanctuary (notified 1976).",
+   "Sanctuary: Kurinjimala Wildlife Sanctuary (notified 2006).",
+   "National Park: Mathikettan Shola National Park (notified 2003).",
+   "National Park: Anamudi Shola National Park (notified 2003).",
+   "National Park: Pambadam Shola National Park (notified 2003)."
+  ],
+  "source": "Central Water Commission, National Register of Large Dams; MoEFCC protected areas via PM GatiShakti"
+ },
+ "600": {
+  "name": "Kollam",
+  "st_nm": "Kerala",
+  "st_code": "32",
+  "notes": [
+   "Ramsar site: Ashtamudi Wetland (wetland of international importance).",
+   "Ramsar site: Sasthamkotta Lake (wetland of international importance).",
+   "Sanctuary: Shenduruney Wildlife Sanctuary (notified 1984)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "599": {
+  "name": "Pathanamthitta",
+  "st_nm": "Kerala",
+  "st_code": "32",
+  "notes": [
+   "Aranmula kannadi (metal mirror) carries a Geographical Indication."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in)"
+ },
+ "601": {
+  "name": "Thiruvananthapuram",
+  "st_nm": "Kerala",
+  "st_code": "32",
+  "notes": [
+   "Thiruvananthapuram — capital of Kerala.",
+   "Sanctuary: Neyyar Wildlife Sanctuary (notified 1958).",
+   "Sanctuary: Peppara Wildlife Sanctuary (notified 1983)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9175": {
+  "name": "Kargil district",
+  "st_nm": "Ladakh",
+  "st_code": "38",
+  "notes": [
+   "Kargil — capital of Ladakh."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "9176": {
+  "name": "Leh district",
+  "st_nm": "Ladakh",
+  "st_code": "38",
+  "notes": [
+   "Leh — capital of Ladakh.",
+   "Ramsar site: Tsomoriri (wetland of international importance).",
+   "Ramsar site: Tso Kar (wetland of international importance).",
+   "Pashmina (Changthangi) wool carries a Geographical Indication.",
+   "Khardung La, on the Leh-Nubra road, is among the world's highest motorable passes.",
+   "Sanctuary: Changthang Cold Desert Wildlife Sanctuary (notified 1987).",
+   "National Park: Hemis National Park (notified 1981)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; Geographical Indications Registry, Chennai (ipindia.gov.in); Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "459": {
+  "name": "Ashoknagar",
+  "st_nm": "Madhya Pradesh",
+  "st_code": "23",
+  "notes": [
+   "Chanderi, in this district, gives its name to the Chanderi fabric GI."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in)"
+ },
+ "444": {
+  "name": "Bhopal",
+  "st_nm": "Madhya Pradesh",
+  "st_code": "23",
+  "notes": [
+   "Bhopal — capital of Madhya Pradesh.",
+   "Ramsar site: Bhoj Wetland (wetland of international importance).",
+   "Capital of Madhya Pradesh since 1956; the Upper Lake is one of India's oldest man-made lakes.",
+   "National Park: Van Vihar National Park (notified 1979)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; Government of India state profiles; MoEFCC protected areas via PM GatiShakti; NCERT, India Physical Environment"
+ },
+ "425": {
+  "name": "Chhatarpur",
+  "st_nm": "Madhya Pradesh",
+  "st_code": "23",
+  "notes": [
+   "Khajuraho group of temples — UNESCO, 1986.",
+   "National Park: Panna National Park (notified 1981).",
+   "Sanctuary: Ken Ghariyal Sanctuary (notified 1981)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "439": {
+  "name": "Indore",
+  "st_nm": "Madhya Pradesh",
+  "st_code": "23",
+  "notes": [
+   "Ramsar site: Yashwant Sagar (wetland of international importance).",
+   "Ramsar site: Sirpur (wetland of international importance).",
+   "Sanctuary: Ralamandal WL Sanctuary (notified 1989)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "466": {
+  "name": "Khandwa",
+  "st_nm": "Madhya Pradesh",
+  "st_code": "23",
+  "notes": [
+   "Indira Sagar dam on the Narmada, and Omkareshwar downstream — one of the twelve jyotirlingas."
+  ],
+  "source": "Central Water Commission, National Register of Large Dams"
+ },
+ "440": {
+  "name": "Khargone",
+  "st_nm": "Madhya Pradesh",
+  "st_code": "23",
+  "notes": [
+   "Maheshwari saree weaving carries a Geographical Indication."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in)"
+ },
+ "433": {
+  "name": "Mandsaur",
+  "st_nm": "Madhya Pradesh",
+  "st_code": "23",
+  "notes": [
+   "Gandhi Sagar dam, the first major dam on the Chambal."
+  ],
+  "source": "Central Water Commission, National Register of Large Dams"
+ },
+ "446": {
+  "name": "Raisen",
+  "st_nm": "Madhya Pradesh",
+  "st_code": "23",
+  "notes": [
+   "Sanchi Stupa — UNESCO, 1989.",
+   "Bhimbetka rock shelters — UNESCO, 2003.",
+   "Sanctuary: Ratapani WL Sanctuary (notified 1978).",
+   "Sanctuary: Singhori Wildlife Santuary (notified 1976)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "423": {
+  "name": "Shivpuri",
+  "st_nm": "Madhya Pradesh",
+  "st_code": "23",
+  "notes": [
+   "Ramsar site: Sakhya Sagar (wetland of international importance).",
+   "National Park: Madhav National Park (notified 1959).",
+   "Sanctuary: Karera Santuary (notified 1981)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9115": {
+  "name": "Buldhana District",
+  "st_nm": "Maharashtra",
+  "st_code": "27",
+  "notes": [
+   "Ramsar site: Lonar (wetland of international importance).",
+   "Sanctuary: Dnyanganga Wildlife Sanctuary (notified 1997).",
+   "Sanctuary: Ambabarwa Wildlife Sanctuary (notified 1997).",
+   "Sanctuary: Lonar Wildlife Sanctuary (notified 2000)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9116": {
+  "name": "Chhatrapati Sambhajinagar District",
+  "st_nm": "Maharashtra",
+  "st_code": "27",
+  "notes": [
+   "Ajanta Caves — UNESCO, 1983.",
+   "Ellora Caves — UNESCO, 1983.",
+   "The district was renamed from Aurangabad in 2023.",
+   "Sanctuary: Jaikwadi Bird Sanctuary (notified 1986)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "9122": {
+  "name": "Kolhapur District",
+  "st_nm": "Maharashtra",
+  "st_code": "27",
+  "notes": [
+   "Kolhapuri chappal carries a Geographical Indication.",
+   "Sanctuary: Radhanagari Wildlife Sanctuary (notified 1958)."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in); MoEFCC protected areas via PM GatiShakti"
+ },
+ "9124": {
+  "name": "Mumbai City District",
+  "st_nm": "Maharashtra",
+  "st_code": "27",
+  "notes": [
+   "Victorian Gothic and Art Deco Ensembles of Mumbai — UNESCO, 2018.",
+   "Elephanta Caves, on Gharapuri island in Mumbai harbour — UNESCO, 1987."
+  ],
+  "source": "UNESCO World Heritage List, whc.unesco.org"
+ },
+ "9125": {
+  "name": "Mumbai Suburban District",
+  "st_nm": "Maharashtra",
+  "st_code": "27",
+  "notes": [
+   "Mumbai — capital of Maharashtra.",
+   "Ramsar site: Thane Creek (wetland of international importance).",
+   "Sanjay Gandhi National Park lies inside the city's suburban district.",
+   "Sanctuary: Thane Creek Flemingo Sanctuary (notified 2015)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; Government of India state profiles; MoEFCC protected areas via PM GatiShakti; NCERT, India Physical Environment"
+ },
+ "505": {
+  "name": "Nagpur",
+  "st_nm": "Maharashtra",
+  "st_code": "27",
+  "notes": [
+   "Nagpur (winter) — winter capital of Maharashtra.",
+   "Nagpur orange carries a Geographical Indication.",
+   "National Park: Pench National Park (notified 1975).",
+   "Sanctuary: Umred Kharandala Wildlife Sanctuary (notified 2012).",
+   "Sanctuary: Mansingdeo Wildlife Sanctuary (notified 2010).",
+   "Sanctuary: New Bor Wildlife Sanctuary (notified 2012)."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in); Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9127": {
+  "name": "Nashik District",
+  "st_nm": "Maharashtra",
+  "st_code": "27",
+  "notes": [
+   "Ramsar site: Nandur Madhameshwar (wetland of international importance).",
+   "Sanctuary: Nandur Madhyameshwar Bird Sanctuary (notified 1986)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "528": {
+  "name": "Ratnagiri",
+  "st_nm": "Maharashtra",
+  "st_code": "27",
+  "notes": [
+   "Alphonso (Hapus) mango carries a Geographical Indication."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in)"
+ },
+ "527": {
+  "name": "Satara",
+  "st_nm": "Maharashtra",
+  "st_code": "27",
+  "notes": [
+   "Koyna dam, which triggered the 1967 Koynanagar earthquake.",
+   "Sanctuary: Koyana Wildlife Sanctuary (notified 1985)."
+  ],
+  "source": "Central Water Commission, National Register of Large Dams; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9069": {
+  "name": "Bishnupur district",
+  "st_nm": "Manipur",
+  "st_code": "14",
+  "notes": [
+   "Ramsar site: Loktak Lake (wetland of international importance).",
+   "Keibul Lamjao, the world's only floating national park, on Loktak lake.",
+   "National Park: Keibul Lamjao National Park (notified 1977).",
+   "Sanctuary: Khongjaingamba Ching Wildlife Sanctuary (notified 2016)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti; NCERT, India Physical Environment"
+ },
+ "277": {
+  "name": "Imphal West",
+  "st_nm": "Manipur",
+  "st_code": "14",
+  "notes": [
+   "Imphal — capital of Manipur."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "298": {
+  "name": "East Khasi Hills",
+  "st_nm": "Meghalaya",
+  "st_code": "17",
+  "notes": [
+   "Shillong — capital of Meghalaya."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "261": {
+  "name": "Aizawl",
+  "st_nm": "Mizoram",
+  "st_code": "15",
+  "notes": [
+   "Aizawl — capital of Mizoram."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "267": {
+  "name": "Saiha",
+  "st_nm": "Mizoram",
+  "st_code": "15",
+  "notes": [
+   "Ramsar site: Pala (wetland of international importance).",
+   "Sanctuary: Tokalo Wildlife Sanctuary (notified 2007)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "270": {
+  "name": "Kohima",
+  "st_nm": "Nagaland",
+  "st_code": "13",
+  "notes": [
+   "Kohima — capital of Nagaland.",
+   "Sanctuary: Puliebadze Wildlife Sanctuary (notified 1980)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "384": {
+  "name": "Angul",
+  "st_nm": "Odisha",
+  "st_code": "21",
+  "notes": [
+   "Ramsar site: Satkosia (wetland of international importance).",
+   "Sanctuary: Satkosia Gorge Wildlife Sanctuary (notified 1976)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "381": {
+  "name": "Cuttack",
+  "st_nm": "Odisha",
+  "st_code": "21",
+  "notes": [
+   "Ramsar site: Ansupa (wetland of international importance).",
+   "Sanctuary: Chandaka Wildlife Sanctuary (notified 1982)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "388": {
+  "name": "Ganjam",
+  "st_nm": "Odisha",
+  "st_code": "21",
+  "notes": [
+   "Ramsar site: Tampara (wetland of international importance)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer"
+ },
+ "379": {
+  "name": "Kendrapara",
+  "st_nm": "Odisha",
+  "st_code": "21",
+  "notes": [
+   "Ramsar site: Bhitarkanika Mangroves (wetland of international importance).",
+   "Bhitarkanika mangroves — a Ramsar site and India's second-largest mangrove after the Sundarbans.",
+   "Sanctuary: Bhitarkanika Wildlife Sanctuary (notified 1975).",
+   "National Park: Bhitarkanika National Park (notified 1988)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti; NCERT, India Physical Environment"
+ },
+ "386": {
+  "name": "Khordha",
+  "st_nm": "Odisha",
+  "st_code": "21",
+  "notes": [
+   "Bhubaneswar — capital of Odisha.",
+   "Bhubaneswar, the state capital, and the Lingaraj temple.",
+   "Chilika lake, India's largest brackish lagoon and a Ramsar site, touches the district.",
+   "Sanctuary: Nandankanan Zoological Park Zoo (notified 1979)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti; NCERT, India Physical Environment"
+ },
+ "387": {
+  "name": "Puri",
+  "st_nm": "Odisha",
+  "st_code": "21",
+  "notes": [
+   "Ramsar site: Chilika Lake (wetland of international importance).",
+   "Sun Temple, Konark — UNESCO, 1984.",
+   "The Jagannath temple and the annual Rath Yatra are here.",
+   "Sanctuary: Balukhanda Konark Wildlife Sanctuary (notified 1984).",
+   "Sanctuary: Chilika-Nalaban Wildlife Sanctuary (notified 1987)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "372": {
+  "name": "Sambalpur",
+  "st_nm": "Odisha",
+  "st_code": "21",
+  "notes": [
+   "Ramsar site: Hirakud (wetland of international importance).",
+   "Hirakud dam on the Mahanadi, one of the first major post-independence dams.",
+   "Sanctuary: Badarma Wildlife Santuary (notified 1962).",
+   "Sanctuary: Khalasuni Wildlife Santuary (notified 1982)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; Central Water Commission, National Register of Large Dams; MoEFCC protected areas via PM GatiShakti"
+ },
+ "635": {
+  "name": "Puducherry",
+  "st_nm": "Puducherry",
+  "st_code": "34",
+  "notes": [
+   "Puducherry — capital of Puducherry.",
+   "Sanctuary: Oussudu Wildlife Sanctuary (notified 2008)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "049": {
+  "name": "Amritsar",
+  "st_nm": "Punjab",
+  "st_code": "03",
+  "notes": [
+   "Golden Temple (Harmandir Sahib) and Jallianwala Bagh.",
+   "The Radcliffe Line runs 30 km west of the city."
+  ],
+  "source": "NCERT, India Physical Environment"
+ },
+ "035": {
+  "name": "Gurdaspur",
+  "st_nm": "Punjab",
+  "st_code": "03",
+  "notes": [
+   "Ramsar site: Keshopur-Miani (wetland of international importance).",
+   "Ramsar site: Beas (wetland of international importance)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer"
+ },
+ "036": {
+  "name": "Kapurthala",
+  "st_nm": "Punjab",
+  "st_code": "03",
+  "notes": [
+   "Ramsar site: Kanjli (wetland of international importance)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer"
+ },
+ "048": {
+  "name": "Patiala",
+  "st_nm": "Punjab",
+  "st_code": "03",
+  "notes": [
+   "Phulkari embroidery carries a Geographical Indication.",
+   "Sanctuary: Bir Bhadson Wildlife Sanctuary (notified 1952).",
+   "Sanctuary: Bir Bhunerheri Wildlife Sanctuary (notified 1952).",
+   "Sanctuary: Bir Motibagh Wildlife Sanctuary (notified 1952).",
+   "Sanctuary: Bir Gurdialpura Wildlife Sanctuary (notified 1977).",
+   "Sanctuary: Bir Dosanjh Wildlife Sanctuary (notified 1952).",
+   "Sanctuary: Bir Mehas Wildlife Sanctuary (notified 1952)."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in); MoEFCC protected areas via PM GatiShakti"
+ },
+ "051": {
+  "name": "Rupnagar",
+  "st_nm": "Punjab",
+  "st_code": "03",
+  "notes": [
+   "Ramsar site: Ropar Lake (wetland of international importance).",
+   "Ramsar site: Nangal (wetland of international importance).",
+   "Sanctuary: Nangal Wildlife Sanctuary (notified 2009).",
+   "Sanctuary: Jhajjar Bacholi Wildlife Sanctuary (notified 1998)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "050": {
+  "name": "Tarn Taran",
+  "st_nm": "Punjab",
+  "st_code": "03",
+  "notes": [
+   "Ramsar site: Harike Lake (wetland of international importance).",
+   "Sanctuary: Harike Wildlife Sanctuary (notified 1982)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "105": {
+  "name": "Bharatpur",
+  "st_nm": "Rajasthan",
+  "st_code": "08",
+  "notes": [
+   "Ramsar site: Keoladeo National Park (wetland of international importance).",
+   "Keoladeo National Park — UNESCO 1985 and a Ramsar site since 1981.",
+   "The park is a man-made wetland at the confluence of the Gambhir and Banganga.",
+   "Sanctuary: Bandh Baretha Sanctuary (notified 1985).",
+   "National Park: Keoladeo National Park (notified 1981)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "101": {
+  "name": "Bikaner",
+  "st_nm": "Rajasthan",
+  "st_code": "08",
+  "notes": [
+   "Bikaneri bhujia carries a Geographical Indication."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in)"
+ },
+ "126": {
+  "name": "Chittorgarh",
+  "st_nm": "Rajasthan",
+  "st_code": "08",
+  "notes": [
+   "Chittorgarh Fort — Hill Forts of Rajasthan, UNESCO 2013.",
+   "Rana Pratap Sagar dam on the Chambal lies in the district.",
+   "Sanctuary: Bhensrodgarh Wildlife Sanctuary (notified 1983).",
+   "Sanctuary: Bassi Wildlife Sanctuary (notified 1988)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "9033": {
+  "name": "Didwana-Kuchaman",
+  "st_nm": "Rajasthan",
+  "st_code": "08",
+  "notes": [
+   "Ramsar site: Sambhar Lake (wetland of international importance)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer"
+ },
+ "110": {
+  "name": "Jaipur",
+  "st_nm": "Rajasthan",
+  "st_code": "08",
+  "notes": [
+   "Jaipur — capital of Rajasthan.",
+   "Jantar Mantar — UNESCO, 2010.",
+   "Amber Fort is part of the Hill Forts of Rajasthan — UNESCO, 2013.",
+   "The walled city of Jaipur — UNESCO, 2019.",
+   "Sanctuary: Jamwa Ramgarh Sanctuary (notified 1982).",
+   "Sanctuary: Nahargarh Sanctuary (notified 1980)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "114": {
+  "name": "Jaisalmer",
+  "st_nm": "Rajasthan",
+  "st_code": "08",
+  "notes": [
+   "Jaisalmer Fort — Hill Forts of Rajasthan, UNESCO 2013.",
+   "The district is almost entirely Thar desert; the Indira Gandhi Canal ends here.",
+   "National Park: Desert National Park (notified 1992)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "127": {
+  "name": "Kota",
+  "st_nm": "Rajasthan",
+  "st_code": "08",
+  "notes": [
+   "Kota doria weaving carries a Geographical Indication.",
+   "The Chambal is dammed at Kota barrage downstream of the city.",
+   "National Park: Mukundara Hills National Park (notified 2006)."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in); MoEFCC protected areas via PM GatiShakti"
+ },
+ "123": {
+  "name": "Rajsamand",
+  "st_nm": "Rajasthan",
+  "st_code": "08",
+  "notes": [
+   "Kumbhalgarh Fort — Hill Forts of Rajasthan, UNESCO 2013."
+  ],
+  "source": "UNESCO World Heritage List, whc.unesco.org"
+ },
+ "108": {
+  "name": "Sawai Madhopur",
+  "st_nm": "Rajasthan",
+  "st_code": "08",
+  "notes": [
+   "Ranthambore Fort — Hill Forts of Rajasthan, UNESCO 2013.",
+   "Ranthambore National Park is one of the original Project Tiger reserves of 1973.",
+   "National Park: Ranthambore National Park (notified 1980).",
+   "Sanctuary: National Chambal Sanctuary (notified 1979).",
+   "Sanctuary: Sawaimadhopur Wildlife Sanctuary (notified 1955).",
+   "Sanctuary: Sawai Mansingh Sanctuary (notified 1984)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "9044": {
+  "name": "Gangtok",
+  "st_nm": "Sikkim",
+  "st_code": "11",
+  "notes": [
+   "Gangtok — capital of Sikkim.",
+   "Sanctuary: Fambonglho Wildlife Sanctuary (notified 1984).",
+   "Sanctuary: Kyongnosla Alpine Sanctuary (notified 1977)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9046": {
+  "name": "Mangan",
+  "st_nm": "Sikkim",
+  "st_code": "11",
+  "notes": [
+   "Khangchendzonga National Park — UNESCO, 2016, India's first 'mixed' site.",
+   "National Park: Khangchendzonga National Park (notified 1977).",
+   "Sanctuary: Singba Rhododendron Sanctuary (notified 1984)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "616": {
+  "name": "Ariyalur",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Ramsar site: Karaivetti (wetland of international importance).",
+   "Gangaikonda Cholapuram temple — part of the Great Living Chola Temples, UNESCO 1987.",
+   "Sanctuary: Karaivetty Bird Sanctuary (notified 1999)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "9140": {
+  "name": "Chengalpattu",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Ramsar site: Vedanthangal (wetland of international importance).",
+   "Ramsar site: Karikili (wetland of international importance).",
+   "Mahabalipuram (Mamallapuram) group of monuments — UNESCO, 1984.",
+   "Sanctuary: Karikili Bird Sanctuary (notified 1989).",
+   "Sanctuary: Vedanthangal Bird Sanctuary (notified 1936)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "603": {
+  "name": "Chennai",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Chennai — capital of Tamil Nadu.",
+   "Ramsar site: Pallikaranai (wetland of international importance).",
+   "National Park: Guindy National Park (notified 1976)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "617": {
+  "name": "Cuddalore",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Ramsar site: Pichavaram (wetland of international importance)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer"
+ },
+ "610": {
+  "name": "Erode",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Ramsar site: Vellode (wetland of international importance).",
+   "Sanctuary: Vellode Bird Sanctuary (notified 1997)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9141": {
+  "name": "Kanchipuram",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Kanchipuram silk saree carries a Geographical Indication."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in)"
+ },
+ "9142": {
+  "name": "Kanniyakumari",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Ramsar site: Vembannur (wetland of international importance).",
+   "Ramsar site: Suchindram Theroor (wetland of international importance).",
+   "Sanctuary: Kanyakumari Wildlife Santuary (notified 2002)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "9144": {
+  "name": "Nagapattinam District",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Ramsar site: Point Calimere Wildlife and Bird Sanctuary (wetland of international importance).",
+   "Sanctuary: Point Calimere Wildlife Sanctuary B-Block (notified 2013).",
+   "Sanctuary: Point Calimere Wildlife Sanctuary A-Block (notified 1967)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "611": {
+  "name": "Nilgiris",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Ramsar site: Longwood Shola (wetland of international importance).",
+   "Nilgiri Mountain Railway — UNESCO, 2005.",
+   "The Nilgiris are where the Western and Eastern Ghats meet.",
+   "National Park/Sanctuary: Mudumalai Tiger Resrve (notified 1990).",
+   "National Park: Mukurthi National Park (notified 1990)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "626": {
+  "name": "Ramanathapuram",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Ramsar site: Kanjirankulam (wetland of international importance).",
+   "Ramsar site: Chitrangudi (wetland of international importance).",
+   "Sanctuary: Mel Selvanur & Kil Selvan Bird Sanctuary (notified 1998).",
+   "Sanctuary: Sakkarakottai Bird Sanctuary (notified 2012).",
+   "Sanctuary: Kanjirankulam Birds Sanctuary (notified 1989).",
+   "Sanctuary: Chitrangudi Bird Sanctuary (notified 1989).",
+   "Sanctuary: Theerthangal Bird Sanctuary (notified 2010)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "608": {
+  "name": "Salem",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Mettur dam across the Cauvery, built 1934."
+  ],
+  "source": "Central Water Commission, National Register of Large Dams"
+ },
+ "620": {
+  "name": "Thanjavur",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Brihadisvara (Big) Temple — UNESCO, 1987, the Chola 'Great Living Chola Temples'.",
+   "Thanjavur painting carries a Geographical Indication.",
+   "The Cauvery delta here is Tamil Nadu's rice bowl."
+  ],
+  "source": "UNESCO World Heritage List, whc.unesco.org"
+ },
+ "619": {
+  "name": "Thiruvarur",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Ramsar site: Vaduvur (wetland of international importance).",
+   "Ramsar site: Udhayamarthandapuram (wetland of international importance).",
+   "Sanctuary: Vaduvoor Birds Sanctuary (notified 1991).",
+   "Sanctuary: Udayamarthandapuram Birds Sanctuary (notified 1991)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "628": {
+  "name": "Tirunelveli",
+  "st_nm": "Tamil Nadu",
+  "st_code": "33",
+  "notes": [
+   "Ramsar site: Koonthankulam (wetland of international importance).",
+   "Sanctuary: Gangaikondam Spotted Dear Wildlife Santuary (notified 2013).",
+   "Sanctuary: Kundankulam Kadankulam Bird Sanctuary (notified 1994)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "536": {
+  "name": "Hyderabad",
+  "st_nm": "Telangana",
+  "st_code": "36",
+  "notes": [
+   "Hyderabad — capital of Telangana.",
+   "National Park: Kasu Brhamanand Reddy National Park (notified 1994)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "780": {
+  "name": "Mulugu",
+  "st_nm": "Telangana",
+  "st_code": "36",
+  "notes": [
+   "Ramappa (Rudreshwara) temple — UNESCO, 2021.",
+   "Sanctuary: Eturnagaram Wildlife Sanctuary (notified 1953)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "539": {
+  "name": "Nalgonda",
+  "st_nm": "Telangana",
+  "st_code": "36",
+  "notes": [
+   "Nagarjuna Sagar dam on the Krishna, one of the world's largest masonry dams."
+  ],
+  "source": "Central Water Commission, National Register of Large Dams"
+ },
+ "707": {
+  "name": "Sipahijala",
+  "st_nm": "Tripura",
+  "st_code": "16",
+  "notes": [
+   "Ramsar site: Rudrasagar Lake (wetland of international importance).",
+   "Sanctuary: Sepahijala Wildlife Sanctuary (notified 1987).",
+   "National Park: Clouded Leopard National Park (notified 2007)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "289": {
+  "name": "West Tripura",
+  "st_nm": "Tripura",
+  "st_code": "16",
+  "notes": [
+   "Agartala — capital of Tripura."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "146": {
+  "name": "Agra",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Ramsar site: Sur Sarovar (wetland of international importance).",
+   "Taj Mahal — UNESCO World Heritage, inscribed 1983.",
+   "Agra Fort — UNESCO, 1983.",
+   "Fatehpur Sikri, the Akbar-era capital, lies in this district — UNESCO, 1986.",
+   "Sanctuary: Sur Sarovar Bird Sanctury (notified 1991)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "142": {
+  "name": "Bulandshahr",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Ramsar site: Upper Ganga River (wetland of international importance)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer"
+ },
+ "161": {
+  "name": "Etawah",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Ramsar site: Sarsai Nawar (wetland of international importance).",
+   "Sanctuary: Chambal Wildlife Sanctuary (notified 1979)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "183": {
+  "name": "Gonda",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Ramsar site: Parvati Arga (wetland of international importance).",
+   "Sanctuary: Parvati Aranga Bird Sanctuary (notified 1990)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "155": {
+  "name": "Hardoi",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Ramsar site: Sandi (wetland of international importance).",
+   "Sanctuary: Sandi Bird Sanctury (notified 1990)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "166": {
+  "name": "Jhansi",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Rani Lakshmibai's fort city on the Betwa, in the Bundelkhand upland."
+  ],
+  "source": "NCERT, India Physical Environment"
+ },
+ "189": {
+  "name": "Kushinagar",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Mahaparinirvana site of the Buddha; a major Buddhist pilgrimage centre."
+  ],
+  "source": "NCERT, India Physical Environment"
+ },
+ "157": {
+  "name": "Lucknow",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Lucknow — capital of Uttar Pradesh.",
+   "Capital of Uttar Pradesh; the 82.5°E meridian passes through the district.",
+   "Chikankari embroidery carries a Geographical Indication."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in); Government of India state profiles"
+ },
+ "148": {
+  "name": "Mainpuri",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Ramsar site: Saman (wetland of international importance).",
+   "Sanctuary: Saman Bird Wildlife Santuary (notified 1990)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "133": {
+  "name": "Muzaffarnagar",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Ramsar site: Haiderpur (wetland of international importance)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer"
+ },
+ "175": {
+  "name": "Prayagraj",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Confluence (sangam) of the Ganga, Yamuna and the mythical Saraswati.",
+   "Kumbh Mela was inscribed on UNESCO's Intangible Cultural Heritage list in 2017.",
+   "The 82.5°E standard meridian passes close to the city."
+  ],
+  "source": "UNESCO World Heritage List, whc.unesco.org"
+ },
+ "158": {
+  "name": "Raebareli",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Ramsar site: Samaspur (wetland of international importance).",
+   "Sanctuary: Samaspur Wildlife Santuary (notified 1987)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "186": {
+  "name": "Sant Kabir Nagar",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Ramsar site: Bakhira (wetland of international importance).",
+   "Sanctuary: Bakhira Wildlife Sanctuary (notified 1990)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "200": {
+  "name": "Sonbhadra",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Rihand dam (Govind Ballabh Pant Sagar) — India's largest reservoir by capacity when built.",
+   "The district borders Madhya Pradesh, Chhattisgarh and Jharkhand.",
+   "Sanctuary: Kaimur Wildlife Santuary (notified 1982)."
+  ],
+  "source": "Central Water Commission, National Register of Large Dams; MoEFCC protected areas via PM GatiShakti"
+ },
+ "156": {
+  "name": "Unnao",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Ramsar site: Nawabganj (wetland of international importance).",
+   "Sanctuary: Nawabganj Wildlife Santuary (notified 1984)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
+ },
+ "197": {
+  "name": "Varanasi",
+  "st_nm": "Uttar Pradesh",
+  "st_code": "09",
+  "notes": [
+   "Banarasi (Banaras brocades and saris) carries a Geographical Indication.",
+   "Sarnath, where the Buddha gave his first sermon, is 10 km from the city.",
+   "The Ganga flows north here, which is why the ghats line the west bank.",
+   "Sanctuary: Turtle Wildlife Santuary (notified 1989)."
+  ],
+  "source": "Geographical Indications Registry, Chennai (ipindia.gov.in); MoEFCC protected areas via PM GatiShakti"
+ },
+ "057": {
+  "name": "Chamoli",
+  "st_nm": "Uttarakhand",
+  "st_code": "05",
+  "notes": [
+   "Gairsain (summer) — summer capital of Uttarakhand.",
+   "Nanda Devi and Valley of Flowers national parks — UNESCO, 1988 and 2005.",
+   "The Alaknanda and Dhauliganga meet at Vishnuprayag in this district.",
+   "National Park: Nanda Devi National Park (notified 1982).",
+   "National Park: Valley of Flowers National Park (notified 1982)."
+  ],
+  "source": "Government of India state profiles; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "060": {
+  "name": "Dehradun",
+  "st_nm": "Uttarakhand",
+  "st_code": "05",
+  "notes": [
+   "Dehradun — capital of Uttarakhand.",
+   "Ramsar site: Asan Conservation Reserve (wetland of international importance).",
+   "National Park: Rajaji National Park (notified 1983).",
+   "Sanctuary: Binog Wildlife Sanctuary."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; Government of India state profiles; MoEFCC protected areas via PM GatiShakti"
+ },
+ "059": {
+  "name": "Tehri Garhwal",
+  "st_nm": "Uttarakhand",
+  "st_code": "05",
+  "notes": [
+   "Tehri dam on the Bhagirathi, India's tallest dam."
+  ],
+  "source": "Central Water Commission, National Register of Large Dams"
+ },
+ "334": {
+  "name": "Birbhum",
+  "st_nm": "West Bengal",
+  "st_code": "19",
+  "notes": [
+   "Santiniketan — UNESCO, 2023.",
+   "Sanctuary: Ballavpur Wildlife Sanctuary (notified 1977)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "327": {
+  "name": "Darjeeling",
+  "st_nm": "West Bengal",
+  "st_code": "19",
+  "notes": [
+   "Darjeeling Himalayan Railway — UNESCO, 1999.",
+   "Darjeeling tea was India's first registered Geographical Indication, in 2004.",
+   "Sanctuary: Mahananda Wildlife Sanctuary (notified 1976).",
+   "National Park: Singalila National Park (notified 1986).",
+   "Sanctuary: Senchal Wildlife Sanctuary (notified 1976).",
+   "Sanctuary: Jorepokhri Salamander Wildlife Sanctuary (notified 1985)."
+  ],
+  "source": "MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "342": {
+  "name": "Kolkata",
+  "st_nm": "West Bengal",
+  "st_code": "19",
+  "notes": [
+   "Kolkata — capital of West Bengal."
+  ],
+  "source": "Government of India state profiles"
+ },
+ "333": {
+  "name": "Murshidabad",
+  "st_nm": "West Bengal",
+  "st_code": "19",
+  "notes": [
+   "Farakka barrage diverts Ganga water into the Bhagirathi-Hooghly."
+  ],
+  "source": "Central Water Commission, National Register of Large Dams"
+ },
+ "343": {
+  "name": "South 24 Parganas",
+  "st_nm": "West Bengal",
+  "st_code": "19",
+  "notes": [
+   "Ramsar site: East Kolkata Wetlands (wetland of international importance).",
+   "Ramsar site: Sundarban (wetland of international importance).",
+   "Sundarbans National Park — UNESCO, 1987; the Sundarban wetland is a Ramsar site.",
+   "The Ganga-Brahmaputra delta here is the world's largest delta.",
+   "National Park: Sunderban National Park (notified 1984).",
+   "Sanctuary: Sajnakhali Wildlife Sanctuary (notified 1976).",
+   "Sanctuary: Lothian Island Wildlife Sanctuary (notified 1976).",
+   "Sanctuary: Chintamani Kar Bird Sanctuary (notified 1982)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "_meta": {
+  "keyed_by": "dt_code (see data/meta/district-codes.json)",
+  "generated": "2026-12-15",
+  "count": 150,
+  "note": "Derived facts (capital, Ramsar site, mapped park) come from this atlas's own layers; curated facts name their source. Districts without notes are omitted rather than shown empty."
+ }
+}

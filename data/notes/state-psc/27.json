@@ -1,0 +1,69 @@
+{
+ "_meta": {
+  "schema": "st_code, name, exam[], sections[{title, items[]}], sources[] — see docs/CONTENT-STYLE.md",
+  "generated": "2026-12-15",
+  "note": "State-PSC deep-dive pack. Items are qualitative study pointers; every factual claim is attributed in `sources`."
+ },
+ "st_code": "27",
+ "name": "Maharashtra",
+ "exam": [
+  "mpsc",
+  "upsc"
+ ],
+ "sections": [
+  {
+   "title": "Rivers and drainage",
+   "items": [
+    "The Godavari, the longest peninsular river, rises at Trimbakeshwar in Nashik district and crosses the state before entering Telangana.",
+    "The Krishna and its tributary the Bhima drain the Deccan plateau; the Tapi flows west through a rift valley into the Gulf of Khambhat.",
+    "The Narmada forms part of the northern boundary; the Wardha, Wainganga and Penganga belong to the Godavari system in the east.",
+    "The Western Ghats form the drainage divide: short, fast west-flowing rivers such as the Ulhas and Vaitarna run to the Arabian Sea."
+   ]
+  },
+  {
+   "title": "Dams",
+   "items": [
+    "Koyna dam in Satara district, on the Koyna river, is a rubble-concrete dam that triggered the 1967 Koynanagar earthquake.",
+    "Jayakwadi on the Godavari at Paithan, Ujani on the Bhima in Solapur, and Radhanagari in Kolhapur are the other major projects.",
+    "The state's irrigation is dominated by the Godavari and Krishna basins; the Konkan depends on minor tanks and diversion works."
+   ]
+  },
+  {
+   "title": "Minerals and industry",
+   "items": [
+    "Manganese from Nagpur and Bhandara, coal from Wardha, Chandrapur and Nagpur, iron ore from Gadchiroli and Chandrapur, and limestone are the main minerals.",
+    "Mumbai is the financial capital; Pune is the automobile and IT centre; Nashik has grapes and wine; Solapur textiles; Kolhapur foundries; Aurangabad (Chhatrapati Sambhajinagar) automobiles.",
+    "Chandrapur is the thermal power and coal belt."
+   ]
+  },
+  {
+   "title": "Forests and wildlife",
+   "items": [
+    "Melghat, Tadoba-Andhari, Pench (shared with Madhya Pradesh), Sahyadri, Nawegaon-Nagzira and Bor are the state's tiger reserves.",
+    "Sanjay Gandhi National Park lies inside Mumbai's suburban district.",
+    "Kalsubai in the Western Ghats is the state's highest peak."
+   ]
+  },
+  {
+   "title": "Heritage",
+   "items": [
+    "Ajanta and Ellora caves in Chhatrapati Sambhajinagar district and the Elephanta Caves in Mumbai harbour are UNESCO sites.",
+    "The Victorian Gothic and Art Deco Ensembles of Mumbai were inscribed in 2018.",
+    "The state was formed on 1 May 1960 by the Bombay Reorganisation Act, which split Bombay State into Gujarat and Maharashtra on linguistic lines."
+   ]
+  },
+  {
+   "title": "GI-tagged products",
+   "items": [
+    "Alphonso mango from Ratnagiri, Nagpur orange, Kolhapuri chappal, Paithani saree, Solapuri chaddar, Puneri pagadi and Nashik valley wine carry Geographical Indications."
+   ]
+  }
+ ],
+ "sources": [
+  "NCERT, India Physical Environment",
+  "Central Water Commission, National Register of Large Dams",
+  "Geographical Indications Registry, Chennai (ipindia.gov.in)",
+  "UNESCO World Heritage List",
+  "Maharashtra state portal (maharashtra.gov.in)"
+ ]
+}
