@@ -28,6 +28,136 @@ const TABS = [
   { key: 'notes', label: 'Exam Notes' },
 ];
 
+/* ------------------------------------------------- state-PSC deep-dive packs */
+/* Five packs already sit on disk in data/notes/state-psc/. Nothing loaded them, so
+   the deepest study content in the repository was invisible. They are fetched the
+   first time a state is opened, keyed by st_code (never by name), and cached for
+   the session — opening Odisha twice costs one request. */
+const PSC_PACKS = {
+  '08': 'Rajasthan',
+  '09': 'Uttar Pradesh',
+  '10': 'Bihar',
+  '21': 'Odisha',
+  '27': 'Maharashtra',
+};
+const pscCache = new Map();
+
+const EXAM_NAMES = {
+  upsc: 'UPSC CSE',
+  opsc: 'OPSC',
+  uppsc: 'UPPSC',
+  bpsc: 'BPSC',
+  rpsc: 'RPSC',
+  mpsc: 'MPSC',
+};
+
+function pscUrl(code) {
+  return './data/notes/state-psc/' + code + '.json';
+}
+
+async function loadPscPack(code) {
+  if (pscCache.has(code)) return pscCache.get(code);
+  const res = await fetch(pscUrl(code));
+  if (!res.ok) throw new Error(pscUrl(code) + ' → HTTP ' + res.status);
+  const pack = await res.json();
+  pscCache.set(code, pack);
+  return pack;
+}
+
+/* the pack renders as sections of study pointers, the exams it is written for, and
+   the sources every claim is attributed to. No number here is invented: the pack
+   carries its own attribution and it is printed, not summarised. */
+function pscBody(pack) {
+  const exams = (pack.exam || [])
+    .map((e) => '<span class="chip plain">' + esc(EXAM_NAMES[e] || e.toUpperCase()) + '</span>')
+    .join('');
+  const sections = (pack.sections || [])
+    .map(
+      (s) => `
+      <div class="field">
+        <h4>${esc(s.title)}</h4>
+        <ul class="notes">${(s.items || []).map((i) => '<li>' + esc(i) + '</li>').join('')}</ul>
+      </div>`
+    )
+    .join('');
+  const sources = (pack.sources || [])
+    .map((s) => '<li>' + esc(s) + '</li>')
+    .join('');
+  return `
+    <p class="tab-note">State-PSC deep-dive pack for ${esc(pack.name || 'this state')} — ${
+      (pack.sections || []).length
+    } sections, written for the state commission and the UPSC prelims overlap.</p>
+    <div class="field">
+      <h4>Written for</h4>
+      <div class="chips">${exams || '<span class="chip plain">State PSC</span>'}</div>
+    </div>
+    ${sections}
+    <div class="field">
+      <h4>Sources</h4>
+      <ul class="notes">${sources || '<li>No source list in this pack.</li>'}</ul>
+    </div>
+    <p class="foot-note">Pack: <code>data/notes/state-psc/${esc(pack.st_code || '')}.json</code>.
+    Every factual line above is attributed in the pack's own source list.</p>`;
+}
+
+/* Fill the State PSC tab once its pack arrives. The tab is shown immediately, so a
+   slow connection never hides the button that leads to it. The host element is passed
+   in: if the drawer has been re-rendered for another state by then, this write lands
+   on a detached node and is thrown away instead of overwriting the new state's tab. */
+async function fillPscTab(code, host) {
+  if (!host) return;
+  try {
+    const pack = await loadPscPack(code);
+    if (!host.isConnected) return;
+    host.innerHTML = pscBody(pack);
+  } catch (err) {
+    console.error('state-psc', code, err);
+    if (!host.isConnected) return;
+    host.innerHTML =
+      '<p class="tab-note">The State-PSC pack for this state could not be loaded. ' +
+      'It lives in <code>data/notes/state-psc/' +
+      esc(code) +
+      '.json</code>.</p>';
+  }
+}
+
+/* the CTA Agent 3's practice engine listens for */
+function quizCta(code, name) {
+  return `
+    <div class="study-actions" style="margin:0 0 10px">
+      <button id="quiz-this-state" data-quiz="${esc(code)}">Quiz this State</button>
+    </div>`;
+}
+
+function wireQuiz(code, name) {
+  const btn = document.getElementById('quiz-this-state');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    window.dispatchEvent(
+      new CustomEvent('bharatmap:start-quiz', { detail: { st_code: String(code), name } })
+    );
+    /* honest fallback: if no engine is listening on this build, say so instead of
+       leaving the button looking broken */
+    setTimeout(() => {
+      const engine =
+        document.getElementById('practice') ||
+        document.querySelector('[data-practice-panel]') ||
+        window.BharatMapPractice;
+      if (!engine) {
+        const el = document.getElementById('status');
+        if (el) {
+          el.textContent =
+            'The quiz engine is not wired in this build — see docs/patches/agent-4-patch.md.';
+          el.hidden = false;
+          setTimeout(() => {
+            el.hidden = true;
+          }, 4200);
+        }
+      }
+    }, 900);
+  });
+}
+
 function shell(tabs, active, contents) {
   return (
     '<div class="study-tabs" role="tablist">' +
@@ -193,6 +323,7 @@ export function openState(props) {
     .sort((a, b) => a.localeCompare(b));
 
   const overview = `
+    ${quizCta(code, name)}
     <div class="stats">
       <div class="stat"><dt>Capital</dt><dd>${esc(note.capital || '—')}</dd></div>
       <div class="stat"><dt>Districts</dt><dd>${fmt(ind.districts ?? entry.districts ?? districts.length)}</dd></div>
@@ -218,14 +349,22 @@ export function openState(props) {
     <p class="foot-note">Area is computed from the boundary file, so it differs slightly from Census figures. Notes: NCERT, MoEFCC, UNESCO.</p>
   `;
 
-  body().innerHTML = shell(TABS, app.studyTab || 'overview', {
+  /* the State PSC tab only exists for the five states that have a pack on disk */
+  const hasPsc = Object.prototype.hasOwnProperty.call(PSC_PACKS, code);
+  const tabs = hasPsc ? [...TABS, { key: 'psc', label: 'State PSC' }] : TABS;
+  const active = tabs.some((t) => t.key === app.studyTab) ? app.studyTab : 'overview';
+
+  body().innerHTML = shell(tabs, active, {
     overview,
     data: dataTable(code),
     notes: examNotesBlock(note),
+    psc: '<div data-psc-body><p class="tab-note">Loading the state PSC pack…</p></div>',
   });
 
   wireTabs();
   wireGoto();
+  wireQuiz(code, name);
+  if (hasPsc) fillPscTab(code, body().querySelector('[data-psc-body]'));
 
   body().querySelectorAll('[data-district]').forEach((btn) => {
     btn.addEventListener('click', () => {

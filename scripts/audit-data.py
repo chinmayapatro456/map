@@ -15,7 +15,8 @@ questions    unique ids, required fields, a resolvable answer_code, and no answe
              keyed on a name instead of a code
 provenance   every live layer has a source, licence, retrieval date and vintage, and
              its declared `count` matches the file on disk
-derived      the search index covers every state and district
+derived      the search index covers every state and district, and every entry in it
+             points at a layer, a code or a coordinate the atlas can actually use
 
 This is the check that has to fail loudly when a future edit breaks a key, because a
 broken key does not throw — it silently shows the wrong notes for a district.
@@ -269,11 +270,52 @@ def main():
             fail(f"provenance[boundaries-districts].count says {drec['count']}, files hold {total_districts}")
 
     # ------------------------------------------------------------------- derived
+    # The index is a superset now: states and districts, plus rivers, ranges, parks,
+    # Ramsar sites, heritage pins, world countries and blocs (Agent 4's universal
+    # search). So the check is "nothing is missing", not "the length is exactly".
     search = load("data/meta/search-index.json", [])
-    if len(search) != 36 + total_districts:
-        fail(f"search-index.json holds {len(search)} entries, expected {36 + total_districts} (36 states + {total_districts} districts)")
+    by_type = {}
+    for e in search:
+        by_type.setdefault(e.get("type"), []).append(e)
+
+    state_index = load("data/districts/_index.json", [])
+    want_states = {e["name"] for e in state_index}
+    got_states = {e["name"] for e in by_type.get("state", [])}
+    missing_states = want_states - got_states
+    if missing_states:
+        fail(f"search-index.json is missing {len(missing_states)} states/UTs, e.g. {sorted(missing_states)[:3]}")
     else:
-        ok(f"search-index.json covers all {36 + total_districts} states and districts")
+        ok(f"search-index.json carries all {len(want_states)} states/UTs")
+
+    want_districts = set()
+    for e in state_index:
+        geo = load("data/districts/" + e["file"], {"features": []})
+        for f in geo["features"]:
+            want_districts.add((e["name"], f["properties"]["district"]))
+    got_districts = {(e.get("state"), e["name"]) for e in by_type.get("district", [])}
+    missing_districts = want_districts - got_districts
+    if missing_districts:
+        fail(
+            f"search-index.json is missing {len(missing_districts)} districts, e.g. "
+            f"{sorted(missing_districts)[:3]}"
+        )
+    else:
+        ok(f"search-index.json carries all {len(want_districts)} districts")
+
+    # an entry with neither a bbox nor a centre cannot be flown to; one with a
+    # `layer` that the layer drawer does not have cannot be switched on
+    layer_keys = set(re.findall(r'data-layer="([a-z-]+)"', open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()))
+    blind = [e for e in search if not e.get("bbox") and not e.get("center")]
+    if blind:
+        fail(f"{len(blind)} search entries have no bbox and no centre, e.g. {[e['name'] for e in blind[:3]]}")
+    stray = [e for e in search if e.get("layer") and e["layer"] not in layer_keys]
+    if stray:
+        fail(f"{len(stray)} search entries point at a layer with no checkbox, e.g. {[e['name'] for e in stray[:3]]}")
+    else:
+        ok("every search entry can be flown to and every layer it names has a checkbox")
+
+    counts = ", ".join(f"{len(v)} {k}" for k, v in sorted(by_type.items(), key=lambda kv: str(kv[0])))
+    ok(f"search-index.json holds {len(search)} entries ({counts})")
 
     # -------------------------------------------------------------------- report
     print()
