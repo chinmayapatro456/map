@@ -1,10 +1,14 @@
 {
  "built": "2026-12-14",
+ "as_of": "December 2026",
  "blocs": [
   {
    "id": "brics",
    "name": "BRICS+",
    "full": "BRICS and partner countries",
+   "founded": "2009 (first summit, Yekaterinburg); the acronym dates from 2001",
+   "hq": "No secretariat \u2014 the New Development Bank sits in Shanghai",
+   "india": "Founding member. Chaired the group in 2016 and hosted the 2026 summit in New Delhi.",
    "members": [
     "BRA",
     "RUS",
@@ -31,12 +35,16 @@
     "VNM"
    ],
    "note": "Saudi Arabia is counted as a full member by the 2026 chair, though Riyadh has not always confirmed accession.",
-   "source": "https://www.brics2026.gov.in/about-us/"
+   "source": "https://www.brics2026.gov.in/about-us/",
+   "as_of": "December 2026"
   },
   {
    "id": "quad",
    "name": "QUAD",
    "full": "Quadrilateral Security Dialogue",
+   "founded": "2007 (formed after the 2004 Indian Ocean tsunami); revived 2017",
+   "hq": "No secretariat, no treaty",
+   "india": "Member. The grouping is consultative: naval exercises (Malabar) are its most concrete output.",
    "members": [
     "IND",
     "USA",
@@ -45,12 +53,16 @@
    ],
    "note": "Four-member Indo-Pacific grouping; no secretariat, no treaty.",
    "source": "https://www.mea.gov.in/",
+   "as_of": "December 2026",
    "partners": []
   },
   {
    "id": "sco",
    "name": "SCO",
    "full": "Shanghai Cooperation Organisation",
+   "founded": "2001 (from the Shanghai Five of 1996)",
+   "hq": "Secretariat in Beijing; Regional Anti-Terrorist Structure in Tashkent",
+   "india": "Joined with Pakistan in 2017. India has pressed for connectivity and counter-terrorism language.",
    "members": [
     "CHN",
     "RUS",
@@ -68,12 +80,16 @@
     "MNG"
    ],
    "note": "Ten member states; Afghanistan and Mongolia are observers.",
-   "source": "http://en.scoei.org.cn/gywm/shzz/"
+   "source": "http://en.scoei.org.cn/gywm/shzz/",
+   "as_of": "December 2026"
   },
   {
    "id": "bimstec",
    "name": "BIMSTEC",
    "full": "Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation",
+   "founded": "1997 (Bangkok Declaration, as BIST-EC)",
+   "hq": "Permanent secretariat in Dhaka, opened 2014",
+   "india": "Member and the grouping's largest economy; India has pushed BIMSTEC as its Act East vehicle.",
    "members": [
     "IND",
     "BGD",
@@ -85,12 +101,16 @@
    ],
    "note": "Seven members around the Bay of Bengal; permanent secretariat in Dhaka.",
    "source": "https://bimstec.org/",
+   "as_of": "December 2026",
    "partners": []
   },
   {
    "id": "asean",
    "name": "ASEAN",
    "full": "Association of Southeast Asian Nations",
+   "founded": "1967 (Bangkok Declaration)",
+   "hq": "Secretariat in Jakarta",
+   "india": "Full dialogue partner since 1995, summit-level since 2002; the ASEAN-India FTA covers goods and services.",
    "members": [
     "BRN",
     "KHM",
@@ -105,12 +125,16 @@
    ],
    "note": "Ten members; Timor-Leste is an observer pending accession.",
    "source": "https://asean.org/",
+   "as_of": "December 2026",
    "partners": []
   },
   {
    "id": "g7",
    "name": "G7",
    "full": "Group of Seven",
+   "founded": "1975 (Rambouillet summit)",
+   "hq": "No secretariat; the presidency rotates annually",
+   "india": "Not a member. Invited as a guest at several summits, including the 2023 Hiroshima summit.",
    "members": [
     "USA",
     "GBR",
@@ -122,12 +146,16 @@
    ],
    "note": "Seven members; the European Union attends as a full participant.",
    "source": "https://www.g7uk.org/",
+   "as_of": "December 2026",
    "partners": []
   },
   {
    "id": "g20",
    "name": "G20",
    "full": "Group of Twenty",
+   "founded": "1999 at finance-minister level; leaders' summit since 2008",
+   "hq": "No permanent secretariat; a rotating troika manages the agenda",
+   "india": "Member. Hosted the 2023 New Delhi summit, where the African Union was admitted.",
    "members": [
     "ARG",
     "AUS",
@@ -151,12 +179,16 @@
    ],
    "note": "Nineteen countries plus the African Union and the European Union; Spain is a permanent guest.",
    "source": "https://g20.org/",
+   "as_of": "December 2026",
    "partners": []
   },
   {
    "id": "eu",
    "name": "EU-27",
    "full": "European Union",
+   "founded": "1993 (Maastricht Treaty in force); the Communities date from 1951-57",
+   "hq": "Brussels (Commission), Strasbourg (Parliament), Luxembourg (Court)",
+   "india": "Strategic partnership since 2004; the EU is one of India's largest trading partners.",
    "members": [
     "AUT",
     "BEL",
@@ -188,12 +220,16 @@
    ],
    "note": "27 member states after the United Kingdom left in 2020.",
    "source": "https://european-union.europa.eu/",
+   "as_of": "December 2026",
    "partners": []
   },
   {
    "id": "nato",
    "name": "NATO",
    "full": "North Atlantic Treaty Organization",
+   "founded": "1949 (North Atlantic Treaty, Washington)",
+   "hq": "Brussels",
+   "india": "Not a member and not a partner; India works with NATO states bilaterally.",
    "members": [
     "ALB",
     "BEL",
@@ -230,12 +266,16 @@
    ],
    "note": "32 members after Finland (2023) and Sweden (2024) joined.",
    "source": "https://www.nato.int/",
+   "as_of": "December 2026",
    "partners": []
   },
   {
    "id": "opecplus",
    "name": "OPEC+",
    "full": "OPEC and non-OPEC producing countries",
+   "founded": "OPEC 1960 (Baghdad); OPEC+ cooperation from 2016",
+   "hq": "OPEC secretariat in Vienna",
+   "india": "Not a member. India is the third-largest oil consumer and imports most of its crude.",
    "members": [
     "DZA",
     "COG",
@@ -262,12 +302,16 @@
     "SDN"
    ],
    "note": "11 OPEC members plus 10 non-OPEC producers. The UAE left both OPEC and OPEC+ on 1 May 2026; Iran, Libya and Venezuela hold no OPEC+ production target.",
-   "source": "https://www.opec.org/"
+   "source": "https://www.opec.org/",
+   "as_of": "December 2026"
   },
   {
    "id": "mercosur",
    "name": "Mercosur",
    "full": "Southern Common Market",
+   "founded": "1991 (Treaty of Asuncion)",
+   "hq": "Montevideo",
+   "india": "Preferential Trade Agreement in force since 2009, covering about 450 tariff lines.",
    "members": [
     "ARG",
     "BRA",
@@ -277,12 +321,16 @@
    ],
    "note": "Five states parties; Bolivia is in a four-year transition. Venezuela is suspended.",
    "source": "https://www.mercosur.int/en/about-mercosur/countries",
+   "as_of": "December 2026",
    "partners": []
   },
   {
    "id": "au",
    "name": "African Union",
    "full": "African Union",
+   "founded": "2002, replacing the OAU (1963)",
+   "hq": "Addis Ababa",
+   "india": "Strategic partner; India backed the AU's permanent seat in the G20, granted in 2023.",
    "members": [
     "DZA",
     "AGO",
@@ -340,6 +388,7 @@
    ],
    "note": "Every African state in this geometry set, including Western Sahara; Somaliland is not a member. The AU lists 55 members \u2014 Seychelles is too small to draw at 1:50m.",
    "source": "https://au.int/en/member_states/countryprofiles2",
+   "as_of": "December 2026",
    "partners": []
   }
  ]

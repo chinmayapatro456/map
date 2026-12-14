@@ -149,6 +149,27 @@
       <p class="layer-note"><span class="swatch park"></span> MoEFCC boundaries via PM GatiShakti. Hover a park for its area and the year it was notified.</p>
     </section>
 
+    <section class="group" data-group="heritage">
+      <h3><span class="dot"></span>Heritage, Dams &amp; Ports <span class="count"></span></h3>
+      <label class="row"><input type="checkbox" data-layer="unesco" /> UNESCO World Heritage sites <span class="tag">45</span></label>
+      <label class="row"><input type="checkbox" data-layer="passes" /> Mountain passes <span class="tag">34</span></label>
+      <label class="row"><input type="checkbox" data-layer="dams" /> Major dams <span class="tag">47</span></label>
+      <label class="row"><input type="checkbox" data-layer="reserves" /> Tiger &amp; biosphere reserves <span class="tag">75</span></label>
+      <label class="row"><input type="checkbox" data-layer="ports" /> Ports <span class="tag">18</span></label>
+      <p class="layer-note">
+        <span class="swatch dot heritage"></span>Cultural
+        <span class="swatch dot heritage-natural"></span>Natural
+        <span class="swatch dot heritage-mixed"></span>Mixed &nbsp;·&nbsp;
+        <span class="swatch dot reserve"></span>Tiger reserve
+        <span class="swatch dot reserve-bio"></span>Biosphere
+      </p>
+      <p class="layer-note">
+        UNESCO list of December 2026 (45 properties). Passes, dams and ports are curated sets of
+        the features exam papers actually ask about; tap or hover one for its height, river,
+        year or state. Provenance for every layer is in <code>docs/LAYER-NOTES.md</code>.
+      </p>
+    </section>
+
     <section class="group" data-group="grid">
       <h3><span class="dot"></span>Borders &amp; Grids <span class="count"></span></h3>
       <label class="row"><input type="checkbox" data-layer="tropic" /> Tropic of Cancer 23.5°N</label>
@@ -164,11 +185,12 @@
     </section>
 
     <details class="roadmap">
-      <summary>Not built yet (3)</summary>
-      <p class="row is-off"><span>Dams &amp; canals</span> <span class="tag soon">roadmap</span></p>
-      <p class="row is-off"><span>Mountain passes</span> <span class="tag soon">roadmap</span></p>
-      <p class="row is-off"><span>UNESCO World Heritage sites</span> <span class="tag soon">roadmap</span></p>
-      <p class="foot-note">These need a source this atlas can verify; they are not shipped as disabled checkboxes.</p>
+      <summary>Not built yet (4)</summary>
+      <p class="row is-off"><span>Soils, climate and seismic zones</span> <span class="tag soon">roadmap</span></p>
+      <p class="row is-off"><span>Minerals, coal fields and oil &amp; gas basins</span> <span class="tag soon">roadmap</span></p>
+      <p class="row is-off"><span>Power plants and irrigation canals</span> <span class="tag soon">roadmap</span></p>
+      <p class="row is-off"><span>Elephant reserves</span> <span class="tag soon">roadmap</span></p>
+      <p class="foot-note">These need a source this atlas can verify; they are not shipped as disabled checkboxes. UNESCO sites, mountain passes and major dams moved out of this list in Phase 4 — see <code>docs/LAYER-NOTES.md</code>.</p>
     </details>
 
     <div id="legend" class="legend" hidden></div>
@@ -193,7 +215,11 @@
       <label class="row radio"><input type="radio" name="wmetric" value="none" checked /> No shading</label>
       <label class="row radio"><input type="radio" name="wmetric" value="pop" /> Population <span class="tag">2019</span></label>
       <label class="row radio"><input type="radio" name="wmetric" value="gdp" /> GDP, nominal US$ <span class="tag">2019</span></label>
-      <label class="row radio"><input type="radio" name="wmetric" value="gdp_pc" /> GDP per person</label>
+      <label class="row radio"><input type="radio" name="wmetric" value="gdp_pc" /> GDP per person <span class="tag">2019</span></label>
+      <label class="row radio"><input type="radio" name="wmetric" value="pop2023" /> Population <span class="tag">2023</span></label>
+      <label class="row radio"><input type="radio" name="wmetric" value="gdp_pc2023" /> GDP per person <span class="tag">2023</span></label>
+      <label class="row radio"><input type="radio" name="wmetric" value="life" /> Life expectancy <span class="tag">2023</span></label>
+      <label class="row radio"><input type="radio" name="wmetric" value="hdi" /> Human Development Index <span class="tag">2025</span></label>
       <label class="row radio"><input type="radio" name="wmetric" value="income" /> Income group (World Bank)</label>
       <label class="row radio"><input type="radio" name="wmetric" value="continent" /> Continent</label>
       <div id="world-legend" class="legend" hidden></div>
@@ -214,11 +240,31 @@
       <label class="row"><input type="checkbox" data-ref="meridian" /> Prime Meridian 0° lon</label>
     </section>
 
+    <section class="group" data-group="wphysical">
+      <h3><span class="dot"></span>Physical geography <span class="count">7</span></h3>
+      <label class="row"><input type="checkbox" data-wlayer="wplates" /> Plate boundaries <span class="tag">PB2002</span></label>
+      <label class="row"><input type="checkbox" data-wlayer="wseas" /> Seas, gulfs &amp; bays <span class="tag">63</span></label>
+      <label class="row"><input type="checkbox" data-wlayer="wstraits" /> Straits &amp; chokepoints <span class="tag">27</span></label>
+      <label class="row"><input type="checkbox" data-wlayer="wdeserts" /> Deserts <span class="tag">34</span></label>
+      <label class="row"><input type="checkbox" data-wlayer="wislands" /> Island groups <span class="tag">43</span></label>
+      <label class="row"><input type="checkbox" data-wlayer="wvolcanoes" /> Volcanoes <span class="tag">42</span></label>
+      <label class="row"><input type="checkbox" data-wlayer="wcurrents" /> Ocean currents <span class="tag">schematic</span></label>
+      <p class="layer-note">
+        <span class="swatch plate"></span>Plate boundary
+        <span class="swatch sea"></span>Sea
+        <span class="swatch current-warm"></span>Warm current
+        <span class="swatch current-cold"></span>Cold current
+      </p>
+      <p class="layer-note">Natural Earth 1:50m for the polygons, PB2002 (Bird 2003) for the plate
+        boundaries, Wikidata for the points. Currents are drawn as indicative arrows, not measured
+        vectors. Sources and licences: <code>docs/WORLD-NOTES.md</code>.</p>
+    </section>
+
     <section class="group" data-group="countries">
       <h3><span class="dot"></span>Countries <span class="count"></span></h3>
       <input id="world-filter" type="search" placeholder="Filter countries…" aria-label="Filter countries" autocomplete="off" />
       <div id="world-list" class="country-list"></div>
-      <p class="foot-note">Population and GDP are Natural Earth estimates, 2019 vintage. Click a country for its dossier.</p>
+      <p class="foot-note">Population and GDP are Natural Earth estimates, 2019 vintage. The 2023 population, GDP per person and life expectancy come from the World Bank; HDI is the 2025 UNDP value. Click a country for its dossier.</p>
     </section>
   </div>
 </aside>
@@ -296,7 +342,7 @@
         <li><b>Layers</b> sit on the right. Filter them, or use a preset — Political, Physical, Ecology, Grids. Every checkbox loads a real overlay.</li>
         <li><b>Geographical</b> (bottom left) adds elevation relief and rivers, with an elevation key, for physiography questions.</li>
         <li><b>Measure</b> (top left) shows great-circle distances between points; <b>Notes</b> draws on the map and saves a PNG.</li>
-        <li><b>World</b> switches to 242 countries with global shading, twelve blocs and the five reference lines.</li>
+        <li><b>World</b> switches to 242 countries with global shading, twelve blocs, the five reference lines, and a physical set — plate boundaries, seas, straits, deserts, island groups, volcanoes and currents.</li>
       </ol>
       <div class="key-grid">
         <span><kbd>/</kbd> search</span>

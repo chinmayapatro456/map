@@ -6,6 +6,7 @@ import { app, getJSON, setStatus, DEFAULT_LAYERS } from './state.js';
 import * as layers from './layers.js';
 import * as study from './study-panel.js';
 import * as world from './world.js';
+import * as phase4 from './layers-phase4.js';
 import * as router from './router.js';
 import { initSearch } from './search.js';
 import { initTools, toggleMeasure, toggleNotes, notesCanvas } from './tools.js';
@@ -409,6 +410,9 @@ function shareParams() {
     if (w.bloc) p.bloc = w.bloc;
     if (w.refs && w.refs.length) p.ref = w.refs.join(',');
     if (w.iso) p.iso = w.iso;
+    /* PHASE-5: the physical layers that are ticked */
+    const wl = Object.keys(w.layers || {}).filter((k) => w.layers[k]);
+    if (wl.length) p.wl = wl.join(',');
   } else {
     p.layers = activeLayers().join(',');
     if (app.shade !== 'none') p.shade = app.shade;
@@ -483,6 +487,7 @@ async function applyHash(parsed, opts = {}) {
       bloc: q.get('bloc') || undefined,
       ref: q.has('ref') ? q.get('ref') : undefined,
       iso: q.get('iso') || undefined,
+      wl: q.has('wl') ? q.get('wl') : undefined,
     });
     await setMode('world', { keepCamera: true, silent: true });
     if (q.get('iso') && app.world.geo) {
@@ -562,6 +567,12 @@ const ENSURERS = {
   glaciers: () => layers.ensureGlaciers(),
   parks: () => layers.ensureParks(),
   ramsar: () => layers.ensureRamsar(),
+  /* PHASE-4 */
+  unesco: () => phase4.ensureUNESCO(),
+  passes: () => phase4.ensurePasses(),
+  dams: () => phase4.ensureDams(),
+  reserves: () => phase4.ensureReserves(),
+  ports: () => phase4.ensurePorts(),
 };
 
 async function ensureFor(keys) {
@@ -606,11 +617,11 @@ function wireUI() {
 
   /* presets */
   const PRESETS = {
-    political: { states: true, 'state-labels': true, districts: true, capitals: true, highways: true, rivers: false, ranges: false, glaciers: false, parks: false, ramsar: false, tropic: false, ist: false, graticule: false },
-    physical: { states: true, 'state-labels': true, districts: true, capitals: false, highways: false, rivers: true, ranges: true, glaciers: true, parks: false, ramsar: false, tropic: true, ist: false, graticule: false },
-    ecology: { states: true, 'state-labels': true, districts: true, capitals: false, highways: false, rivers: true, ranges: false, glaciers: false, parks: true, ramsar: true, tropic: false, ist: false, graticule: false },
-    grids: { states: true, 'state-labels': true, districts: true, capitals: false, highways: false, rivers: false, ranges: false, glaciers: false, parks: false, ramsar: false, tropic: true, ist: true, graticule: true },
-    clear: { states: true, 'state-labels': false, districts: true, capitals: false, highways: false, rivers: false, ranges: false, glaciers: false, parks: false, ramsar: false, tropic: false, ist: false, graticule: false },
+    political: { states: true, 'state-labels': true, districts: true, capitals: true, highways: true, rivers: false, ranges: false, glaciers: false, parks: false, ramsar: false, unesco: false, passes: false, dams: false, reserves: false, ports: true, tropic: false, ist: false, graticule: false },
+    physical: { states: true, 'state-labels': true, districts: true, capitals: false, highways: false, rivers: true, ranges: true, glaciers: true, parks: false, ramsar: false, unesco: false, passes: true, dams: true, reserves: false, ports: false, tropic: true, ist: false, graticule: false },
+    ecology: { states: true, 'state-labels': true, districts: true, capitals: false, highways: false, rivers: true, ranges: false, glaciers: false, parks: true, ramsar: true, unesco: true, passes: false, dams: false, reserves: true, ports: false, tropic: false, ist: false, graticule: false },
+    grids: { states: true, 'state-labels': true, districts: true, capitals: false, highways: false, rivers: false, ranges: false, glaciers: false, parks: false, ramsar: false, unesco: false, passes: false, dams: false, reserves: false, ports: false, tropic: true, ist: true, graticule: true },
+    clear: { states: true, 'state-labels': false, districts: true, capitals: false, highways: false, rivers: false, ranges: false, glaciers: false, parks: false, ramsar: false, unesco: false, passes: false, dams: false, reserves: false, ports: false, tropic: false, ist: false, graticule: false },
   };
 
   document.querySelectorAll('[data-preset]').forEach((btn) => {

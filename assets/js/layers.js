@@ -5,6 +5,10 @@
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
 import { DATA, PALETTE, LABEL_FONT, INDIA_BOUNDS } from './config.js';
 import { app, getJSON, bboxOf, setStatus } from './state.js';
+/* PHASE-4: UNESCO sites, passes, dams, reserves and ports live in their own
+   module so this shared file only gains the three calls at the bottom of each
+   function below. */
+import * as phase4 from './layers-phase4.js';
 
 const pal = () => PALETTE[app.theme] || PALETTE.light;
 let eventsBound = false;
@@ -417,6 +421,8 @@ export function applyVisibility() {
   set('parks-line', app.layers.parks);
   set('ramsar-fill', app.layers.ramsar);
   set('ramsar-line', app.layers.ramsar);
+  /* PHASE-4: the thematic point layers */
+  phase4.applyPhase4Visibility();
 }
 
 export function setVisibility(key, on) {
@@ -476,6 +482,8 @@ export function applyPaints() {
   if (m.getLayer('relief-hillshade')) {
     Object.entries(hillshadePaint()).forEach(([k, v]) => m.setPaintProperty('relief-hillshade', k, v));
   }
+  /* PHASE-4: repaint the thematic point layers for this theme */
+  phase4.applyPhase4Paints();
 }
 
 /* ----------------------------------------------------------------- legend */
@@ -988,6 +996,8 @@ export function rebuild() {
   if (app.parks) ensureParks().catch(() => {});
   if (app.ramsar) ensureRamsar().catch(() => {});
   if (app.relief) setRelief(true).catch(() => {});
+  /* PHASE-4: re-add any thematic layer that was already loaded */
+  phase4.rebuildPhase4();
   if (app.gridGeo) ensureGrid();
   if (app.selectedId !== null) {
     m.setFeatureState({ source: 'states', id: app.selectedId }, { selected: true });

@@ -34,16 +34,19 @@ This is an independent personal study project, not affiliated with that site.
 | Tropic of Cancer 23.5°N, IST meridian 82.5°E, lat/lon graticule | generated in `assets/js/layers.js` |
 | Three themes (Light / Atlas / Dark), label sizes A / A+ / A++ | `assets/css/style.css`, `assets/js/app.js` |
 | Measure distance (great-circle, multi-point) and freehand notes (pen, highlighter, eraser, undo, save PNG) | `assets/js/tools.js` |
-| **World atlas**: 242 countries, choropleths (population, GDP, GDP per person, income group, continent), 12 geopolitical blocs, the five latitude/longitude reference lines, per-country dossiers and a searchable country list | `assets/js/world.js`, `data/world/` |
+| **World atlas**: 242 countries, choropleths (population, GDP, GDP per person, income group, continent, plus World Bank 2023 population / GDP per person / life expectancy and UNDP HDI), 12 geopolitical blocs with founded / seat / India notes, the five latitude/longitude reference lines, seven physical layers (plate boundaries, seas, straits, deserts, island groups, volcanoes, currents), per-country dossiers and a searchable country list | `assets/js/world.js`, `assets/js/world-layers.js`, `data/world/` |
 | Shareable views: `#/explore?layers=…&s=kerala&z=5.4` and `#/world?metric=pop&bloc=brics`, plus a **share** button and *Copy link to this view* | `assets/js/router.js`, `assets/js/app.js` |
 | Default **Atlas** theme with DM Sans, frosted glass panels and semantic accent colours (relief, tools, warnings) | `assets/css/style.css` |
 | User guide: three tabs (controls, study workflow, world & sharing) with *don't show on startup* | `index.html`, `assets/js/app.js` |
 
-Every checkbox in the drawer now loads a real file. Three overlays are still on the
-roadmap, listed under *Not built yet* in the drawer rather than as dead checkboxes:
-dams & canals, mountain passes, and UNESCO World Heritage sites. Each needs a source
-this project can verify; adding one is one GeoJSON file and one `addLayer` call — see
-*Adding a thematic layer* below.
+Every checkbox in the drawer now loads a real file. Phase 4 added the five layers that
+were on the roadmap — **UNESCO World Heritage sites (45), mountain passes (34), major
+dams (47), tiger & biosphere reserves (75) and ports (18)** — each with its own
+provenance in `docs/LAYER-NOTES.md`. Four overlays are still listed under *Not built
+yet* because they need a source this project can verify rather than code: soils /
+climate / seismic zones, minerals and coal fields, power plants and irrigation canals,
+and elephant reserves. Adding one is a GeoJSON file, one entry in `LAYERS` in
+`assets/js/layers-phase4.js` and a checkbox — see *Adding a thematic layer* below.
 
 ## Repository layout
 
@@ -274,6 +277,13 @@ its own source note — a soil map without its classification is decoration.
   members plus 10 non-OPEC producers after the UAE left in May 2026), Mercosur (five
   states parties, Venezuela suspended) and the African Union. Membership changes; that
   file is data, so update it and re-run the script.
+- **Thematic layers (Phase 4)** — UNESCO World Heritage Centre for the inscribed list,
+  NTCA for the 58 tiger reserves, the Ministry of Ports, Shipping and Waterways for the
+  major ports, and Wikidata / Wikipedia GeoData for coordinates. Per-layer provenance,
+  counts and known gaps: `docs/LAYER-NOTES.md`.
+- **World physical layers and indicators (Phase 5)** — Natural Earth 1:50m (public
+  domain), PB2002 plate boundaries (Bird 2003, ODC-By), World Bank WDI 2023 and UNDP
+  HDI. Ocean currents are schematic and labelled as such: `docs/WORLD-NOTES.md`.
 - **Study notes** — NCERT *India Physical Environment*, MoEFCC / Wildlife Institute of
   India protected-area lists, UNESCO World Heritage List, Government of India state
   profiles. Figures are qualitative on purpose; add your own sourced numbers to

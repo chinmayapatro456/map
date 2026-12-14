@@ -1,0 +1,66 @@
+{
+ "built": "2026-12-15",
+ "layers": {
+  "unesco": {
+   "label": "UNESCO World Heritage sites",
+   "count": 45,
+   "categories": {
+    "Cultural": 37,
+    "Natural": 7,
+    "Mixed": 1
+   },
+   "source": "UNESCO World Heritage Centre, State Party page for India",
+   "source_url": "https://whc.unesco.org/en/statesparties/in",
+   "as_of": "December 2026 — 45 properties: 37 cultural, 7 natural, 1 mixed",
+   "licence": "UNESCO list: facts quoted with attribution; coordinates CC0 (Wikidata)",
+   "note": "One point per inscribed property, at its principal component. Serial properties carry their component count in `components`."
+  },
+  "passes": {
+   "label": "Mountain passes",
+   "count": 34,
+   "source": "Wikidata (CC0) and Wikipedia GeoData, which cite Survey of India sheets and state PWD records",
+   "source_url": "https://www.wikidata.org/",
+   "as_of": "December 2026",
+   "licence": "CC0 / CC BY-SA (coordinates)",
+   "note": "A curated set of the passes that recur in exam questions, not a complete inventory. A null elevation means the source records none."
+  },
+  "dams": {
+   "label": "Major dams",
+   "count": 47,
+   "source": "Wikidata (CC0) and Wikipedia GeoData; heights trace to CWC and state irrigation records",
+   "source_url": "https://www.wikidata.org/",
+   "as_of": "December 2026",
+   "licence": "CC0 / CC BY-SA (coordinates)",
+   "note": "Curated list of the dams named in exam questions. `height_m` is the dam height, `opened` the date of official opening; null means the source has no value, not zero."
+  },
+  "reserves": {
+   "label": "Tiger & biosphere reserves",
+   "count": 75,
+   "kinds": {
+    "Biosphere reserve": 17,
+    "Tiger reserve": 58
+   },
+   "source": "NTCA list of tiger reserves and the MoEFCC/UNESCO biosphere reserve list, as tabulated on Wikipedia with coordinates",
+   "source_url": "https://ntca.gov.in/tiger-reserves/",
+   "as_of": "December 2026 — 58 tiger reserves, 18 biosphere reserves",
+   "licence": "CC BY-SA 4.0 (Wikipedia tables and coordinates)",
+   "note": "One point per reserve, at the coordinate the source gives for it (usually the core area), so it marks the reserve, not its extent."
+  },
+  "ports": {
+   "label": "Ports",
+   "count": 18,
+   "source": "The 13 major ports follow the Ministry of Ports, Shipping and Waterways list; coordinates from Wikidata and Wikipedia GeoData",
+   "source_url": "https://shipmin.gov.in/",
+   "as_of": "December 2026",
+   "licence": "CC0 / CC BY-SA (coordinates)",
+   "note": "Major ports plus the largest non-major ones in operation."
+  }
+ },
+ "sizes_kb": {
+  "unesco.geojson": 12,
+  "passes.geojson": 8,
+  "dams.geojson": 10,
+  "reserves.geojson": 15,
+  "ports.geojson": 4
+ }
+}

@@ -539,6 +539,38 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 .group[hidden] { display: none; }
 .swatch.range { background: #a16207; }
 .swatch.park { background: #15803d; }
+
+/* PHASE-4: swatches for the heritage, dams, reserves and ports layers */
+.swatch.dot { width: 8px; height: 8px; border-radius: 50%; }
+.swatch.heritage { background: #b45309; }
+html[data-theme="atlas"] .swatch.heritage { background: #9a5b18; }
+html[data-theme="dark"] .swatch.heritage { background: #fbbf24; }
+.swatch.heritage-natural { background: #15803d; }
+html[data-theme="atlas"] .swatch.heritage-natural { background: #3f7a3a; }
+html[data-theme="dark"] .swatch.heritage-natural { background: #34d399; }
+.swatch.heritage-mixed { background: #7c3aed; }
+html[data-theme="atlas"] .swatch.heritage-mixed { background: #6b4a8f; }
+html[data-theme="dark"] .swatch.heritage-mixed { background: #c4b5fd; }
+.swatch.reserve { background: #b45309; }
+html[data-theme="atlas"] .swatch.reserve { background: #9a5b18; }
+html[data-theme="dark"] .swatch.reserve { background: #fbbf24; }
+.swatch.reserve-bio { background: #15803d; }
+html[data-theme="atlas"] .swatch.reserve-bio { background: #3f7a3a; }
+html[data-theme="dark"] .swatch.reserve-bio { background: #34d399; }
+
+/* PHASE-5: swatches for the world physical layers */
+.swatch.plate { background: #a23b3b; }
+html[data-theme="atlas"] .swatch.plate { background: #8f3a2a; }
+html[data-theme="dark"] .swatch.plate { background: #f87171; }
+.swatch.sea { background: #2f6f9f; }
+html[data-theme="atlas"] .swatch.sea { background: #2f7f96; }
+html[data-theme="dark"] .swatch.sea { background: #38bdf8; }
+.swatch.current-warm { background: #d9480f; }
+html[data-theme="atlas"] .swatch.current-warm { background: #b4541c; }
+html[data-theme="dark"] .swatch.current-warm { background: #fb923c; }
+.swatch.current-cold { background: #1c6fb8; }
+html[data-theme="atlas"] .swatch.current-cold { background: #1e5aa8; }
+html[data-theme="dark"] .swatch.current-cold { background: #60a5fa; }
 .roadmap { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 9px; }
 .roadmap summary {
   cursor: pointer; font-size: 11px; text-transform: uppercase; letter-spacing: .07em;

@@ -66,6 +66,26 @@ and load the file next to the other `getJSON` calls in `app.js` (`map.on('load')
 
 Point data (parks, UNESCO sites) uses `circle` + `symbol` layers instead of `line`.
 
+## 3b. Where the newer layers live
+
+Two modules own the layers added after this file was written, so the shared
+`layers.js` stays small:
+
+- `assets/js/layers-phase4.js` — UNESCO sites, mountain passes, dams, tiger and
+  biosphere reserves, ports. Every layer is one entry in its `LAYERS` table; adding
+  another is a GeoJSON file in `data/themes/`, one table entry, one checkbox with
+  `data-layer="…"`, a key in `DEFAULT_LAYERS` and `app.layers`, one line in
+  `ENSURERS` and one key in each `PRESETS` entry in `app.js`. The data is built by
+  `scripts/build-phase4-layers.py`; provenance goes in `docs/LAYER-NOTES.md`.
+- `assets/js/world-layers.js` — the World-mode physical layers (plates, seas,
+  straits, deserts, islands, volcanoes, currents). Same idea, `data-wlayer` on the
+  checkbox, and the ticked set is shared in the hash as `wl=`. Built by
+  `scripts/build-world-extra.py`; provenance in `docs/WORLD-NOTES.md`.
+
+`layers.js` calls `applyPhase4Visibility()`, `applyPhase4Paints()` and
+`rebuildPhase4()` from the first module — that is the whole coupling, so two
+phases can still work in parallel without touching each other's code.
+
 ## 4. Add a new indicator to the shading menu
 
 `data/meta/indicators.json` is keyed by `st_code`:
