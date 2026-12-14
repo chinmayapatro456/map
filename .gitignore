@@ -1,0 +1,17 @@
+# raw shapefiles and archives — keep the derived GeoJSON, not the downloads
+*.shp
+*.shx
+*.dbf
+*.prj
+*.zip
+*.tar.gz
+
+# editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local scratch
+/tmp/
+*.log
