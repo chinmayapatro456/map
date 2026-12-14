@@ -5,6 +5,7 @@
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
 import { DATA, PALETTE, LABEL_FONT, INDIA_BOUNDS } from './config.js';
 import { app, getJSON, bboxOf, setStatus } from './state.js';
+import * as legend from './legend.js';
 
 const pal = () => PALETTE[app.theme] || PALETTE.light;
 let eventsBound = false;
@@ -97,10 +98,17 @@ function fillPaint() {
 
 function linePaint() {
   const P = pal();
+  const shaded = app.shadeKind !== 'none';
   return {
     'line-color': P.line,
-    'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.7, 7, 1.7, 10, 2.4],
-    'line-opacity': 0.8,
+    /* a shaded choropleth gets a slightly heavier class boundary: on the
+       Atlas theme the lowest tan class would otherwise melt into the basemap,
+       and a heavier stroke also carries the classes for a reader who cannot
+       separate the hues */
+    'line-width': shaded
+      ? ['interpolate', ['linear'], ['zoom'], 3, 1.1, 7, 2.1, 10, 2.8]
+      : ['interpolate', ['linear'], ['zoom'], 3, 0.7, 7, 1.7, 10, 2.4],
+    'line-opacity': shaded ? 0.92 : 0.8,
   };
 }
 
@@ -164,12 +172,25 @@ function labelLayout() {
     'text-font': LABEL_FONT,
     'text-max-width': 8,
     'text-padding': 3,
+    /* decluttering: MapLibre drops the lower-priority label instead of
+       stacking two names on one another. Capitals beat states, states beat
+       rivers, rivers beat parks (the sort key is written per layer). */
+    'text-allow-overlap': false,
+    'text-ignore-placement': false,
+    'symbol-sort-key': ['coalesce', ['get', '__rank'], 5],
   };
 }
 
 function labelPaint() {
   const P = pal();
-  return { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 1.5 };
+  const s = app.labelScale;
+  /* A / A+ / A++ scales the halo and the weight as well as the size: at A++
+     the old labels merged into one another on the Atlas theme. */
+  return {
+    'text-color': P.label,
+    'text-halo-color': P.halo,
+    'text-halo-width': 1.5 * s,
+  };
 }
 
 /* ---------------------------------------------------------------- states */
@@ -192,8 +213,10 @@ function addStateLayers() {
       id: 'states-label',
       type: 'symbol',
       source: 'state-label-pts',
-      minzoom: 2.4,
-      layout: labelLayout(),
+      /* a state name is the first label a reader needs, but not at world
+         zoom: from 3.4 the country fills the frame */
+      minzoom: 3.4,
+      layout: { ...labelLayout(), 'symbol-sort-key': 1 },
       paint: labelPaint(),
     });
   }
@@ -281,12 +304,17 @@ function addDistrictLayers() {
       id: 'districts-label',
       type: 'symbol',
       source: 'district-label-pts',
-      minzoom: 6,
+      minzoom: 6.5,
       layout: {
         'text-field': ['get', 'district'],
         'text-size': ['interpolate', ['linear'], ['zoom'], 6, 10 * app.labelScale, 9, 13 * app.labelScale],
         'text-font': LABEL_FONT,
         'text-max-width': 7,
+        /* districts are the densest label class: let MapLibre drop a name
+           rather than overlap two */
+        'text-allow-overlap': false,
+        'text-padding': 3,
+        'symbol-sort-key': 3,
       },
       paint: { 'text-color': P.districtLabel, 'text-halo-color': P.halo, 'text-halo-width': 1.3 },
     });
@@ -507,10 +535,15 @@ export function applyPaints() {
   if (!m) return;
   if (m.getLayer('states-fill')) m.setPaintProperty('states-fill', 'fill-color', fillPaint()['fill-color']);
   if (m.getLayer('states-fill')) m.setPaintProperty('states-fill', 'fill-opacity', fillPaint()['fill-opacity']);
-  if (m.getLayer('states-line')) m.setPaintProperty('states-line', 'line-color', linePaint()['line-color']);
+  if (m.getLayer('states-line')) {
+    m.setPaintProperty('states-line', 'line-color', linePaint()['line-color']);
+    m.setPaintProperty('states-line', 'line-width', linePaint()['line-width']);
+    m.setPaintProperty('states-line', 'line-opacity', linePaint()['line-opacity']);
+  }
   if (m.getLayer('states-label')) {
     m.setPaintProperty('states-label', 'text-color', labelPaint()['text-color']);
     m.setPaintProperty('states-label', 'text-halo-color', labelPaint()['text-halo-color']);
+    m.setPaintProperty('states-label', 'text-halo-width', labelPaint()['text-halo-width']);
     m.setLayoutProperty('states-label', 'text-size', labelLayout()['text-size']);
   }
   const P = pal();
@@ -542,57 +575,66 @@ export function applyPaints() {
 }
 
 /* ----------------------------------------------------------------- legend */
+/* One card for every series (see legend.js). This module describes what the
+   state polygons are painted with; the card decides how it looks. */
 export function renderLegend() {
-  const el = document.getElementById('legend');
-  if (!el) return;
+  if (!app.map) return;
   const P = pal();
   const map = app.activeMap;
+
+  if (app.relief && app.shadeKind === 'none') {
+    legend.setLegend({
+      title: 'Elevation (metres)',
+      ramp: ['#2f6b3f', '#8fbf6a', '#e8dfa4', '#c9a06a', '#8a6a4a', '#ffffff'],
+      ticks: ['0', '500', '2,000', '5,000+'],
+      note: 'Rivers are drawn on top of the hillshade.',
+      source: 'AWS Terrain Tiles (Terrarium encoding)',
+    });
+    return;
+  }
 
   if (app.shadeKind === 'category') {
     const classes = app.categoryClasses || [];
     if (!classes.length) {
-      el.hidden = true;
-      el.innerHTML = '';
+      legend.clearLegend();
       return;
     }
-    el.hidden = false;
-    el.innerHTML =
-      '<strong>' + (map ? map.title : 'Categories') + '</strong>' +
-      '<div class="legend-classes">' +
-      classes
-        .map((c) => '<span class="legend-class"><i style="background:' + c.color + '"></i>' + c.label + '</span>')
-        .join('') +
-      '</div>' +
-      sourceLine(map);
+    legend.setLegend({
+      title: map ? map.title : 'Categories',
+      classes,
+      source: sourceText(map),
+    });
     return;
   }
 
   const r = shadeRange();
   if (!r) {
-    el.hidden = true;
-    el.innerHTML = '';
+    legend.clearLegend();
     return;
   }
   const label = map ? map.title : r.key === 'districts' ? 'Districts per state / UT' : 'Mapped area (km²)';
   const unit = map && map.unit ? ' (' + map.unit + ')' : '';
   const digits = r.max - r.min < 12 ? 2 : 0;
   const fmtv = (v) => (digits ? Number(v).toFixed(2) : Math.round(v).toLocaleString('en-IN'));
-  el.hidden = false;
-  el.innerHTML =
-    '<strong>' + label + unit + '</strong>' +
-    '<div class="ramp" style="background:linear-gradient(90deg,' + P.ramp.join(',') + ')"></div>' +
-    '<div class="ticks four">' + r.ticks.map((v) => '<span>' + fmtv(v) + '</span>').join('') + '</div>' +
-    sourceLine(map);
+  legend.setLegend({
+    title: label + unit,
+    ramp: P.ramp,
+    ticks: r.ticks.map(fmtv),
+    /* the classes are quantiles, not equal intervals: say so, because an
+       equal-interval ramp on skewed data hides the story */
+    note: 'Four quantile classes — each colour holds about a quarter of the ' + (app.index.length || 36) + ' states and UTs.',
+    source: sourceText(map) || 'Computed from this atlas\u2019s own boundary and indicator files.',
+  });
 }
 
 /* the small grey line under a legend: where the numbers come from */
-function sourceLine(map) {
+function sourceText(map) {
   if (!map) return '';
   const bits = [];
-  if (map.year) bits.push(String(map.year));
   if (map.source) bits.push(map.source);
   if (map.coverage) bits.push(map.coverage);
-  return bits.length ? '<p class="legend-source">' + bits.join(' · ') + '</p>' : '';
+  if (map.year) bits.push(map.year);
+  return bits.join(' · ');
 }
 
 /* --------------------------------------------------------------- capitals */
@@ -643,6 +685,9 @@ export async function ensureCapitals() {
         'text-offset': [0, 0.8],
         'text-anchor': 'top',
         'text-max-width': 7,
+        /* a capital outranks every other label on the map */
+        'text-allow-overlap': false,
+        'symbol-sort-key': 0,
       },
       paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 1.4 },
     });
@@ -759,6 +804,8 @@ export async function ensureRivers() {
         'text-font': LABEL_FONT,
         'text-letter-spacing': 0.04,
         'text-padding': 6,
+        'text-allow-overlap': false,
+        'symbol-sort-key': 4,
       },
       paint: { 'text-color': P.riverLabel, 'text-halo-color': P.halo, 'text-halo-width': 1.5 },
     }, before);
@@ -775,6 +822,8 @@ export async function ensureRivers() {
         'symbol-placement': 'line',
         'text-size': ['interpolate', ['linear'], ['zoom'], 6.4, 10 * app.labelScale, 9, 13 * app.labelScale],
         'text-font': LABEL_FONT,
+        'text-allow-overlap': false,
+        'symbol-sort-key': 4,
         'symbol-spacing': 300,
         'text-letter-spacing': 0.05,
         'text-max-angle': 70,
@@ -1046,6 +1095,7 @@ export async function setRelief(on) {
       if (box) box.checked = true;
       applyVisibility();
     }
+    renderLegend();
   } else {
     try {
       m.setTerrain(null);
@@ -1055,6 +1105,7 @@ export async function setRelief(on) {
     if (m.getLayer('relief-hillshade')) {
       m.setLayoutProperty('relief-hillshade', 'visibility', 'none');
     }
+    renderLegend();
   }
 }
 

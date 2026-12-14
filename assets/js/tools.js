@@ -1067,7 +1067,7 @@ function openOutlineCard() {
 }
 
 /* ------------------------------------------------------------- tool rail */
-/* The three tools need a home. index.html is Agent 5's file, so this rail mounts
+/* The three tools need a home, so this rail mounts
    itself into the existing top-left stack and steps aside if real buttons are added
    there later (see docs/patches/agent-4-patch.md). */
 const ICONS = {

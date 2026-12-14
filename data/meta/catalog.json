@@ -1,5 +1,5 @@
 {
- "note": "One entry per map the drawer offers. Every numeric series is a key in data/meta/indicators.json; every entry carries the source and year it came from.",
+ "note": "One entry per map the drawer offers. Every numeric series is a key in data/meta/indicators.json; every entry carries the source and year it came from. Every entry also carries `blurb` (two or three sentences: what the map shows, the year, the pattern to notice and one exam hook) and, where a question-bank topic matches, `practice_topic`.",
  "maps": [
   {
    "id": "density_2011",
@@ -13,7 +13,10 @@
    "source": "Census of India 2011 (final population totals / Primary Census Abstract), as reproduced in Government of Assam, Transformation and Development Department, Statistical Handbook - Table 30.1 'Selected indicators of States/Union Territories of India'",
    "source_url": "https://transdev.assam.gov.in/sites/default/files/swf_utility_folder/departments/pndd_medhassu_in_oid_2/portlet/level_2/chapter30.pdf",
    "coverage": "32 of 36 states/UTs",
-   "note": "32 of 36 states/UTs. All-India density 382 per km2. Omitted: Dadra and Nagar Haveli and Daman and Diu (published as two UTs; a combined density would have to be recomputed and is not in the source), Telangana and Ladakh (see population_2011 note). Manipur is omitted because the published density (115) is inconsistent with the population this table lists for Manipur (28,55,794 over 22,327 km2 = 128). Jammu and Kashmir's published density of 124 uses the area excluding areas claimed by India but controlled by Pakistan and China."
+   "note": "32 of 36 states/UTs. All-India density 382 per km2. Omitted: Dadra and Nagar Haveli and Daman and Diu (published as two UTs; a combined density would have to be recomputed and is not in the source), Telangana and Ladakh (see population_2011 note). Manipur is omitted because the published density (115) is inconsistent with the population this table lists for Manipur (28,55,794 over 22,327 km2 = 128). Jammu and Kashmir's published density of 124 uses the area excluding areas claimed by India but controlled by Pakistan and China.",
+   "blurb": "Persons per square kilometre, Census 2011, on the 32 states and UTs this source publishes. The pattern to notice is the gap between the small, dense union territories — Delhi at 11,320 per km², Chandigarh at 9,258, Puducherry at 2,547 — and the Himalayan and island states, with Arunachal Pradesh at 17. Exam hook: density questions are usually about the distance between a state's rank by population and its rank by density, and those two lists barely resemble each other.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
+   "practice_topic": "polity"
   },
   {
    "id": "population_2011",
@@ -27,7 +30,10 @@
    "source": "Census of India 2011 (final population totals / Primary Census Abstract), as reproduced in Government of Assam, Transformation and Development Department, Statistical Handbook - Table 30.1 'Selected indicators of States/Union Territories of India'",
    "source_url": "https://transdev.assam.gov.in/sites/default/files/swf_utility_folder/departments/pndd_medhassu_in_oid_2/portlet/level_2/chapter30.pdf",
    "coverage": "34 of 36 states/UTs",
-   "note": "34 of 36 states/UTs. Figures sum to 1,21,08,54,977, the published Census 2011 all-India total. Andhra Pradesh is the pre-2014 combined figure (8,45,80,777, area 2,75,045 km2) because this source has no separate Telangana row; Telangana is therefore omitted rather than split by guesswork. 'Jammu and Kashmir' is the pre-2019 J&K (1,25,41,302) and includes the Ladakh region, so Ladakh is omitted. Dadra and Nagar Haveli (3,43,709) and Daman and Diu (2,43,247) are published separately and have been added to give the merged UT (5,86,956)."
+   "note": "34 of 36 states/UTs. Figures sum to 1,21,08,54,977, the published Census 2011 all-India total. Andhra Pradesh is the pre-2014 combined figure (8,45,80,777, area 2,75,045 km2) because this source has no separate Telangana row; Telangana is therefore omitted rather than split by guesswork. 'Jammu and Kashmir' is the pre-2019 J&K (1,25,41,302) and includes the Ladakh region, so Ladakh is omitted. Dadra and Nagar Haveli (3,43,709) and Daman and Diu (2,43,247) are published separately and have been added to give the merged UT (5,86,956).",
+   "blurb": "Total population, Census 2011, on 34 states and UTs, summing to the published all-India total of 121.09 crore. Uttar Pradesh alone holds 19.98 crore people, and the four largest states — Uttar Pradesh, Maharashtra, Bihar and West Bengal — hold a little over two-fifths of the country. Exam hook: the ranking by population is stable across censuses, and it is not the ranking by area.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
+   "practice_topic": "polity"
   },
   {
    "id": "forest_cover_pct",
@@ -41,7 +47,10 @@
    "source": "Forest Survey of India, India State of Forest Report (ISFR) 2021; State/UT-wise annexure to Lok Sabha reply, Press Information Bureau (08 Aug 2022)",
    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1849867&lang=2&reg=3",
    "coverage": "36 of 36 states/UTs",
-   "note": "36 of 36 states/UTs. Percentages are as published in the ISFR 2021 annexure (not computed here). National figure 21.71%. Ladakh's 1.35% uses the UT's shape-file area (1,68,055 km2), not the J&K geographical area shown in the same table."
+   "note": "36 of 36 states/UTs. Percentages are as published in the ISFR 2021 annexure (not computed here). National figure 21.71%. Ladakh's 1.35% uses the UT's shape-file area (1,68,055 km2), not the J&K geographical area shown in the same table.",
+   "blurb": "Forest cover as a share of each state's geographical area, India State of Forest Report 2021, for all 36 states and UTs. Share and absolute area tell opposite stories: Lakshadweep (90.3%), Mizoram (84.5%) and the Andaman and Nicobar Islands (81.8%) lead by percentage, while Madhya Pradesh, Arunachal Pradesh and Chhattisgarh lead by square kilometres. Exam hook: the national figure is 21.71%, and 'forest cover' includes plantations and orchards, which is the distinction most questions turn on.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
+   "practice_topic": "ecology"
   },
   {
    "id": "forest_cover_km2",
@@ -55,7 +64,10 @@
    "source": "Forest Survey of India, India State of Forest Report (ISFR) 2021; State/UT-wise annexure to Lok Sabha reply, Press Information Bureau (08 Aug 2022)",
    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1849867&lang=2&reg=3",
    "coverage": "36 of 36 states/UTs",
-   "note": "36 of 36 states/UTs. ISFR 2021 figures. State values sum to 7,13,789 km2, matching the published national total (21.71% of geographical area). Jammu and Kashmir = 21,387 km2 as published in this annexure (a later PIB release of Dec 2024 shows 21,287). Ladakh is reported separately from ISFR 2019 onwards. Dadra and Nagar Haveli and Daman and Diu already reported as one UT in ISFR 2021."
+   "note": "36 of 36 states/UTs. ISFR 2021 figures. State values sum to 7,13,789 km2, matching the published national total (21.71% of geographical area). Jammu and Kashmir = 21,387 km2 as published in this annexure (a later PIB release of Dec 2024 shows 21,287). Ladakh is reported separately from ISFR 2019 onwards. Dadra and Nagar Haveli and Daman and Diu already reported as one UT in ISFR 2021.",
+   "blurb": "Forest cover in square kilometres, ISFR 2021, summing to the published national total of 7,13,789 km². Madhya Pradesh (77,493 km²) holds the largest absolute area and Chandigarh the smallest, at 22.9 km². Exam hook: absolute area follows state size, so read this map together with the percentage map before concluding anything about forest health.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
+   "practice_topic": "ecology"
   },
   {
    "id": "rice_production",
@@ -69,7 +81,9 @@
    "source": "Reserve Bank of India, Handbook of Statistics on Indian States, Table 60 'State-wise Production of Foodgrains - Rice' (data source: Ministry of Agriculture and Farmers Welfare)",
    "source_url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=22124",
    "coverage": "31 of 36 states/UTs",
-   "note": "31 of 36 states/UTs. All-India 1,29,471.4 thousand tonnes; the 31 listed states account for 1,29,422.4 thousand tonnes (the remaining ~49 thousand tonnes is in the five UTs the table does not list) (the all-India figure is inclusive of all States/UTs). 2021-22 used rather than 2022-23 because the 2022-23 (3rd Advance Estimates) column is blank for 8 states. Omitted: Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Ladakh and Lakshadweep, which the table does not list. 'Jammu and Kashmir' is the pre-2019 J&K."
+   "note": "31 of 36 states/UTs. All-India 1,29,471.4 thousand tonnes; the 31 listed states account for 1,29,422.4 thousand tonnes (the remaining ~49 thousand tonnes is in the five UTs the table does not list) (the all-India figure is inclusive of all States/UTs). 2021-22 used rather than 2022-23 because the 2022-23 (3rd Advance Estimates) column is blank for 8 states. Omitted: Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Ladakh and Lakshadweep, which the table does not list. 'Jammu and Kashmir' is the pre-2019 J&K.",
+   "blurb": "Rice production in thousand tonnes, 2021-22, on the 31 states the RBI table lists; all-India was 1,29,471.4 thousand tonnes. West Bengal (16,728.7), Uttar Pradesh (15,271.5) and Punjab (12,885.5) lead, which puts the area-versus-yield distinction in one picture: Punjab produces nearly as much rice as Uttar Pradesh on a small fraction of its area. Exam hook: rice is a kharif crop that needs 100 cm of rainfall or assured irrigation, so this map is also a monsoon map.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "wheat_production",
@@ -83,7 +97,9 @@
    "source": "Reserve Bank of India, Handbook of Statistics on Indian States, Table 61 'State-wise Production of Foodgrains - Wheat' (data source: Ministry of Agriculture and Farmers Welfare)",
    "source_url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=22125",
    "coverage": "25 of 36 states/UTs",
-   "note": "25 of 36 states/UTs. All-India 1,07,742.1 thousand tonnes; the 25 listed states account for 1,07,732.6 thousand tonnes (the remaining ~9.5 thousand tonnes is in the UTs the table does not list). 2021-22 used because the 2022-23 column is blank for 6 states. Omitted because the source shows '-' (not available) or does not list them: Andhra Pradesh, Goa, Kerala, Mizoram, Puducherry, Tamil Nadu, and the UTs Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Ladakh and Lakshadweep. 'Jammu and Kashmir' is the pre-2019 J&K."
+   "note": "25 of 36 states/UTs. All-India 1,07,742.1 thousand tonnes; the 25 listed states account for 1,07,732.6 thousand tonnes (the remaining ~9.5 thousand tonnes is in the UTs the table does not list). 2021-22 used because the 2022-23 column is blank for 6 states. Omitted because the source shows '-' (not available) or does not list them: Andhra Pradesh, Goa, Kerala, Mizoram, Puducherry, Tamil Nadu, and the UTs Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Ladakh and Lakshadweep. 'Jammu and Kashmir' is the pre-2019 J&K.",
+   "blurb": "Wheat production in thousand tonnes, 2021-22, on 25 states; all-India was 1,07,742.1 thousand tonnes. Uttar Pradesh (33,949.7), Madhya Pradesh (22,977.5), Punjab (14,861.4) and Haryana (10,447.2) hold about three-quarters of it — the north-western belt the Green Revolution reshaped. Exam hook: wheat is a rabi crop, so putting this map beside the rice map answers most cropping-season questions at a glance.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "coal_production",
@@ -97,7 +113,9 @@
    "source": "Ministry of Coal, Government of India - state-wise domestic coal production (Lok Sabha reply, Press Information Bureau, 07 Aug 2024)",
    "source_url": "https://coal.gov.in/sites/default/files/2024-08/PIB2042652.pdf",
    "coverage": "10 of 36 states/UTs",
-   "note": "10 of 36 states/UTs - these are all the coal-producing States/UTs listed by the Ministry; no other State/UT has recorded coal production in this table. Values sum to 893.191 million tonnes, matching the published all-India total. Coal only (lignite, produced in Gujarat, Tamil Nadu and Rajasthan, is reported separately and is not included). 'Jammu and Kashmir' is the pre-2019 J&K."
+   "note": "10 of 36 states/UTs - these are all the coal-producing States/UTs listed by the Ministry; no other State/UT has recorded coal production in this table. Values sum to 893.191 million tonnes, matching the published all-India total. Coal only (lignite, produced in Gujarat, Tamil Nadu and Rajasthan, is reported separately and is not included). 'Jammu and Kashmir' is the pre-2019 J&K.",
+   "blurb": "Coal production in million tonnes, 2022-23, for the ten coal-producing states the Ministry of Coal lists; the values sum to the published all-India total of 893.191 million tonnes. Odisha (219.0), Chhattisgarh (184.9), Jharkhand (156.5) and Madhya Pradesh (146.0) carry most of it. Exam hook: these coalfields sit on the Gondwana rock belt of the eastern plateau — Talcher, Korba, Jharia, Singrauli — and lignite is a separate deposit, in Gujarat, Tamil Nadu and Rajasthan.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "crude_oil_production",
@@ -111,7 +129,9 @@
    "source": "Petroleum Planning & Analysis Cell (PPAC), Ministry of Petroleum & Natural Gas, India's Oil & Gas Ready Reckoner FY2022-23, Table 2.5A 'State wise Crude Oil Production (Including Condensate)' (source: ONGC, OIL, DGH)",
    "source_url": "https://ppac.gov.in/uploads/rep_studies/1689760261_PPAC_READY%20RECKONER-FY2022-23_web_compressed-compressed-min_compressed.pdf",
    "coverage": "7 of 36 states/UTs",
-   "note": "7 of 36 states/UTs - these are all the onshore crude-oil producing States listed by PPAC. Published in thousand metric tonnes (TMT), not converted here. Offshore output (Eastern Offshore 550, Western Offshore 13,552 and Gujarat Offshore 379 TMT in 2022-23) is reported by field/region, not by State/UT, so it is not attributed to any state; onshore total 14,697 TMT, all-India total 29,179 TMT. 2022-23 figures are provisional (P)."
+   "note": "7 of 36 states/UTs - these are all the onshore crude-oil producing States listed by PPAC. Published in thousand metric tonnes (TMT), not converted here. Offshore output (Eastern Offshore 550, Western Offshore 13,552 and Gujarat Offshore 379 TMT in 2022-23) is reported by field/region, not by State/UT, so it is not attributed to any state; onshore total 14,697 TMT, all-India total 29,179 TMT. 2022-23 figures are provisional (P).",
+   "blurb": "Onshore crude oil production in thousand tonnes, 2022-23, for the seven states PPAC lists. Rajasthan (5,074), Gujarat (4,849) and Assam (4,166) lead, while offshore output — a large share of the national total — is reported by basin, not by state. Exam hook: Mumbai High and the Krishna–Godavari basin are the offshore answers, and no state polygon on this map can show them.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "installed_power_mw",
@@ -125,7 +145,9 @@
    "source": "Reserve Bank of India, Handbook of Statistics on Indian States, Table 144 'State-wise Installed Capacity of Power' (data source: Central Electricity Authority, Ministry of Power); position as at end-March 2024",
    "source_url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=22932",
    "coverage": "35 of 36 states/UTs",
-   "note": "35 of 36 states/UTs. All-India 4,41,970 MW. Dadra and Nagar Haveli and Daman and Diu = 772 MW, published by the source as a combined figure for the merged UT (footnote '** : Combined figures for Dadra & Nagar Haveli and Daman & Diu'). The source reports 'Jammu & Kashmir and Ladakh' as a single combined line of 3,850 MW for 2023-24, so that figure is placed under Jammu and Kashmir and Ladakh is omitted. The 35 published state/UT rows sum to 4,27,711 MW against the published all-India total of 4,41,970 MW; the source itself notes that state totals may not tally with the all-India total because certain concerns such as Damodar Valley Corporation are excluded."
+   "note": "35 of 36 states/UTs. All-India 4,41,970 MW. Dadra and Nagar Haveli and Daman and Diu = 772 MW, published by the source as a combined figure for the merged UT (footnote '** : Combined figures for Dadra & Nagar Haveli and Daman & Diu'). The source reports 'Jammu & Kashmir and Ladakh' as a single combined line of 3,850 MW for 2023-24, so that figure is placed under Jammu and Kashmir and Ladakh is omitted. The 35 published state/UT rows sum to 4,27,711 MW against the published all-India total of 4,41,970 MW; the source itself notes that state totals may not tally with the all-India total because certain concerns such as Damodar Valley Corporation are excluded.",
+   "blurb": "Installed electricity capacity in megawatts, 2023-24, on 35 states and UTs; all-India was 4,41,970 MW. Gujarat (52,425), Maharashtra (47,801), Rajasthan (43,417) and Tamil Nadu (39,806) lead, which is also where the renewable build-out is concentrated. Exam hook: installed capacity is not generation — a state with a large solar fleet still runs a lower load factor than a coal-heavy one.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "hdi",
@@ -139,7 +161,9 @@
    "source": "Ministry of Statistics and Programme Implementation (MoSPI), Report on Gendering Human Development (2021), Annexure-VI - dimension-wise HDI scores for States/UTs, 2017-18",
    "source_url": "https://www.mospi.gov.in/sites/default/files/publication_reports/Report%20on%20Gendering%20Human%20Development.pdf",
    "coverage": "34 of 36 states/UTs",
-   "note": "34 of 36 states/UTs. Computed by MoSPI using the UNDP/HDRO methodology; all-India HDI 0.672 in 2017-18. Dadra and Nagar Haveli (0.662) and Daman and Diu (0.695) are published as two separate UTs in this 2017-18 exercise; an index cannot be merged by addition, so the combined 'Dadra and Nagar Haveli and Daman and Diu' key is left out. Ladakh did not exist as a separate UT in 2017-18; the published 'Jammu & Kashmir' score (0.663) therefore covers the pre-2019 J&K, including the Ladakh region."
+   "note": "34 of 36 states/UTs. Computed by MoSPI using the UNDP/HDRO methodology; all-India HDI 0.672 in 2017-18. Dadra and Nagar Haveli (0.662) and Daman and Diu (0.695) are published as two separate UTs in this 2017-18 exercise; an index cannot be merged by addition, so the combined 'Dadra and Nagar Haveli and Daman and Diu' key is left out. Ladakh did not exist as a separate UT in 2017-18; the published 'Jammu & Kashmir' score (0.663) therefore covers the pre-2019 J&K, including the Ladakh region.",
+   "blurb": "Human Development Index computed by MoSPI on the UNDP method, 2017-18, on 34 states and UTs; all-India was 0.672. Delhi, Chandigarh, Goa and Kerala sit at the top, Bihar, Uttar Pradesh and Madhya Pradesh at the bottom. Exam hook: HDI is a geometric mean of health, education and income indices, so a state can lead on literacy and still sit below the top of the composite.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "literacy_2011",
@@ -153,7 +177,9 @@
    "source": "Census of India 2011 (final population totals / Primary Census Abstract), as reproduced in Government of Assam, Transformation and Development Department, Statistical Handbook - Table 30.1 'Selected indicators of States/Union Territories of India'",
    "source_url": "https://transdev.assam.gov.in/sites/default/files/swf_utility_folder/departments/pndd_medhassu_in_oid_2/portlet/level_2/chapter30.pdf",
    "coverage": "31 of 36 states/UTs",
-   "note": "31 of 36 states/UTs. All-India 72.99%. Omitted: Andhra Pradesh (table prints 76.02, which is impossible against its own male 74.88 / female 59.15 columns, which imply about 67.0; the Census PCA figure for the combined state is 67.02); Chandigarh (table prints 85.05, inconsistent with its male 89.99 / female 81.19 and sex ratio 818, which imply about 86.0); Dadra and Nagar Haveli and Daman and Diu (published as two UTs; a combined rate would have to be recomputed and is not in the source); Telangana and Ladakh (see population_2011 note). Values were not corrected or recomputed."
+   "note": "31 of 36 states/UTs. All-India 72.99%. Omitted: Andhra Pradesh (table prints 76.02, which is impossible against its own male 74.88 / female 59.15 columns, which imply about 67.0; the Census PCA figure for the combined state is 67.02); Chandigarh (table prints 85.05, inconsistent with its male 89.99 / female 81.19 and sex ratio 818, which imply about 86.0); Dadra and Nagar Haveli and Daman and Diu (published as two UTs; a combined rate would have to be recomputed and is not in the source); Telangana and Ladakh (see population_2011 note). Values were not corrected or recomputed.",
+   "blurb": "Literacy rate, Census 2011, on the 31 states the source prints consistently. Kerala (94.0%), Lakshadweep (91.8%) and Mizoram (91.3%) lead; Bihar (61.8%), Arunachal Pradesh (65.4%) and Rajasthan (66.1%) come last. Exam hook: the national figure is 72.99%, and the male–female gap — not the level — is what most questions ask about.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "sex_ratio_2011",
@@ -167,7 +193,9 @@
    "source": "Census of India 2011 (final population totals / Primary Census Abstract), as reproduced in Government of Assam, Transformation and Development Department, Statistical Handbook - Table 30.1 'Selected indicators of States/Union Territories of India'",
    "source_url": "https://transdev.assam.gov.in/sites/default/files/swf_utility_folder/departments/pndd_medhassu_in_oid_2/portlet/level_2/chapter30.pdf",
    "coverage": "33 of 36 states/UTs",
-   "note": "33 of 36 states/UTs. All-India 943. Omitted: Dadra and Nagar Haveli and Daman and Diu (published as two UTs; a combined ratio would have to be recomputed and is not in the source), Telangana and Ladakh (see population_2011 note)."
+   "note": "33 of 36 states/UTs. All-India 943. Omitted: Dadra and Nagar Haveli and Daman and Diu (published as two UTs; a combined ratio would have to be recomputed and is not in the source), Telangana and Ladakh (see population_2011 note).",
+   "blurb": "Females per 1,000 males, Census 2011, on 33 states and UTs; all-India was 943. Kerala (1,084), Puducherry (1,037) and Tamil Nadu (996) lead, while Chandigarh (818), Delhi (868) and the Andaman and Nicobar Islands (876) are lowest — the urban and island pattern that runs opposite to the rural one. Exam hook: child sex ratio (0–6 years) is a different and sharper series; do not read this map as one.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "mapsplus-rainfall",
@@ -175,7 +203,8 @@
    "group": "Climate & Monsoon",
    "title": "Rainfall distribution",
    "kind": "unavailable",
-   "note": "No state-wise rainfall table could be verified from a machine-readable source; IMD publishes district normals as PDFs. Add a series to indicators.json and a row to scripts/build-catalog.py to switch this on."
+   "note": "No state-wise rainfall table could be verified from a machine-readable source; IMD publishes district normals as PDFs. Add a series to indicators.json and a row to scripts/build-catalog.py to switch this on.",
+   "blurb": "Average annual rainfall, district and state averages, planned as a Maps+ layer. Not bundled yet: the source has to be a single series with a stated normal period, and the atlas will not publish a rainfall map it cannot date."
   },
   {
    "id": "mapsplus-koppen",
@@ -183,7 +212,8 @@
    "group": "Climate & Monsoon",
    "title": "Köppen climate regions",
    "kind": "unavailable",
-   "note": "A Köppen classification is a climate-region polygon set, not a state-level value, so it cannot be shaded from a state table. It needs its own geometry file in data/themes/."
+   "note": "A Köppen classification is a climate-region polygon set, not a state-level value, so it cannot be shaded from a state table. It needs its own geometry file in data/themes/.",
+   "blurb": "Köppen climate regions, planned as a Maps+ layer. Not bundled yet: the classification needs a raster or a polygon set with its station period named, and neither is in the repository."
   },
   {
    "id": "mapsplus-soils",
@@ -191,7 +221,8 @@
    "group": "Soils, Forests & Vegetation",
    "title": "Soil distribution",
    "kind": "unavailable",
-   "note": "Soil order is a polygon layer from NBSS&LUP, not a state-level number. Needs a simplified soil map in data/themes/."
+   "note": "Soil order is a polygon layer from NBSS&LUP, not a state-level number. Needs a simplified soil map in data/themes/.",
+   "blurb": "Soil distribution from the National Bureau of Soil Survey, planned as a Maps+ layer. Not bundled yet: the NBSS&LUP polygons are not openly licensed for redistribution, so this waits on a licence."
   },
   {
    "id": "mapsplus-forest-types",
@@ -199,7 +230,8 @@
    "group": "Soils, Forests & Vegetation",
    "title": "NCERT forest types",
    "kind": "unavailable",
-   "note": "Champion & Seth forest types are mapped as regions; no verifiable state-level table exists, so no series is bundled."
+   "note": "Champion & Seth forest types are mapped as regions; no verifiable state-level table exists, so no series is bundled.",
+   "blurb": "Champion and Seth forest types as NCERT teaches them, planned as a Maps+ layer. Not bundled yet: the classification is textual, so it needs a hand-built polygon set with a citation per type."
   },
   {
    "id": "history-1947",
@@ -207,7 +239,8 @@
    "group": "Political boundaries",
    "title": "India at Independence, 1947",
    "kind": "unavailable",
-   "note": "The 1947 provincial boundaries are not in this repository and could not be sourced; drawing them from memory would be a guess, so the map is not offered."
+   "note": "The 1947 provincial boundaries are not in this repository and could not be sourced; drawing them from memory would be a guess, so the map is not offered.",
+   "blurb": "India at Independence, 1947 — provinces and some 560 princely states, planned as a History layer. Not bundled yet: the period boundaries have to come from a historical GIS with a stated source, not from redrawing a modern boundary file."
   },
   {
    "id": "history-1956",
@@ -215,7 +248,8 @@
    "group": "Political boundaries",
    "title": "India in 1956 (14 states)",
    "kind": "unavailable",
-   "note": "Same reason as 1947: no boundary geometry could be sourced, and an invented outline would be worse than an absent one."
+   "note": "Same reason as 1947: no boundary geometry could be sourced, and an invented outline would be worse than an absent one.",
+   "blurb": "India in 1956, the fourteen states and six union territories after the States Reorganisation Act, planned as a History layer. Not bundled yet: the same rule as 1947 — a sourced historical boundary set, not a recoloured modern one."
   }
  ]
 }

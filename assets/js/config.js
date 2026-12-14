@@ -99,3 +99,21 @@ export const PALETTE = {
 
 export const LABEL_FONT = ['Noto Sans Regular'];
 export const LABEL_FONT_BOLD = ['Noto Sans Bold'];
+
+/* ---------------------------------------------------------------- build info
+   One place for the stamp the page shows and for the freshness dots. Bump
+   BUILD.date on every real change: the "New" dot on a mode tab compares this
+   date with the date this reader last opened that mode. */
+export const BUILD = {
+  version: 6,
+  date: '2026-12-15',
+  label: 'Updated 15 Dec 2026',
+  stats: '787 districts · 337 questions',
+};
+
+/* Where "Report a mistake" goes. Change this one line to move the feedback
+   channel; nothing else in the codebase hardcodes it. */
+export const FEEDBACK_EMAIL = 'patrochinmaya65@gmail.com';
+
+/* Modes that carry freshness dots, in header order. */
+export const MODES = ['explore', 'mapsplus', 'economy', 'history', 'practice', 'world'];

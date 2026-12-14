@@ -4,9 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Bharat Map — India educational atlas</title>
-<meta name="description" content="Interactive map of India: 28 states and 8 union territories with district drill-down, national highways, rivers, ranges, glaciers, national parks and Ramsar wetlands, study notes, search and distance measurement — plus a world atlas of 242 countries, twelve geopolitical blocs and shareable views. Built for exam revision." />
+<meta name="description" content="Interactive map of India: 28 states and 8 union territories with district drill-down, national highways, rivers, ranges, glaciers, national parks, Ramsar wetlands, UPSC overlays, map drills, study notes, search and distance measurement — plus a world atlas of 242 countries, twelve geopolitical blocs and shareable views. Built for exam revision." />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Bharat Map" />
+<meta property="og:title" content="Bharat Map — India educational atlas" />
+<meta property="og:description" content="36 states and UTs, 787 districts, 18 thematic maps, 242 countries, 337 map drills and every layer with its source. Built for exam revision." />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,9 +23,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
 <link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet" />
-<link href="./assets/css/style.css?v=5" rel="stylesheet" />
+<link href="./assets/css/style.css?v=6" rel="stylesheet" />
 </head>
 <body>
+
+<a class="skip-link" href="#map">Skip to the map</a>
 
 <!-- ─────────────────────────────  header  ───────────────────────────── -->
 <header id="topbar">
@@ -34,16 +41,20 @@
     </span>
   </a>
 
+  <!-- the one mode control: this nav. There is no second switcher. -->
   <nav id="modes" aria-label="Atlas modes">
-    <button class="mode is-active" data-mode="explore">Explore</button>
-    <button class="mode" data-mode="mapsplus">Maps+</button>
-    <button class="mode" data-mode="economy">Economy</button>
-    <button class="mode" data-mode="history">History &amp; Art</button>
-    <button class="mode" data-mode="practice">Practice</button>
-    <button class="mode" data-mode="world">World</button>
+    <button class="mode is-active" data-mode="explore">Explore<span class="fresh" data-fresh="explore" hidden></span></button>
+    <button class="mode" data-mode="mapsplus">Maps+<span class="fresh" data-fresh="mapsplus" hidden></span></button>
+    <button class="mode" data-mode="economy">Economy<span class="fresh" data-fresh="economy" hidden></span></button>
+    <button class="mode" data-mode="history">History &amp; Art<span class="fresh" data-fresh="history" hidden></span></button>
+    <button class="mode" data-mode="practice">Practice<span class="fresh" data-fresh="practice" hidden></span></button>
+    <button class="mode" data-mode="world">World<span class="fresh" data-fresh="world" hidden></span></button>
   </nav>
 
   <div class="topbar-tools">
+    <button id="btn-help" class="icon-btn" title="Guide &amp; tour (?)" aria-label="Open the guide and tour">
+      <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.6 9.3a2.5 2.5 0 114 2c-.9.7-1.6 1.2-1.6 2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.8" r=".95" fill="currentColor"/></svg>
+    </button>
     <button id="btn-share" class="icon-btn" title="Share this view" aria-label="Share this view">
       <svg viewBox="0 0 24 24" width="16" height="16"><path d="M9.5 13.5l5-3M9.5 10.5l5 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17.5" cy="6.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6.5" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="17.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
     </button>
@@ -76,30 +87,31 @@
           </div>
         </div>
         <hr />
+        <button class="menu-item" id="opt-relief" role="menuitem">Geographical relief</button>
+        <button class="menu-item" id="opt-blank" role="menuitem">Blank map (blind recall)</button>
+        <hr />
         <button class="menu-item" id="opt-guide" role="menuitem">User guide &amp; shortcuts</button>
         <button class="menu-item" id="opt-link" role="menuitem">Copy link to this view</button>
+        <button class="menu-item" id="opt-feedback" role="menuitem">Report a mistake</button>
         <a class="menu-item" href="./docs/HOW-TO-EXTEND.md" role="menuitem">How to extend the atlas</a>
         <button class="menu-item" id="opt-sources" role="menuitem" data-open-sources>Data sources &amp; licences</button>
-        <p class="build-stamp">Build 5 · 15 Dec 2026 · 787 districts, 337 questions</p>
       </div>
     </div>
   </div>
 </header>
 
 <!-- ─────────────────────────────  map  ───────────────────────────── -->
-<div id="map" aria-label="Interactive map of India"></div>
-<canvas id="notes-canvas" hidden></canvas>
+<main id="stage">
+  <div id="map" role="application" aria-label="Interactive map of India"></div>
+  <canvas id="notes-canvas" hidden></canvas>
+</main>
 
-<!-- search + study tools, top-left -->
+<!-- search, top-left -->
 <div id="hud-tl">
   <div class="search-wrap panel">
     <input id="search" type="search" placeholder="Search states, districts…" autocomplete="off"
            aria-label="Search states and districts" aria-expanded="false" />
     <kbd>/</kbd>
-  </div>
-  <div class="seg icon-seg" role="group" aria-label="Study tools">
-    <button id="btn-measure" title="Measure distance" aria-label="Measure distance"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 17l7-14 4 8 3-3 4 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
-    <button id="btn-notes" title="Draw notes" aria-label="Draw notes"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 20l4-1 10-10-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
   </div>
   <div id="search-results" class="panel" hidden></div>
 </div>
@@ -117,20 +129,13 @@
     <div>
       <h2 id="drawer-title">Layers</h2>
       <p id="drawer-blurb" class="drawer-blurb">States, districts, rivers and grids.</p>
-      <select id="mode-select" aria-label="Atlas mode">
-        <option value="explore">Explore</option>
-        <option value="mapsplus">Maps+</option>
-        <option value="economy">Economy</option>
-        <option value="history">History &amp; Art</option>
-        <option value="practice">Practice</option>
-        <option value="world">World</option>
-      </select>
     </div>
     <button id="layers-toggle" class="ghost" aria-expanded="true" title="Collapse">–</button>
   </header>
 
   <div class="drawer-body">
     <div id="active-map" class="active-map" hidden></div>
+    <div id="map-info" class="map-info" hidden></div>
 
     <div class="mode-panel" data-mode-panel="explore">
     <input id="layer-filter" type="search" placeholder="Filter layers…" aria-label="Filter layers" autocomplete="off" />
@@ -194,7 +199,7 @@
       <div id="upsc-rows"></div>
       <p class="foot-note" id="upsc-note"></p>
     </section>
-    <p class="foot-note" id="upsc-pending">High-yield overlays — passes, dams, tiger reserves, UNESCO sites, ports, places in news — appear here as live checkboxes once their files ship with provenance, not as dead rows.</p>
+    <p class="foot-note" id="upsc-pending">The high-yield overlays — passes, dams, tiger reserves, UNESCO sites, ports and waterways, biosphere reserves, places in news — could not be listed from the provenance register. Check your connection and reload.</p>
     </div><!-- /explore -->
 
     <!-- Maps+ and Economy: filled by thematic.js -->
@@ -206,14 +211,17 @@
       <div id="history-panel"></div>
     </div>
 
-    <!-- Practice: mounted by assets/js/practice.js when that module ships -->
+    <!-- Practice: mounted by assets/js/practice.js -->
     <div class="mode-panel" data-mode-panel="practice" hidden>
       <div id="practice-panel" class="practice-panel"></div>
     </div>
 
-    <div id="legend" class="legend" hidden></div>
     <p class="foot-note">Shading numbers are computed from the boundary file itself.</p>
     <p class="foot-note" id="vintage-badge">Districts: <b>787</b> mapped · Local Government Directory listed 790 on 13 Dec 2026 · boundaries 2026 vintage, OSM-derived. <button class="linkish" data-open-sources>Data &amp; sources</button></p>
+    <footer class="drawer-foot">
+      <span id="build-stamp">Updated 15 Dec 2026 · build 6</span>
+      <button class="linkish" id="drawer-feedback">Report a mistake</button>
+    </footer>
   </div>
 </aside>
 
@@ -225,6 +233,7 @@
     <div>
       <p class="eyebrow">World atlas</p>
       <h2>Countries &amp; blocs</h2>
+      <nav class="crumbs-mini" id="world-crumbs" aria-label="World breadcrumb"></nav>
     </div>
     <button id="world-toggle" class="ghost" aria-expanded="true" title="Collapse">–</button>
   </header>
@@ -238,7 +247,6 @@
       <label class="row radio"><input type="radio" name="wmetric" value="gdp_pc" /> GDP per person</label>
       <label class="row radio"><input type="radio" name="wmetric" value="income" /> Income group (World Bank)</label>
       <label class="row radio"><input type="radio" name="wmetric" value="continent" /> Continent</label>
-      <div id="world-legend" class="legend" hidden></div>
     </section>
 
     <section class="group">
@@ -295,13 +303,47 @@
     Blank
   </button>
   <div id="scalebar" class="pill mono">1.0× · 250 km · National overview</div>
-  <div id="relief-legend" class="panel legend-card" hidden>
-    <strong>Elevation key (metres)</strong>
-    <div class="ramp relief"></div>
-    <div class="ticks"><span>0</span><span>500</span><span>2,000</span><span>5,000+</span></div>
-    <p class="key-row"><span class="swatch river"></span>Rivers</p>
-  </div>
 </div>
+
+<!-- the legend: one card for every series the atlas paints -->
+<section id="legend" class="panel legend-card" hidden aria-label="Map legend">
+  <header class="legend-head">
+    <strong id="legend-title">Legend</strong>
+    <span class="legend-actions">
+      <button id="legend-pin" class="ghost" title="Keep the legend open" aria-pressed="false" aria-label="Pin the legend open">⌖</button>
+      <button id="legend-close" class="ghost" title="Hide the legend" aria-label="Hide the legend">×</button>
+    </span>
+  </header>
+  <div id="legend-body"></div>
+</section>
+
+<!-- the tool dock: one bar for every panel and drawing tool -->
+<nav id="dock" aria-label="Map tools">
+  <button class="dock-btn" data-dock="search" aria-label="Search">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.8 15.8L21 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>Search</span>
+  </button>
+  <button class="dock-btn" data-dock="layers" aria-label="Layers" aria-expanded="true">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 4l8 4.2-8 4.2-8-4.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12.6l8 4.2 8-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span>Layers</span>
+  </button>
+  <button class="dock-btn" data-dock="study" aria-label="Study notes">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6 4h9l4 4v12H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 11h7M9 15h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>Study</span>
+  </button>
+  <button class="dock-btn" data-dock="measure" aria-label="Measure distance" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 17l7-14 4 8 3-3 4 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span>Measure</span>
+  </button>
+  <button class="dock-btn" data-dock="notes" aria-label="Draw notes" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span>Notes</span>
+  </button>
+  <button class="dock-btn" data-dock="more" aria-label="More tools" aria-haspopup="true" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></svg>
+    <span>More</span>
+  </button>
+</nav>
 
 <div id="hud-br" class="ctrl-stack" role="group" aria-label="Map controls">
   <button data-ctrl="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
@@ -314,7 +356,10 @@
   </button>
 </div>
 
-<div id="status" class="pill status" hidden></div>
+<div id="status" class="pill status" role="status" aria-live="polite" hidden></div>
+
+<!-- first-run hint chip on the map (world mode and district clicks) -->
+<button id="hint-chip" class="pill hint-chip" hidden></button>
 
 <!-- boot failure banner: shown by the guard in <head> if the map never starts -->
 <div id="boot-error" class="boot-error panel" hidden role="alert">
@@ -348,8 +393,8 @@
       <ol class="guide-steps">
         <li><b>Pick a state</b> on the map. Its study notes open on the left: capital, districts, physiographic zone, drainage, forest and exam pointers.</li>
         <li><b>Layers</b> sit on the right. Filter them, or use a preset — Political, Physical, Ecology, Grids. Every checkbox loads a real overlay.</li>
-        <li><b>Geographical</b> (bottom left) adds elevation relief and rivers, with an elevation key, for physiography questions.</li>
-        <li><b>Measure</b> (top left) shows great-circle distances between points; <b>Notes</b> draws on the map and saves a PNG.</li>
+        <li><b>Geographical</b> adds elevation relief and rivers, with an elevation key, for physiography questions.</li>
+        <li><b>Measure</b> shows great-circle distances between points; <b>Notes</b> draws on the map and saves a PNG.</li>
         <li><b>World</b> switches to 242 countries with global shading, twelve blocs and the five reference lines.</li>
       </ol>
       <div class="key-grid">
@@ -366,6 +411,7 @@
         <li><b>One topic per pass.</b> Shade by districts per state, then by mapped area, and read the legend before you compare anything.</li>
         <li><b>Physical first.</b> Turn on <b>Geographical</b>, then rivers and ranges — the same relief a paper atlas shows for physiography.</li>
         <li><b>Ecology pass.</b> Preset <b>Ecology</b> gives rivers, parks and Ramsar wetlands together; hover any park for its area and notification year.</li>
+        <li><b>Drill, then revise.</b> <b>Practice</b> scores every answer and keeps a wrong-answer queue with a 1 / 3 / 7-day schedule.</li>
         <li><b>Write while you revise.</b> Notes mode keeps your sketch on the map and exports a PNG for your notebook.</li>
         <li><b>Keep the link.</b> Every view has its own address — copy it into your notes and come back to the exact layers and zoom.</li>
       </ol>
@@ -386,6 +432,7 @@
       <dl class="key-table">
         <div><dt><kbd>/</kbd></dt><dd>Jump to universal search and start typing.</dd></div>
         <div><dt><kbd>Q</kbd></dt><dd>Open <b>Practice</b> mode.</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>Open this guide.</dd></div>
         <div><dt><kbd>B</kbd></dt><dd>Blank map — hide every label for a blind recall pass. Press again to restore.</dd></div>
         <div><dt><kbd>R</kbd></dt><dd>Reset the view: India in Explore, the world in World mode.</dd></div>
         <div><dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Zoom in and out.</dd></div>
@@ -397,8 +444,21 @@
 
     <footer class="guide-foot">
       <label class="row inline"><input type="checkbox" id="guide-hide" /> Don’t show this on startup</label>
+      <button id="guide-tour" class="chip">Take the 3-step tour</button>
       <button id="guide-start" class="chip primary">Start exploring</button>
+      <p class="guide-feedback">Found a wrong figure or a misplaced pin? <button class="linkish" id="guide-feedback">Tell us</button> — corrections are the fastest way this atlas improves.</p>
     </footer>
+  </div>
+</div>
+
+<!-- the 3-step tour: it acts on the map instead of describing it -->
+<div id="tour" class="tour" hidden role="dialog" aria-live="polite" aria-labelledby="tour-title">
+  <p class="eyebrow" id="tour-step">Step 1 of 3</p>
+  <h3 id="tour-title">Click any state</h3>
+  <p id="tour-text">Its study notes open on the left: capital, districts, drainage and exam pointers.</p>
+  <div class="tour-actions">
+    <button id="tour-skip" class="chip">Skip</button>
+    <button id="tour-next" class="chip primary">Next</button>
   </div>
 </div>
 
@@ -476,6 +536,6 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bharatmap@0.2.0/dist/bharatmap.iife.js"></script>
-<script type="module" src="./assets/js/app.js?v=5"></script>
+<script type="module" src="./assets/js/app.js?v=6"></script>
 </body>
 </html>

@@ -378,31 +378,44 @@ export async function toggleUpscLayer(map, key, visible) {
   if (box) box.checked = Boolean(visible);
   if (store.app && store.app.upscLayers) store.app.upscLayers[key] = Boolean(visible);
 
+  /* the drawer row reports what is happening: a 289 KB file must not load
+     with zero feedback */
+  const emit = (state, count) =>
+    document.dispatchEvent(new CustomEvent('bm:upsc-state', { detail: { key, state, count } }));
+
   if (!visible) {
     const id = layerIds(key);
     [id.point, id.line, id.label].forEach((layer) => {
       if (m.getLayer(layer)) m.setLayoutProperty(layer, 'visibility', 'none');
     });
     clearUpscHover();
+    emit('hidden');
     return true;
   }
 
   if (!store.ready.has(key) || !m.getSource(srcId(key))) {
     setStatus('Loading ' + cfg.label.toLowerCase() + '…');
+    emit('loading');
     try {
       const geo = await ensureData(key);
       if (!m.getSource(srcId(key))) {
         m.addSource(srcId(key), { type: 'geojson', data: geo });
       }
       addLayers(key);
+      const n = geo && geo.features ? geo.features.length : 0;
+      emit('loaded', n);
     } catch (err) {
       store.visible[key] = false;
       if (box) box.checked = false;
       setStatus('Could not load ' + cfg.label.toLowerCase() + '.', true);
+      emit('error');
       setTimeout(() => setStatus(''), 3000);
       return false;
     }
     setStatus('');
+  } else {
+    const geo = store.data[key];
+    emit('loaded', geo && geo.features ? geo.features.length : 0);
   }
 
   const id = layerIds(key);

@@ -424,7 +424,6 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
   #hud-bl { left: 8px; bottom: 62px; gap: 6px; }
   #scalebar { font-size: 10.5px; }
   #hud-br { right: 8px; bottom: 62px; }
-  #relief-legend { width: 200px; }
   #status { bottom: 118px; font-size: 11px; max-width: calc(100% - 24px); }
   #notes-bar { bottom: 34px; border-radius: 14px; justify-content: center; }
   #attrib { font-size: 9px; padding: 3px 8px; }
@@ -629,7 +628,7 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 #world.is-collapsed .drawer-body { display: none; }
 #world.is-collapsed { width: auto; }
 #world .drawer-head h2 { font-size: 15px; }
-#world .legend { position: static; background: transparent; }
+/* the world drawer used to carry its own legend; the shared card has it now */
 
 .bloc-chips { margin-bottom: 2px; }
 .bloc-chips .chip { display: inline-flex; align-items: center; gap: 5px; }
@@ -651,8 +650,7 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 }
 .country-list .country:hover { border-color: var(--accent); color: var(--accent); }
 .country-list .country span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#world .legend .key-list { display: grid; gap: 3px; margin-top: 6px; }
-#world .legend .key-list .key-row { margin: 0; font-size: 11px; color: var(--muted); }
+
 #world .legend .key-list i {
   width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px;
 }
@@ -687,7 +685,6 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 
 /* the Geographical relief belongs to the India atlas */
 html[data-mode="world"] #relief-toggle,
-html[data-mode="world"] #relief-legend { display: none; }
 
 /* keep the bottom HUD clear of the drawers */
 #layers:not(.is-collapsed) ~ #hud-br,
@@ -866,13 +863,6 @@ body.is-notes-mode #hud-br { display: none !important; }
 #ink-sizes button, #ink-patterns button { font-size: 10.5px; padding: 4px 6px; min-width: 24px; }
 #ink-patterns button { min-width: auto; }
 
-#mode-select {
-  display: none; margin-top: 6px; width: 100%; padding: 6px 8px;
-  border: 1px solid var(--line); border-radius: 9px; background: var(--panel-solid);
-  color: var(--ink); font-size: 12.5px;
-}
-@media (max-width: 700px) {
-  #mode-select { display: block; }
   #notes-bar { font-size: 11px; gap: 6px; }
   .swatches button { width: 15px; height: 15px; }
 }
@@ -1002,7 +992,6 @@ body.is-blank #scalebar { opacity: .35; }
   /* a collapsed bar carries the panel's name and nothing else, so the map
      keeps its height; the mode picker comes back with the sheet */
   #layers.is-collapsed .drawer-blurb,
-  #layers.is-collapsed #mode-select,
   #layers.is-collapsed .eyebrow { display: none; }
   #layers .drawer-body, #world .drawer-body, #study .drawer-body {
     overscroll-behavior: contain;
@@ -1026,7 +1015,6 @@ body.is-blank #scalebar { opacity: .35; }
   .ctrl-stack { gap: 3px; }
   .ctrl-stack button { width: 44px; height: 44px; font-size: 20px; border-radius: 11px; }
   .ghost { width: 44px; height: 44px; border-radius: 11px; font-size: 19px; }
-  #mode-select { min-height: 44px; font-size: 14px; padding: 8px 10px; }
   .search-wrap { min-height: 44px; }
   #search { min-height: 44px; font-size: 16px; } /* 16 px also stops iOS zoom-on-focus */
   .search-wrap kbd { display: none; }
@@ -1057,3 +1045,351 @@ body.is-blank #scalebar { opacity: .35; }
 .upsc-tt-row span { color: var(--muted); }
 .upsc-tt-row b { font-weight: 600; text-align: right; }
 .upsc-tt-src { margin-top: 7px; font-size: 10px; color: var(--muted); }
+
+/* ==========================================================================
+   Phase 6 — the shell pass, part two.
+
+   One dock, one legend, one mode control, a real tour, the drill engine, and a
+   print stylesheet. Every rule reuses the theme custom properties above, so
+   light / atlas / dark all keep the same contrast. Spacing follows an 8 px
+   scale (4 / 8 / 12 / 16 / 24) instead of the mixed 10 / 12 / 14 / 16 the
+   panels had grown into.
+   ========================================================================== */
+
+/* --------------------------------------------------------- skip link (2.4.1) */
+.skip-link {
+  position: fixed; z-index: 200; top: -60px; left: 12px;
+  padding: 10px 16px; border-radius: 0 0 12px 12px;
+  background: var(--accent); color: #fff; font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: top .16s ease;
+}
+.skip-link:focus { top: 0; }
+
+/* the map is the main landmark, so it fills the stage */
+#stage { position: absolute; inset: 0; }
+#stage #map { position: absolute; inset: 0; }
+
+/* ------------------------------------------------------------- the tool dock */
+#dock {
+  position: absolute; z-index: 24;
+  left: 50%; transform: translateX(-50%);
+  bottom: 32px;
+  display: flex; align-items: center; gap: 2px;
+  padding: 4px; border-radius: 16px;
+  background: var(--panel); border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass);
+}
+.dock-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: transparent; cursor: pointer; color: var(--ink);
+  padding: 7px 11px; border-radius: 12px; font-size: 12.5px; white-space: nowrap;
+  min-height: 34px;
+}
+.dock-btn:hover { background: var(--accent-soft); color: var(--accent-ink); }
+.dock-btn[aria-pressed="true"] { background: var(--accent-tool); color: #fff; }
+.dock-btn svg { flex: none; }
+
+/* ------------------------------------------------------------ the legend card */
+#legend.legend-card {
+  position: absolute; z-index: 22;
+  left: 12px; bottom: 104px;
+  width: 248px; max-width: calc(100% - 24px);
+  padding: 0; font-size: 11.5px; overflow: hidden;
+}
+.legend-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 8px 8px 12px; cursor: default;
+}
+.legend-head strong {
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--muted); font-weight: 700; margin: 0;
+}
+.legend-actions { display: flex; align-items: center; gap: 2px; }
+.legend-actions .ghost {
+  width: 24px; height: 24px; min-height: 24px; padding: 0; line-height: 1;
+  border-radius: 7px; font-size: 13px;
+}
+.legend-actions .ghost.is-active { background: var(--accent-soft); color: var(--accent-ink); }
+#legend-body { padding: 0 12px 10px; }
+#legend .legend-note { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+#legend .legend-source { margin: 4px 0 0; font-size: 10px; color: var(--muted); line-height: 1.35; opacity: .85; }
+
+/* collapsed: the card becomes a chip you can tap back open */
+#legend.legend-card.is-collapsed { width: auto; }
+#legend.legend-card.is-collapsed #legend-body { display: none; }
+#legend.legend-card.is-collapsed .legend-head { padding: 6px 6px 6px 12px; cursor: pointer; }
+#legend.legend-card.is-collapsed .legend-actions #legend-pin { display: none; }
+
+/* ---------------------------------------------------------- freshness dots */
+.fresh {
+  display: inline-block; width: 6px; height: 6px; margin-left: 5px;
+  border-radius: 50%; background: var(--accent-warn); vertical-align: super;
+}
+.mode.is-active .fresh { background: #fff; }
+
+/* ---------------------------------------------------------- drawer footer */
+.drawer-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 16px 0 4px; padding-top: 10px; border-top: 1px solid var(--line);
+  font-size: 10.5px; color: var(--muted);
+}
+.drawer-foot .linkish { font-size: 10.5px; }
+
+/* ------------------------------------------------------- the per-map info tab */
+.map-info {
+  margin: 0 0 12px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--panel-solid);
+}
+.crumbs-mini {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  font-size: 10.5px; color: var(--muted); margin-bottom: 6px;
+}
+.crumbs-mini .sep { opacity: .5; }
+.crumbs-mini strong { color: var(--ink); font-weight: 600; }
+#world-crumbs { margin: 4px 0 0; }
+.map-blurb { margin: 0 0 8px; font-size: 12px; line-height: 1.55; color: var(--ink); }
+.map-info-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.map-info-actions .chip { font-size: 11px; padding: 5px 10px; text-decoration: none; }
+.map-info .foot-note { margin: 8px 0 0; }
+
+/* per-row loading state in the layer drawer */
+.row-state { margin-left: 6px; font-size: 10px; color: var(--muted); }
+
+/* ------------------------------------------------------------- hint chip */
+.hint-chip {
+  left: 50%; transform: translateX(-50%); bottom: 84px;
+  cursor: pointer; border-color: var(--accent);
+  color: var(--accent-ink); background: var(--accent-soft);
+  font-size: 11.5px; padding: 6px 12px;
+}
+
+/* ------------------------------------------------------------------- tour */
+.tour {
+  position: absolute; z-index: 60; left: 50%; top: calc(var(--hdr) + 72px);
+  transform: translateX(-50%);
+  width: min(320px, calc(100% - 24px));
+  padding: 14px 16px; border-radius: 16px;
+  background: var(--panel-solid); border: 1px solid var(--accent);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .22);
+}
+.tour.is-docked { transform: none; }
+.tour .eyebrow {
+  margin: 0 0 2px; font-size: 9.5px; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
+}
+.tour h3 { margin: 0 0 4px; font-size: 15px; }
+.tour p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.tour-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* the control the tour is talking about */
+.tour-target {
+  position: relative; z-index: 61;
+  box-shadow: 0 0 0 3px var(--accent), 0 0 0 7px var(--accent-soft) !important;
+  border-radius: 14px;
+}
+
+/* --------------------------------------------------------------- practice */
+.practice-card { display: flex; flex-direction: column; gap: 10px; }
+.practice-card h3 { margin: 0; font-size: 15px; line-height: 1.35; }
+.practice-card p { margin: 0; font-size: 12px; line-height: 1.55; }
+.practice-card .eyebrow {
+  margin: 0; font-size: 9.5px; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
+}
+.practice-stat { display: flex; align-items: baseline; gap: 8px; }
+.practice-stat b { font-size: 24px; letter-spacing: -.02em; }
+.practice-stat span { font-size: 11px; color: var(--muted); }
+.practice-filters { display: grid; gap: 8px; }
+.practice-filters label {
+  display: grid; gap: 3px; font-size: 10px; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--muted); font-weight: 600;
+}
+.practice-filters select {
+  width: 100%; padding: 7px 8px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--panel-solid); color: var(--ink); font-size: 12.5px;
+}
+.practice-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.practice-meta { font-size: 11.5px; color: var(--muted); }
+.practice-summary h3 { font-size: 18px; }
+
+.q-card { gap: 8px; }
+.q-head { display: flex; align-items: center; justify-content: space-between; }
+.q-score { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.q-bar { height: 4px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+.q-bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .25s ease; }
+.q-prompt { font-size: 14px; font-weight: 600; line-height: 1.45; }
+.q-hint { font-size: 11.5px; color: var(--muted); }
+.q-choices { display: grid; gap: 6px; }
+.q-choice {
+  display: flex; align-items: center; gap: 8px; text-align: left;
+  padding: 9px 11px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel-solid); color: var(--ink);
+  font-size: 12.5px; min-height: 40px;
+}
+.q-choice:hover:not(:disabled) { border-color: var(--accent); }
+.q-choice:disabled { cursor: default; opacity: .85; }
+.q-choice.is-right { border-color: #15803d; background: rgba(21, 128, 61, .12); }
+.q-choice.is-wrong { border-color: #b91c1c; background: rgba(185, 28, 28, .10); }
+.q-key {
+  flex: none; width: 18px; height: 18px; border-radius: 5px;
+  display: grid; place-items: center; font-size: 10px;
+  background: var(--accent-soft); color: var(--accent-ink); font-weight: 700;
+}
+.q-form { display: flex; gap: 6px; }
+.q-form input {
+  flex: 1; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel-solid); color: var(--ink); font-size: 13px;
+}
+.q-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.q-feedback { font-size: 12.5px; font-weight: 600; padding: 8px 10px; border-radius: 10px; }
+.q-feedback.ok { color: #15803d; background: rgba(21, 128, 61, .12); }
+.q-feedback.bad { color: #b91c1c; background: rgba(185, 28, 28, .10); }
+.q-explain { font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+.q-source { display: block; margin-top: 4px; font-size: 10.5px; opacity: .8; }
+.q-diff { font-size: 9px; letter-spacing: 2px; color: var(--accent-warn); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.topic-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.topic-table caption {
+  text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); font-weight: 700; padding-bottom: 4px;
+}
+.topic-table th, .topic-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.topic-table td.num, .topic-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.topic-table th { font-weight: 600; }
+
+/* the provenance modal's per-layer report link */
+.prov-report {
+  display: inline-block; margin-top: 6px; font-size: 11px;
+  color: var(--accent); text-decoration: none; border-bottom: 1px dashed currentColor;
+}
+
+/* --------------------------------------------------------------- phones */
+@media (max-width: 700px) {
+  /* the dock carries every tool, so the floating clusters stand down */
+  #hud-tl { display: none; }
+  #hud-bl #relief-toggle,
+  #hud-bl #blank-toggle { display: none; }
+  #hud-bl { left: 8px; bottom: 92px; }
+  #dock { bottom: 28px; gap: 0; padding: 3px; border-radius: 14px; width: calc(100% - 16px); justify-content: space-between; }
+  .dock-btn { flex-direction: column; gap: 2px; padding: 6px 4px; font-size: 9.5px; flex: 1; min-height: 44px; }
+  .dock-btn span { font-size: 9.5px; letter-spacing: .01em; }
+  #legend.legend-card { left: 8px; right: 8px; width: auto; bottom: 92px; }
+  #legend.legend-card:not(.is-collapsed) { bottom: 92px; }
+  .hint-chip { bottom: 96px; max-width: calc(100% - 24px); }
+  #status { bottom: 140px; }
+  .tour { top: calc(var(--hdr) + 12px); }
+}
+
+@media (max-width: 420px) {
+  .dock-btn span { display: none; }
+  .dock-btn { min-height: 40px; }
+}
+
+/* a wide screen keeps the dock out of the legend's way */
+@media (min-width: 901px) {
+  #hud-bl { bottom: 48px; }
+  #legend.legend-card { bottom: 96px; }
+}
+
+/* ------------------------------------------------------------- print (A4) */
+/* A study atlas gets printed. Everything that is a control disappears; the
+   map, the legend and the attribution stay, on A4 landscape. */
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+
+  html, body { height: auto; overflow: visible; background: #fff; color: #000; }
+  #topbar, #dock, #hud-tl, #hud-br, #hud-bl, #crumbs, #world-pills,
+  #layers, #world, #study, #notes-bar, #notes-pill, #status, #hint-chip,
+  #options-menu, #guide, #tour, #sources, #boot-error, .skip-link,
+  .maplibregl-ctrl, .sheet-handle { display: none !important; }
+
+  #stage, #stage #map { position: static; width: 100%; height: 170mm; }
+
+  #legend.legend-card {
+    position: static; width: 80mm; margin-top: 4mm; padding: 3mm;
+    border: 1px solid #999; box-shadow: none; background: #fff;
+  }
+  #legend.legend-card.is-collapsed #legend-body { display: block; }
+  .legend-actions { display: none; }
+
+  #attrib {
+    position: static; display: block; font-size: 8pt; color: #333;
+    border-top: 1px solid #ccc; padding-top: 2mm; margin-top: 4mm;
+  }
+  #attrib a { color: #333; text-decoration: none; }
+  .q-card, .practice-card { display: none !important; }
+}
+
+/* --------------------------------------------------------- Phase 6 fixes */
+
+/* the guide footer: three actions and a sentence, laid out instead of squeezed */
+.guide-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  padding-top: 12px; border-top: 1px solid var(--line);
+}
+.guide-foot .row.inline { flex: 0 0 auto; }
+.guide-foot .chip { flex: 0 0 auto; white-space: nowrap; }
+.guide-feedback {
+  flex: 1 1 100%; margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted);
+}
+
+/* On a phone the modes stay one control, not none: the header wraps onto a
+   second row and the strip scrolls, which fits six items at 390 px. */
+@media (max-width: 700px) {
+  :root { --hdr: 92px; }
+  #topbar {
+    height: auto; min-height: var(--hdr);
+    flex-wrap: wrap; gap: 0 10px; padding: 6px 10px 0;
+  }
+  #topbar .brand { order: 1; }
+  #topbar .topbar-tools { order: 2; margin-left: auto; }
+  #modes {
+    order: 3; flex: 1 0 100%; display: flex;
+    margin: 4px 0 6px; padding: 2px; gap: 2px;
+    overflow-x: auto; scrollbar-width: none;
+    background: var(--accent-soft); border-radius: 10px;
+  }
+  .mode { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .mode.is-active { background: var(--accent); }
+  /* the search box lives in the dock on a phone; the top row stays a header */
+  #hud-tl { display: none; }
+  #crumbs { top: calc(var(--hdr) + 6px); }
+  #world-pills { top: calc(var(--hdr) + 6px); }
+  #layers, #world { top: calc(var(--hdr) + 8px); }
+  #legend.legend-card { bottom: 96px; }
+  #hud-bl { bottom: 96px; }
+  .hint-chip { bottom: 100px; }
+  #status { bottom: 148px; }
+}
+
+/* a printed page holds the map, the legend and the attribution, and nothing else */
+@media print {
+  #stage, #stage #map { height: 120mm; }
+  #legend.legend-card { width: 100mm; }
+}
+
+/* the legend grows to fit its source line instead of clipping it */
+#legend.legend-card { overflow: visible; max-height: 46vh; }
+#legend-body { max-height: calc(46vh - 34px); overflow: auto; }
+
+/* a drill is not a thematic map: the map's info tab belongs to the map */
+html[data-mode="practice"] #map-info,
+html[data-mode="practice"] #active-map { display: none; }
+
+/* a collapsed sheet on a phone is a bar, not an empty card */
+@media (max-width: 700px) {
+  #layers.is-collapsed, #world.is-collapsed {
+    /* top and bottom are both set on the drawer, so a collapsed sheet has to
+       release bottom as well or it stretches to the floor */
+    max-height: none; height: auto; bottom: auto; padding-bottom: 0;
+  }
+  #layers.is-collapsed .drawer-body,
+  #world.is-collapsed .drawer-body { display: none !important; }
+  #layers.is-collapsed .drawer-head,
+  #world.is-collapsed .drawer-head { border-bottom: 0; padding-bottom: 8px; }
+}

@@ -1,7 +1,7 @@
 /* app.js — boots the map, wires the interface, owns breadcrumbs and the theme. */
 
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
-import { DATA, STYLES, INDIA_BOUNDS, INDIA_CENTER } from './config.js';
+import { DATA, STYLES, INDIA_BOUNDS, INDIA_CENTER, BUILD, FEEDBACK_EMAIL, MODES } from './config.js';
 import { app, getJSON, setStatus, DEFAULT_LAYERS } from './state.js';
 import * as layers from './layers.js';
 import * as study from './study-panel.js';
@@ -11,6 +11,13 @@ import * as router from './router.js';
 import { initSearch } from './search.js';
 import { initTools, toggleMeasure, toggleNotes, notesCanvas } from './tools.js';
 import * as sources from './sources.js';   /* PHASE-3: data & sources modal */
+import * as legend from './legend.js';     /* one legend card for every series */
+/* the drill engine is imported the first time Practice opens: a reader who
+   never drills should not download the engine, the question bank or the
+   attempt store */
+let practice = null;
+import * as progress from './progress.js'; /* attempts, accuracy, seen markers */
+import * as tour from './tour.js';         /* the 3-step first-run tour */
 
 /* ------------------------------------------------------------------ theme */
 const savedTheme = localStorage.getItem('bm-theme');
@@ -46,8 +53,23 @@ async function fixedStyle(name) {
 }
 
 /* --------------------------------------------------------------- the map */
+/* The boundary data is started before the map is created, so the two fetches
+   overlap instead of queueing. Nothing waits on it: the basemap paints, the
+   chrome works, and the atlas becomes clickable when the data lands. */
+function loadAtlasData() {
+  return Promise.all([
+    getJSON(DATA + '/districts/_index.json'),
+    getJSON(DATA + '/notes/states-notes.json'),
+    getJSON(DATA + '/meta/indicators.json'),
+    getJSON(DATA + '/india-states.geojson'),
+    /* PHASE-2: optional — a missing file must not stop the map booting */
+    getJSON(DATA + '/notes/districts-notes.json').catch(() => ({})),
+  ]);
+}
+
 async function boot() {
-  setStatus('Loading map…');
+  setStatus('Drawing the basemap…');
+  const dataPromise = loadAtlasData();
 
   if (window.BharatMap && window.BharatMap.install) {
     try { window.BharatMap.install(maplibregl); } catch (err) { console.warn(err); }
@@ -82,14 +104,9 @@ async function boot() {
   map.on('load', async () => {
     app.mapLoaded = true;
     try {
-      const [index, notes, indicators, statesGeo, districtNotes] = await Promise.all([
-        getJSON(DATA + '/districts/_index.json'),
-        getJSON(DATA + '/notes/states-notes.json'),
-        getJSON(DATA + '/meta/indicators.json'),
-        getJSON(DATA + '/india-states.geojson'),
-        /* PHASE-2: optional — a missing file must not stop the map booting */
-        getJSON(DATA + '/notes/districts-notes.json').catch(() => ({})),
-      ]);
+      /* the chrome is usable from here; only the boundaries are still coming */
+      setStatus('Drawing boundaries…');
+      const [index, notes, indicators, statesGeo, districtNotes] = await dataPromise;
       app.index = index;
       app.notes = notes;
       app.districtNotes = districtNotes || {};
@@ -104,7 +121,13 @@ async function boot() {
       }
       setStatus('');
       router.onChange(applyHash);
-      applyHash(router.parse(), { initial: true });
+      /* a real path (/economy/rice-production) arrives through 404.html and
+         sessionStorage; a hash link is read directly */
+      const requested = router.takeRequestedPath();
+      applyHash(router.parse() || requested, { initial: true });
+      /* the search index is 70 KB gzipped: fetch it once the atlas is idle so
+         the first keystroke never waits on the network */
+      idlePreloadSearch();
     } catch (err) {
       console.error(err);
       fatal('Could not load the boundary data: ' + err.message);
@@ -200,6 +223,10 @@ async function selectState(name, opts = {}) {
   app.lastDossier = { kind: 'state', props };
   study.openState(props);
   renderCrumbs('state', { state: name });
+  setTitle(name);
+  /* a state is a place, not a camera move: the back button must undo it */
+  writeHash({ push: true });
+  if (app.hooks.tourStateClick) app.hooks.tourStateClick();
 }
 
 function resetView() {
@@ -210,7 +237,9 @@ function resetView() {
   layers.clearSelection();
   study.close();
   renderCrumbs('india');
+  setTitle(null);
   if (app.map) app.map.fitBounds(INDIA_BOUNDS, { padding: layers.fitPadding(20), duration: 600 });
+  writeHash({ push: true });
 
   /* on a phone the drawer would cover the map — start it collapsed */
   if (window.innerWidth <= 700) collapseLayers(true);
@@ -296,8 +325,6 @@ async function setMode(mode, opts = {}) {
       const btn = document.getElementById('relief-toggle');
       btn?.setAttribute('aria-pressed', 'false');
       btn?.classList.remove('is-active');
-      const legend = document.getElementById('relief-legend');
-      if (legend) legend.hidden = true;
       layers.setRelief(false).catch(() => {});
     }
     /* the India overlays stay ticked but are hidden by layers.applyVisibility,
@@ -305,6 +332,7 @@ async function setMode(mode, opts = {}) {
     layers.applyVisibility();
     await world.enter();
     world.syncControls();
+    showHint('Click any country for its dossier', 'world');
     if (changed && !opts.keepCamera) {
       app.map.fitBounds(world.WORLD_BOUNDS, { padding: 24, duration: 700 });
     }
@@ -328,9 +356,16 @@ async function setMode(mode, opts = {}) {
   if (isPractice) {
     collapseDrawer('layers', false);
     await mountPractice(practiceParams);
+  } else if (changed && practice) {
+    /* leaving Practice hands the map back to the atlas */
+    practice.stop();
   }
+  /* the freshness dot clears once a mode has been opened in this build */
+  progress.markSeen(mode, BUILD.date);
+  syncFreshDots();
+  setTitle(null);
   /* the fit is animated, so describe the view once it has landed */
-  if (!opts.silent) setTimeout(writeHash, 950);
+  if (!opts.silent) setTimeout(() => writeHash({ push: true }), 950);
 }
 
 function screenshot() {
@@ -480,19 +515,27 @@ function shareParams() {
   return p;
 }
 
-function writeHash() {
-  router.write(router.build(app.mode, shareParams()));
+function writeHash(opts = {}) {
+  router.write(router.build(app.mode, shareParams()), opts);
 }
 
 let hashTimer = null;
 function queueHash() {
   clearTimeout(hashTimer);
-  hashTimer = setTimeout(writeHash, 400);
+  /* a pan or a zoom replaces the current entry: the back button must walk
+     views, not camera positions */
+  hashTimer = setTimeout(() => writeHash(), 400);
 }
 
 async function shareLink() {
   writeHash();
-  const url = router.link();
+  const hash = location.hash;
+  /* share the real path when the view has one: /economy/rice-production
+     beats #/economy?map=rice_production for a link sent to a friend */
+  const pretty = router.toPath(app.mode, router.paramsToObject(new URLSearchParams(hash.split('?')[1] || '')));
+  const url = pretty && !pretty.endsWith('/')
+    ? location.origin + pretty + hash
+    : router.link();
   try {
     await navigator.clipboard.writeText(url);
     setStatus('Link to this view copied.');
@@ -550,6 +593,8 @@ async function applyHash(parsed, opts = {}) {
       if (m) {
         thematic.applyMap(m);
         thematic.markActive(document.querySelector('[data-mode-panel="' + parsed.mode + '"]'));
+        /* the map's own title belongs in the tab and in the shared preview */
+        setTitle(null);
       }
     }
     if (parsed.mode === 'history' && q.get('sets')) {
@@ -563,12 +608,23 @@ async function applyHash(parsed, opts = {}) {
     if (q.get('shade')) setShadeUI(q.get('shade'));
     if (q.get('map')) {
       const m = thematic.mapById(q.get('map'));
-      if (m) thematic.applyMap(m);
+      if (m) {
+        thematic.applyMap(m);
+        setTitle(null);
+      }
     }
     const slug = q.get('s');
     if (slug) {
       const entry = app.index.find((e) => e.slug === slug);
       if (entry) await selectState(entry.name, { fit: !q.get('z') });
+    } else if (app.districtState || app.selectedId !== null) {
+      /* the back button landed on a view without a state: put the atlas back
+         the way that view describes it, rather than leaving the last dossier
+         open over it */
+      layers.clearSelection();
+      study.close();
+      app.lastDossier = null;
+      renderCrumbs('india');
     }
   }
 
@@ -616,6 +672,12 @@ function wireGuide() {
   });
 
   app.hooks.openGuide = open;
+
+  /* the tour acts on the map instead of describing it */
+  document.getElementById('guide-tour')?.addEventListener('click', () => {
+    close();
+    tour.start(app);
+  });
 
   /* First visit: explain the controls once, then stay out of the way. */
   if (localStorage.getItem(KEY) !== '1') {
@@ -807,6 +869,10 @@ function wireShortcuts() {
         e.preventDefault();
         resetView();
         break;
+      case '?':
+        e.preventDefault();
+        if (app.hooks.openGuide) app.hooks.openGuide();
+        break;
       case '+':
       case '=':
         app.map?.zoomIn({ duration: 250 });
@@ -954,101 +1020,40 @@ function registerServiceWorker() {
 }
 
 /* ------------------------------------------------------------ practice mode */
-/* The drill engine is Agent 3's assets/js/practice.js. The shell owns the tab,
-   the hash route and this mounting point; when the module is not there yet the
-   panel says so instead of showing a dead tab. */
+/* The drill engine is assets/js/practice.js. The shell owns the tab, the hash
+   route and this mounting point; the engine owns the questions, the scoring
+   and the map clicks while a session is running. */
 let practiceParams = { topic: '', type: '' };
-let practiceSignature = '';
-let practiceMount = null;
-
-async function renderPracticePlaceholder(panel, params) {
-  let total = null;
-  let types = {};
-  try {
-    const data = await getJSON(DATA + '/meta/questions.json');
-    const list = (data && data.questions) || [];
-    total = list.length;
-    types = list.reduce((acc, q) => {
-      const k = q.type || 'other';
-      acc[k] = (acc[k] || 0) + 1;
-      return acc;
-    }, {});
-  } catch (err) {
-    console.warn('practice: question bank unreadable', err);
-  }
-
-  const breakdown = Object.keys(types)
-    .map((k) => types[k] + ' ' + k.replace(/-/g, ' '))
-    .join(' · ');
-  const asked = [
-    params && params.topic ? 'topic “' + esc(params.topic) + '”' : '',
-    params && params.type ? 'type “' + esc(params.type) + '”' : '',
-  ]
-    .filter(Boolean)
-    .join(', ');
-
-  panel.innerHTML =
-    '<div class="practice-card">' +
-    '<p class="eyebrow">Practice</p>' +
-    '<h3>The question bank is on disk; the drill engine is not mounted yet</h3>' +
-    (total === null
-      ? '<p>data/meta/questions.json could not be read.</p>'
-      : '<p class="practice-stat"><b>' + total + '</b><span>questions validated in data/meta/questions.json</span></p>' +
-        (breakdown ? '<p>' + esc(breakdown) + ', every answer keyed to a st_code, dt_code or fid.</p>' : '')) +
-    '<p>This panel mounts <code>assets/js/practice.js</code> the moment that module ships. Until then the tab and the deep link <code>#/practice?topic=…&amp;type=…</code> land here, so the route is already shareable.</p>' +
-    (asked ? '<p>This link asked for ' + asked + '.</p>' : '') +
-    '<div class="practice-actions"><button class="chip primary" id="practice-guide">How practice will work</button></div>' +
-    '</div>';
-
-  panel.querySelector('#practice-guide')?.addEventListener('click', () => {
-    if (app.hooks.openGuide) app.hooks.openGuide();
-  });
-}
 
 async function mountPractice(params = {}) {
   const panel = document.getElementById('practice-panel');
   if (!panel) return;
-  const signature = JSON.stringify(params || {});
-  if (signature === practiceSignature) return;
-  practiceSignature = signature;
-
-  if (!practiceMount) {
-    try {
-      const mod = await import('./practice.js');
-      if (mod && typeof mod.mount === 'function') practiceMount = mod.mount;
-    } catch (err) {
-      /* expected until Agent 3's module lands: the tab still has to open */
-    }
+  try {
+    if (!practice) practice = await import('./practice.js');
+    await practice.mount(panel, params || {});
+  } catch (err) {
+    console.error('practice: mount failed', err);
+    panel.innerHTML =
+      '<div class="practice-card"><p class="eyebrow">Practice</p>' +
+      '<h3>The question bank could not be read</h3>' +
+      '<p>data/meta/questions.json did not load. Check your connection and reload.</p></div>';
   }
-
-  if (practiceMount) {
-    try {
-      practiceMount(panel, params || {});
-      return;
-    } catch (err) {
-      console.error('practice: mount failed', err);
-    }
-  }
-  await renderPracticePlaceholder(panel, params || {});
 }
 
-/* ------------------------------------------------- UPSC overlays (Agent 2) */
-/* The layer drawer used to end with a static "Not built yet" list. It now
-   renders live checkboxes for whatever Agent 2's module actually publishes,
-   and nothing before that.
-
-   Contract, from docs/patches/agent-2-patch.md on feat/agent-2-upsc-layers:
+/* ---------------------------------------------------------- UPSC overlays */
+/* Seven India layers and one world layer, drawn by assets/js/upsc-layers.js.
+   This block owns only the rows:
 
      assets/js/upsc-layers.js
-       export const UPSC_LAYERS            // key -> { label, kind, file, ... }
+       export const UPSC_LAYERS                          // key -> { label, kind, file, … }
        export function initUpscLayers(map, app)          // binds the rows
        export async function toggleUpscLayer(map, key, on)
        export function rebuildUpscLayers(map)
 
    The rows must exist in the DOM before initUpscLayers runs, because the module
    binds every [data-upsc-layer] it finds. The gate is data/meta/provenance.json:
-   a layer earns a row only once its record is live there, so the page never
-   probes for a module that has not shipped and never shows a dead checkbox. */
+   a layer earns a row only once its record is live there, so a missing file can
+   never turn into a dead checkbox. */
 
 const UPSC_KEYS = [
   'passes',
@@ -1131,7 +1136,8 @@ async function loadUpscLayers() {
     return;
   }
 
-  /* belt and braces: if a row was added after init, bind it here */
+  /* belt and braces: a row added after init is bound here. The module binds
+     the rows itself, so this only covers rows the module never saw. */
   document.querySelectorAll('[data-upsc-layer]').forEach((box) => {
     if (box.dataset.upscBound) return;
     box.dataset.upscBound = '1';
@@ -1143,6 +1149,95 @@ async function loadUpscLayers() {
         setTimeout(() => setStatus(''), 3200);
       });
     });
+  });
+}
+
+/* ------------------------------------------------------------ page title */
+/* Every thematic map and every state is its own page as far as a shared link
+   is concerned, so the title and the OG description follow the view. */
+const BASE_TITLE = 'Bharat Map — India educational atlas';
+
+function setMeta(selector, attr, value) {
+  const el = document.querySelector(selector);
+  if (el && value) el.setAttribute(attr, value);
+}
+
+function setTitle(place) {
+  const map = app.activeMap;
+  let title = BASE_TITLE;
+  let desc = '';
+  if (app.mode === 'world') {
+    title = 'World atlas — ' + BASE_TITLE;
+    desc = '242 countries, twelve geopolitical blocs, five global choropleths and a dossier for every country.';
+  } else if (app.mode === 'practice') {
+    title = 'Practice — ' + BASE_TITLE;
+    desc = 'Map drills from the atlas\u2019s own data: click the state, choose one of four, or name the feature.';
+  } else if (map && place === null) {
+    title = map.title + ' — ' + BASE_TITLE;
+    desc = (map.blurb || '').slice(0, 180) || (map.source || '');
+  } else if (place) {
+    title = place + ' — ' + BASE_TITLE;
+    desc = 'Districts, drainage, physiography and exam notes for ' + place + '.';
+  }
+  document.title = title;
+  setMeta('meta[property="og:title"]', 'content', title);
+  if (desc) setMeta('meta[property="og:description"]', 'content', desc);
+}
+
+/* -------------------------------------------------------- freshness dots */
+/* A dot on a mode whose data changed since this reader last opened it. It is
+   cleared the moment the mode is opened, and it is a dot, not a claim: the
+   drawer footer carries the date. */
+function syncFreshDots() {
+  document.querySelectorAll('[data-fresh]').forEach((dot) => {
+    const mode = dot.dataset.fresh;
+    const seen = progress.seenOn(mode);
+    dot.hidden = !!seen && seen >= BUILD.date;
+  });
+}
+
+/* ------------------------------------------------------- search index idle */
+/* 70 KB gzipped on the first keystroke is a visible wait. Fetch it while the
+   atlas is idle instead, and let search.js find it already warm. */
+function idlePreloadSearch() {
+  const run = () => {
+    fetch(DATA + '/meta/search-index.json', { cache: 'force-cache' }).catch(() => {});
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 4000 });
+  else setTimeout(run, 2500);
+}
+
+/* ------------------------------------------------------------ hint chip */
+/* "Click any country for its dossier" is a standing instruction on the site
+   this atlas is measured against. One chip, dismissed for good. */
+function showHint(text, key) {
+  const chip = document.getElementById('hint-chip');
+  if (!chip) return;
+  if (localStorage.getItem('bm-hint-' + key) === '1') return;
+  chip.textContent = text;
+  chip.hidden = false;
+  chip.onclick = () => {
+    chip.hidden = true;
+    localStorage.setItem('bm-hint-' + key, '1');
+  };
+}
+
+/* ------------------------------------------------------------- feedback */
+function feedbackMailto(what) {
+  const view = router.build(app.mode, shareParams());
+  const subject = 'Bharat Map correction' + (what ? ': ' + what : '');
+  const body =
+    'What is wrong (a figure, a name, a location):\n\n\n' +
+    'What it should be, and the source:\n\n\n' +
+    '---\nView: ' + location.origin + location.pathname + view + '\n' +
+    'Build: ' + BUILD.label + ' (v' + BUILD.version + ')';
+  return 'mailto:' + FEEDBACK_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
+function wireFeedback() {
+  ['drawer-feedback', 'guide-feedback', 'opt-feedback'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => { location.href = feedbackMailto(''); });
   });
 }
 
@@ -1241,8 +1336,71 @@ function wireUI() {
   on('layers-toggle', () => collapseLayers(!document.getElementById('layers').classList.contains('is-collapsed')));
   on('study-close', () => { study.close(); app.lastDossier = null; });
 
-  const picker = document.getElementById('mode-select');
-  if (picker) picker.addEventListener('change', () => setMode(picker.value));
+  /* the dock: one bar for every panel and drawing tool */
+  document.querySelectorAll('[data-dock]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const kind = btn.dataset.dock;
+      if (kind === 'search') {
+        const s = document.getElementById('search');
+        if (s) { s.focus(); s.select(); }
+      } else if (kind === 'layers') {
+        const el = document.getElementById('layers');
+        const collapsed = el.classList.contains('is-collapsed');
+        collapseLayers(!collapsed);
+        btn.setAttribute('aria-expanded', String(collapsed));
+      } else if (kind === 'study') {
+        const el = document.getElementById('study');
+        if (el.hidden) {
+          /* nothing picked yet: open the state the atlas is looking at */
+          if (app.lastDossier) {
+            app.hooks.studyRefresh();
+          } else if (app.districtState) {
+            selectState(app.districtState, { fit: false });
+          } else {
+            setStatus('Click a state first — its notes open here.');
+            setTimeout(() => setStatus(''), 2600);
+          }
+        } else {
+          study.close();
+          app.lastDossier = null;
+        }
+      } else if (kind === 'measure') {
+        toggleMeasure();
+        btn.setAttribute('aria-pressed', String(!!(app.measure && app.measure.active)));
+      } else if (kind === 'notes') {
+        toggleNotes();
+        btn.setAttribute('aria-pressed', String(!!(app.notesTool && app.notesTool.active)));
+      } else if (kind === 'more') {
+        const menu = document.getElementById('options-menu');
+        const open = !!(menu && menu.hidden);
+        if (menu) menu.hidden = !open;
+        document.getElementById('btn-menu')?.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-expanded', String(open));
+      }
+    });
+  });
+
+  /* guide, tour and the two on-map toggles that used to be pills only */
+  on('btn-help', () => { if (app.hooks.openGuide) app.hooks.openGuide(); });
+  on('opt-relief', () => document.getElementById('relief-toggle')?.click());
+  on('opt-blank', () => setBlankMap(!app.blank));
+  wireFeedback();
+
+  /* layer counts are visual only in the markup; announce them (WCAG 1.3.1) */
+  document.querySelectorAll('#layers .group').forEach((g) => {
+    const count = g.querySelector('.count');
+    const n = g.querySelectorAll('.row').length;
+    if (!count || !n) return;
+    const heading = g.querySelector('h3');
+    if (heading) heading.setAttribute('aria-describedby', 'count-' + (heading.textContent || '').trim().replace(/\W+/g, '-'));
+    count.id = 'count-' + (heading ? (heading.textContent || '').trim().replace(/\W+/g, '-') : 'group');
+    count.textContent = String(n);
+    count.dataset.n = String(n);
+  });
+
+  syncFreshDots();
+  legend.initLegend();
+  setTitle(null);
 
   /* geographical relief */
   const relief = document.getElementById('relief-toggle');
@@ -1251,8 +1409,6 @@ function wireUI() {
       const on2 = !app.relief;
       relief.setAttribute('aria-pressed', String(on2));
       relief.classList.toggle('is-active', on2);
-      const legend = document.getElementById('relief-legend');
-      if (legend) legend.hidden = !on2;
       try {
         await layers.setRelief(on2);
       } catch (err) {
@@ -1293,13 +1449,17 @@ function wireUI() {
   app.hooks.focusDistrict = layers.focusDistrict;
   app.hooks.selectState = (name, opts) => selectState(name, opts);
   app.hooks.clickState = (props) => {
+    /* a running drill gets the click first, and consumes it */
+    if (practice && practice.onStateClick(props)) return;
     if (app.measure && app.measure.active) return;
     selectState(props.st_nm);
   };
   app.hooks.clickDistrict = (props) => {
+    if (practice && practice.onDistrictClick(props)) return;
     app.lastDossier = { kind: 'district', props };
     study.openDistrict(props);
     renderCrumbs('district', { state: props.st_nm, district: props.district });
+    writeHash({ push: true });
   };
   app.hooks.screenshot = screenshot;
   app.hooks.studyRefresh = () => {
@@ -1309,7 +1469,12 @@ function wireUI() {
     else if (d.kind === 'district') study.openDistrict(d.props);
   };
   app.hooks.refreshHash = () => {
-    if (app.map) writeHash();
+    if (app.map) writeHash({ push: true });
+    setTitle(null);
+  };
+  app.hooks.setMode = (mode, opts = {}) => {
+    if (opts.topic) practiceParams = { topic: opts.topic, type: '' };
+    return setMode(mode);
   };
   app.hooks.link = () => { writeHash(); return router.link(); };
   app.hooks.hashChanged = writeHash;
@@ -1318,6 +1483,7 @@ function wireUI() {
   app.hooks.clickCountry = (props) => {
     if (!props || !props.iso3) return;
     world.focusCountry(props.iso3);
+    writeHash({ push: true });
   };
 
   renderCrumbs('india');
@@ -1340,6 +1506,34 @@ function wireUI() {
   watchModal(document.getElementById('sources'));
   registerServiceWorker();
   loadUpscLayers();
+  wireUpscRowState();
+  syncBuildStamp();
+}
+
+/* the drawer footer is where a returning reader looks for freshness */
+function syncBuildStamp() {
+  const el = document.getElementById('build-stamp');
+  if (el) el.textContent = BUILD.label + ' · build ' + BUILD.version + ' · ' + BUILD.stats;
+}
+
+/* per-row loading state for the UPSC overlays: a 289 KB parks file must not
+   load with zero feedback (upsc-layers.js dispatches bm:upsc-state) */
+function wireUpscRowState() {
+  document.addEventListener('bm:upsc-state', (e) => {
+    const d = (e && e.detail) || {};
+    const row = document.querySelector('[data-upsc-layer="' + d.key + '"]');
+    const box = row ? row.closest('.row') : null;
+    if (!box) return;
+    let state = box.querySelector('.row-state');
+    if (!state) {
+      state = document.createElement('span');
+      state.className = 'row-state';
+      box.appendChild(state);
+    }
+    if (d.state === 'loading') state.textContent = 'loading…';
+    else if (d.state === 'error') state.textContent = 'failed — retry';
+    else state.textContent = d.count ? 'loaded · ' + d.count : 'loaded';
+  });
 }
 
 /* exposed for debugging in the browser console */

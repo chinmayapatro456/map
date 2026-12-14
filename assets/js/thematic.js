@@ -11,6 +11,7 @@ import { DATA } from './config.js';
 import { app, getJSON, setStatus } from './state.js';
 import * as layers from './layers.js';
 import * as study from './study-panel.js';
+import * as legend from './legend.js';
 
 const esc = (s) =>
   String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, (c) =>
@@ -33,14 +34,16 @@ async function optionalJSON(url) {
 }
 
 export async function initCatalog() {
-  const [catalog, categories, sites] = await Promise.all([
+  const [catalog, categories, sites, questions] = await Promise.all([
     optionalJSON(DATA + '/meta/catalog.json'),
     optionalJSON(DATA + '/meta/categories.json'),
     optionalJSON(DATA + '/history/sites.json'),
+    optionalJSON(DATA + '/meta/questions.json'),
   ]);
   app.catalog = catalog || { maps: [] };
   app.categories = categories || {};
   app.siteData = sites || { collections: {} };
+  app.questionBank = (questions && questions.questions) || [];
 
   /* a category series may carry its class list in the catalog; if it does not,
      derive it from the data so the legend can never drift from the paint */
@@ -83,6 +86,7 @@ export function applyMap(map) {
   }
   app.activeMap = map;
   renderActiveBar();
+  renderMapInfo(map);
   if (app.hooks.studyRefresh) app.hooks.studyRefresh();
 }
 
@@ -90,11 +94,65 @@ export function clearThematic() {
   layers.setNumeric('none', null);
   app.activeMap = null;
   renderActiveBar();
+  renderMapInfo(null);
   if (app.hooks.studyRefresh) app.hooks.studyRefresh();
 }
 
 function hasNumericSeries(key) {
   return Object.values(app.indicators).some((rec) => rec && typeof rec[key] === 'number');
+}
+
+/* ------------------------------------------------ the per-map info tab */
+/* Every thematic map is its own addressable thing: a breadcrumb, a blurb that
+   says what it shows and what to notice, a legend you can show or hide, and —
+   where the question bank covers the topic — a drill on it. This is the
+   difference between an atlas and a reference. */
+export function renderMapInfo(map) {
+  const el = document.getElementById('map-info');
+  if (!el) return;
+  if (!map) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+
+  const modeLabel = { mapsplus: 'Maps+', economy: 'Economy', history: 'History & Art' }[map.mode] || map.mode;
+  const questions = (app.questionBank || []).filter(
+    (q) => map.practice_topic && (q.tags || []).includes(map.practice_topic)
+  ).length;
+
+  el.hidden = false;
+  el.innerHTML =
+    '<nav class="crumbs-mini" aria-label="Breadcrumb">' +
+    '<span>India</span><span class="sep">/</span>' +
+    '<span>' + esc(modeLabel) + '</span><span class="sep">/</span>' +
+    '<strong>' + esc(map.title) + '</strong></nav>' +
+    (map.blurb ? '<p class="map-blurb">' + esc(map.blurb) + '</p>' : '') +
+    '<div class="map-info-actions">' +
+    '<button class="chip" id="map-legend-toggle">' +
+    (legend.isCollapsed() ? 'Show legend' : 'Hide legend') +
+    '</button>' +
+    (questions
+      ? '<a class="chip" href="#/practice?topic=' + esc(map.practice_topic) + '" id="map-practice">' +
+        'Practise this (' + questions + ')</a>'
+      : '') +
+    '</div>' +
+    (map.legend_note ? '<p class="foot-note">' + esc(map.legend_note) + '</p>' : '');
+
+  const toggle = document.getElementById('map-legend-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      legend.setCollapsed(!legend.isCollapsed());
+      toggle.textContent = legend.isCollapsed() ? 'Show legend' : 'Hide legend';
+    });
+  }
+  const drill = document.getElementById('map-practice');
+  if (drill) {
+    drill.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (app.hooks.setMode) app.hooks.setMode('practice', { topic: map.practice_topic });
+    });
+  }
 }
 
 /* --------------------------------------------------------------- site pins */

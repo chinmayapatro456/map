@@ -8,6 +8,7 @@
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
 import { DATA } from './config.js';
 import { app, getJSON, fmt, setStatus } from './state.js';
+import * as legend from './legend.js';
 
 export const WORLD_BOUNDS = [[-168, -56], [178, 79]];
 export const WORLD_CENTER = [16, 12];
@@ -320,27 +321,26 @@ function bindEvents() {
 }
 
 /* --------------------------------------------------------------- the panel */
+/* The world choropleth describes itself to the shared legend card, so the
+   atlas has one legend with one close button instead of four components. */
 export function renderLegend() {
-  const el = document.getElementById('world-legend');
-  if (!el) return;
   const kind = app.world.metric;
   const def = METRICS[kind] || METRICS.none;
   const C = colors();
-  if (kind === 'none') { el.hidden = true; el.innerHTML = ''; return; }
-  el.hidden = false;
+  if (kind === 'none') { legend.clearLegend(); return; }
 
   if (def.categorical) {
     const cat = CATEGORIES[def.categorical];
-    el.innerHTML =
-      '<strong>' + cat.label + '</strong>' +
-      '<div class="key-list">' + cat.order.map((name, i) =>
-        '<span class="key-row"><i style="background:' + cat.colors[i] + '"></i>' + name + '</span>'
-      ).join('') + '</div>';
+    legend.setLegend({
+      title: cat.label,
+      classes: cat.order.map((name, i) => ({ label: name, color: cat.colors[i] })),
+      source: 'Natural Earth 1:50m attributes; World Bank income groups',
+    });
     return;
   }
 
   const b = app.world.breaks;
-  if (!b) { el.hidden = true; return; }
+  if (!b) { legend.clearLegend(); return; }
   const short = (v) => {
     const n = Number(v);
     if (!Number.isFinite(n)) return '—';
@@ -350,11 +350,13 @@ export function renderLegend() {
     if (n >= 1e3) return (n / 1e3).toFixed(1) + ' k';
     return n.toFixed(0);
   };
-  el.innerHTML =
-    '<strong>' + def.label + '</strong>' +
-    '<div class="ramp" style="background:linear-gradient(90deg,' + C.ramp.join(',') + ')"></div>' +
-    '<div class="ticks"><span>' + short(b[1]) + '</span><span>' + short(b[3]) + '</span><span>' + short(b[5]) + '</span></div>' +
-    '<p class="foot-note">Five equal-count steps: each colour holds about a fifth of the world\'s countries.</p>';
+  legend.setLegend({
+    title: def.label,
+    ramp: C.ramp,
+    ticks: [short(b[1]), short(b[3]), short(b[5])],
+    note: 'Five equal-count steps: each colour holds about a fifth of the world\u2019s countries.',
+    source: 'Natural Earth 2019 estimates, 242 countries',
+  });
 }
 
 function renderCountryList() {

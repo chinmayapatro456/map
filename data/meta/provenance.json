@@ -3,7 +3,7 @@
     "title": "Data provenance for the Bharat Map atlas",
     "generated": "2026-12-15",
     "phase": "Phase 3 — Data audit, currency & trust",
-    "note": "One record per layer or data file the site ships. Every record names a source, a licence, a retrieval date and the vintage of the numbers, because a figure without those three is a wrong figure. `count` is what the file actually holds; `count_basis` says what the count means and what the authoritative total is, where the two differ. Anything the atlas cannot source is listed with status 'roadmap' rather than shipped.",
+    "note": "One record per layer or data file the site ships. Every record names a source, a licence, a retrieval date and the vintage of the numbers, because a figure without those three is a wrong figure. `count` is what the file actually holds; `count_basis` says what the count means and what the authoritative total is, where the two differ. Anything the atlas cannot source is listed with status 'roadmap' rather than shipped. The seven UPSC overlays (passes, dams, tiger reserves, biosphere reserves, UNESCO, ports & waterways, places in news) and the world physical layer were promoted from 'roadmap' to 'live' on 15 Dec 2026, when their files shipped with these records.",
     "schema": {
       "name": "human-readable layer name",
       "files": "data files the record covers",
@@ -238,6 +238,161 @@
       ],
       "status": "live"
     },
+    "passes": {
+      "name": "Mountain passes of India",
+      "files": [
+        "data/themes/passes.geojson"
+      ],
+      "kind": "point",
+      "count": 35,
+      "count_basis": "35 named passes chosen for exam frequency. India has hundreds of named passes; this is a curated set, not a complete inventory.",
+      "source": "Survey of India 1:50k sheet names for pass positions; BRO / NHAI project documents for road and tunnel status; NCERT Class XI Indian Physical Environment",
+      "source_url": "https://onlinemaps.surveyofindia.gov.in/",
+      "licence": "GoI Open Data Licence (India) for Survey of India Open Series Maps; NCERT text for educational use",
+      "licence_url": "https://data.gov.in/goi-open-data-licence",
+      "retrieved": "2026-12-15",
+      "vintage": "Pass positions are physical and stable; road and tunnel status as of 2026",
+      "as_of": "2026",
+      "limitations": [
+        "Point geometry marks the pass saddle, not the road alignment through it.",
+        "Coordinates are rounded to three decimals (about 100 m); good for a map pin, not for a survey.",
+        "The set is curated for Prelims relevance and omits many locally important passes."
+      ],
+      "status": "live"
+    },
+    "dams": {
+      "name": "Dams, barrages and hydel projects",
+      "files": [
+        "data/themes/dams.geojson"
+      ],
+      "kind": "point",
+      "count": 37,
+      "count_basis": "37 major dams, barrages and hydel projects chosen for exam frequency. The National Register of Large Dams lists 5,745 large dams, so this is a curated subset.",
+      "source": "Central Water Commission National Register of Large Dams (2019) for dam identity and river; project operator releases for status and installed capacity",
+      "source_url": "https://cwc.gov.in/",
+      "licence": "GoI Open Data Licence (India)",
+      "licence_url": "https://data.gov.in/goi-open-data-licence",
+      "retrieved": "2026-12-15",
+      "vintage": "NRLD 2019 register; project status updated to 2026",
+      "as_of": "2026",
+      "limitations": [
+        "Point geometry marks the dam axis centre, not the reservoir spread.",
+        "Installed capacity is not shown because it changes with every unit commissioned; the file carries river and purpose instead.",
+        "Dam heights and capacities differ between CWC, state and operator sources and are deliberately not asserted here."
+      ],
+      "status": "live"
+    },
+    "tiger-reserves": {
+      "name": "Tiger reserves (NTCA)",
+      "files": [
+        "data/themes/tiger-reserves.geojson"
+      ],
+      "kind": "point",
+      "count": 58,
+      "count_basis": "All 58 tiger reserves notified under Project Tiger / NTCA as of the NTCA list of 14 December 2026. No 59th reserve had been notified.",
+      "source": "National Tiger Conservation Authority, 'List of Tiger Reserves'; PIB releases for the 56th-58th notifications",
+      "source_url": "https://ntca.gov.in/tiger-reserves/",
+      "licence": "GoI Open Data Licence (India)",
+      "licence_url": "https://data.gov.in/goi-open-data-licence",
+      "retrieved": "2026-12-15",
+      "vintage": "58 reserves, notifications to March 2025 (Madhav, the 58th)",
+      "as_of": "2026-12-14",
+      "limitations": [
+        "Core and buffer areas are NTCA's per-reserve figures. They add up to 84,865.45 sq km, while NTCA's own total row reads 84,487.83 sq km; the 378 sq km gap is in their table and is not corrected here.",
+        "Point geometry marks an approximate reserve centroid. Reserves are areas, so a pin can sit outside the notified boundary.",
+        "Areas are as notified, not as resurveyed; several reserves have pending boundary rationalisation.",
+        "core_pa names the national park or sanctuary that forms the notified core; where a reserve has several, only the main one is named."
+      ],
+      "status": "live"
+    },
+    "biosphere-reserves": {
+      "name": "Biosphere reserves",
+      "files": [
+        "data/themes/biosphere-reserves.geojson"
+      ],
+      "kind": "point",
+      "count": 18,
+      "count_basis": "All 18 biosphere reserves designated by MoEFCC, of which 12 are on the UNESCO MAB World Network. `mab` is true only for those 12.",
+      "source": "MoEFCC National Biosphere Reserve Programme; UNESCO Man and the Biosphere (MAB) Directory",
+      "source_url": "https://www.unesco.org/en/mab",
+      "licence": "GoI Open Data Licence (India); UNESCO MAB directory terms of use",
+      "licence_url": "https://www.unesco.org/en/terms-use",
+      "retrieved": "2026-12-15",
+      "vintage": "18 reserves designated; 12 on the UNESCO World Network (latest addition Panna, 2020)",
+      "as_of": "2026",
+      "limitations": [
+        "Point geometry marks an approximate reserve centroid; several reserves span two or three states.",
+        "The national designation and the UNESCO MAB listing are different things, and the layer keeps them apart on purpose.",
+        "Designation years are the MoEFCC notification years, which do not always match the year a reserve was proposed."
+      ],
+      "status": "live"
+    },
+    "unesco": {
+      "name": "UNESCO World Heritage properties",
+      "files": [
+        "data/themes/unesco.geojson"
+      ],
+      "kind": "point",
+      "count": 45,
+      "count_basis": "45 inscribed properties: 37 cultural, 7 natural, 1 mixed, as UNESCO counts them. Serial nominations such as the Mountain Railways and the Great Living Chola Temples are one property each.",
+      "source": "UNESCO World Heritage Centre, India state party page; PIB releases for the 2024, 2025 and 2026 inscriptions",
+      "source_url": "https://whc.unesco.org/en/statesparties/in/",
+      "licence": "UNESCO World Heritage Centre terms of use (attribution)",
+      "licence_url": "https://whc.unesco.org/en/terms-use/",
+      "retrieved": "2026-12-15",
+      "vintage": "45 properties as of the 48th session, Busan, 25 July 2026 (Sarnath, the 45th)",
+      "as_of": "2026-07-25",
+      "limitations": [
+        "Point geometry marks the main monument or entry point; several properties are serial and span many locations.",
+        "The Maratha Military Landscapes entry is pinned at Raigad, but the property includes 12 forts across Maharashtra and Tamil Nadu.",
+        "Inscription years for serial properties list every extension (for example 1987, 2004 for the Chola temples)."
+      ],
+      "status": "live"
+    },
+    "ports-waterways": {
+      "name": "Major ports and National Waterways",
+      "files": [
+        "data/themes/ports-waterways.geojson"
+      ],
+      "kind": "mixed",
+      "count": 20,
+      "count_basis": "13 port features (the 12 operating major ports plus Vadhavan) and 6 National Waterway lines, plus Haldia shown as a dock complex of Syama Prasad Mookerjee Port rather than a 14th major port.",
+      "source": "Ministry of Ports, Shipping and Waterways annual report and port sites; Inland Waterways Authority of India list of National Waterways",
+      "source_url": "https://shipmin.gov.in/",
+      "licence": "GoI Open Data Licence (India)",
+      "licence_url": "https://data.gov.in/goi-open-data-licence",
+      "retrieved": "2026-12-15",
+      "vintage": "12 operating major ports plus Vadhavan (approved 2024, under development); NW-1 to NW-6 as notified under the National Waterways Act, 2016",
+      "as_of": "2026",
+      "limitations": [
+        "Port points mark the harbour or dock basin centroid, not the berth.",
+        "Waterway lines are generalised courses between the notified terminal points, not surveyed fairway centrelines, and NW-4 in particular is a schematic of a canal network.",
+        "Cargo volumes are deliberately omitted: they change every quarter and would date the layer."
+      ],
+      "status": "live"
+    },
+    "places-in-news": {
+      "name": "Places in the news",
+      "files": [
+        "data/themes/places-in-news.json"
+      ],
+      "kind": "point",
+      "count": 36,
+      "count_basis": "36 curated hotspots, India and world, dated 2024 to 2026. Curated for Prelims likelihood, not exhaustive.",
+      "source": "PIB and MEA releases and wire reporting for each entry; summaries written for this atlas",
+      "source_url": "https://pib.gov.in/",
+      "licence": "Compilation of public government and press material; summaries are original text",
+      "licence_url": "https://pib.gov.in/",
+      "retrieved": "2026-12-15",
+      "vintage": "Entries dated October 2024 to December 2026",
+      "as_of": "2026-12",
+      "limitations": [
+        "The date is the month the location entered the news cycle, not the date of a specific event.",
+        "Summaries are one or two sentences and are a pointer to the syllabus reading, not a substitute for it.",
+        "News moves: a hotspot that matters in December 2026 may be cold by the next Prelims."
+      ],
+      "status": "live"
+    },
     "capitals": {
       "name": "State & UT capitals",
       "files": [
@@ -389,6 +544,28 @@
       ],
       "status": "live"
     },
+    "world-physical": {
+      "name": "World physical: straits, seas, deserts, currents",
+      "files": [
+        "data/world/physical.geojson"
+      ],
+      "kind": "mixed",
+      "count": 59,
+      "count_basis": "20 straits and canals, 15 seas and gulfs, 12 deserts and 12 ocean currents (6 warm, 6 cold).",
+      "source": "Natural Earth 1:10m physical layers for positions; NCERT Class XI Fundamentals of Physical Geography for current directions and warm/cold classification",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0) for Natural Earth; NCERT text for educational use",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "vintage": "Physical features are stable; current paths are schematic",
+      "as_of": "2026",
+      "limitations": [
+        "Currents are drawn as two- or three-vertex schematic paths showing direction and basin, not measured streamlines.",
+        "Strait and sea points mark the narrowest section or the basin centre, so the label sits in open water.",
+        "Deserts are pinned at a representative centre; their margins are climatic, not mapped boundaries."
+      ],
+      "status": "live"
+    },
     "relief": {
       "name": "Elevation relief (Geographical toggle)",
       "files": [],
@@ -427,60 +604,6 @@
         "Names only; no fuzzy matching against alternative or former spellings."
       ],
       "status": "live"
-    },
-    "roadmap-dams": {
-      "name": "Dams & canals",
-      "files": [],
-      "kind": "point",
-      "count": null,
-      "count_basis": "Not built",
-      "source": "India-WRIS / CWC National Register of Large Dams",
-      "source_url": "https://indiawris.gov.in/",
-      "licence": "To be confirmed before shipping",
-      "licence_url": "https://indiawris.gov.in/",
-      "retrieved": null,
-      "vintage": null,
-      "as_of": null,
-      "limitations": [
-        "Held back until the licence and the reservoir attributes can both be verified."
-      ],
-      "status": "roadmap"
-    },
-    "roadmap-passes": {
-      "name": "Mountain passes",
-      "files": [],
-      "kind": "point",
-      "count": null,
-      "count_basis": "Not built",
-      "source": "Survey of India / BRO / state tourism references, to be curated by hand",
-      "source_url": "https://surveyofindia.gov.in/",
-      "licence": "To be confirmed",
-      "licence_url": "https://surveyofindia.gov.in/",
-      "retrieved": null,
-      "vintage": null,
-      "as_of": null,
-      "limitations": [
-        "No verifiable open point dataset was found; a hand-curated set with citations is the plan."
-      ],
-      "status": "roadmap"
-    },
-    "roadmap-unesco": {
-      "name": "UNESCO World Heritage sites",
-      "files": [],
-      "kind": "point",
-      "count": null,
-      "count_basis": "Not built",
-      "source": "UNESCO World Heritage Centre list",
-      "source_url": "https://whc.unesco.org/en/statesparties/in",
-      "licence": "To be confirmed",
-      "licence_url": "https://whc.unesco.org/en/disclaimer/",
-      "retrieved": null,
-      "vintage": null,
-      "as_of": null,
-      "limitations": [
-        "Site coordinates exist in the UNESCO list; the polygons do not, so this ships as points when it ships."
-      ],
-      "status": "roadmap"
     },
     "state-psc-notes": {
       "name": "State-PSC deep-dive packs",

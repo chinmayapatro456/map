@@ -21,9 +21,11 @@ This is an independent personal study project, not affiliated with that site.
 | Study panel: capital, districts, mapped area, physiographic zone, drainage, forest, exam notes, heritage sites | `data/notes/states-notes.json` |
 | District study panel: notes keyed by `dt_code` for the 150 districts that host a capital, Ramsar site, park, UNESCO site, dam or GI product | `data/notes/districts-notes.json` |
 | **Question bank: 337 map-practice questions** (map-click, identify-highlighted, name-it) in the `HOW-TO-EXTEND` §7 schema, every answer keyed on a code | `data/meta/questions.json` |
+| **Practice mode**: a drill engine over the question bank — topic and type filters, map-click / four-choice / typed answering, keyboard answering, a session summary, accuracy by topic, a wrong-answer queue on a 1 / 3 / 7-day ladder, and deep links (`#/practice?topic=rivers&type=map-click`) | `assets/js/practice.js`, `assets/js/progress.js` |
+| **UPSC overlays**: passes, dams, tiger reserves, biosphere reserves (UNESCO MAB shaded separately), UNESCO sites, ports and waterways, places in news, and world physical — each with an exam note on hover and a per-row loading state | `assets/js/upsc-layers.js`, `data/themes/` |
 | State-PSC deep-dive packs for Odisha, Uttar Pradesh, Bihar, Maharashtra and Rajasthan | `data/notes/state-psc/<st_code>.json` |
 | **Data & sources modal**: per-layer source, licence, retrieval date, vintage, count basis and limitations | `data/meta/provenance.json`, `assets/js/sources.js` |
-| **Maps+ / Economy / History & Art modes**: 18 thematic maps generated from sourced tables, plus 126 heritage pins in six collections | `data/meta/catalog.json`, `data/history/sites.json`, `assets/js/thematic.js` |
+| **Maps+ / Economy / History & Art modes**: 18 thematic maps generated from sourced tables, plus 126 heritage pins in six collections. Each map has its own info tab — a breadcrumb, a two-or-three sentence blurb with an exam hook, a legend you can show or hide, and a drill on its topic | `data/meta/catalog.json`, `data/history/sites.json`, `assets/js/thematic.js` |
 | Instant search over 36 states and 787 districts, with filter chips and match counts | `assets/js/search.js` |
 | Data shading: districts per state, mapped area (choropleth + legend) | `data/meta/indicators.json` |
 | Capitals layer (42 points, including second/winter capitals) | `data/meta/capitals.json` |
@@ -40,14 +42,19 @@ This is an independent personal study project, not affiliated with that site.
 | Three themes (Light / Atlas / Dark), label sizes A / A+ / A++ | `assets/css/style.css`, `assets/js/app.js` |
 | Measure distance (great-circle, multi-point) and freehand notes (pen, highlighter, eraser, undo, save PNG) | `assets/js/tools.js` |
 | **World atlas**: 242 countries, choropleths (population, GDP, GDP per person, income group, continent), 12 geopolitical blocs, the five latitude/longitude reference lines, per-country dossiers and a searchable country list | `assets/js/world.js`, `data/world/` |
-| Shareable views: `#/explore?layers=…&s=kerala&z=5.4` and `#/world?metric=pop&bloc=brics`, plus a **share** button and *Copy link to this view* | `assets/js/router.js`, `assets/js/app.js` |
+| Shareable views: `#/explore?layers=…&s=kerala&z=5.4` and `#/world?metric=pop&bloc=brics`, plus a **share** button and *Copy link to this view*. The back button walks views (modes, maps, states) because discrete changes are pushed to history; camera moves are not | `assets/js/router.js`, `assets/js/app.js` |
+| **Real paths**: `/economy/rice-production` and `/explore/kerala` are generated stub pages with their own title, description and canonical link, so a shared link is readable and indexable. `404.html` routes anything without a stub back into the atlas | `scripts/build-routes.py`, `404.html`, `assets/js/router.js` |
+| One **tool dock** (Search / Layers / Study / Measure / Notes / More), one legend card for every series, one mode control, and a three-step first-run tour that acts on the map | `index.html`, `assets/js/legend.js`, `assets/js/tour.js` |
 | Default **Atlas** theme with DM Sans, frosted glass panels and semantic accent colours (relief, tools, warnings) | `assets/css/style.css` |
 | User guide: three tabs (controls, study workflow, world & sharing) with *don't show on startup* | `index.html`, `assets/js/app.js` |
 
-Every checkbox in the drawer now loads a real file. Three overlays are still on the
-roadmap, listed under *Not built yet* in the drawer rather than as dead checkboxes:
-dams & canals, mountain passes, and UNESCO World Heritage sites. Each needs a source
-this project can verify; adding one is one GeoJSON file and one `addLayer` call — see
+Every checkbox in the drawer loads a real file, and every one of them has a live
+provenance record in `data/meta/provenance.json` — that record is the gate, so a
+missing file can never turn into a dead checkbox. The seven UPSC overlays (mountain
+passes 35, dams 37, tiger reserves 58, biosphere reserves 18, UNESCO sites 45, ports
+and waterways 20, places in news 36) and the world physical layer (59) are all live.
+
+Adding one is one GeoJSON file, one `addLayer` call and one provenance record — see
 *Adding a thematic layer* below.
 
 ## Repository layout
@@ -224,6 +231,34 @@ the World panel shows when you select it.
 Population and GDP are Natural Earth's own estimates (2019 vintage, `POP_EST` and
 `GDP_MD`). They are fine for a rank-shaded choropleth and wrong for quoting as current
 figures — the panel says so.
+
+## Simplifying the boundary files
+
+```bash
+npm i -g mapshaper                       # the one build step outside Python
+python3 scripts/simplify-geo.py          # states, parks, highways, rivers, ramsar, glaciers, ranges
+python3 scripts/simplify-geo.py --check  # report the sizes, write nothing
+```
+
+The states file was 297 KB gzipped and sat on the critical path before the atlas
+was usable. It is now about 102 KB: each shared border is stored once (through
+TopoJSON), coordinates are quantized to about 11 m, and the vertex count is cut
+back. The script checks every feature afterwards and writes any feature that lost
+more than 2 % of its area (0.4 km² sanctuaries, short road segments) from the
+original, quantized only — so Lakshadweep and Chandigarh keep their shape while
+Rajasthan loses most of its vertices. Run `scripts/audit-data.py` afterwards: the
+feature counts and codes must not move.
+
+## Generating the real paths
+
+```bash
+python3 scripts/build-routes.py           # /economy/rice-production, /explore/kerala, …
+```
+
+One stub page per thematic map and per state/UT: title, description, canonical
+link and a redirect into the atlas. Regenerate it whenever the catalog or the
+district index changes; `router.fromPath()` is the reader and `404.html` is the
+fallback.
 
 ## Run it locally
 

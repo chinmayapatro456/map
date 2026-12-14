@@ -9,6 +9,8 @@
  * stays and the button says so instead of opening an empty dialog.
  */
 
+import { FEEDBACK_EMAIL, BUILD } from './config.js';
+
 const esc = (s) =>
   String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
@@ -22,6 +24,22 @@ async function loadProvenance() {
   if (!res.ok) throw new Error('provenance.json → HTTP ' + res.status);
   cache = await res.json();
   return cache;
+}
+
+/* Corrections are the cheapest data-quality pipeline a study atlas has. The
+   link pre-fills the layer, its source and the current view, so a reader does
+   not have to describe what they were looking at. */
+function reportHref(rec) {
+  const subject = 'Bharat Map correction: ' + (rec.name || 'a layer');
+  const body =
+    'Layer: ' + (rec.name || '') +
+    '\nSource the atlas names: ' + (rec.source || '') +
+    '\nVintage: ' + (rec.vintage || '') +
+    '\n\nWhat is wrong (a figure, a name, a location):\n\n\n' +
+    'What it should be, and the source for the correction:\n\n\n' +
+    '---\nView: ' + location.origin + location.pathname + (location.hash || '') +
+    '\nBuild: ' + BUILD.label + ' (v' + BUILD.version + ')';
+  return 'mailto:' + FEEDBACK_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 }
 
 const link = (url, text) =>
@@ -45,6 +63,7 @@ function row(key, rec) {
       <td colspan="5" data-label="">
         ${rec.count_basis ? `<p class="prov-basis">${esc(rec.count_basis)}</p>` : ''}
         ${limits ? `<ul class="prov-limits">${limits}</ul>` : ''}
+        <a class="prov-report" href="${esc(reportHref(rec))}">Report a mistake on this layer</a>
       </td>
     </tr>`;
 }
@@ -83,6 +102,8 @@ function render(prov) {
       It is <b>not</b> an authoritative depiction of India's international boundary: the
       Survey of India publishes that. See <code>docs/DATA-AUDIT.md</code> for every figure
       checked against its primary source.
+      Found something wrong? <a href="${esc('mailto:' + FEEDBACK_EMAIL + '?subject=' + encodeURIComponent('Bharat Map correction'))}">Write to us</a>
+      — every record below has its own report link.
     </p>`;
 }
 

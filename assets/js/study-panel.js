@@ -121,7 +121,7 @@ async function fillPscTab(code, host) {
   }
 }
 
-/* the CTA Agent 3's practice engine listens for */
+/* the call to action the drill engine reads (assets/js/practice.js) */
 function quizCta(code, name) {
   return `
     <div class="study-actions" style="margin:0 0 10px">
