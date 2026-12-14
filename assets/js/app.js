@@ -9,6 +9,11 @@ import * as world from './world.js';
 import * as router from './router.js';
 import { initSearch } from './search.js';
 import { initTools, toggleMeasure, toggleNotes, notesCanvas } from './tools.js';
+/* PHASE-1: the practice engine and its panel. PHASE-6: study tools. Both attach
+   themselves to `app` on load and are inert until opened. */
+import './quiz-ui.js';
+import './study.js';
+import './export.js';
 
 /* ------------------------------------------------------------------ theme */
 const savedTheme = localStorage.getItem('bm-theme');
@@ -117,6 +122,10 @@ async function boot() {
   }, 20000);
 
   wireUI();
+  /* PHASE-1 / PHASE-6: the panels cannot attach map handlers before the map
+     exists, so they are bound here, once */
+  if (app.quiz && app.quiz.bindMap) app.quiz.bindMap();
+  if (app.studio && app.studio.bindMap) app.studio.bindMap();
   world.bindPanel();
   wireGuide();
   initTools();
@@ -189,6 +198,8 @@ async function selectState(name, opts = {}) {
   await layers.selectState(name, opts);
   const props = app.statesGeo.features[idx].properties;
   study.openState(props);
+  /* PHASE-6: bookmarks, notes and the dashboard follow the open feature */
+  if (app.studio && app.studio.setSelection) app.studio.setSelection('state', props.st_code, props.st_nm);
   renderCrumbs('state', { state: name });
 }
 
@@ -280,6 +291,9 @@ async function setMode(mode, opts = {}) {
     /* the India overlays stay ticked but are hidden by layers.applyVisibility,
        so coming back to Explore restores exactly the layers you left */
     layers.applyVisibility();
+    /* PHASE-6: the heatmap and the news pins follow the mode */
+    if (app.studio && app.studio.applyHeat) app.studio.applyHeat();
+    if (app.hooks.newsVisibility) app.hooks.newsVisibility();
     await world.enter();
     world.syncControls();
     if (changed && !opts.keepCamera) {
@@ -288,6 +302,8 @@ async function setMode(mode, opts = {}) {
   } else {
     world.leave();
     layers.applyVisibility();
+    if (app.studio && app.studio.applyHeat) app.studio.applyHeat();
+    if (app.hooks.newsVisibility) app.hooks.newsVisibility();
     if (changed && !opts.keepCamera) {
       app.map.fitBounds(INDIA_BOUNDS, { padding: layers.fitPadding(20), duration: 700 });
     }
@@ -416,21 +432,41 @@ function shareParams() {
     if (entry) p.s = entry.slug;
   }
 
-  if (app.map) {
-    const c = app.map.getCenter();
-    const z = app.map.getZoom();
-    const home = app.mode === 'world'
-      ? { z: world.WORLD_ZOOM, c: world.WORLD_CENTER }
-      : { z: 3.6, c: INDIA_CENTER };
-    if (Math.abs(z - home.z) > 0.05) p.z = z.toFixed(2);
-    if (Math.abs(c.lng - home.c[0]) > 0.4 || Math.abs(c.lat - home.c[1]) > 0.4) {
-      p.c = c.lng.toFixed(2) + ',' + c.lat.toFixed(2);
-    }
+  Object.assign(p, cameraParams());
+  return p;
+}
+
+/* the camera is shared by every view, so it is built once */
+function cameraParams() {
+  const p = {};
+  if (!app.map) return p;
+  const c = app.map.getCenter();
+  const z = app.map.getZoom();
+  const home = app.mode === 'world'
+    ? { z: world.WORLD_ZOOM, c: world.WORLD_CENTER }
+    : { z: 3.6, c: INDIA_CENTER };
+  if (Math.abs(z - home.z) > 0.05) p.z = z.toFixed(2);
+  if (Math.abs(c.lng - home.c[0]) > 0.4 || Math.abs(c.lat - home.c[1]) > 0.4) {
+    p.c = c.lng.toFixed(2) + ',' + c.lat.toFixed(2);
   }
   return p;
 }
 
 function writeHash() {
+  /* PHASE-1: a live round is its own view, and a link to it reproduces the
+     same questions */
+  if (app.quiz && app.quiz.isOpen() && app.quiz.params) {
+    const params = app.quiz.params();
+    if (params) {
+      router.write(router.build('quiz', Object.assign({}, params, cameraParams())));
+      return;
+    }
+  }
+  /* PHASE-6: so is the study drawer's open tab */
+  if (app.studio && app.studio.isOpen && app.studio.isOpen()) {
+    router.write(router.build('study', Object.assign({ tab: app.studio.tab() }, cameraParams())));
+    return;
+  }
   router.write(router.build(app.mode, shareParams()));
 }
 
@@ -477,7 +513,15 @@ async function applyHash(parsed, opts = {}) {
   const label = Number(q.get('label'));
   if (Number.isFinite(label) && label > 0) setLabelScale(label);
 
-  if (parsed.mode === 'world') {
+  if (parsed.mode === 'quiz') {
+    /* PHASE-1: the map stays in Explore; the round sits on top of it */
+    await setMode('explore', { keepCamera: true, silent: true });
+    if (app.quiz) app.quiz.applyParams(q);
+  } else if (parsed.mode === 'study') {
+    /* PHASE-6 */
+    await setMode('explore', { keepCamera: true, silent: true });
+    if (app.studio) app.studio.open(q.get('tab') || 'progress');
+  } else if (parsed.mode === 'world') {
     world.applyState({
       metric: q.get('metric') || undefined,
       bloc: q.get('bloc') || undefined,
@@ -591,8 +635,23 @@ function wireUI() {
   });
 
   /* modes */
-  document.querySelectorAll('.mode').forEach((btn) => {
+  document.querySelectorAll('.mode[data-mode]').forEach((btn) => {
     btn.addEventListener('click', () => setMode(btn.dataset.mode));
+  });
+
+  /* PHASE-1 / PHASE-6: the panels open over the atlas, they are not modes */
+  document.querySelectorAll('[data-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const which = btn.dataset.open;
+      if (which === 'quiz' && app.quiz) {
+        if (app.studio) app.studio.close();
+        app.quiz.open();
+      } else if (which === 'studio' && app.studio) {
+        if (app.quiz) app.quiz.close();
+        app.studio.open();
+      }
+      if (app.hooks.hashChanged) app.hooks.hashChanged();
+    });
   });
 
   /* layer checkboxes */
@@ -661,7 +720,7 @@ function wireUI() {
   };
   on('btn-measure', () => toggleMeasure());
   on('btn-notes', () => toggleNotes());
-  on('btn-shot', screenshot);
+  on('btn-shot', () => (app.hooks.exportPng ? app.hooks.exportPng() : screenshot()));
   on('btn-share', shareLink);
   on('btn-full', () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
@@ -731,10 +790,14 @@ function wireUI() {
   app.hooks.selectState = (name, opts) => selectState(name, opts);
   app.hooks.clickState = (props) => {
     if (app.measure && app.measure.active) return;
+    /* PHASE-1: while a question waits for a click, the quiz owns the map */
+    if (app.quiz && app.quiz.intercept && app.quiz.intercept('state', props.st_code)) return;
     selectState(props.st_nm);
   };
   app.hooks.clickDistrict = (props) => {
+    if (app.quiz && app.quiz.intercept && app.quiz.intercept('district', props.dt_code)) return;
     study.openDistrict(props);
+    if (app.studio && app.studio.setSelection) app.studio.setSelection('district', props.dt_code, props.district);
     renderCrumbs('district', { state: props.st_nm, district: props.district });
   };
   app.hooks.screenshot = screenshot;
@@ -744,8 +807,24 @@ function wireUI() {
   app.hooks.openCountry = (props) => study.openCountry(props);
   app.hooks.clickCountry = (props) => {
     if (!props || !props.iso3) return;
+    if (app.quiz && app.quiz.intercept && app.quiz.intercept('world', props.iso3)) return;
     world.focusCountry(props.iso3);
   };
+  /* PHASE-1 / PHASE-6 need these three, and they live here so neither module
+     has to import layers.js or tools.js */
+  app.hooks.ensureLayer = async (levels) => {
+    const keys = {};
+    (levels || []).forEach((level) => {
+      const map = { state: 'states', district: 'districts', capital: 'capitals', river: 'rivers', range: 'ranges', park: 'parks', ramsar: 'ramsar', highway: 'highways' };
+      const key = map[level];
+      if (key && ENSURERS[key]) keys[key] = true;
+    });
+    if (keys.tropic) layers.ensureGrid();
+    await ensureFor(keys);
+  };
+  app.hooks.applyVisibility = layers.applyVisibility;
+  app.hooks.notesCanvas = notesCanvas;
+  app.hooks.studioRefresh = () => { if (app.studio) app.studio.refresh(); };
 
   renderCrumbs('india');
   wireOptionsMenu();

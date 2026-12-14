@@ -8,7 +8,9 @@
    after `#` stays out of the server's way. MapLibre's own `hash: true` is off,
    because two things cannot own the same fragment. */
 
-const MODES = ['explore', 'mapsplus', 'economy', 'history', 'world'];
+/* PHASE-1 adds `quiz`, PHASE-6 adds `study`: both are views of the same map,
+   not separate modes, but each needs its own shareable fragment. */
+const MODES = ['explore', 'mapsplus', 'economy', 'history', 'world', 'quiz', 'study'];
 
 /* `history.replaceState` keeps the address bar in step without filling the
    back button with every pan and zoom. */

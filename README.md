@@ -38,6 +38,8 @@ This is an independent personal study project, not affiliated with that site.
 | Shareable views: `#/explore?layers=…&s=kerala&z=5.4` and `#/world?metric=pop&bloc=brics`, plus a **share** button and *Copy link to this view* | `assets/js/router.js`, `assets/js/app.js` |
 | Default **Atlas** theme with DM Sans, frosted glass panels and semantic accent colours (relief, tools, warnings) | `assets/css/style.css` |
 | User guide: three tabs (controls, study workflow, world & sharing) with *don't show on startup* | `index.html`, `assets/js/app.js` |
+| **Practice** (Phase 1): map-click, identify, name-it, timed 60s, Daily 10 and blank-outline recall across nine levels, with Leitner spaced repetition, streaks and a review sorted weakest-first | `assets/js/quiz.js`, `assets/js/quiz-ui.js`, `data/meta/questions.seed.json` |
+| **Study tools** (Phase 6): progress heatmap and weakest list, bookmarks, per-state notes, flashcards, a 7/30-day revision plan, printable blank outlines, a PNG with title/scale/key, result cards and *In the News* pins | `assets/js/study.js`, `assets/js/news.js`, `assets/js/export.js`, `data/news/pins.json` |
 
 Every checkbox in the drawer now loads a real file. Three overlays are still on the
 roadmap, listed under *Not built yet* in the drawer rather than as dead checkboxes:
@@ -54,6 +56,8 @@ map/
 ├── .nojekyll                     stops Jekyll eating _index.json
 ├── assets/
 │   ├── css/style.css             layout, panels, three themes, responsive rules
+│   ├── css/quiz.css              Phase 1: the practice panel
+│   ├── css/study.css             Phase 6: the study drawer and the print sheet
 │   └── js/
 │       ├── config.js             data path, basemap styles, theme palettes
 │       ├── state.js              shared app object + helpers (no map imports)
@@ -63,6 +67,11 @@ map/
 │       ├── study-panel.js        the right-hand drawer (state and country dossiers)
 │       ├── search.js             search index, chips, jump-to (states or countries)
 │       ├── tools.js              measure + notes canvas
+│       ├── quiz.js               Phase 1: deck, grading, Leitner boxes, summary (no DOM)
+│       ├── quiz-ui.js            Phase 1: the practice panel, map highlight, click capture
+│       ├── study.js              Phase 6: progress, bookmarks, notes, cards, plan
+│       ├── news.js               Phase 6: the 'In the News' pin layer
+│       ├── export.js             Phase 6: blank outlines, print sheet, PNG, result card
 │       └── app.js                boot, modes, theme, breadcrumbs, deep links, wiring
 ├── data/
 │   ├── india-states.geojson      36 dissolved state/UT polygons (107 KB)
@@ -71,6 +80,7 @@ map/
 │   │   └── <slug>.geojson        36 files, 508 KB in total
 │   ├── notes/states-notes.json   study notes keyed by Census st_code
 │   ├── meta/
+│   │   ├── questions.seed.json   48 practice questions, keyed on st_code / iso3
 │   │   ├── indicators.json       districts + mapped area, computed from geometry
 │   │   ├── capitals.json         42 capital points
 │   │   └── search-index.json     760 search rows
@@ -78,9 +88,13 @@ map/
 │   │   ├── countries.geojson     242 countries + population, GDP, income group (0.6 MB)
 │   │   ├── blocs.json            12 groupings with members, partners and sources
 │   │   └── meta.json             counts, years, source for the panel footer
+│   ├── news/pins.json            date-stamped current-affairs pins, each with its source
 │   ├── themes/
 │   │   └── rivers.geojson        40 rivers, clipped to India (97 KB)
 │   └── raw/india-districts.geojson   the one download everything derives from
+├── tests/
+│   ├── engine.test.mjs           54 headless checks: schema, grading, Leitner, planner
+│   └── ui.smoke.mjs              59 jsdom checks: both panels render and play
 └── scripts/
     ├── build-data.py             the boundary + notes data layer, in one command
     ├── build-rivers.py           Natural Earth rivers → clipped, merged, simplified
@@ -200,6 +214,20 @@ To reproduce the `/map/` subfolder that Pages uses:
 mkdir -p /tmp/preview && cp -r . /tmp/preview/map
 cd /tmp/preview && python3 -m http.server 8000   # http://localhost:8000/map/
 ```
+
+## Tests
+
+No browser and no network needed — the engine modules are DOM-free on purpose.
+
+```bash
+node tests/engine.test.mjs   # schema, answer resolution, grading, Leitner, deck, planner
+node tests/ui.smoke.mjs      # loads index.html in jsdom and drives both panels
+```
+
+`ui.smoke.mjs` needs `npm i jsdom` and skips itself if it cannot find it. The
+engine test's most useful assertion is that **every question's `answer_code`
+resolves against the data this repo ships**, so a renamed park or river breaks the
+build instead of the quiz.
 
 ## Deploying
 

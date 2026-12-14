@@ -126,10 +126,14 @@ by `assets/js/router.js`. To make a new piece of state shareable:
 `router.write()` uses `history.replaceState`, so panning does not fill the back button,
 and `MapLibre`'s own `hash: true` stays off — two owners of one fragment fight.
 
-## 7. Build the quiz mode
+## 7. Add a quiz question
 
-The map already emits a click with `st_code` on every state, which is the hard part.
-`data/meta/questions.json` plus a small state machine is the whole feature:
+The quiz mode is built (Phase 1) — see `docs/QUIZ.md` for the modes, the schema
+and the progress contract. The short version:
+
+`data/meta/questions.json` is merged with the seed bank in
+`data/meta/questions.seed.json` at load. Drop a file in the same shape and it is
+picked up:
 
 ```json
 { "id": "q001", "type": "map-click",
@@ -139,5 +143,28 @@ The map already emits a click with `st_code` on every state, which is the hard p
   "tags": ["polity", "statehood"], "source": "Andhra Pradesh Reorganisation Act, 2014" }
 ```
 
-Key on `answer_code`, never on a name. Write 30 questions before writing the UI — if you
-cannot write 30, the feature is not ready.
+Key on `answer_code`, never on a name — `st_code`/`dt_code` for administrative
+levels, `iso3` for countries. Theme layers (rivers, ranges, parks, wetlands,
+highways) carry no code in their source data, so their `answer_code` is the
+feature name exactly as the GeoJSON spells it.
+
+Optional fields are ignored by everything that does not understand them:
+`pyq: {year, paper, qno}`, `exam: ["upsc"]`, `region: "<st_code>"`,
+`difficulty: 1-3`.
+
+Then run `node tests/engine.test.mjs` — it fails if an `answer_code` does not
+resolve against the data this repo ships, which is the mistake that actually
+happens.
+
+## 8. Extend the study tools
+
+`assets/js/study.js` owns the drawer, `assets/js/news.js` the pins and
+`assets/js/export.js` the printing. Storage keys, the pin schema and the
+editorial rule for news pins are in `docs/STUDY-TOOLS.md`.
+
+Two rules worth repeating here:
+
+* **Read the progress store, do not write it.** `localStorage['bharatmap.progress.v1']`
+  belongs to `quiz.js`.
+* **A pin needs an official page.** PIB, MEA, MoEFCC, NTCA, UNESCO, Ramsar RSIS.
+  If the fact cannot be read on the page it cites, it does not go in the file.

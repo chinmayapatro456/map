@@ -4,14 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Bharat Map — India educational atlas</title>
-<meta name="description" content="Interactive map of India: 28 states and 8 union territories with district drill-down, national highways, rivers, ranges, glaciers, national parks and Ramsar wetlands, study notes, search and distance measurement — plus a world atlas of 242 countries, twelve geopolitical blocs and shareable views. Built for exam revision." />
+<meta name="description" content="Interactive map of India: 28 states and 8 union territories with district drill-down, national highways, rivers, ranges, glaciers, national parks and Ramsar wetlands, study notes, search and distance measurement — plus a world atlas of 242 countries, twelve geopolitical blocs and shareable views. Practice mode (map-click, identify, name-it, timed and Daily 10 rounds with spaced repetition) and study tools (progress heatmap, bookmarks, notes, flashcards, printable blank maps). Built for exam revision." />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 6l4 6-4 2 3 5-3 7-4-6 3-3-3-4z' fill='%23fff'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
 <link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet" />
-<link href="./assets/css/style.css?v=3" rel="stylesheet" />
+<link href="./assets/css/style.css?v=4" rel="stylesheet" />
+<link href="./assets/css/quiz.css?v=4" rel="stylesheet" />
+<link href="./assets/css/study.css?v=4" rel="stylesheet" />
 </head>
 <body>
 
@@ -33,6 +35,10 @@
     <button class="mode" data-mode="economy">Economy</button>
     <button class="mode" data-mode="history">History &amp; Art</button>
     <button class="mode" data-mode="world">World</button>
+    <!-- PHASE-1 / PHASE-6: the practice and study panels are not map modes;
+         they open over Explore and keep the atlas underneath -->
+    <button class="mode" data-open="quiz" title="Test yourself on the map">Practice</button>
+    <button class="mode" data-open="studio" title="Progress, bookmarks, notes, print">Study</button>
   </nav>
 
   <div class="topbar-tools">
@@ -72,7 +78,7 @@
         <button class="menu-item" id="opt-link" role="menuitem">Copy link to this view</button>
         <a class="menu-item" href="./docs/HOW-TO-EXTEND.md" role="menuitem">How to extend the atlas</a>
         <a class="menu-item" href="https://github.com/chinmayapatro456/map#data-sources-and-attribution" role="menuitem" target="_blank" rel="noopener">Data sources &amp; licences</a>
-        <p class="build-stamp">Build 3 · 15 Dec 2026</p>
+        <p class="build-stamp">Build 4 · 15 Dec 2026</p>
       </div>
     </div>
   </div>
@@ -88,6 +94,10 @@
     <input id="search" type="search" placeholder="Search states, districts…" autocomplete="off"
            aria-label="Search states and districts" aria-expanded="false" />
     <kbd>/</kbd>
+  </div>
+  <div class="seg study-seg" role="group" aria-label="Practice and study">
+    <button data-open="quiz" title="Practice">Practice</button>
+    <button data-open="studio" title="Study tools">Study</button>
   </div>
   <div class="seg icon-seg" role="group" aria-label="Study tools">
     <button id="btn-measure" title="Measure distance" aria-label="Measure distance"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 17l7-14 4 8 3-3 4 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
@@ -223,6 +233,113 @@
   </div>
 </aside>
 
+<!-- ─────────────────────  practice panel (PHASE-1)  ───────────────────── -->
+<aside id="quiz" class="panel drawer" hidden aria-label="Practice">
+  <header class="drawer-head">
+    <div>
+      <p class="eyebrow">Practice</p>
+      <h2 id="quiz-title">Practice</h2>
+    </div>
+    <button id="quiz-close" class="ghost" title="Close">×</button>
+  </header>
+
+  <div class="drawer-body">
+    <!-- setup -->
+    <div id="quiz-setup">
+      <p class="quiz-lede">Test yourself on the map. Answers are keyed on Census codes and ISO-3166 codes, never on names.</p>
+      <p class="quiz-label">Mode</p>
+      <div class="chips" id="quiz-modes"></div>
+      <p class="quiz-blurb" id="quiz-blurb"></p>
+      <p class="quiz-label">Level</p>
+      <div class="chips" id="quiz-levels"></div>
+      <p class="quiz-label">Scope</p>
+      <div class="chips" id="quiz-regions"></div>
+      <label class="row inline" style="margin-top:12px">
+        <input type="checkbox" id="quiz-hidelabels" checked /> Hide labels during the round
+      </label>
+      <button id="quiz-start" class="chip primary wide">Start round</button>
+      <p class="quiz-note" id="quiz-progress-note"></p>
+      <button id="quiz-reset" class="quiz-link" type="button">Reset my progress</button>
+    </div>
+
+    <!-- play -->
+    <div id="quiz-play" hidden>
+      <div class="quiz-meta">
+        <span id="quiz-count">1 / 10</span>
+        <span id="quiz-score">0 correct</span>
+        <span id="quiz-streak" hidden></span>
+      </div>
+      <div class="quiz-bar"><i id="quiz-bar-fill"></i></div>
+      <p class="quiz-q" id="quiz-question"></p>
+      <div id="quiz-answer"></div>
+      <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+      <div class="quiz-actions">
+        <button id="quiz-next" class="chip primary" hidden>Next</button>
+        <button id="quiz-skip" class="chip">Skip</button>
+      </div>
+    </div>
+
+    <!-- end of round -->
+    <div id="quiz-end" hidden>
+      <div class="quiz-scorecard" id="quiz-scorecard"></div>
+      <p class="quiz-label">Review, weakest first</p>
+      <ol id="quiz-review"></ol>
+      <div class="quiz-actions">
+        <button id="quiz-again" class="chip primary">New round</button>
+        <button id="quiz-retry" class="chip">Retry the ones I missed</button>
+        <button id="quiz-share" class="chip">Copy challenge link</button>
+        <button id="quiz-card" class="chip">Save result card</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ─────────────────────  study tools (PHASE-6)  ───────────────────── -->
+<aside id="studio" class="panel drawer" hidden aria-label="Study tools">
+  <header class="drawer-head">
+    <div>
+      <p class="eyebrow">Study tools</p>
+      <h2 id="studio-title">Progress</h2>
+    </div>
+    <button id="studio-close" class="ghost" title="Close">×</button>
+  </header>
+
+  <div class="studio-tabs" role="tablist" aria-label="Study sections">
+    <button class="studio-tab is-active" data-tab="progress" role="tab" aria-selected="true">Progress</button>
+    <button class="studio-tab" data-tab="saved" role="tab" aria-selected="false">Saved</button>
+    <button class="studio-tab" data-tab="notes" role="tab" aria-selected="false">Notes</button>
+    <button class="studio-tab" data-tab="cards" role="tab" aria-selected="false">Cards</button>
+    <button class="studio-tab" data-tab="plan" role="tab" aria-selected="false">Plan</button>
+    <button class="studio-tab" data-tab="news" role="tab" aria-selected="false">News</button>
+    <button class="studio-tab" data-tab="print" role="tab" aria-selected="false">Print</button>
+    <button class="studio-tab" data-tab="data" role="tab" aria-selected="false">Data</button>
+  </div>
+
+  <div class="drawer-body">
+    <section data-panel="progress" id="studio-progress"></section>
+    <section data-panel="saved" id="studio-saved" hidden></section>
+    <section data-panel="notes" id="studio-notes" hidden></section>
+    <section data-panel="cards" id="studio-cards" hidden></section>
+    <section data-panel="plan" id="studio-plan" hidden></section>
+    <section data-panel="news" id="studio-news" hidden></section>
+    <section data-panel="print" id="studio-print" hidden></section>
+    <section data-panel="data" id="studio-data" hidden></section>
+  </div>
+</aside>
+
+<!-- the print sheet PHASE-6 fills and hands to the browser's print dialog -->
+<div id="print-sheet" aria-hidden="true">
+  <div class="sheet-head">
+    <h1 id="sheet-title">Bharat Map</h1>
+    <p id="sheet-sub"></p>
+  </div>
+  <div class="sheet-map"><img id="sheet-img" alt="Map for printing" /></div>
+  <div class="sheet-foot">
+    <div id="sheet-legend"></div>
+    <p id="sheet-attrib"></p>
+  </div>
+</div>
+
 <!-- ─────────────────────  study panel (left)  ───────────────────── -->
 <aside id="study" class="panel drawer study" hidden aria-label="Study notes">
   <header class="drawer-head">
@@ -230,7 +347,10 @@
       <p class="eyebrow" id="study-eyebrow">State / UT</p>
       <h2 id="study-title">India</h2>
     </div>
-    <button id="study-close" class="ghost" title="Close">×</button>
+    <div class="study-head-actions">
+      <button id="study-mark" class="" title="Save this for revision" aria-pressed="false" aria-label="Save this for revision">☆</button>
+      <button id="study-close" class="ghost" title="Close">×</button>
+    </div>
   </header>
   <div class="drawer-body" id="study-body"></div>
 </aside>
@@ -297,6 +417,7 @@
         <li><b>Geographical</b> (bottom left) adds elevation relief and rivers, with an elevation key, for physiography questions.</li>
         <li><b>Measure</b> (top left) shows great-circle distances between points; <b>Notes</b> draws on the map and saves a PNG.</li>
         <li><b>World</b> switches to 242 countries with global shading, twelve blocs and the five reference lines.</li>
+        <li><b>Practice</b> and <b>Study</b> sit at the end of the same row: one tests you, the other keeps the score. On a phone both are beside the search box.</li>
       </ol>
       <div class="key-grid">
         <span><kbd>/</kbd> search</span>
@@ -312,6 +433,8 @@
         <li><b>Physical first.</b> Turn on <b>Geographical</b>, then rivers and ranges — the same relief a paper atlas shows for physiography.</li>
         <li><b>Ecology pass.</b> Preset <b>Ecology</b> gives rivers, parks and Ramsar wetlands together; hover any park for its area and notification year.</li>
         <li><b>Write while you revise.</b> Notes mode keeps your sketch on the map and exports a PNG for your notebook.</li>
+        <li><b>Test yourself.</b> <b>Practice</b> (top bar) asks you to click, identify or name what is on the map — map-click, identify, name-it, a 60-second round, a Daily 10 and a blank-outline recall. Wrong answers come back.</li>
+        <li><b>Then revise.</b> <b>Study</b> shows a green-to-red heatmap of what you have actually mastered, your saved places, notes, flashcards, a 7- or 30-day plan and printable blank outline maps.</li>
         <li><b>Keep the link.</b> Every view has its own address — copy it into your notes and come back to the exact layers and zoom.</li>
       </ol>
     </div>
@@ -386,6 +509,6 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bharatmap@0.2.0/dist/bharatmap.iife.js"></script>
-<script type="module" src="./assets/js/app.js?v=3"></script>
+<script type="module" src="./assets/js/app.js?v=4"></script>
 </body>
 </html>

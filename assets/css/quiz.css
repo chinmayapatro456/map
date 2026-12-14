@@ -1,0 +1,257 @@
+/* quiz.css — PHASE-1: the practice panel. Loaded after style.css so it can use
+   the theme variables without redefining any of them. */
+
+#quiz {
+  top: calc(var(--hdr) + 12px);
+  left: 12px;
+  width: 372px;
+  max-height: calc(100% - var(--hdr) - 76px);
+  z-index: 24;
+}
+
+#quiz .drawer-body { padding: 0 14px 14px; }
+
+#quiz .quiz-lede {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+#quiz .quiz-label {
+  margin: 12px 0 6px;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#quiz .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+#quiz .chip.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+#quiz .chip.is-off {
+  opacity: 0.45;
+}
+
+#quiz .chip.wide {
+  width: 100%;
+  margin-top: 14px;
+  padding: 9px 12px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+#quiz .quiz-note {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+#quiz .quiz-link {
+  margin-top: 10px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#quiz .quiz-link:hover { color: var(--accent-warn); }
+
+#quiz .quiz-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+#quiz .quiz-meta span:first-child {
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+#quiz .quiz-meta #quiz-streak { color: var(--accent-warn); font-weight: 600; }
+
+#quiz .quiz-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+#quiz .quiz-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+#quiz .quiz-q {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#quiz .quiz-hint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  padding: 9px 11px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
+#quiz .quiz-options {
+  display: grid;
+  gap: 6px;
+}
+
+#quiz .quiz-option {
+  text-align: left;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-solid);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#quiz .quiz-option:hover:not(:disabled) { border-color: var(--accent); }
+#quiz .quiz-option:disabled { cursor: default; opacity: 0.85; }
+#quiz .quiz-option.is-right { border-color: #059669; background: rgba(5, 150, 105, 0.14); font-weight: 600; }
+#quiz .quiz-option.is-wrong { border-color: #dc2626; background: rgba(220, 38, 38, 0.12); }
+
+#quiz .quiz-type {
+  display: flex;
+  gap: 6px;
+}
+
+#quiz .quiz-type input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel-solid);
+  font-size: 13px;
+}
+
+#quiz .quiz-type input:focus { outline: none; border-color: var(--accent); }
+
+#quiz .quiz-feedback {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+#quiz .quiz-feedback.is-right { border-color: #059669; background: rgba(5, 150, 105, 0.10); }
+#quiz .quiz-feedback.is-wrong { border-color: #dc2626; background: rgba(220, 38, 38, 0.09); }
+#quiz .quiz-feedback strong { display: block; margin-bottom: 2px; }
+#quiz .quiz-feedback p { margin: 4px 0 0; }
+#quiz .quiz-detail { color: var(--muted); }
+#quiz .quiz-explain { color: var(--ink); }
+
+#quiz .quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+#quiz .quiz-scorecard {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#quiz .quiz-stat {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--panel-solid);
+}
+
+#quiz .quiz-stat b { display: block; font-size: 17px; letter-spacing: -0.02em; }
+#quiz .quiz-stat span { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+#quiz #quiz-review {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  max-height: 230px;
+  overflow: auto;
+}
+
+#quiz #quiz-review li {
+  display: grid;
+  gap: 1px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border-left: 3px solid var(--line);
+  background: var(--accent-soft);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#quiz #quiz-review li.is-right { border-left-color: #059669; }
+#quiz #quiz-review li.is-wrong { border-left-color: #dc2626; }
+#quiz #quiz-review .quiz-review-q { line-height: 1.35; }
+#quiz #quiz-review .quiz-review-a { color: var(--muted); font-size: 11px; }
+#quiz #quiz-review .quiz-review-empty { cursor: default; border-left-color: var(--line); color: var(--muted); }
+
+/* the header button that opens the panel */
+.mode[data-open="quiz"] { position: relative; }
+
+/* on a phone the practice panel is a bottom sheet, like the study panel */
+@media (max-width: 700px) {
+  #quiz {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    top: auto;
+    bottom: 52px;
+    max-height: 66%;
+    z-index: 27;
+  }
+  #quiz .quiz-q { font-size: 14px; }
+  #quiz #quiz-review { max-height: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #quiz .quiz-bar i { transition: none; }
+}
+
+/* the one-line description of the chosen mode — a sentence, not a label */
+#quiz .quiz-blurb {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}

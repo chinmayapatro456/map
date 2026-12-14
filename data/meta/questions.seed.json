@@ -1,0 +1,877 @@
+{
+  "_meta": {
+    "name": "Bharat Map — Phase 1 seed question bank",
+    "written": "2026-12-15",
+    "count": 48,
+    "schema": "docs/HOW-TO-EXTEND.md §7 plus optional pyq / exam / region / difficulty — see docs/QUIZ.md",
+    "answer_keying": "answer_code is the Census st_code / dt_code for administrative levels and the ISO-3166 alpha-3 for countries. Rivers, ranges, parks, wetlands and highways have no code in their source datasets, so their answer_code is the feature name exactly as the pinned data spells it.",
+    "pyq": "No pyq field is set in this seed file on purpose. Phase 2 audits Prelims papers against upsc.gov.in before anything is tagged as a previous-year question.",
+    "sources": {
+      "statehood": "Reorganisation Acts (Bihar 2000, Madhya Pradesh 2000, Uttar Pradesh 2000, Andhra Pradesh 2014, Jammu and Kashmir 2019, DNH-DD Merger 2019)",
+      "area_population": "Census of India 2011",
+      "physiography": "NCERT, India Physical Environment (Class XI)",
+      "dams": "Central Water Commission, National Register of Large Dams",
+      "protected_areas": "MoEFCC / Wildlife Institute of India protected-area records, as carried in this atlas",
+      "wetlands": "Ramsar Sites Information Service (rsis.ramsar.org)",
+      "countries": "Natural Earth 1:50m country attributes, as carried in this atlas",
+      "borders": "Ministry of Home Affairs, India's border-length data"
+    }
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "type": "map-click",
+      "question": "Click the state that was formed on 2 June 2014 as India's 29th state.",
+      "answer_code": "36",
+      "level": "state",
+      "explain": "Telangana was carved out of Andhra Pradesh by the Andhra Pradesh Reorganisation Act, 2014. Hyderabad was its capital for the first ten years.",
+      "tags": [
+        "polity-geography",
+        "statehood"
+      ],
+      "source": "Andhra Pradesh Reorganisation Act, 2014 (Act 6 of 2014)",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q002",
+      "type": "map-click",
+      "question": "Click the state that became India's 28th state on 15 November 2000.",
+      "answer_code": "20",
+      "level": "state",
+      "explain": "Jharkhand was carved out of Bihar on 15 November 2000, the birthday of Birsa Munda. Its capital is Ranchi.",
+      "tags": [
+        "polity-geography",
+        "statehood"
+      ],
+      "source": "Bihar Reorganisation Act, 2000",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q003",
+      "type": "map-click",
+      "question": "Click the state that became India's 26th state on 1 November 2000.",
+      "answer_code": "22",
+      "level": "state",
+      "explain": "Chhattisgarh was carved out of Madhya Pradesh on 1 November 2000, the first of the three states created that month.",
+      "tags": [
+        "polity-geography",
+        "statehood"
+      ],
+      "source": "Madhya Pradesh Reorganisation Act, 2000",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q004",
+      "type": "map-click",
+      "question": "Click the state that became India's 27th state on 9 November 2000.",
+      "answer_code": "05",
+      "level": "state",
+      "explain": "Uttarakhand was created out of Uttar Pradesh on 9 November 2000 and was called Uttaranchal until 2007. Dehradun is the capital; Gairsain hosts the summer session.",
+      "tags": [
+        "polity-geography",
+        "statehood"
+      ],
+      "source": "Uttar Pradesh Reorganisation Act, 2000",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q005",
+      "type": "map-click",
+      "question": "Click the state with the longest coastline of any Indian state.",
+      "answer_code": "24",
+      "level": "state",
+      "explain": "Gujarat has India's longest state coastline, running from the Gulf of Kachchh round the Kathiawar peninsula to the Gulf of Khambhat. Andhra Pradesh and Tamil Nadu follow.",
+      "tags": [
+        "coastline",
+        "oceanography"
+      ],
+      "source": "Ministry of Earth Sciences / National Centre for Coastal Research, state coastline figures",
+      "exam": [
+        "upsc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q006",
+      "type": "map-click",
+      "question": "Click the largest state by area.",
+      "answer_code": "08",
+      "level": "state",
+      "explain": "Rajasthan, at about 342,239 km², is the largest state. It covers most of the Thar Desert and the Aravalli hills run through its south-east.",
+      "tags": [
+        "area",
+        "political-geography"
+      ],
+      "source": "Census of India 2011, area figures",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q007",
+      "type": "map-click",
+      "question": "Click the smallest state by area.",
+      "answer_code": "30",
+      "level": "state",
+      "explain": "Goa, at about 3,702 km², is India's smallest state by area. Its coast runs from the Terekhol to the Galgibaga river.",
+      "tags": [
+        "area",
+        "political-geography"
+      ],
+      "source": "Census of India 2011, area figures",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q008",
+      "type": "map-click",
+      "question": "Click the state in which Doddabetta, the highest peak of the Nilgiris, stands.",
+      "answer_code": "33",
+      "level": "state",
+      "explain": "Doddabetta (about 2,637 m) is the highest point of the Nilgiri hills, near Ooty in Tamil Nadu. The Nilgiris join the Western and Eastern Ghats.",
+      "tags": [
+        "physiography",
+        "peaks"
+      ],
+      "source": "Survey of India topographical maps; NCERT, India Physical Environment",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q009",
+      "type": "map-click",
+      "question": "Click the state whose capital is Bhopal and through which the Tropic of Cancer passes.",
+      "answer_code": "23",
+      "level": "state",
+      "explain": "Madhya Pradesh is one of the eight states the Tropic of Cancer crosses. Bhopal lies just north of the line.",
+      "tags": [
+        "grids",
+        "political-geography"
+      ],
+      "source": "Survey of India; state profiles, Ministry of Home Affairs",
+      "exam": [
+        "upsc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q010",
+      "type": "map-click",
+      "question": "Click the state where the Sundarbans mangroves lie.",
+      "answer_code": "19",
+      "level": "state",
+      "explain": "The Indian Sundarbans are the seaward edge of the Ganga–Brahmaputra delta in West Bengal, and a UNESCO World Heritage Site and biosphere reserve.",
+      "tags": [
+        "ecology",
+        "mangroves",
+        "heritage"
+      ],
+      "source": "MoEFCC; UNESCO World Heritage Centre",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q011",
+      "type": "map-click",
+      "question": "Click the state where Loktak Lake, the largest freshwater lake of Northeast India, lies.",
+      "answer_code": "14",
+      "level": "state",
+      "explain": "Loktak Lake in Manipur is famous for its floating phumdi islands. Keibul Lamjao, the world's only floating national park, sits on it.",
+      "tags": [
+        "ecology",
+        "lakes"
+      ],
+      "source": "Ramsar Sites Information Service; MoEFCC",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q012",
+      "type": "map-click",
+      "question": "Click the state where Chilika Lake, India's largest brackish-water lagoon, lies.",
+      "answer_code": "21",
+      "level": "state",
+      "explain": "Chilika, on the Odisha coast, is Asia's largest brackish-water lagoon and India's first Ramsar site (1981).",
+      "tags": [
+        "ecology",
+        "lagoons"
+      ],
+      "source": "Ramsar Sites Information Service",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q013",
+      "type": "map-click",
+      "question": "Click the state whose capital is Dispur and which grows more than half of India's tea.",
+      "answer_code": "18",
+      "level": "state",
+      "explain": "Dispur, a locality within Guwahati, is the capital of Assam. The Brahmaputra and Barak valleys hold the tea estates.",
+      "tags": [
+        "economy",
+        "agriculture",
+        "capitals"
+      ],
+      "source": "Tea Board of India; state profiles, Ministry of Home Affairs",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q014",
+      "type": "map-click",
+      "question": "Click the state whose capital is Itanagar and which is the largest state in the Northeast by area.",
+      "answer_code": "12",
+      "level": "state",
+      "explain": "Arunachal Pradesh is the largest state in the Northeast by area. The McMahon Line forms its northern boundary with China.",
+      "tags": [
+        "political-geography",
+        "capitals"
+      ],
+      "source": "Survey of India; state profiles, Ministry of Home Affairs",
+      "exam": [
+        "upsc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q015",
+      "type": "map-click",
+      "question": "Click the union territory that is India's largest by area.",
+      "answer_code": "38",
+      "level": "state",
+      "explain": "Ladakh became a union territory on 31 October 2019 under the Jammu and Kashmir Reorganisation Act, 2019, and is the largest UT by area.",
+      "tags": [
+        "polity-geography",
+        "statehood"
+      ],
+      "source": "Jammu and Kashmir Reorganisation Act, 2019",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q016",
+      "type": "map-click",
+      "question": "Click the union territory that is India's smallest by area.",
+      "answer_code": "31",
+      "level": "state",
+      "explain": "Lakshadweep, at about 32 km² across 36 islands, is India's smallest union territory by area. Kavaratti is its capital.",
+      "tags": [
+        "area",
+        "political-geography"
+      ],
+      "source": "Census of India 2011; Lakshadweep administration",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q017",
+      "type": "map-click",
+      "question": "Click the union territory created in January 2020 by merging two former union territories.",
+      "answer_code": "26",
+      "level": "state",
+      "explain": "Dadra and Nagar Haveli and Daman and Diu became one union territory on 26 January 2020. Daman is the capital.",
+      "tags": [
+        "polity-geography",
+        "statehood"
+      ],
+      "source": "Dadra and Nagar Haveli and Daman and Diu (Merger of Union Territories) Act, 2019",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q018",
+      "type": "map-click",
+      "question": "Click the state where the Mahabodhi Temple at Bodh Gaya stands.",
+      "answer_code": "10",
+      "level": "state",
+      "explain": "The Mahabodhi Temple complex at Bodh Gaya in Bihar marks the place of the Buddha's enlightenment and is a UNESCO World Heritage Site (2002).",
+      "tags": [
+        "history-art",
+        "heritage"
+      ],
+      "source": "UNESCO World Heritage Centre, property 1056",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q019",
+      "type": "map-click",
+      "question": "Click the state where the Taj Mahal stands.",
+      "answer_code": "09",
+      "level": "state",
+      "explain": "The Taj Mahal is at Agra in Uttar Pradesh, on the Yamuna. It is a UNESCO World Heritage Site (1983).",
+      "tags": [
+        "history-art",
+        "heritage"
+      ],
+      "source": "UNESCO World Heritage Centre, property 252",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q020",
+      "type": "map-click",
+      "question": "Click the state that lies between the Kali and the Tista rivers, in the eastern Himalaya.",
+      "answer_code": "11",
+      "level": "state",
+      "explain": "Sikkim is bounded by Nepal's Kali river in the west and the Tista in the east. Kangchenjunga, India's highest peak, stands on its border.",
+      "tags": [
+        "physiography",
+        "drainage"
+      ],
+      "source": "Survey of India; NCERT, India Physical Environment",
+      "exam": [
+        "upsc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q021",
+      "type": "map-click",
+      "question": "Click the river that flows west through a rift valley between the Vindhya and Satpura ranges.",
+      "answer_code": "Narmada",
+      "level": "river",
+      "explain": "The Narmada runs west in a rift (fault trough) between the Vindhya and Satpura ranges, from Amarkantak to the Gulf of Khambhat, and makes the Dhuandhar falls at Bhedaghat.",
+      "tags": [
+        "drainage",
+        "physiography"
+      ],
+      "source": "NCERT, India Physical Environment (Class XI)",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q022",
+      "type": "map-click",
+      "question": "Click the longest river of peninsular India.",
+      "answer_code": "Godavari",
+      "level": "river",
+      "explain": "The Godavari, about 1,465 km, rises at Trimbakeshwar in the Western Ghats and drains into the Bay of Bengal. It is called the Dakshina Ganga.",
+      "tags": [
+        "drainage"
+      ],
+      "source": "India-WRIS; NCERT, India Physical Environment",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q023",
+      "type": "map-click",
+      "question": "Click the river on which the Bhakra dam stands.",
+      "answer_code": "Sutlej",
+      "level": "river",
+      "explain": "Bhakra dam is on the Sutlej at the Himachal–Punjab border. The Sutlej is the longest of the five Punjab rivers and enters India through Shipki La.",
+      "tags": [
+        "drainage",
+        "dams"
+      ],
+      "source": "Central Water Commission, National Register of Large Dams",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q024",
+      "type": "map-click",
+      "question": "Click the river that rises at Talakaveri in Karnataka.",
+      "answer_code": "Cauvery",
+      "level": "river",
+      "explain": "The Cauvery rises at Talakaveri on the Brahmagiri hill in Kodagu, Karnataka, and reaches the sea through the delta near Nagapattinam.",
+      "tags": [
+        "drainage"
+      ],
+      "source": "India-WRIS; NCERT, India Physical Environment",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q025",
+      "type": "map-click",
+      "question": "Click the river that flows through Srinagar and on through the Wular lake.",
+      "answer_code": "Jhelum",
+      "level": "river",
+      "explain": "The Jhelum rises at Verinag, flows through the Kashmir valley past Srinagar and Wular lake, and enters Pakistan through a gorge near Uri.",
+      "tags": [
+        "drainage"
+      ],
+      "source": "India-WRIS; NCERT, India Physical Environment",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q026",
+      "type": "map-click",
+      "question": "Click the river on which the Nagarjuna Sagar dam stands.",
+      "answer_code": "Krishna",
+      "level": "river",
+      "explain": "Nagarjuna Sagar is on the Krishna, on the Telangana–Andhra Pradesh border. The Krishna rises near Mahabaleshwar and is the second longest peninsular river.",
+      "tags": [
+        "drainage",
+        "dams"
+      ],
+      "source": "Central Water Commission, National Register of Large Dams",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q027",
+      "type": "map-click",
+      "question": "Click the river on which the Farakka barrage stands.",
+      "answer_code": "Ganga",
+      "level": "river",
+      "explain": "The Farakka barrage in Murshidabad, West Bengal, diverts Ganga water into the Bhagirathi–Hooghly to keep the Kolkata port channel navigable.",
+      "tags": [
+        "drainage",
+        "water-resources"
+      ],
+      "source": "Central Water Commission; Farakka Barrage Project",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q028",
+      "type": "map-click",
+      "question": "Click the tributary of the Ganga that rises in Nepal and joins it near Hajipur.",
+      "answer_code": "Gandak",
+      "level": "river",
+      "explain": "The Gandak (Narayani in Nepal) rises in the Nepal Himalaya and joins the Ganga opposite Patna, near Hajipur in Bihar.",
+      "tags": [
+        "drainage"
+      ],
+      "source": "India-WRIS; NCERT, India Physical Environment",
+      "exam": [
+        "upsc"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "q029",
+      "type": "map-click",
+      "question": "Click the west-flowing river that runs in a rift parallel to the Narmada and is called its twin.",
+      "answer_code": "Tapi",
+      "level": "river",
+      "explain": "The Tapi flows west between the Satpura range and the Ajanta hills, in a rift parallel to the Narmada's, and enters the Arabian Sea at Surat.",
+      "tags": [
+        "drainage",
+        "physiography"
+      ],
+      "source": "NCERT, India Physical Environment (Class XI)",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q030",
+      "type": "identify",
+      "question": "A river is highlighted. Which one is it?",
+      "answer_code": "Brahmaputra",
+      "level": "river",
+      "explain": "The Brahmaputra, called Yarlung Tsangpo in Tibet and Siang or Dihang where it enters India, braids across Assam before entering Bangladesh as the Jamuna.",
+      "tags": [
+        "drainage"
+      ],
+      "source": "Natural Earth 1:10m rivers, as clipped in this atlas",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q031",
+      "type": "map-click",
+      "question": "Click the range that separates the Ganga plain from the Deccan plateau.",
+      "answer_code": "Vindhya Range",
+      "level": "range",
+      "explain": "The Vindhya range is the traditional divide between north and south India: the Ganga plain lies to its north, the Deccan to its south.",
+      "tags": [
+        "physiography"
+      ],
+      "source": "Natural Earth 1:10m physical labels; NCERT, India Physical Environment",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q032",
+      "type": "map-click",
+      "question": "Click the range that forms the divide between the Narmada and the Tapi.",
+      "answer_code": "Satpura Range",
+      "level": "range",
+      "explain": "The Satpura range runs east–west between the Narmada valley to its north and the Tapi valley to its south. Dhupgarh is its highest point.",
+      "tags": [
+        "physiography",
+        "drainage"
+      ],
+      "source": "Natural Earth 1:10m physical labels; NCERT, India Physical Environment",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q033",
+      "type": "map-click",
+      "question": "Click India's oldest fold mountain range, which runs through Rajasthan.",
+      "answer_code": "Arvalli Ra.",
+      "level": "range",
+      "explain": "The Aravalli is a Precambrian fold range, one of the oldest in the world. Guru Shikhar on Mount Abu is its highest point.",
+      "tags": [
+        "physiography"
+      ],
+      "source": "Natural Earth 1:10m physical labels; GSI",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q034",
+      "type": "map-click",
+      "question": "Click the plateau that covers much of Jharkhand and holds India's richest coal and iron belts.",
+      "answer_code": "Chota Nägpur Plateau",
+      "level": "range",
+      "explain": "The Chota Nagpur plateau spans Jharkhand and parts of Odisha, West Bengal and Chhattisgarh, and holds the Damodar valley coalfields and the iron ore of Singhbhum.",
+      "tags": [
+        "physiography",
+        "minerals"
+      ],
+      "source": "Natural Earth 1:10m physical labels; GSI",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q035",
+      "type": "map-click",
+      "question": "Click the range that runs along India's west coast and is a global biodiversity hotspot.",
+      "answer_code": "WESTERN GHATS",
+      "level": "range",
+      "explain": "The Western Ghats run about 1,600 km from the Tapi valley to Kanyakumari and are one of the world's biodiversity hotspots, with a UNESCO World Heritage serial site.",
+      "tags": [
+        "physiography",
+        "ecology"
+      ],
+      "source": "Natural Earth 1:10m physical labels; UNESCO World Heritage Centre",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q036",
+      "type": "map-click",
+      "question": "Click India's first national park, set up in 1936 in the Ramganga valley.",
+      "answer_code": "Corbett National Park",
+      "level": "park",
+      "explain": "Corbett, in Uttarakhand, was founded as Hailey National Park in 1936 and renamed after Jim Corbett in 1957. It was the first park to join Project Tiger in 1973.",
+      "tags": [
+        "ecology",
+        "protected-areas"
+      ],
+      "source": "MoEFCC / Wildlife Institute of India protected-area records, as carried in this atlas",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q037",
+      "type": "map-click",
+      "question": "Click the Assam national park that holds the largest population of the one-horned rhinoceros.",
+      "answer_code": "Kaziranga National Park Core",
+      "level": "park",
+      "explain": "Kaziranga, on the Brahmaputra floodplain, is a UNESCO World Heritage Site and holds the largest population of the Indian one-horned rhinoceros.",
+      "tags": [
+        "ecology",
+        "protected-areas"
+      ],
+      "source": "MoEFCC / Wildlife Institute of India protected-area records, as carried in this atlas",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q038",
+      "type": "map-click",
+      "question": "Click the Gujarat national park that is the last home of the Asiatic lion.",
+      "answer_code": "Gir National Park",
+      "level": "park",
+      "explain": "Gir, in Junagadh district, is the only wild home of the Asiatic lion. The wider Gir landscape includes the sanctuary around the park.",
+      "tags": [
+        "ecology",
+        "protected-areas"
+      ],
+      "source": "MoEFCC / Wildlife Institute of India protected-area records, as carried in this atlas",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q039",
+      "type": "map-click",
+      "question": "Click the high-altitude Ladakh national park known for snow leopards.",
+      "answer_code": "Hemis National Park",
+      "level": "park",
+      "explain": "Hemis, in eastern Ladakh, is one of the largest national parks in South Asia and is known for its snow leopard population.",
+      "tags": [
+        "ecology",
+        "protected-areas"
+      ],
+      "source": "MoEFCC / Wildlife Institute of India protected-area records, as carried in this atlas",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q040",
+      "type": "map-click",
+      "question": "Click the Ramsar wetland in Odisha that is India's largest brackish-water lagoon.",
+      "answer_code": "Chilika Lake",
+      "level": "ramsar",
+      "explain": "Chilika was India's first Ramsar site, designated in 1981. Its mouth keeps shifting, and the lagoon is famous for Irrawaddy dolphins and migratory birds.",
+      "tags": [
+        "ecology",
+        "wetlands"
+      ],
+      "source": "Ramsar Sites Information Service",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q041",
+      "type": "map-click",
+      "question": "Click the Ramsar wetland in Odisha known for its mangroves and saltwater crocodiles.",
+      "answer_code": "Bhitarkanika Mangroves",
+      "level": "ramsar",
+      "explain": "Bhitarkanika, in the Brahmani–Baitarani delta of Kendrapara district, is India's second-largest mangrove area and hosts a large saltwater crocodile population.",
+      "tags": [
+        "ecology",
+        "wetlands",
+        "mangroves"
+      ],
+      "source": "Ramsar Sites Information Service",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q042",
+      "type": "map-click",
+      "question": "Click the high-altitude Ramsar lake of Ladakh, one of the highest in the world.",
+      "answer_code": "Tsomoriri",
+      "level": "ramsar",
+      "explain": "Tsomoriri, at about 4,595 m in the Changthang plateau, is a brackish lake and a Ramsar site. It is a breeding ground for the black-necked crane.",
+      "tags": [
+        "ecology",
+        "wetlands",
+        "himalaya"
+      ],
+      "source": "Ramsar Sites Information Service",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q043",
+      "type": "map-click",
+      "question": "Click the Ramsar wetland of the Kashmir valley where houseboats float.",
+      "answer_code": "Wular Lake",
+      "level": "ramsar",
+      "explain": "Wular, on the Jhelum in Bandipora district, is one of Asia's largest freshwater lakes and acts as a flood absorption basin for the Kashmir valley.",
+      "tags": [
+        "ecology",
+        "wetlands"
+      ],
+      "source": "Ramsar Sites Information Service",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q044",
+      "type": "map-click",
+      "question": "Click the Ramsar wetland in Manipur famous for its floating phumdi islands.",
+      "answer_code": "Loktak Lake",
+      "level": "ramsar",
+      "explain": "Loktak's phumdi are floating mats of soil and vegetation. Keibul Lamjao national park, on the lake, is the last home of the sangai deer.",
+      "tags": [
+        "ecology",
+        "wetlands"
+      ],
+      "source": "Ramsar Sites Information Service",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q045",
+      "type": "map-click",
+      "question": "Click the Ramsar wetland in Rajasthan that is also a UNESCO World Heritage Site.",
+      "answer_code": "Keoladeo National Park",
+      "level": "ramsar",
+      "explain": "Keoladeo at Bharatpur is a Ramsar site (1981) and a UNESCO World Heritage Site (1985), and was the wintering ground of the Siberian crane.",
+      "tags": [
+        "ecology",
+        "wetlands",
+        "heritage"
+      ],
+      "source": "Ramsar Sites Information Service; UNESCO World Heritage Centre",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q046",
+      "type": "map-click",
+      "question": "Click the world's largest country by area.",
+      "answer_code": "RUS",
+      "level": "world",
+      "explain": "Russia covers about 17.1 million km² across Europe and Asia, and spans eleven time zones.",
+      "tags": [
+        "world",
+        "area"
+      ],
+      "source": "Natural Earth 1:50m country attributes, as carried in this atlas",
+      "exam": [
+        "upsc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q047",
+      "type": "map-click",
+      "question": "Click the country that shares the longest land border with India.",
+      "answer_code": "BGD",
+      "level": "world",
+      "explain": "Bangladesh shares about 4,096 km of India's land border, the longest of any neighbour, ahead of China and Pakistan.",
+      "tags": [
+        "world",
+        "borders"
+      ],
+      "source": "Ministry of Home Affairs, India's border-length data",
+      "exam": [
+        "upsc",
+        "state-psc"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q048",
+      "type": "map-click",
+      "question": "Click the country through which the Suez Canal runs.",
+      "answer_code": "EGY",
+      "level": "world",
+      "explain": "The Suez Canal links the Mediterranean to the Red Sea across the Isthmus of Suez in Egypt, cutting the Europe–Asia sea route by thousands of kilometres.",
+      "tags": [
+        "world",
+        "chokepoints"
+      ],
+      "source": "Natural Earth 1:50m country attributes; Suez Canal Authority",
+      "exam": [
+        "upsc"
+      ],
+      "difficulty": 1
+    }
+  ]
+}
