@@ -5,7 +5,9 @@
    puts a pill on top, so a stylus or a finger draws instead of panning. */
 
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
-import { app, haversine, setStatus } from './state.js';
+import { DATA } from './config.js';
+import { app, haversine, setStatus, getJSON } from './state.js';
+import * as layers from './layers.js';
 
 /* ------------------------------------------------------------------ measure */
 const M = { active: false, points: [], markers: [], total: 0 };
@@ -289,6 +291,825 @@ export function notesCanvas() {
   return c && !c.hidden ? c : null;
 }
 
+/* --------------------------------------------------------- blank / blind map */
+/* A blind map is the oldest revision tool there is: the outline and nothing else, so
+   the aspirant has to supply the names. Everything here is reversible — the previous
+   visibility of every layer touched is stored and put back. */
+const BLANK = { on: false, saved: new Map(), bound: false };
+
+/* our own text layers: names of states, districts, rivers, ranges, parks, capitals */
+const OUR_TEXT_LAYERS = [
+  'states-label',
+  'districts-label',
+  'rivers-label',
+  'rivers-label-pt',
+  'ranges-label',
+  'capitals-label',
+  'sites-label',
+  'world-ref-label',
+];
+
+/* the fills that carry a choropleth or a category, not the outline */
+const THEMATIC_FILLS = [
+  'states-fill',
+  'districts-fill',
+  'ranges-fill',
+  'parks-fill',
+  'ramsar-fill',
+  'glaciers-fill',
+  'world-fill',
+  'world-bloc-fill',
+];
+
+function hideForBlank(m) {
+  const remember = (id) => {
+    if (!m.getLayer(id) || BLANK.saved.has(id)) return;
+    const vis = (m.getLayoutProperty(id, 'visibility') || 'visible') === 'none' ? 'none' : 'visible';
+    BLANK.saved.set(id, vis);
+  };
+  /* every basemap label — place names, road shields, water names */
+  const style = m.getStyle();
+  if (style && style.layers) {
+    style.layers.forEach((l) => {
+      if (l.type !== 'symbol') return;
+      if (OUR_TEXT_LAYERS.includes(l.id)) return;
+      remember(l.id);
+      try {
+        m.setLayoutProperty(l.id, 'visibility', 'none');
+      } catch {}
+    });
+  }
+  OUR_TEXT_LAYERS.forEach((id) => {
+    if (!m.getLayer(id)) return;
+    remember(id);
+    try {
+      m.setLayoutProperty(id, 'visibility', 'none');
+    } catch {}
+  });
+  THEMATIC_FILLS.forEach((id) => {
+    if (!m.getLayer(id)) return;
+    remember(id);
+    try {
+      m.setLayoutProperty(id, 'visibility', 'none');
+    } catch {}
+  });
+}
+
+function restoreFromBlank(m) {
+  BLANK.saved.forEach((vis, id) => {
+    if (!m.getLayer(id)) return;
+    try {
+      m.setLayoutProperty(id, 'visibility', vis);
+    } catch {}
+  });
+  BLANK.saved.clear();
+  /* the layer drawer owns the India overlays; let it re-assert what is ticked */
+  if (layers && layers.applyVisibility) layers.applyVisibility();
+}
+
+/**
+ * Hide every label, every place name and every thematic fill, leaving the outline.
+ * @param {object} [map] the MapLibre map (defaults to app.map)
+ * @param {boolean} [enabled] force on/off instead of toggling
+ * @returns {boolean} whether the blind map is now on
+ */
+export function toggleBlankMap(map, enabled) {
+  const m = map || app.map;
+  if (!m) return false;
+  BLANK.on = enabled === undefined ? !BLANK.on : !!enabled;
+
+  if (!BLANK.bound) {
+    /* a theme switch reloads the style, which rebuilds every layer: re-apply */
+    m.on('style.load', () => {
+      if (BLANK.on) {
+        BLANK.saved.clear();
+        hideForBlank(m);
+      }
+    });
+    BLANK.bound = true;
+  }
+
+  if (BLANK.on) hideForBlank(m);
+  else restoreFromBlank(m);
+
+  document.body.classList.toggle('is-blind-map', BLANK.on);
+  const btn = document.getElementById('btn-blank-map');
+  if (btn) {
+    btn.classList.toggle('is-active', BLANK.on);
+    btn.setAttribute('aria-pressed', String(BLANK.on));
+  }
+  setStatus(
+    BLANK.on
+      ? 'Blind map on — every name is hidden. Test yourself, then press the button again.'
+      : ''
+  );
+  return BLANK.on;
+}
+
+export const blankMapOn = () => BLANK.on;
+
+/* ------------------------------------------------- printable outline / sheet */
+/* A4 at 200 dpi: big enough to print and to write on, small enough for a phone. */
+const SHEET = { w: 1654, h: 2339, pad: 120 };
+const INDIA_BOX = [67.0, 6.5, 97.5, 37.6];
+
+function mercator(lat) {
+  const l = Math.max(-85, Math.min(85, lat));
+  return Math.log(Math.tan(Math.PI / 4 + (l * Math.PI) / 360));
+}
+
+function makeProjection(box, w, h, pad) {
+  const [west, south, east, north] = box;
+  const x0 = west;
+  const x1 = east;
+  const y0 = mercator(south);
+  const y1 = mercator(north);
+  const scale = Math.min((w - 2 * pad) / (x1 - x0), (h - 2 * pad) / (y1 - y0));
+  const ox = pad + ((w - 2 * pad) - (x1 - x0) * scale) / 2;
+  const oy = pad + ((h - 2 * pad) - (y1 - y0) * scale) / 2;
+  return {
+    scale,
+    project: (lon, lat) => [ox + (lon - x0) * scale, oy + (y1 - mercator(lat)) * scale],
+    unproject: (px, py) => [x0 + (px - ox) / scale, invMercator(y1 - (py - oy) / scale)],
+    extent: { left: ox, right: ox + (x1 - x0) * scale, top: oy, bottom: oy + (y1 - y0) * scale },
+  };
+}
+
+function invMercator(y) {
+  return ((2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180) / Math.PI;
+}
+
+function ringsOf(geom) {
+  if (!geom) return [];
+  if (geom.type === 'Polygon') return geom.coordinates;
+  if (geom.type === 'MultiPolygon') return geom.coordinates.reduce((a, p) => a.concat(p), []);
+  return [];
+}
+
+/* Everything the sheet is made of, in page pixels. Both the PNG and the SVG render
+   from this, so the two exports can never drift apart. */
+function buildSheet(opts) {
+  const { width = SHEET.w, height = SHEET.h, pad = SHEET.pad } = opts || {};
+  const showTropic = opts && opts.tropic !== false;
+  const showIst = opts && opts.ist !== false;
+  const proj = makeProjection(INDIA_BOX, width, height, pad);
+  const borders = [];
+
+  ((app.statesGeo && app.statesGeo.features) || []).forEach((f) => {
+    ringsOf(f.geometry).forEach((ring) => {
+      const pts = [];
+      ring.forEach((c) => {
+        const p = proj.project(c[0], c[1]);
+        const last = pts[pts.length - 1];
+        if (last && Math.abs(last[0] - p[0]) < 0.7 && Math.abs(last[1] - p[1]) < 0.7) return;
+        pts.push(p);
+      });
+      if (pts.length > 2) borders.push(pts);
+    });
+  });
+
+  const guides = [];
+  const texts = [];
+  const ink = [];
+
+  if (showTropic) {
+    const y = proj.project(80, 23.5)[1];
+    guides.push({
+      pts: [
+        [proj.extent.left - 30, y],
+        [proj.extent.right + 30, y],
+      ],
+      dash: [10, 7],
+      color: '#b45309',
+      label: 'Tropic of Cancer · 23.5°N',
+      labelAt: [proj.extent.right + 34, y + 4],
+    });
+  }
+  if (showIst) {
+    const x = proj.project(82.5, 22)[0];
+    guides.push({
+      pts: [
+        [x, proj.extent.top - 30],
+        [x, proj.extent.bottom + 30],
+      ],
+      dash: [10, 7],
+      color: '#0f766e',
+      label: '82.5°E · IST meridian',
+      labelAt: [x + 8, proj.extent.bottom + 46],
+    });
+  }
+
+  /* the aspirant's own ink, re-projected from the screen onto the sheet */
+  if (opts && opts.ink !== false && N.strokes.length && app.map) {
+    N.strokes.forEach((s) => {
+      const pts = [];
+      s.points.forEach((p) => {
+        let ll = null;
+        try {
+          ll = app.map.unproject([p.x, p.y]);
+        } catch {
+          ll = null;
+        }
+        if (!ll) return;
+        pts.push(proj.project(ll.lng, ll.lat));
+      });
+      if (pts.length) ink.push({ pts, color: s.color || '#e11d48', width: Math.max(1.4, (s.size || 3) * 1.1) });
+    });
+  }
+
+  /* scale bar: a round distance that fits a quarter of the sheet */
+  const kmPerDegLon = 111.32 * Math.cos((22 * Math.PI) / 180);
+  const pxPerKm = (proj.project(81, 22)[0] - proj.project(80, 22)[0]) / kmPerDegLon;
+  const choices = [100, 200, 250, 500, 1000, 1500];
+  const maxPx = width * 0.26;
+  let barKm = choices[0];
+  choices.forEach((k) => {
+    if (k * pxPerKm <= maxPx) barKm = k;
+  });
+  const scalebar = {
+    x: pad * 0.62,
+    y: height - pad * 0.72,
+    px: barKm * pxPerKm,
+    label: barKm.toLocaleString('en-IN') + ' km',
+  };
+
+  const arrow = { x: width - pad * 0.72, y: pad * 0.66, size: 34 };
+
+  texts.push({
+    x: pad * 0.62,
+    y: pad * 0.55,
+    text: 'India — outline practice sheet',
+    size: 34,
+    weight: '600',
+    color: '#111827',
+    anchor: 'start',
+  });
+  texts.push({
+    x: pad * 0.62,
+    y: pad * 0.55 + 30,
+    text:
+      'Blank base map for Mains and Geography Optional answer practice' +
+      (showTropic || showIst ? ' · ' + [showTropic ? 'Tropic of Cancer' : '', showIst ? '82.5°E' : ''].filter(Boolean).join(' and ') : ''),
+    size: 17,
+    weight: '400',
+    color: '#4b5563',
+    anchor: 'start',
+  });
+  texts.push({
+    x: pad * 0.62,
+    y: height - pad * 0.34,
+    text: 'Bharat Map · boundaries from open data, not an authoritative depiction. Not for navigation.',
+    size: 15,
+    weight: '400',
+    color: '#6b7280',
+    anchor: 'start',
+  });
+
+  return { width, height, borders, guides, ink, texts, scalebar, arrow, proj };
+}
+
+function sheetToCanvas(sheet) {
+  const c = document.createElement('canvas');
+  c.width = sheet.width;
+  c.height = sheet.height;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  ctx.strokeStyle = '#1f2937';
+  ctx.lineWidth = 1.6;
+  sheet.borders.forEach((pts) => {
+    ctx.beginPath();
+    pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+    ctx.stroke();
+  });
+
+  sheet.guides.forEach((g) => {
+    ctx.save();
+    ctx.setLineDash(g.dash || []);
+    ctx.strokeStyle = g.color;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(g.pts[0][0], g.pts[0][1]);
+    ctx.lineTo(g.pts[1][0], g.pts[1][1]);
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = g.color;
+    ctx.font = '400 15px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(g.label, g.labelAt[0], g.labelAt[1]);
+  });
+
+  sheet.ink.forEach((s) => {
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.width;
+    ctx.beginPath();
+    s.pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+    if (s.pts.length === 1) ctx.lineTo(s.pts[0][0] + 0.1, s.pts[0][1] + 0.1);
+    ctx.stroke();
+  });
+
+  sheet.texts.forEach((t) => {
+    ctx.fillStyle = t.color;
+    ctx.font = t.weight + ' ' + t.size + 'px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
+    ctx.textAlign = t.anchor || 'left';
+    ctx.fillText(t.text, t.x, t.y);
+  });
+
+  /* north arrow */
+  const a = sheet.arrow;
+  ctx.fillStyle = '#111827';
+  ctx.beginPath();
+  ctx.moveTo(a.x, a.y - a.size);
+  ctx.lineTo(a.x - a.size * 0.38, a.y + a.size * 0.42);
+  ctx.lineTo(a.x, a.y + a.size * 0.14);
+  ctx.lineTo(a.x + a.size * 0.38, a.y + a.size * 0.42);
+  ctx.closePath();
+  ctx.fill();
+  ctx.font = '600 18px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('N', a.x, a.y + a.size * 0.95);
+
+  /* scale bar */
+  const sb = sheet.scalebar;
+  ctx.strokeStyle = '#111827';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(sb.x, sb.y);
+  ctx.lineTo(sb.x + sb.px, sb.y);
+  ctx.moveTo(sb.x, sb.y - 6);
+  ctx.lineTo(sb.x, sb.y + 6);
+  ctx.moveTo(sb.x + sb.px, sb.y - 6);
+  ctx.lineTo(sb.x + sb.px, sb.y + 6);
+  ctx.stroke();
+  ctx.fillStyle = '#111827';
+  ctx.font = '500 16px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(sb.label, sb.x, sb.y - 14);
+
+  return c;
+}
+
+function sheetToSVG(sheet) {
+  const esc2 = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const path = (pts) =>
+    pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const out = [];
+  out.push(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${sheet.width}" height="${sheet.height}" viewBox="0 0 ${sheet.width} ${sheet.height}">`
+  );
+  out.push(`<rect width="100%" height="100%" fill="#ffffff"/>`);
+  out.push('<g fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round">');
+  sheet.borders.forEach((pts) => out.push(`<path d="${path(pts)}"/>`));
+  out.push('</g>');
+  sheet.guides.forEach((g) => {
+    out.push(
+      `<line x1="${g.pts[0][0].toFixed(1)}" y1="${g.pts[0][1].toFixed(1)}" x2="${g.pts[1][0].toFixed(
+        1
+      )}" y2="${g.pts[1][1].toFixed(1)}" stroke="${g.color}" stroke-width="1.4" stroke-dasharray="${(
+        g.dash || []
+      ).join(' ')}"/>`
+    );
+    out.push(
+      `<text x="${g.labelAt[0].toFixed(1)}" y="${g.labelAt[1].toFixed(1)}" font-size="15" fill="${
+        g.color
+      }" font-family="system-ui, sans-serif">${esc2(g.label)}</text>`
+    );
+  });
+  sheet.ink.forEach((s) => {
+    out.push(
+      `<path d="${path(s.pts)}" fill="none" stroke="${s.color}" stroke-width="${s.width.toFixed(
+        1
+      )}" stroke-linecap="round" stroke-linejoin="round"/>`
+    );
+  });
+  sheet.texts.forEach((t) => {
+    out.push(
+      `<text x="${t.x.toFixed(1)}" y="${t.y.toFixed(1)}" font-size="${t.size}" font-weight="${
+        t.weight
+      }" fill="${t.color}" font-family="system-ui, sans-serif" text-anchor="${
+        t.anchor === 'middle' ? 'middle' : 'start'
+      }">${esc2(t.text)}</text>`
+    );
+  });
+  const a = sheet.arrow;
+  out.push(
+    `<path d="M${a.x} ${a.y - a.size} L${a.x - a.size * 0.38} ${a.y + a.size * 0.42} L${a.x} ${
+      a.y + a.size * 0.14
+    } L${a.x + a.size * 0.38} ${a.y + a.size * 0.42} Z" fill="#111827"/>`
+  );
+  out.push(
+    `<text x="${a.x}" y="${(a.y + a.size * 0.95).toFixed(1)}" font-size="18" font-weight="600" fill="#111827" text-anchor="middle" font-family="system-ui, sans-serif">N</text>`
+  );
+  const sb = sheet.scalebar;
+  out.push(
+    `<g stroke="#111827" stroke-width="2.4"><line x1="${sb.x}" y1="${sb.y}" x2="${(sb.x + sb.px).toFixed(
+      1
+    )}" y2="${sb.y}"/><line x1="${sb.x}" y1="${sb.y - 6}" x2="${sb.x}" y2="${sb.y + 6}"/><line x1="${(
+      sb.x + sb.px
+    ).toFixed(1)}" y1="${sb.y - 6}" x2="${(sb.x + sb.px).toFixed(1)}" y2="${sb.y + 6}"/></g>`
+  );
+  out.push(
+    `<text x="${sb.x}" y="${sb.y - 14}" font-size="16" font-weight="500" fill="#111827" font-family="system-ui, sans-serif">${esc2(
+      sb.label
+    )}</text>`
+  );
+  out.push('</svg>');
+  return out.join('\n');
+}
+
+function download(name, blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/**
+ * Export a printable outline map: clean borders, optional Tropic of Cancer and IST
+ * meridian, north arrow, scale bar, and the aspirant's own ink strokes.
+ * @param {object} [opts] { format: 'png'|'svg', tropic, ist, ink }
+ */
+export function exportOutlineMap(opts = {}) {
+  const format = opts.format === 'svg' ? 'svg' : 'png';
+  if (!app.statesGeo) {
+    setStatus('The boundary file is still loading — try again in a moment.', true);
+    setTimeout(() => setStatus(''), 3200);
+    return;
+  }
+  const sheet = buildSheet(opts);
+  if (format === 'svg') {
+    download('bharat-map-outline.svg', new Blob([sheetToSVG(sheet)], { type: 'image/svg+xml' }));
+  } else {
+    const c = sheetToCanvas(sheet);
+    c.toBlob((blob) => {
+      if (blob) download('bharat-map-outline.png', blob);
+    }, 'image/png');
+  }
+  setStatus('Outline sheet exported — ' + (format === 'svg' ? 'SVG' : 'PNG, A4 at 200 dpi') + '.');
+  setTimeout(() => setStatus(''), 3200);
+}
+
+/* ------------------------------------------------------ border & neighbour */
+const BI = { active: false, data: null, loading: null, code: null, iso: null };
+
+async function borders() {
+  if (BI.data) return BI.data;
+  if (!BI.loading) {
+    BI.loading = getJSON(DATA + '/meta/borders.json').catch((err) => {
+      console.error('borders.json', err);
+      BI.loading = null;
+      throw err;
+    });
+  }
+  BI.data = await BI.loading;
+  return BI.data;
+}
+
+const accent = () =>
+  getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#0f766e';
+
+const esc = (s) =>
+  String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+  );
+
+function ensureInspectorLayers() {
+  const m = app.map;
+  if (!m) return;
+  if (!m.getSource('border-inspector')) {
+    m.addSource('border-inspector', {
+      type: 'geojson',
+      data: { type: 'FeatureCollection', features: [] },
+    });
+  }
+  if (!m.getLayer('border-inspector-fill')) {
+    m.addLayer({
+      id: 'border-inspector-fill',
+      type: 'fill',
+      source: 'border-inspector',
+      filter: ['==', ['geometry-type'], 'Polygon'],
+      paint: { 'fill-color': accent(), 'fill-opacity': 0.16 },
+    });
+  }
+  if (!m.getLayer('border-inspector-line')) {
+    m.addLayer({
+      id: 'border-inspector-line',
+      type: 'line',
+      source: 'border-inspector',
+      paint: { 'line-color': accent(), 'line-width': 2.2, 'line-opacity': 0.9 },
+    });
+  }
+}
+
+function highlight(features) {
+  const m = app.map;
+  ensureInspectorLayers();
+  const src = m.getSource('border-inspector');
+  if (src) src.setData({ type: 'FeatureCollection', features });
+}
+
+function clearHighlight() {
+  const m = app.map;
+  const src = m && m.getSource('border-inspector');
+  if (src) src.setData({ type: 'FeatureCollection', features: [] });
+}
+
+function card() {
+  let el = document.getElementById('border-card');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'border-card';
+    el.className = 'panel';
+    el.setAttribute('role', 'region');
+    el.setAttribute('aria-label', 'Border and neighbour summary');
+    el.style.cssText = [
+      'position:fixed',
+      'left:50%',
+      'transform:translateX(-50%)',
+      'bottom:86px',
+      'z-index:30',
+      'width:min(420px,calc(100vw - 24px))',
+      'max-height:46vh',
+      'overflow:auto',
+      'padding:12px 14px',
+      'display:none',
+    ].join(';');
+    document.body.appendChild(el);
+  }
+  return el;
+}
+
+function rowList(rows) {
+  if (!rows.length) return '<li>None on this map.</li>';
+  return rows
+    .map(
+      (r) =>
+        '<li style="display:flex;justify-content:space-between;gap:10px">' +
+        '<span>' + esc(r.name) + '</span>' +
+        '<span style="color:var(--muted);white-space:nowrap">' + fmtKm(r.km) + '</span></li>'
+    )
+    .join('');
+}
+
+function fmtKm(km) {
+  if (typeof km !== 'number') return '—';
+  return km.toLocaleString('en-IN', { maximumFractionDigits: 0 }) + ' km';
+}
+
+function stateSummary(code, name, rec, features) {
+  const neighbours = rec ? rec.neighbours || [] : [];
+  const countries = rec ? rec.countries || [] : [];
+  const el = card();
+  el.innerHTML =
+    '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">' +
+    '<div><p class="eyebrow">Border inspector</p><h3 style="margin:0 0 6px;font-size:15px">' +
+    esc(name) +
+    '</h3></div>' +
+    '<button id="border-card-close" class="ghost" title="Close">×</button></div>' +
+    '<p class="tab-note">' +
+    neighbours.length +
+    ' land ' +
+    (neighbours.length === 1 ? 'neighbour' : 'neighbours') +
+    ' · ' +
+    countries.length +
+    ' international ' +
+    (countries.length === 1 ? 'border' : 'borders') +
+    '</p>' +
+    '<div class="field"><h4>Neighbouring states / UTs</h4><ul class="notes" style="list-style:none;padding-left:0">' +
+    rowList(neighbours) +
+    '</ul></div>' +
+    (countries.length
+      ? '<div class="field"><h4>International borders</h4><ul class="notes" style="list-style:none;padding-left:0">' +
+        rowList(countries) +
+        '</ul></div>'
+      : '') +
+    '<p class="foot-note">Lengths are measured on the mapped boundary, not on Survey of India figures; state-to-country lengths are approximate. Land borders only — no maritime neighbour is listed.</p>';
+  el.style.display = 'block';
+  el.querySelector('#border-card-close').addEventListener('click', () => {
+    el.style.display = 'none';
+    clearHighlight();
+  });
+  highlight(features);
+}
+
+function countrySummary(iso, name, rec, features) {
+  const neighbours = rec ? rec.neighbours || [] : [];
+  const el = card();
+  el.innerHTML =
+    '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">' +
+    '<div><p class="eyebrow">Border inspector</p><h3 style="margin:0 0 6px;font-size:15px">' +
+    esc(name) +
+    '</h3></div>' +
+    '<button id="border-card-close" class="ghost" title="Close">×</button></div>' +
+    '<p class="tab-note">' +
+    neighbours.length +
+    ' land ' +
+    (neighbours.length === 1 ? 'neighbour' : 'neighbours') +
+    ' on this map</p>' +
+    '<div class="field"><h4>Shared land borders</h4><ul class="notes" style="list-style:none;padding-left:0">' +
+    rowList(neighbours) +
+    '</ul></div>' +
+    '<p class="foot-note">Lengths are measured on the Natural Earth outline, so they differ from official figures. Land borders only; disputed areas and dependencies are not listed as neighbours.</p>';
+  el.style.display = 'block';
+  el.querySelector('#border-card-close').addEventListener('click', () => {
+    el.style.display = 'none';
+    clearHighlight();
+  });
+  highlight(features);
+}
+
+async function onInspectorClick(e) {
+  if (!BI.active || !app.map) return;
+  const m = app.map;
+  let data;
+  try {
+    data = await borders();
+  } catch {
+    setStatus('The border data could not be loaded.', true);
+    setTimeout(() => setStatus(''), 3200);
+    return;
+  }
+
+  /* an Indian state */
+  try {
+    if (m.getLayer('states-fill')) {
+      const hit = m.queryRenderedFeatures(e.point, { layers: ['states-fill'] });
+      if (hit && hit.length) {
+        const props = hit[0].properties;
+        const code = String(props.st_code || '');
+        const rec = data.states[code];
+        const feats = [];
+        const wanted = new Set([code].concat((rec ? rec.neighbours : []).map((n) => n.st_code)));
+        ((app.statesGeo && app.statesGeo.features) || []).forEach((f) => {
+          if (wanted.has(String(f.properties.st_code))) feats.push(f);
+        });
+        BI.code = code;
+        stateSummary(code, props.st_nm || (rec && rec.name) || 'State', rec, feats);
+        return;
+      }
+    }
+  } catch (err) {
+    console.error('border inspector: state', err);
+  }
+
+  /* a world country */
+  try {
+    if (m.getLayer('world-fill')) {
+      const hit = m.queryRenderedFeatures(e.point, { layers: ['world-fill'] });
+      if (hit && hit.length) {
+        const props = hit[0].properties;
+        const iso = props.iso3;
+        const rec = data.countries[iso];
+        const feats = [];
+        const wanted = new Set([iso].concat((rec ? rec.neighbours : []).map((n) => n.iso3)));
+        ((app.world.geo && app.world.geo.features) || []).forEach((f) => {
+          if (wanted.has(f.properties.iso3)) feats.push(f);
+        });
+        BI.iso = iso;
+        countrySummary(iso, props.name || (rec && rec.name) || 'Country', rec, feats);
+      }
+    }
+  } catch (err) {
+    console.error('border inspector: country', err);
+  }
+}
+
+/**
+ * Toggle the border and neighbour inspector: click any state or country to light up
+ * everything it touches, with the shared lengths.
+ * @param {boolean} [enabled]
+ */
+export async function toggleBorderInspector(enabled) {
+  const m = app.map;
+  if (!m) return false;
+  BI.active = enabled === undefined ? !BI.active : !!enabled;
+  const btn = document.getElementById('btn-border-inspector');
+  if (btn) {
+    btn.classList.toggle('is-active', BI.active);
+    btn.setAttribute('aria-pressed', String(BI.active));
+  }
+  if (BI.active) {
+    ensureInspectorLayers();
+    m.getCanvas().style.cursor = 'pointer';
+    m.on('click', onInspectorClick);
+    setStatus('Border inspector: click a state or a country to see what it touches.');
+    try {
+      await borders();
+    } catch {
+      setStatus('The border data could not be loaded.', true);
+    }
+  } else {
+    m.off('click', onInspectorClick);
+    m.getCanvas().style.cursor = '';
+    clearHighlight();
+    const el = document.getElementById('border-card');
+    if (el) el.style.display = 'none';
+    setStatus('');
+  }
+  return BI.active;
+}
+
+/* the printable-sheet options card */
+function outlineCard() {
+  let el = document.getElementById('outline-card');
+  if (el) return el;
+  el = document.createElement('div');
+  el.id = 'outline-card';
+  el.className = 'panel';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-label', 'Printable outline map');
+  el.style.cssText = [
+    'position:fixed',
+    'left:50%',
+    'transform:translateX(-50%)',
+    'bottom:86px',
+    'z-index:30',
+    'width:min(360px,calc(100vw - 24px))',
+    'padding:12px 14px',
+    'display:none',
+  ].join(';');
+  el.innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">' +
+    '<div><p class="eyebrow">Mains practice</p><h3 style="margin:0 0 4px;font-size:15px">Printable outline map</h3></div>' +
+    '<button id="outline-card-close" class="ghost" title="Close">×</button></div>' +
+    '<p class="tab-note">A4 sheet with clean borders, a north arrow and a scale bar. Your ink strokes are carried over.</p>' +
+    '<label style="display:flex;gap:8px;align-items:center;font-size:12.5px;margin:6px 0">' +
+    '<input type="checkbox" id="opt-tropic" checked> Tropic of Cancer (23.5°N)</label>' +
+    '<label style="display:flex;gap:8px;align-items:center;font-size:12.5px;margin:6px 0">' +
+    '<input type="checkbox" id="opt-ist" checked> IST meridian (82.5°E)</label>' +
+    '<label style="display:flex;gap:8px;align-items:center;font-size:12.5px;margin:6px 0">' +
+    '<input type="checkbox" id="opt-ink" checked> Include my ink strokes</label>' +
+    '<div class="study-actions" style="margin-top:10px">' +
+    '<button id="outline-png">PNG (200 dpi)</button><button id="outline-svg">SVG</button></div>';
+  document.body.appendChild(el);
+  const readOpts = (format) => ({
+    format,
+    tropic: document.getElementById('opt-tropic').checked,
+    ist: document.getElementById('opt-ist').checked,
+    ink: document.getElementById('opt-ink').checked,
+  });
+  el.querySelector('#outline-card-close').addEventListener('click', () => (el.style.display = 'none'));
+  el.querySelector('#outline-png').addEventListener('click', () => exportOutlineMap(readOpts('png')));
+  el.querySelector('#outline-svg').addEventListener('click', () => exportOutlineMap(readOpts('svg')));
+  return el;
+}
+
+function openOutlineCard() {
+  const el = outlineCard();
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+
+/* ------------------------------------------------------------- tool rail */
+/* The three tools need a home. index.html is Agent 5's file, so this rail mounts
+   itself into the existing top-left stack and steps aside if real buttons are added
+   there later (see docs/patches/agent-4-patch.md). */
+const ICONS = {
+  blank:
+    '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 3"/></svg>',
+  border:
+    '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 4h7v7H4zM13 13h7v7h-7zM11 7h2M7 11v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  print:
+    '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 9V4h10v5M7 18H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+};
+
+function mountToolRail() {
+  if (document.getElementById('btn-blank-map')) return; /* index.html owns them */
+  const host = document.getElementById('hud-tl');
+  if (!host) return;
+  const rail = document.createElement('div');
+  rail.className = 'seg icon-seg';
+  rail.id = 'mains-tools';
+  rail.setAttribute('role', 'group');
+  rail.setAttribute('aria-label', 'Mains practice tools');
+  rail.innerHTML =
+    '<button id="btn-blank-map" title="Blind map — hide every label" aria-label="Blind map" aria-pressed="false">' +
+    ICONS.blank +
+    '</button>' +
+    '<button id="btn-border-inspector" title="Border &amp; neighbour inspector" aria-label="Border and neighbour inspector" aria-pressed="false">' +
+    ICONS.border +
+    '</button>' +
+    '<button id="btn-outline" title="Printable outline map" aria-label="Printable outline map">' +
+    ICONS.print +
+    '</button>';
+  host.appendChild(rail);
+}
+
+function wireMainsTools() {
+  const blank = document.getElementById('btn-blank-map');
+  if (blank) blank.addEventListener('click', () => toggleBlankMap(app.map));
+  const border = document.getElementById('btn-border-inspector');
+  if (border) border.addEventListener('click', () => toggleBorderInspector());
+  const outline = document.getElementById('btn-outline');
+  if (outline) outline.addEventListener('click', openOutlineCard);
+}
+
 /* ------------------------------------------------------------------- wiring */
 function markActive(root, attr, value) {
   if (!root) return;
@@ -298,6 +1119,9 @@ function markActive(root, attr, value) {
 }
 
 export function initTools() {
+  mountToolRail();
+  wireMainsTools();
+
   window.addEventListener('resize', () => {
     if (N.active) sizeCanvas();
   });
@@ -403,6 +1227,10 @@ export function initTools() {
     if (e.key === 'Escape') {
       if (M.active) toggleMeasure(false);
       if (N.active) toggleNotes(false);
+      const oc = document.getElementById('outline-card');
+      if (oc && oc.style.display === 'block') oc.style.display = 'none';
+      const bc = document.getElementById('border-card');
+      if (bc && bc.style.display === 'block') bc.style.display = 'none';
     }
     /* ctrl/cmd+Z and shift+ctrl/cmd+Z while drawing */
     if (N.active && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
