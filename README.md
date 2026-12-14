@@ -34,7 +34,10 @@ This is an independent personal study project, not affiliated with that site.
 | Tropic of Cancer 23.5°N, IST meridian 82.5°E, lat/lon graticule | generated in `assets/js/layers.js` |
 | Three themes (Light / Atlas / Dark), label sizes A / A+ / A++ | `assets/css/style.css`, `assets/js/app.js` |
 | Measure distance (great-circle, multi-point) and freehand notes (pen, highlighter, eraser, undo, save PNG) | `assets/js/tools.js` |
-| Shareable view (`hash` in the URL) and `?s=<state-slug>` deep links | `assets/js/app.js` |
+| **World atlas**: 242 countries, choropleths (population, GDP, GDP per person, income group, continent), 12 geopolitical blocs, the five latitude/longitude reference lines, per-country dossiers and a searchable country list | `assets/js/world.js`, `data/world/` |
+| Shareable views: `#/explore?layers=…&s=kerala&z=5.4` and `#/world?metric=pop&bloc=brics`, plus a **share** button and *Copy link to this view* | `assets/js/router.js`, `assets/js/app.js` |
+| Default **Atlas** theme with DM Sans, frosted glass panels and semantic accent colours (relief, tools, warnings) | `assets/css/style.css` |
+| User guide: three tabs (controls, study workflow, world & sharing) with *don't show on startup* | `index.html`, `assets/js/app.js` |
 
 Every checkbox in the drawer now loads a real file. Three overlays are still on the
 roadmap, listed under *Not built yet* in the drawer rather than as dead checkboxes:
@@ -55,10 +58,12 @@ map/
 │       ├── config.js             data path, basemap styles, theme palettes
 │       ├── state.js              shared app object + helpers (no map imports)
 │       ├── layers.js             sources, layers, shading, legend, grid overlays
-│       ├── study-panel.js        the right-hand drawer
-│       ├── search.js             search index, chips, jump-to
+│       ├── world.js              the World mode: countries, blocs, reference lines
+│       ├── router.js             hash deep links (#/mode?…)
+│       ├── study-panel.js        the right-hand drawer (state and country dossiers)
+│       ├── search.js             search index, chips, jump-to (states or countries)
 │       ├── tools.js              measure + notes canvas
-│       └── app.js                boot, theme, breadcrumbs, wiring
+│       └── app.js                boot, modes, theme, breadcrumbs, deep links, wiring
 ├── data/
 │   ├── india-states.geojson      36 dissolved state/UT polygons (107 KB)
 │   ├── districts/
@@ -69,12 +74,18 @@ map/
 │   │   ├── indicators.json       districts + mapped area, computed from geometry
 │   │   ├── capitals.json         42 capital points
 │   │   └── search-index.json     760 search rows
+│   ├── world/
+│   │   ├── countries.geojson     242 countries + population, GDP, income group (0.6 MB)
+│   │   ├── blocs.json            12 groupings with members, partners and sources
+│   │   └── meta.json             counts, years, source for the panel footer
 │   ├── themes/
 │   │   └── rivers.geojson        40 rivers, clipped to India (97 KB)
 │   └── raw/india-districts.geojson   the one download everything derives from
 └── scripts/
     ├── build-data.py             the boundary + notes data layer, in one command
-    └── build-rivers.py           Natural Earth rivers → clipped, merged, simplified
+    ├── build-rivers.py           Natural Earth rivers → clipped, merged, simplified
+    ├── build-extra-layers.py     highways, parks, Ramsar, ranges, glaciers
+    └── build-world.py            countries + bloc membership for the World mode
 ```
 
 The split is deliberate: geometry lives in `data/`, facts live in `data/notes/` and
@@ -156,6 +167,24 @@ writes one small file per layer. The National Highways source is a 200 MB line-d
 GeoJSON, so that layer is streamed rather than loaded whole. Requires `shapely` and
 `py7zr`.
 
+## Rebuilding the World atlas data
+
+```bash
+python3 scripts/build-world.py            # fetches Natural Earth 1:50m itself
+python3 scripts/build-world.py --src ne_50m_admin_0_countries.geojson
+```
+
+The script drops islands below a size cut (always keeping each country's largest
+polygon), simplifies to ~5 km, rounds coordinates to 3 decimals and keeps eight
+attributes per country: ISO code, name, continent, subregion, region, population, GDP
+and income group. Bloc membership lives in the `BLOCS` table at the top of the script —
+edit a list there, re-run, commit. Each bloc carries its own `note` and `source`, which
+the World panel shows when you select it.
+
+Population and GDP are Natural Earth's own estimates (2019 vintage, `POP_EST` and
+`GDP_MD`). They are fine for a rank-shaded choropleth and wrong for quoting as current
+figures — the panel says so.
+
 ## Run it locally
 
 Browsers block `fetch()` on `file://`, so serve over HTTP:
@@ -234,6 +263,17 @@ its own source note — a soil map without its classification is decoration.
 - **Elevation (Geographical toggle)** — [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)
   (terrarium-encoded DEM, no key). Rendered as a hillshade plus 3D terrain, so the
   relief you see is real elevation, not a decorative gradient.
+- **World countries** — Natural Earth 1:50m Admin-0 Countries, public domain (CC0),
+  simplified by `scripts/build-world.py`. Population and GDP are the same 2019
+  estimates; boundaries are Natural Earth's, so they are a world-overview depiction,
+  not a political statement.
+- **Bloc membership** — each group's own published list, read in December 2026 and
+  recorded with a `source` URL per bloc in `data/world/blocs.json`: the 2026 BRICS
+  chair's list (11 members, 10 partners, Saudi Arabia counted as a member), the SCO
+  secretariat (10 members), ASEAN, BIMSTEC, G7, G20, EU-27, NATO (32), OPEC+ (11 OPEC
+  members plus 10 non-OPEC producers after the UAE left in May 2026), Mercosur (five
+  states parties, Venezuela suspended) and the African Union. Membership changes; that
+  file is data, so update it and re-run the script.
 - **Study notes** — NCERT *India Physical Environment*, MoEFCC / Wildlife Institute of
   India protected-area lists, UNESCO World Heritage List, Government of India state
   profiles. Figures are qualitative on purpose; add your own sourced numbers to

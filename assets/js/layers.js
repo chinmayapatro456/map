@@ -386,8 +386,10 @@ export function focusDistrict(name) {
 export function applyVisibility() {
   const m = app.map;
   if (!m) return;
+  /* the India layers belong to Explore; another mode must never inherit them */
+  const explore = app.mode === 'explore';
   const set = (id, on) => {
-    if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+    if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', on && explore ? 'visible' : 'none');
   };
   set('states-fill', app.layers.states);
   set('states-line', app.layers.states);

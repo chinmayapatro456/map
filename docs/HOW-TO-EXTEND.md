@@ -86,8 +86,47 @@ source next to every number — a figure without one is a wrong figure.
 - Map paint colours: `PALETTE` in `assets/js/config.js`, one object per theme.
 - Basemap styles: `STYLES` in `assets/js/config.js` — any OpenFreeMap style URL works,
   and `bharatmap.fixStyle()` keeps the border depiction corrected after every switch.
+- World choropleth colours: `COLORS` at the top of `assets/js/world.js`, one set per
+  theme. The categories (continents, income groups) and their colours are in
+  `CATEGORIES` just below it.
+- Panels are frosted glass: `--panel` is a translucent colour and `--glass` is the
+  `backdrop-filter`. Raise the alpha in `--panel` if a panel ever reads as too faint
+  over a busy basemap.
 
-## 6. Build the quiz mode
+## 5b. Add a bloc or change its members
+
+`data/world/blocs.json` is generated, so edit the `BLOCS` table at the top of
+`scripts/build-world.py` instead and re-run it:
+
+```python
+{
+    'id': 'asean',                       # used in the URL: #/world?bloc=asean
+    'name': 'ASEAN',                     # what the chip says
+    'full': 'Association of Southeast Asian Nations',
+    'members': ['BRN', 'KHM', ...],      # ISO-3166 alpha-3, matched to the geometry
+    'partners': [...],                   # optional; drawn lighter
+    'note': 'Ten members; Timor-Leste is an observer pending accession.',
+    'source': 'https://asean.org/',      # shown under the chip list
+}
+```
+
+Members are matched by `iso3`, so a country missing from the geometry file is dropped
+with a warning on stderr rather than silently mis-shading a neighbour. A bloc with no
+`partners` key works fine.
+
+## 6. Add a shareable view
+
+Every view is a hash link built by `shareParams()` in `assets/js/app.js` and serialised
+by `assets/js/router.js`. To make a new piece of state shareable:
+
+1. add it to `shareParams()` (omit it when it is at its default, so URLs stay short);
+2. read it back in `applyHash()` and apply it through the module that owns it;
+3. call `app.hooks.hashChanged()` when the user changes it outside the URL.
+
+`router.write()` uses `history.replaceState`, so panning does not fill the back button,
+and `MapLibre`'s own `hash: true` stays off — two owners of one fragment fight.
+
+## 7. Build the quiz mode
 
 The map already emits a click with `st_code` on every state, which is the hard part.
 `data/meta/questions.json` plus a small state machine is the whole feature:

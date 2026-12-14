@@ -2,6 +2,7 @@
 
 import { DATA } from './config.js';
 import { app, getJSON } from './state.js';
+import * as world from './world.js';
 
 let index = [];
 let filter = 'all';
@@ -31,15 +32,26 @@ export async function initSearch() {
 
   const run = () => {
     const q = input.value.trim().toLowerCase();
-    const pool = filter === 'all' ? index : index.filter((r) => r.type === filter);
+    /* the same box searches whichever atlas is on screen */
+    const pool = inWorld()
+      ? app.world.geo.features.map((f) => ({
+          type: 'country',
+          name: f.properties.name,
+          iso3: f.properties.iso3,
+          state: f.properties.continent,
+        }))
+      : filter === 'all' ? index : index.filter((r) => r.type === filter);
     if (!q) {
       box.hidden = false;
       input.setAttribute('aria-expanded', 'true');
       box.innerHTML =
         head(pool.length, q) +
-        '<div class="empty">Type a state, UT or district name — 36 states/UTs and ' +
-        index.filter((r) => r.type === 'district').length +
-        ' districts are indexed.</div>';
+        (inWorld()
+          ? '<div class="empty">Type a country name — ' + pool.length +
+            ' countries, plus their population and GDP in the World panel.</div>'
+          : '<div class="empty">Type a state, UT or district name — 36 states/UTs and ' +
+            index.filter((r) => r.type === 'district').length +
+            ' districts are indexed.</div>');
       wireChips(box, run);
       return;
     }
@@ -61,7 +73,7 @@ export async function initSearch() {
             .map(
               (h, i) =>
                 `<button class="hit" data-i="${i}"><b>${esc(h.name)}</b><span>${esc(
-                  h.type === 'state' ? 'State / UT' : h.state
+                  h.type === 'state' ? 'State / UT' : h.state || 'Country'
                 )}</span></button>`
             )
             .join('')
@@ -100,20 +112,27 @@ export async function initSearch() {
 }
 
 function head(count, q) {
+  const chips = inWorld()
+    ? ''
+    : '<span class="chips">' +
+      ['all', 'state', 'district']
+        .map(
+          (k) =>
+            `<button class="chip ${filter === k ? 'primary' : ''}" data-filter="${k}">${
+              k === 'all' ? 'All' : k === 'state' ? 'States' : 'Districts'
+            }</button>`
+        )
+        .join('') +
+      '</span>';
   return (
     '<div class="head"><span>' +
-    (q ? count + ' match' + (count === 1 ? '' : 'es') : 'Search the atlas') +
-    '</span><span class="chips">' +
-    ['all', 'state', 'district']
-      .map(
-        (k) =>
-          `<button class="chip ${filter === k ? 'primary' : ''}" data-filter="${k}">${
-            k === 'all' ? 'All' : k === 'state' ? 'States' : 'Districts'
-          }</button>`
-      )
-      .join('') +
-    '</span></div>'
+    (q ? count + ' match' + (count === 1 ? '' : 'es') : inWorld() ? 'Search the world' : 'Search the atlas') +
+    '</span>' + chips + '</div>'
   );
+}
+
+function inWorld() {
+  return app.mode === 'world' && app.world.geo && app.world.geo.features;
 }
 
 function wireChips(box, rerun) {
@@ -128,6 +147,10 @@ function wireChips(box, rerun) {
 
 function goTo(hit) {
   if (!hit) return;
+  if (hit.type === 'country') {
+    world.focusCountry(hit.iso3);
+    return;
+  }
   if (hit.type === 'state') {
     if (app.hooks.selectState) app.hooks.selectState(hit.name);
     return;

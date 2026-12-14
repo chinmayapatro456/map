@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="atlas">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Bharat Map — India educational atlas</title>
-<meta name="description" content="Interactive map of India: 28 states and 8 union territories with district drill-down, national highways, rivers, ranges, glaciers, national parks and Ramsar wetlands, study notes, search and distance measurement. Built for exam revision." />
+<meta name="description" content="Interactive map of India: 28 states and 8 union territories with district drill-down, national highways, rivers, ranges, glaciers, national parks and Ramsar wetlands, study notes, search and distance measurement — plus a world atlas of 242 countries, twelve geopolitical blocs and shareable views. Built for exam revision." />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 6l4 6-4 2 3 5-3 7-4-6 3-3-3-4z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
 <link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet" />
-<link href="./assets/css/style.css?v=2" rel="stylesheet" />
+<link href="./assets/css/style.css?v=3" rel="stylesheet" />
 </head>
 <body>
 
@@ -33,6 +36,9 @@
   </nav>
 
   <div class="topbar-tools">
+    <button id="btn-share" class="icon-btn" title="Share this view" aria-label="Share this view">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M9.5 13.5l5-3M9.5 10.5l5 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17.5" cy="6.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6.5" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="17.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
     <button id="btn-full" class="icon-btn" title="Fullscreen" aria-label="Fullscreen">
       <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
@@ -48,8 +54,8 @@
         <div class="menu-row">
           <span class="menu-label">Map theme</span>
           <div class="seg" id="theme-switch" role="group" aria-label="Map theme">
-            <button data-theme-btn="light" class="is-active" title="Light">Light</button>
-            <button data-theme-btn="atlas" title="Atlas">Atlas</button>
+            <button data-theme-btn="light" title="Light">Light</button>
+            <button data-theme-btn="atlas" class="is-active" title="Atlas">Atlas</button>
             <button data-theme-btn="dark" title="Dark">Dark</button>
           </div>
         </div>
@@ -66,7 +72,7 @@
         <button class="menu-item" id="opt-link" role="menuitem">Copy link to this view</button>
         <a class="menu-item" href="./docs/HOW-TO-EXTEND.md" role="menuitem">How to extend the atlas</a>
         <a class="menu-item" href="https://github.com/chinmayapatro456/map#data-sources-and-attribution" role="menuitem" target="_blank" rel="noopener">Data sources &amp; licences</a>
-        <p class="build-stamp">Build 2 · 15 Dec 2026</p>
+        <p class="build-stamp">Build 3 · 15 Dec 2026</p>
       </div>
     </div>
   </div>
@@ -90,10 +96,11 @@
   <div id="search-results" class="panel" hidden></div>
 </div>
 
-<!-- breadcrumb -->
+<!-- breadcrumb (Explore) / reference pills (World) -->
 <div id="crumbs" class="pill">
   <button data-crumb="india" class="crumb is-current">India</button>
 </div>
+<div id="world-pills" class="pills" hidden aria-label="Latitude and longitude reference lines"></div>
 
 <!-- ─────────────────────  layer drawer (right)  ───────────────────── -->
 <aside id="layers" class="panel drawer" aria-label="Layers">
@@ -169,6 +176,53 @@
   </div>
 </aside>
 
+
+<!-- ─────────────────────  world drawer (right)  ───────────────────── -->
+<aside id="world" class="panel drawer" hidden aria-label="World atlas">
+  <header class="drawer-head">
+    <div>
+      <p class="eyebrow">World atlas</p>
+      <h2>Countries &amp; blocs</h2>
+    </div>
+    <button id="world-toggle" class="ghost" aria-expanded="true" title="Collapse">–</button>
+  </header>
+
+  <div class="drawer-body">
+    <section class="group">
+      <h3><span class="dot"></span>Global shading</h3>
+      <label class="row radio"><input type="radio" name="wmetric" value="none" checked /> No shading</label>
+      <label class="row radio"><input type="radio" name="wmetric" value="pop" /> Population <span class="tag">2019</span></label>
+      <label class="row radio"><input type="radio" name="wmetric" value="gdp" /> GDP, nominal US$ <span class="tag">2019</span></label>
+      <label class="row radio"><input type="radio" name="wmetric" value="gdp_pc" /> GDP per person</label>
+      <label class="row radio"><input type="radio" name="wmetric" value="income" /> Income group (World Bank)</label>
+      <label class="row radio"><input type="radio" name="wmetric" value="continent" /> Continent</label>
+      <div id="world-legend" class="legend" hidden></div>
+    </section>
+
+    <section class="group">
+      <h3><span class="dot"></span>Geopolitical blocs <span class="count">12</span></h3>
+      <div class="chips bloc-chips" id="world-blocs"></div>
+      <p class="layer-note" id="bloc-note">Pick a bloc to shade its members. Members are solid, partner countries lighter.</p>
+    </section>
+
+    <section class="group">
+      <h3><span class="dot"></span>Reference lines</h3>
+      <label class="row"><input type="checkbox" data-ref="arctic" /> Arctic Circle 66.5° N</label>
+      <label class="row"><input type="checkbox" data-ref="cancer" /> Tropic of Cancer 23.5° N</label>
+      <label class="row"><input type="checkbox" data-ref="equator" /> Equator 0°</label>
+      <label class="row"><input type="checkbox" data-ref="capricorn" /> Tropic of Capricorn 23.5° S</label>
+      <label class="row"><input type="checkbox" data-ref="meridian" /> Prime Meridian 0° lon</label>
+    </section>
+
+    <section class="group" data-group="countries">
+      <h3><span class="dot"></span>Countries <span class="count"></span></h3>
+      <input id="world-filter" type="search" placeholder="Filter countries…" aria-label="Filter countries" autocomplete="off" />
+      <div id="world-list" class="country-list"></div>
+      <p class="foot-note">Population and GDP are Natural Earth estimates, 2019 vintage. Click a country for its dossier.</p>
+    </section>
+  </div>
+</aside>
+
 <!-- ─────────────────────  study panel (left)  ───────────────────── -->
 <aside id="study" class="panel drawer study" hidden aria-label="Study notes">
   <header class="drawer-head">
@@ -223,16 +277,59 @@
 <div id="guide" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="guide-title">
   <div class="modal-card panel">
     <header class="drawer-head">
-      <h2 id="guide-title">How to use the atlas</h2>
+      <div>
+        <p class="eyebrow">User guide</p>
+        <h2 id="guide-title">How to use the atlas</h2>
+      </div>
       <button id="guide-close" class="ghost" title="Close">×</button>
     </header>
-    <ol class="guide-steps">
-      <li><b>Pick a state</b> on the map to open its study notes on the left, with districts, capitals and exam pointers.</li>
-      <li><b>Layers</b> sit on the right. Filter them, or use a preset — Political, Physical, Ecology, Grids.</li>
-      <li><b>Geographical</b> (bottom left) adds elevation relief with rivers, for physiography questions.</li>
-      <li><b>Measure</b> (top left) shows distances between points; <b>Notes</b> lets you draw on the map and save a PNG.</li>
-      <li>Press <kbd>/</kbd> to search, <kbd>+</kbd>/<kbd>−</kbd> to zoom, <kbd>0</kbd> to reset the view, <kbd>Esc</kbd> to close panels.</li>
-    </ol>
+
+    <div class="guide-tabs" role="tablist" aria-label="Guide sections">
+      <button class="guide-tab is-active" data-guide-tab="controls" role="tab" aria-selected="true">Controls &amp; icons</button>
+      <button class="guide-tab" data-guide-tab="study" role="tab" aria-selected="false">Study workflow</button>
+      <button class="guide-tab" data-guide-tab="world" role="tab" aria-selected="false">World &amp; sharing</button>
+    </div>
+
+    <div class="guide-body" data-guide-panel="controls">
+      <ol class="guide-steps">
+        <li><b>Pick a state</b> on the map. Its study notes open on the left: capital, districts, physiographic zone, drainage, forest and exam pointers.</li>
+        <li><b>Layers</b> sit on the right. Filter them, or use a preset — Political, Physical, Ecology, Grids. Every checkbox loads a real overlay.</li>
+        <li><b>Geographical</b> (bottom left) adds elevation relief and rivers, with an elevation key, for physiography questions.</li>
+        <li><b>Measure</b> (top left) shows great-circle distances between points; <b>Notes</b> draws on the map and saves a PNG.</li>
+        <li><b>World</b> switches to 242 countries with global shading, twelve blocs and the five reference lines.</li>
+      </ol>
+      <div class="key-grid">
+        <span><kbd>/</kbd> search</span>
+        <span><kbd>+</kbd> <kbd>−</kbd> zoom</span>
+        <span><kbd>0</kbd> reset view</span>
+        <span><kbd>Esc</kbd> close panels</span>
+      </div>
+    </div>
+
+    <div class="guide-body" data-guide-panel="study" hidden>
+      <ol class="guide-steps">
+        <li><b>One topic per pass.</b> Shade by districts per state, then by mapped area, and read the legend before you compare anything.</li>
+        <li><b>Physical first.</b> Turn on <b>Geographical</b>, then rivers and ranges — the same relief a paper atlas shows for physiography.</li>
+        <li><b>Ecology pass.</b> Preset <b>Ecology</b> gives rivers, parks and Ramsar wetlands together; hover any park for its area and notification year.</li>
+        <li><b>Write while you revise.</b> Notes mode keeps your sketch on the map and exports a PNG for your notebook.</li>
+        <li><b>Keep the link.</b> Every view has its own address — copy it into your notes and come back to the exact layers and zoom.</li>
+      </ol>
+    </div>
+
+    <div class="guide-body" data-guide-panel="world" hidden>
+      <ol class="guide-steps">
+        <li><b>Shade the world</b> by population, GDP, GDP per person, income group or continent. The ramp is by rank, so every colour holds about a fifth of the countries.</li>
+        <li><b>Pick a bloc</b> — BRICS+, QUAD, SCO, BIMSTEC, ASEAN, G7, G20, EU-27, NATO, OPEC+, Mercosur, African Union. Members are solid, partner countries lighter.</li>
+        <li><b>Reference lines</b> — Arctic Circle, Tropic of Cancer, Equator, Tropic of Capricorn and the Prime Meridian — toggle from the pills at the top or the panel.</li>
+        <li><b>Click a country</b> for its dossier: population, GDP, GDP per person, income group and every bloc it belongs to.</li>
+        <li><b>Share</b> the share icon in the header copies a link to the exact mode, layers, bloc and zoom you are looking at.</li>
+      </ol>
+    </div>
+
+    <footer class="guide-foot">
+      <label class="row inline"><input type="checkbox" id="guide-hide" /> Don’t show this on startup</label>
+      <button id="guide-start" class="chip primary">Start exploring</button>
+    </footer>
   </div>
 </div>
 
@@ -289,6 +386,6 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bharatmap@0.2.0/dist/bharatmap.iife.js"></script>
-<script type="module" src="./assets/js/app.js?v=2"></script>
+<script type="module" src="./assets/js/app.js?v=3"></script>
 </body>
 </html>

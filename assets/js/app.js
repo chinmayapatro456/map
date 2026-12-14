@@ -2,9 +2,11 @@
 
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
 import { DATA, STYLES, INDIA_BOUNDS, INDIA_CENTER } from './config.js';
-import { app, getJSON, setStatus } from './state.js';
+import { app, getJSON, setStatus, DEFAULT_LAYERS } from './state.js';
 import * as layers from './layers.js';
 import * as study from './study-panel.js';
+import * as world from './world.js';
+import * as router from './router.js';
 import { initSearch } from './search.js';
 import { initTools, toggleMeasure, toggleNotes, notesCanvas } from './tools.js';
 
@@ -13,6 +15,9 @@ const savedTheme = localStorage.getItem('bm-theme');
 if (savedTheme && STYLES[savedTheme]) {
   app.theme = savedTheme;
   document.documentElement.dataset.theme = savedTheme;
+} else {
+  /* Atlas is the default; the link in the address bar can override it */
+  document.documentElement.dataset.theme = app.theme;
 }
 
 /* --------------------------------------------------- boot failure handling */
@@ -53,9 +58,11 @@ async function boot() {
     style,
     center: INDIA_CENTER,
     zoom: 3.6,
-    minZoom: 2.6,
+    minZoom: 1.2,
     maxZoom: 12,
-    hash: true,
+    /* hash: false — router.js owns the fragment so the URL can describe the
+       mode, layers and bloc, not just the camera */
+    hash: false,
     preserveDrawingBuffer: true,
     attributionControl: { compact: true },
   });
@@ -89,7 +96,8 @@ async function boot() {
         map.fitBounds(INDIA_BOUNDS, { padding: { top: 54, bottom: 62, left: 6, right: 6 }, duration: 0 });
       }
       setStatus('');
-      openFromUrl();
+      router.onChange(applyHash);
+      applyHash(router.parse(), { initial: true });
     } catch (err) {
       console.error(err);
       fatal('Could not load the boundary data: ' + err.message);
@@ -97,7 +105,9 @@ async function boot() {
   });
 
   map.on('style.load', () => {
-    if (app.ready) layers.rebuild();
+    if (!app.ready) return;
+    layers.rebuild();
+    world.rebuild();
   });
 
   /* nothing on the page works if the basemap never finishes: say so. A slow
@@ -107,13 +117,18 @@ async function boot() {
   }, 20000);
 
   wireUI();
+  world.bindPanel();
+  wireGuide();
   initTools();
   updateScalebar();
   await initSearch();
+  map.on('moveend', queueHash);
 }
 
 /* ------------------------------------------------------- scale / context bar */
 const CONTEXT = [
+  [2.3, 'World view'],
+  [3.4, 'Subcontinent view'],
   [5.0, 'National overview'],
   [6.6, 'State view'],
   [8.2, 'District view'],
@@ -178,6 +193,10 @@ async function selectState(name, opts = {}) {
 }
 
 function resetView() {
+  if (app.mode === 'world') {
+    worldReset();
+    return;
+  }
   layers.clearSelection();
   study.close();
   renderCrumbs('india');
@@ -187,15 +206,96 @@ function resetView() {
   if (window.innerWidth <= 700) collapseLayers(true);
 }
 
-function collapseLayers(collapsed) {
-  const el = document.getElementById('layers');
+function worldReset() {
+  world.clearSelection();
+  study.close();
+  app.map.fitBounds(world.WORLD_BOUNDS, { padding: 30, duration: 700 });
+  if (window.innerWidth <= 700) collapseDrawer('world', true);
+}
+
+function collapseDrawer(which, collapsed) {
+  const el = document.getElementById(which);
   if (!el) return;
   el.classList.toggle('is-collapsed', collapsed);
-  const t = document.getElementById('layers-toggle');
+  const t = document.getElementById(which + '-toggle');
   if (t) {
     t.textContent = collapsed ? '+' : '–';
     t.setAttribute('aria-expanded', String(!collapsed));
   }
+}
+
+function collapseLayers(collapsed) {
+  collapseDrawer('layers', collapsed);
+}
+
+/* ------------------------------------------------------------------ modes */
+/* One switch, one place: the drawers, the India layers, the breadcrumb and the
+   world reference pills all follow app.mode. */
+async function setMode(mode, opts = {}) {
+  const modes = ['explore', 'mapsplus', 'economy', 'history', 'world'];
+  if (!modes.includes(mode)) mode = 'explore';
+
+  if (mode !== 'explore' && mode !== 'world') {
+    setStatus(document.querySelector('.mode[data-mode="' + mode + '"]')?.textContent +
+      ' mode is not built yet — Explore and World come first.');
+    setTimeout(() => setStatus(''), 3400);
+    return;
+  }
+
+  const changed = app.mode !== mode;
+  app.mode = mode;
+  document.documentElement.dataset.mode = mode;
+
+  document.querySelectorAll('.mode').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.mode === mode);
+  });
+
+  const layersEl = document.getElementById('layers');
+  const worldEl = document.getElementById('world');
+  const crumbs = document.getElementById('crumbs');
+  const pills = document.getElementById('world-pills');
+  const isWorld = mode === 'world';
+
+  if (layersEl) layersEl.hidden = isWorld;
+  if (worldEl) worldEl.hidden = !isWorld;
+  if (crumbs) crumbs.hidden = isWorld;
+  if (pills) pills.hidden = !isWorld;
+
+  const searchBox = document.getElementById('search');
+  if (searchBox) {
+    searchBox.placeholder = isWorld ? 'Search 242 countries…' : 'Search states, districts…';
+    searchBox.setAttribute('aria-label', isWorld ? 'Search countries' : 'Search states and districts');
+  }
+
+  if (isWorld) {
+    /* the India overlays and the 3D relief belong to Explore */
+    if (app.relief) {
+      const btn = document.getElementById('relief-toggle');
+      btn?.setAttribute('aria-pressed', 'false');
+      btn?.classList.remove('is-active');
+      const legend = document.getElementById('relief-legend');
+      if (legend) legend.hidden = true;
+      layers.setRelief(false).catch(() => {});
+    }
+    /* the India overlays stay ticked but are hidden by layers.applyVisibility,
+       so coming back to Explore restores exactly the layers you left */
+    layers.applyVisibility();
+    await world.enter();
+    world.syncControls();
+    if (changed && !opts.keepCamera) {
+      app.map.fitBounds(world.WORLD_BOUNDS, { padding: 24, duration: 700 });
+    }
+  } else {
+    world.leave();
+    layers.applyVisibility();
+    if (changed && !opts.keepCamera) {
+      app.map.fitBounds(INDIA_BOUNDS, { padding: layers.fitPadding(20), duration: 700 });
+    }
+  }
+
+  if (window.innerWidth <= 700) collapseDrawer(isWorld ? 'world' : 'layers', true);
+  /* the fit is animated, so describe the view once it has landed */
+  if (!opts.silent) setTimeout(writeHash, 950);
 }
 
 function screenshot() {
@@ -252,22 +352,205 @@ function wireOptionsMenu() {
 
   const guide = document.getElementById('guide');
   const openGuide = () => { if (guide) guide.hidden = false; setOpen(false); };
-  const closeGuide = () => { if (guide) guide.hidden = true; };
   document.getElementById('opt-guide')?.addEventListener('click', openGuide);
-  document.getElementById('guide-close')?.addEventListener('click', closeGuide);
-  guide?.addEventListener('click', (e) => { if (e.target === guide) closeGuide(); });
 
   document.getElementById('opt-link')?.addEventListener('click', async () => {
-    const url = location.href;
-    try {
-      await navigator.clipboard.writeText(url);
-      setStatus('Link copied.');
-    } catch {
-      setStatus('Copy failed — the address bar has the same link.');
-    }
     setOpen(false);
-    setTimeout(() => setStatus(''), 2400);
+    await shareLink();
   });
+}
+
+/* ------------------------------------------------------------- appearance */
+async function setTheme(name) {
+  if (!STYLES[name] || name === app.theme) return;
+  app.theme = name;
+  document.documentElement.dataset.theme = name;
+  localStorage.setItem('bm-theme', name);
+  document.querySelectorAll('[data-theme-btn]').forEach((b) =>
+    b.classList.toggle('is-active', b.dataset.themeBtn === name)
+  );
+  const style = await fixedStyle(name);
+  app.map.setStyle(style);
+}
+
+function setLabelScale(n) {
+  if (!Number.isFinite(n) || n <= 0) return;
+  app.labelScale = n;
+  document.querySelectorAll('[data-label]').forEach((b) =>
+    b.classList.toggle('is-active', Number(b.dataset.label) === n)
+  );
+  layers.applyPaints();
+}
+
+function setShadeUI(kind) {
+  app.shade = kind;
+  document.querySelectorAll('input[name="shade"]').forEach((r) => {
+    r.checked = r.value === kind;
+  });
+  layers.setShade(kind);
+}
+
+/* ------------------------------------------------------------- deep links */
+/* The address bar describes the view: mode, theme, label size, the layers that
+   are on, the shading, the selected state or country, and the camera. Anything
+   left at its default is left out, so a plain Explore view stays a short URL. */
+function activeLayers() {
+  return Object.keys(app.layers).filter((k) => app.layers[k]);
+}
+
+function shareParams() {
+  const p = {};
+  if (app.theme !== 'atlas') p.theme = app.theme;
+  if (app.labelScale !== 1) p.label = app.labelScale;
+
+  if (app.mode === 'world') {
+    const w = app.world;
+    if (w.metric && w.metric !== 'none') p.metric = w.metric;
+    if (w.bloc) p.bloc = w.bloc;
+    if (w.refs && w.refs.length) p.ref = w.refs.join(',');
+    if (w.iso) p.iso = w.iso;
+  } else {
+    p.layers = activeLayers().join(',');
+    if (app.shade !== 'none') p.shade = app.shade;
+    const entry = app.districtState && app.index.find((e) => e.name === app.districtState);
+    if (entry) p.s = entry.slug;
+  }
+
+  if (app.map) {
+    const c = app.map.getCenter();
+    const z = app.map.getZoom();
+    const home = app.mode === 'world'
+      ? { z: world.WORLD_ZOOM, c: world.WORLD_CENTER }
+      : { z: 3.6, c: INDIA_CENTER };
+    if (Math.abs(z - home.z) > 0.05) p.z = z.toFixed(2);
+    if (Math.abs(c.lng - home.c[0]) > 0.4 || Math.abs(c.lat - home.c[1]) > 0.4) {
+      p.c = c.lng.toFixed(2) + ',' + c.lat.toFixed(2);
+    }
+  }
+  return p;
+}
+
+function writeHash() {
+  router.write(router.build(app.mode, shareParams()));
+}
+
+let hashTimer = null;
+function queueHash() {
+  clearTimeout(hashTimer);
+  hashTimer = setTimeout(writeHash, 400);
+}
+
+async function shareLink() {
+  writeHash();
+  const url = router.link();
+  try {
+    await navigator.clipboard.writeText(url);
+    setStatus('Link to this view copied.');
+  } catch (err) {
+    setStatus('Copy failed — the address bar holds the same link.');
+  }
+  setTimeout(() => setStatus(''), 2600);
+}
+
+async function applyLayers(keys) {
+  const wanted = new Set(keys || []);
+  Object.keys(DEFAULT_LAYERS).forEach((k) => { app.layers[k] = wanted.has(k); });
+  document.querySelectorAll('[data-layer]').forEach((box) => {
+    box.checked = wanted.has(box.dataset.layer);
+  });
+  await ensureFor(app.layers);
+  if (app.layers.tropic || app.layers.ist || app.layers.graticule) layers.ensureGrid();
+  layers.applyVisibility();
+}
+
+/* Read a #/mode?... link and put the app in that state. */
+async function applyHash(parsed, opts = {}) {
+  if (!app.ready) return;
+  if (!parsed) {
+    if (opts.initial) writeHash();
+    return;
+  }
+  const q = parsed.params;
+
+  const theme = q.get('theme');
+  if (theme && STYLES[theme]) await setTheme(theme);
+  const label = Number(q.get('label'));
+  if (Number.isFinite(label) && label > 0) setLabelScale(label);
+
+  if (parsed.mode === 'world') {
+    world.applyState({
+      metric: q.get('metric') || undefined,
+      bloc: q.get('bloc') || undefined,
+      ref: q.has('ref') ? q.get('ref') : undefined,
+      iso: q.get('iso') || undefined,
+    });
+    await setMode('world', { keepCamera: true, silent: true });
+    if (q.get('iso') && app.world.geo) {
+      const f = app.world.geo.features.find((x) => x.properties.iso3 === q.get('iso'));
+      if (f) study.openCountry(f.properties);
+    }
+  } else {
+    await setMode('explore', { keepCamera: true, silent: true });
+    if (q.has('layers')) await applyLayers(q.get('layers') ? q.get('layers').split(',') : []);
+    if (q.get('shade')) setShadeUI(q.get('shade'));
+    const slug = q.get('s');
+    if (slug) {
+      const entry = app.index.find((e) => e.slug === slug);
+      if (entry) await selectState(entry.name, { fit: !q.get('z') });
+    }
+  }
+
+  const z = Number(q.get('z'));
+  const c = (q.get('c') || '').split(',').map(Number);
+  if (Number.isFinite(z) && c.length === 2 && c.every(Number.isFinite)) {
+    app.map.jumpTo({ center: c, zoom: z });
+  }
+  if (opts.initial) writeHash();
+}
+
+/* ------------------------------------------------------------------ guide */
+function wireGuide() {
+  const guide = document.getElementById('guide');
+  if (!guide) return;
+  const KEY = 'bm-guide-hidden';
+
+  const open = () => { guide.hidden = false; };
+  const close = () => { guide.hidden = true; };
+
+  document.getElementById('guide-close')?.addEventListener('click', close);
+  document.getElementById('guide-start')?.addEventListener('click', close);
+  guide.addEventListener('click', (e) => { if (e.target === guide) close(); });
+
+  const hide = document.getElementById('guide-hide');
+  if (hide) {
+    hide.checked = localStorage.getItem(KEY) === '1';
+    hide.addEventListener('change', () => {
+      if (hide.checked) localStorage.setItem(KEY, '1');
+      else localStorage.removeItem(KEY);
+    });
+  }
+
+  guide.querySelectorAll('[data-guide-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      guide.querySelectorAll('[data-guide-tab]').forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      guide.querySelectorAll('[data-guide-panel]').forEach((panel) => {
+        panel.hidden = panel.dataset.guidePanel !== tab.dataset.guideTab;
+      });
+    });
+  });
+
+  app.hooks.openGuide = open;
+
+  /* First visit: explain the controls once, then stay out of the way. */
+  if (localStorage.getItem(KEY) !== '1') {
+    setTimeout(() => {
+      if (!localStorage.getItem(KEY)) open();
+    }, 1200);
+  }
 }
 
 /* -------------------------------------------------------------- layer keys */
@@ -298,40 +581,18 @@ function wireUI() {
   /* theme */
   document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.themeBtn === app.theme);
-    btn.addEventListener('click', async () => {
-      const name = btn.dataset.themeBtn;
-      if (name === app.theme) return;
-      app.theme = name;
-      document.documentElement.dataset.theme = name;
-      localStorage.setItem('bm-theme', name);
-      document.querySelectorAll('[data-theme-btn]').forEach((b) =>
-        b.classList.toggle('is-active', b === btn)
-      );
-      const style = await fixedStyle(name);
-      app.map.setStyle(style);
-    });
+    btn.addEventListener('click', () => { setTheme(btn.dataset.themeBtn); });
   });
 
   /* label size */
   document.querySelectorAll('[data-label]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      app.labelScale = Number(btn.dataset.label);
-      document.querySelectorAll('[data-label]').forEach((b) =>
-        b.classList.toggle('is-active', b === btn)
-      );
-      layers.applyPaints();
-    });
+    btn.classList.toggle('is-active', Number(btn.dataset.label) === app.labelScale);
+    btn.addEventListener('click', () => { setLabelScale(Number(btn.dataset.label)); });
   });
 
-  /* modes — only Explore exists; switching away clears its overlays so a
-     future mode never inherits another mode's layers */
+  /* modes */
   document.querySelectorAll('.mode').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.mode === 'explore') return;
-      layers.clearModeLayers();
-      setStatus(btn.textContent + ' mode is not built yet — the Explore atlas comes first.');
-      setTimeout(() => setStatus(''), 3200);
-    });
+    btn.addEventListener('click', () => setMode(btn.dataset.mode));
   });
 
   /* layer checkboxes */
@@ -389,7 +650,7 @@ function wireUI() {
   /* data shading */
   document.querySelectorAll('input[name="shade"]').forEach((radio) => {
     radio.addEventListener('change', () => {
-      if (radio.checked) layers.setShade(radio.value);
+      if (radio.checked) setShadeUI(radio.value);
     });
   });
 
@@ -401,6 +662,7 @@ function wireUI() {
   on('btn-measure', () => toggleMeasure());
   on('btn-notes', () => toggleNotes());
   on('btn-shot', screenshot);
+  on('btn-share', shareLink);
   on('btn-full', () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
     else document.exitFullscreen?.();
@@ -476,6 +738,14 @@ function wireUI() {
     renderCrumbs('district', { state: props.st_nm, district: props.district });
   };
   app.hooks.screenshot = screenshot;
+  app.hooks.link = () => { writeHash(); return router.link(); };
+  app.hooks.hashChanged = writeHash;
+  app.hooks.worldReset = worldReset;
+  app.hooks.openCountry = (props) => study.openCountry(props);
+  app.hooks.clickCountry = (props) => {
+    if (!props || !props.iso3) return;
+    world.focusCountry(props.iso3);
+  };
 
   renderCrumbs('india');
   wireOptionsMenu();
@@ -490,14 +760,6 @@ function wireUI() {
 
   /* on a phone the drawer would cover the map — start it collapsed */
   if (window.innerWidth <= 700) collapseLayers(true);
-}
-
-/* deep link: ?s=<state-slug> */
-function openFromUrl() {
-  const slug = new URLSearchParams(location.search).get('s');
-  if (!slug) return;
-  const entry = app.index.find((e) => e.slug === slug);
-  if (entry) selectState(entry.name);
 }
 
 /* exposed for debugging in the browser console */

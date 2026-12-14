@@ -1,6 +1,22 @@
 /* state.js — the shared app object plus small helpers. No map imports here, so
    every module can read app without creating an import cycle. */
 
+export const DEFAULT_LAYERS = {
+  states: true,
+  'state-labels': true,
+  districts: true,
+  capitals: false,
+  rivers: false,
+  highways: false,
+  ranges: false,
+  glaciers: false,
+  parks: false,
+  ramsar: false,
+  tropic: false,
+  ist: false,
+  graticule: false,
+};
+
 export const app = {
   map: null,
   statesGeo: null,
@@ -12,8 +28,11 @@ export const app = {
   districtState: null,
   selectedId: null,
   hoverId: null,
-  theme: 'light',
+  /* Atlas is the default: the warm parchment palette reads as a printed atlas,
+     which is the point of the site. Light and Dark stay one click away. */
+  theme: 'atlas',
   labelScale: 1,
+  mode: 'explore',
   shade: 'none',
   layers: {
     states: true,
@@ -33,6 +52,17 @@ export const app = {
   measure: null,
   notesTool: null,
   relief: false,
+  /* World mode: nothing is fetched until the tab is opened. */
+  world: {
+    geo: null,
+    blocs: [],
+    meta: null,
+    metric: 'none',
+    bloc: null,
+    refs: [],
+    iso: null,
+    breaks: null,
+  },
   /* filled in by app.js so layers.js and the panel can talk without importing
      each other */
   hooks: {},
