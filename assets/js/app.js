@@ -9,6 +9,10 @@ import * as world from './world.js';
 import * as router from './router.js';
 import { initSearch } from './search.js';
 import { initTools, toggleMeasure, toggleNotes, notesCanvas } from './tools.js';
+/* PHASE-7: language, accessibility and the installable/offline app */
+import { initI18n, applyMapLabels } from './i18n.js';
+import { initA11y } from './a11y.js';
+import { initPWA } from './pwa.js';
 
 /* ------------------------------------------------------------------ theme */
 const savedTheme = localStorage.getItem('bm-theme');
@@ -63,6 +67,9 @@ async function boot() {
     /* hash: false — router.js owns the fragment so the URL can describe the
        mode, layers and bloc, not just the camera */
     hash: false,
+    /* PHASE-7: the arrow keys move between states (a11y.js), so MapLibre's own
+       keyboard panning would fight them. +/- and 0 still work — app.js owns them. */
+    keyboard: false,
     preserveDrawingBuffer: true,
     attributionControl: { compact: true },
   });
@@ -108,6 +115,8 @@ async function boot() {
     if (!app.ready) return;
     layers.rebuild();
     world.rebuild();
+    /* PHASE-7: rebuild() re-adds the label layer with its English text-field */
+    if (app.lang && app.lang !== 'en') applyMapLabels(app.lang);
   });
 
   /* nothing on the page works if the basemap never finishes: say so. A slow
@@ -122,6 +131,14 @@ async function boot() {
   initTools();
   updateScalebar();
   await initSearch();
+
+  /* PHASE-7: after the UI is wired, so the language switch and the a11y
+     switches have their targets in the DOM, and after the map exists, so the
+     keyboard navigation and the tap popups can bind to it. */
+  initI18n();
+  initA11y();
+  initPWA();
+
   map.on('moveend', queueHash);
 }
 
@@ -736,6 +753,12 @@ function wireUI() {
   app.hooks.clickDistrict = (props) => {
     study.openDistrict(props);
     renderCrumbs('district', { state: props.st_nm, district: props.district });
+  };
+  /* PHASE-7: the new menu items close the menu themselves */
+  app.hooks.closeMenu = () => {
+    const menu = document.getElementById('options-menu');
+    if (menu) menu.hidden = true;
+    document.getElementById('btn-menu')?.setAttribute('aria-expanded', 'false');
   };
   app.hooks.screenshot = screenshot;
   app.hooks.link = () => { writeHash(); return router.link(); };

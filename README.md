@@ -51,9 +51,15 @@ this project can verify; adding one is one GeoJSON file and one `addLayer` call 
 map/
 ├── index.html                    the page: header, map, drawers, tools
 ├── 404.html                      friendly not-found page
+├── offline.html                  what still works with no network
+├── manifest.webmanifest          installable app: icons, shortcuts, standalone display
+├── sw.js                         service worker: app shell + India data, tiles never
 ├── .nojekyll                     stops Jekyll eating _index.json
 ├── assets/
-│   ├── css/style.css             layout, panels, three themes, responsive rules
+│   ├── icons/                    app icons (192, 512, maskable, apple-touch, svg)
+│   ├── css/
+│   │   ├── style.css             layout, panels, three themes, responsive rules
+│   │   └── mobile.css            bottom sheets, 44 px targets, a11y utilities, i18n fonts
 │   └── js/
 │       ├── config.js             data path, basemap styles, theme palettes
 │       ├── state.js              shared app object + helpers (no map imports)
@@ -63,6 +69,9 @@ map/
 │       ├── study-panel.js        the right-hand drawer (state and country dossiers)
 │       ├── search.js             search index, chips, jump-to (states or countries)
 │       ├── tools.js              measure + notes canvas
+│       ├── i18n.js               interface strings (en/hi) + Hindi state names
+│       ├── a11y.js               skip link, keyboard map, table view, tap popups
+│       ├── pwa.js                service worker, install prompt, update bar
 │       └── app.js                boot, modes, theme, breadcrumbs, deep links, wiring
 ├── data/
 │   ├── india-states.geojson      36 dissolved state/UT polygons (107 KB)
@@ -200,6 +209,27 @@ To reproduce the `/map/` subfolder that Pages uses:
 mkdir -p /tmp/preview && cp -r . /tmp/preview/map
 cd /tmp/preview && python3 -m http.server 8000   # http://localhost:8000/map/
 ```
+
+## Installable, offline, and readable in Hindi
+
+The atlas is a web app you can keep on a home screen and open in a metro:
+
+- **Install** — the options menu offers *Install this atlas* when the browser supports it;
+  otherwise use the browser's *Add to Home screen*. `manifest.webmanifest` carries the icons
+  and three shortcuts (World, Ecology, Physical).
+- **Offline** — `sw.js` caches the app shell and the India data (boundaries, notes,
+  indicators, capitals, district and search indexes, about 400 KB), plus every thematic layer
+  you have opened once. **Basemap tiles are deliberately not cached** — the offline view is
+  the atlas's own layers over a plain background, and `offline.html` says so rather than
+  showing a grid of missing tiles.
+- **Hindi** — options menu → *Language*. The interface and all 36 state names switch; the
+  study notes stay English until Phase 2 owns translated content.
+- **Keyboard** — the map is a tab stop: arrow keys move from state to state and Enter opens
+  the notes. Options menu → *Table view* renders the whole atlas as a table for a screen
+  reader. *Colour-blind-safe shading* swaps the choropleth ramp for a viridis-derived one.
+
+The measured contrast table, the WCAG 2.2 AA checklist and the device matrix still to be run
+by hand are in [`docs/A11Y-REPORT.md`](docs/A11Y-REPORT.md).
 
 ## Deploying
 

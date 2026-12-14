@@ -1,6 +1,9 @@
 /* study-panel.js — the right-hand drawer: state facts, exam notes, district chips. */
 
 import { app, fmt } from './state.js';
+/* PHASE-7: the panel's own labels follow the interface language; the notes
+   themselves are content and stay English until Phase 2 owns translation. */
+import { t, stateName, currentLang } from './i18n.js';
 
 const esc = (s) =>
   String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, (c) =>
@@ -26,9 +29,10 @@ export function openState(props) {
   const ind = app.indicators[code] || {};
   const entry = app.index.find((e) => e.name === name) || {};
 
-  document.getElementById('study-eyebrow').textContent = 'State / Union Territory';
+  document.getElementById('study-eyebrow').textContent = t('study.eyebrow');
+  const shown = stateName(code, currentLang(), name);
   document.getElementById('study-title').innerHTML =
-    esc(name) + (code ? '<span class="code">' + esc(code) + '</span>' : '');
+    esc(shown) + (code ? '<span class="code">' + esc(code) + '</span>' : '');
 
   const districts = (app.districtGeo && app.districtGeo.features) || [];
   const chips = districts
@@ -38,38 +42,38 @@ export function openState(props) {
 
   body().innerHTML = `
     <div class="stats">
-      <div class="stat"><dt>Capital</dt><dd>${esc(note.capital || '—')}</dd></div>
-      <div class="stat"><dt>Districts</dt><dd>${fmt(ind.districts ?? entry.districts ?? districts.length)}</dd></div>
-      <div class="stat"><dt>Mapped area</dt><dd>${ind.area_km2 ? fmt(ind.area_km2) + ' km²' : '—'}</dd></div>
-      <div class="stat"><dt>State code</dt><dd>${esc(code || '—')}</dd></div>
+      <div class="stat"><dt>${esc(t('study.capital'))}</dt><dd>${esc(note.capital || '—')}</dd></div>
+      <div class="stat"><dt>${esc(t('study.districts'))}</dt><dd>${fmt(ind.districts ?? entry.districts ?? districts.length)}</dd></div>
+      <div class="stat"><dt>${esc(t('study.area'))}</dt><dd>${ind.area_km2 ? fmt(ind.area_km2) + ' km²' : '—'}</dd></div>
+      <div class="stat"><dt>${esc(t('study.code'))}</dt><dd>${esc(code || '—')}</dd></div>
     </div>
 
-    ${note.zone ? `<div class="field"><h4>Physiographic zone</h4><p>${esc(note.zone)}</p></div>` : ''}
-    ${note.drainage ? `<div class="field"><h4>Drainage</h4><p>${esc(note.drainage)}</p></div>` : ''}
-    ${note.forest ? `<div class="field"><h4>Forest &amp; vegetation</h4><p>${esc(note.forest)}</p></div>` : ''}
+    ${note.zone ? `<div class="field"><h4>${esc(t('study.zone'))}</h4><p>${esc(note.zone)}</p></div>` : ''}
+    ${note.drainage ? `<div class="field"><h4>${esc(t('study.drainage'))}</h4><p>${esc(note.drainage)}</p></div>` : ''}
+    ${note.forest ? `<div class="field"><h4>${esc(t('study.forest'))}</h4><p>${esc(note.forest)}</p></div>` : ''}
 
     ${note.exam_notes && note.exam_notes.length
-      ? `<div class="field"><h4>Exam notes</h4><ul class="notes">${note.exam_notes
+      ? `<div class="field"><h4>${esc(t('study.examNotes'))}</h4><ul class="notes">${note.exam_notes
           .map((n) => '<li>' + esc(n) + '</li>')
           .join('')}</ul></div>`
       : ''}
 
     ${note.heritage_sites && note.heritage_sites.length
-      ? `<div class="field"><h4>Heritage &amp; sites</h4><div class="chips">${note.heritage_sites
+      ? `<div class="field"><h4>${esc(t('study.heritage'))}</h4><div class="chips">${note.heritage_sites
           .map((h) => '<span class="chip plain">' + esc(h) + '</span>')
           .join('')}</div></div>`
       : ''}
 
     <div class="field">
-      <h4>Districts — click to zoom</h4>
+      <h4>${esc(t('study.districtList'))}</h4>
       <div class="chips">${chips
         .map((d) => `<button data-district="${esc(d)}">${esc(d)}</button>`)
         .join('') || '<span class="chip plain">No district file listed</span>'}</div>
     </div>
 
     <div class="study-actions">
-      <button id="back-india">Back to India</button>
-      <button id="copy-link">Copy link</button>
+      <button id="back-india">${esc(t('study.back'))}</button>
+      <button id="copy-link">${esc(t('study.copyLink'))}</button>
     </div>
     <p class="foot-note">Area is computed from the boundary file, so it differs slightly from Census figures. Notes: NCERT, MoEFCC, UNESCO.</p>
   `;
@@ -95,7 +99,7 @@ export function openState(props) {
       } catch {
         copy.textContent = url;
       }
-      setTimeout(() => (copy.textContent = 'Copy link'), 1600);
+      setTimeout(() => (copy.textContent = t('study.copyLink')), 1600);
     });
   }
 
@@ -198,7 +202,7 @@ export function openCountry(props) {
       } catch {
         copy.textContent = url;
       }
-      setTimeout(() => (copy.textContent = 'Copy link'), 1600);
+      setTimeout(() => (copy.textContent = t('study.copyLink')), 1600);
     });
   }
   open();
