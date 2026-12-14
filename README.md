@@ -23,14 +23,24 @@ This is an independent personal study project, not affiliated with that site.
 | Data shading: districts per state, mapped area (choropleth + legend) | `data/meta/indicators.json` |
 | Capitals layer (42 points, including second/winter capitals) | `data/meta/capitals.json` |
 | Rivers layer: 40 rivers as one merged line per name, labels at two zoom bands, hover shows length inside India | `data/themes/rivers.geojson` |
+| National Highways layer: 8,105 MoRTH segments, hover shows name, state and length | `data/themes/highways.geojson` |
+| Ranges & plateaus (17 named), glaciers and icefields (131), hover for names | `data/themes/ranges.geojson`, `glaciers.geojson` |
+| National parks & sanctuaries (615 MoEFCC polygons), hover for area and year notified | `data/themes/parks.geojson` |
+| Ramsar wetlands (99 sites), hover for district and state | `data/themes/ramsar.geojson` |
+| **Geographical** relief toggle: hillshade + 3D terrain from AWS Terrain Tiles, with an elevation key and rivers | `assets/js/layers.js` |
+| On-map controls: zoom in/out, pan lock, reset to India, and a live scale + context bar (`1.0× · 250 km · National overview`) | `assets/js/app.js` |
+| Layer drawer on the right with a `Filter layers…` box, per-group counts and five presets | `index.html`, `assets/js/app.js` |
+| Options menu (theme, label size, user guide, copy link) and a boot-failure banner with Retry | `index.html`, `assets/js/app.js` |
 | Tropic of Cancer 23.5°N, IST meridian 82.5°E, lat/lon graticule | generated in `assets/js/layers.js` |
 | Three themes (Light / Atlas / Dark), label sizes A / A+ / A++ | `assets/css/style.css`, `assets/js/app.js` |
 | Measure distance (great-circle, multi-point) and freehand notes (pen, highlighter, eraser, undo, save PNG) | `assets/js/tools.js` |
 | Shareable view (`hash` in the URL) and `?s=<state-slug>` deep links | `assets/js/app.js` |
 
-The mountains and parks groups are in the drawer but marked **soon**: the UI is ready,
-the data files are not in the repo yet. Adding one is one GeoJSON file and one
-`addLayer` call — see *Adding a thematic layer* below.
+Every checkbox in the drawer now loads a real file. Three overlays are still on the
+roadmap, listed under *Not built yet* in the drawer rather than as dead checkboxes:
+dams & canals, mountain passes, and UNESCO World Heritage sites. Each needs a source
+this project can verify; adding one is one GeoJSON file and one `addLayer` call — see
+*Adding a thematic layer* below.
 
 ## Repository layout
 
@@ -114,6 +124,38 @@ one river into a single `MultiLineString` — without that merge Natural Earth's
 segments put the word "Ganga" on the map three times. It also records `length_km`,
 the drawn length inside India, which is what the hover tooltip reports.
 
+## Rebuilding the extra overlays
+
+The highways, ranges, glaciers, parks and Ramsar layers are built by one script from
+the downloads listed in its docstring:
+
+```bash
+# National Highways (MoRTH via PM GatiShakti, CC0)
+gh release download "infra/national-highways" --repo yashveeeeeeer/india-geodata \
+  --pattern "GatiShakti_MORTH_National_Highways.geojsonl.7z" --dir /tmp/ne
+# National parks and wildlife sanctuaries (MoEFCC via GatiShakti, CC0)
+gh release download "environment/forests" --repo yashveeeeeeer/india-geodata \
+  --pattern "*Wildlife_Sanctuaries*geojsonl.7z" --dir /tmp/ne
+# Ramsar wetlands (Bharatmaps / Parivesh, CC0)
+gh release download wetlands --repo ramSeraph/indian_water_features \
+  --pattern "*Ramsar*geojsonl.7z" --dir /tmp/ne
+# Ranges and glaciers (Natural Earth 1:10m, public domain)
+curl -sL -o /tmp/ne/ne_10m_geography_regions_polys.json \
+  https://cdn.jsdelivr.net/gh/martynafford/natural-earth-geojson/10m/physical/ne_10m_geography_regions_polys.json
+curl -sL -o /tmp/ne/ne_10m_glaciated_areas.json \
+  https://cdn.jsdelivr.net/gh/martynafford/natural-earth-geojson/10m/physical/ne_10m_glaciated_areas.json
+
+python3 scripts/build-extra-layers.py --src /tmp/ne            # all five
+python3 scripts/build-extra-layers.py --src /tmp/ne --only parks,ramsar
+```
+
+The script unzips the `.7z` archives, clips every feature to India's national outline
+(the union of `data/india-states.geojson`, so overlays always agree with the boundary
+layer), simplifies to country scale, strips the sources' long attribute tables and
+writes one small file per layer. The National Highways source is a 200 MB line-delimited
+GeoJSON, so that layer is streamed rather than loaded whole. Requires `shapely` and
+`py7zr`.
+
 ## Run it locally
 
 Browsers block `fetch()` on `file://`, so serve over HTTP:
@@ -177,6 +219,21 @@ its own source note — a soil map without its classification is decoration.
 - **Rivers** — Natural Earth 1:10m rivers and lake centrelines, public domain (CC0),
   clipped to India and simplified by `scripts/build-rivers.py`. Major rivers only: at
   this scale the layer is for location and drainage pattern, not for tributary detail.
+- **Highways, parks, sanctuaries** — Government of India through PM GatiShakti
+  (MoRTH and MoEFCC layers), CC0-1.0, redistributed by
+  [yashveeeeeeer/india-geodata](https://github.com/yashveeeeeeer/india-geodata) and
+  clipped by `scripts/build-extra-layers.py`. Boundaries are the published
+  GatiShakti geometry, simplified; do not read them as survey-accurate.
+- **Ranges, plateaus, glaciers** — Natural Earth 1:10m physical vectors, public domain
+  (CC0). Ranges are drawn as polygons, not ridgelines: at national scale they are a
+  location aid, not a landform survey.
+- **Ramsar wetlands** — Bharatmaps / Parivesh, CC0-1.0, redistributed by
+  [ramSeraph/indian_water_features](https://github.com/ramSeraph/indian_water_features).
+  The layer carries the 99 sites in that snapshot; the Ramsar list itself grows, so
+  check [rsis.ramsar.org](https://rsis.ramsar.org/) for the current count.
+- **Elevation (Geographical toggle)** — [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)
+  (terrarium-encoded DEM, no key). Rendered as a hillshade plus 3D terrain, so the
+  relief you see is real elevation, not a decorative gradient.
 - **Study notes** — NCERT *India Physical Environment*, MoEFCC / Wildlife Institute of
   India protected-area lists, UNESCO World Heritage List, Government of India state
   profiles. Figures are qualitative on purpose; add your own sourced numbers to

@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Bharat Map — India educational atlas</title>
-<meta name="description" content="Interactive map of India: 28 states and 8 union territories with district drill-down, study notes, search, distance measurement and notes overlay. Built for exam revision." />
+<meta name="description" content="Interactive map of India: 28 states and 8 union territories with district drill-down, national highways, rivers, ranges, glaciers, national parks and Ramsar wetlands, study notes, search and distance measurement. Built for exam revision." />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 6l4 6-4 2 3 5-3 7-4-6 3-3-3-4z' fill='%23fff'/%3E%3C/svg%3E" />
 <link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet" />
-<link href="./assets/css/style.css" rel="stylesheet" />
+<link href="./assets/css/style.css?v=2" rel="stylesheet" />
 </head>
 <body>
 
@@ -33,30 +33,41 @@
   </nav>
 
   <div class="topbar-tools">
-    <div class="search-wrap">
-      <input id="search" type="search" placeholder="Search states, districts…" autocomplete="off"
-             aria-label="Search states and districts" aria-expanded="false" />
-      <kbd>/</kbd>
-      <div id="search-results" hidden></div>
-    </div>
+    <button id="btn-full" class="icon-btn" title="Fullscreen" aria-label="Fullscreen">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <button id="btn-shot" class="icon-btn" title="Save map as PNG" aria-label="Save map as PNG">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
 
-    <div class="seg" id="theme-switch" role="group" aria-label="Map theme">
-      <button data-theme-btn="light" class="is-active" title="Light">Light</button>
-      <button data-theme-btn="atlas" title="Atlas">Atlas</button>
-      <button data-theme-btn="dark" title="Dark">Dark</button>
-    </div>
-
-    <div class="seg" id="label-switch" role="group" aria-label="Label size">
-      <button data-label="1" class="is-active" title="Normal labels">A</button>
-      <button data-label="1.25" title="Larger labels">A+</button>
-      <button data-label="1.5" title="Largest labels">A++</button>
-    </div>
-
-    <div class="seg icon-seg" role="group" aria-label="Study tools">
-      <button id="btn-measure" title="Measure distance"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 17l7-14 4 8 3-3 4 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
-      <button id="btn-notes" title="Draw notes"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 20l4-1 10-10-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
-      <button id="btn-shot" title="Save map as PNG"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      <button id="btn-full" title="Fullscreen"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <div class="menu-wrap">
+      <button id="btn-menu" class="icon-btn" title="Options" aria-label="Options" aria-haspopup="true" aria-expanded="false" aria-controls="options-menu">
+        <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/></svg>
+      </button>
+      <div id="options-menu" class="menu panel" hidden role="menu" aria-labelledby="btn-menu">
+        <div class="menu-row">
+          <span class="menu-label">Map theme</span>
+          <div class="seg" id="theme-switch" role="group" aria-label="Map theme">
+            <button data-theme-btn="light" class="is-active" title="Light">Light</button>
+            <button data-theme-btn="atlas" title="Atlas">Atlas</button>
+            <button data-theme-btn="dark" title="Dark">Dark</button>
+          </div>
+        </div>
+        <div class="menu-row">
+          <span class="menu-label">Label size</span>
+          <div class="seg" id="label-switch" role="group" aria-label="Label size">
+            <button data-label="1" class="is-active" title="Normal labels">A</button>
+            <button data-label="1.25" title="Larger labels">A+</button>
+            <button data-label="1.5" title="Largest labels">A++</button>
+          </div>
+        </div>
+        <hr />
+        <button class="menu-item" id="opt-guide" role="menuitem">User guide</button>
+        <button class="menu-item" id="opt-link" role="menuitem">Copy link to this view</button>
+        <a class="menu-item" href="./docs/HOW-TO-EXTEND.md" role="menuitem">How to extend the atlas</a>
+        <a class="menu-item" href="https://github.com/chinmayapatro456/map#data-sources-and-attribution" role="menuitem" target="_blank" rel="noopener">Data sources &amp; licences</a>
+        <p class="build-stamp">Build 2 · 15 Dec 2026</p>
+      </div>
     </div>
   </div>
 </header>
@@ -65,56 +76,74 @@
 <div id="map" aria-label="Interactive map of India"></div>
 <canvas id="notes-canvas" hidden></canvas>
 
+<!-- search + study tools, top-left -->
+<div id="hud-tl">
+  <div class="search-wrap panel">
+    <input id="search" type="search" placeholder="Search states, districts…" autocomplete="off"
+           aria-label="Search states and districts" aria-expanded="false" />
+    <kbd>/</kbd>
+  </div>
+  <div class="seg icon-seg" role="group" aria-label="Study tools">
+    <button id="btn-measure" title="Measure distance" aria-label="Measure distance"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 17l7-14 4 8 3-3 4 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    <button id="btn-notes" title="Draw notes" aria-label="Draw notes"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 20l4-1 10-10-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div id="search-results" class="panel" hidden></div>
+</div>
+
 <!-- breadcrumb -->
 <div id="crumbs" class="pill">
   <button data-crumb="india" class="crumb is-current">India</button>
 </div>
 
-<!-- ─────────────────────  layer drawer (left)  ───────────────────── -->
-<aside id="layers" class="panel drawer">
+<!-- ─────────────────────  layer drawer (right)  ───────────────────── -->
+<aside id="layers" class="panel drawer" aria-label="Layers">
   <header class="drawer-head">
     <h2>Layers</h2>
     <button id="layers-toggle" class="ghost" aria-expanded="true" title="Collapse">–</button>
   </header>
 
   <div class="drawer-body">
+    <input id="layer-filter" type="search" placeholder="Filter layers…" aria-label="Filter layers" autocomplete="off" />
+
     <div class="presets" role="group" aria-label="Layer presets">
       <button class="chip" data-preset="political">Political</button>
       <button class="chip" data-preset="physical">Physical</button>
+      <button class="chip" data-preset="ecology">Ecology</button>
       <button class="chip" data-preset="grids">Grids</button>
       <button class="chip" data-preset="clear">Clear</button>
     </div>
 
     <section class="group" data-group="admin">
-      <h3><span class="dot"></span>States, Cities &amp; Highways</h3>
+      <h3><span class="dot"></span>States, Cities &amp; Roads <span class="count"></span></h3>
       <label class="row"><input type="checkbox" data-layer="states" checked /> State &amp; UT boundaries</label>
       <label class="row"><input type="checkbox" data-layer="state-labels" checked /> State names</label>
       <label class="row"><input type="checkbox" data-layer="districts" checked /> Districts (on click)</label>
       <label class="row"><input type="checkbox" data-layer="capitals" /> Capitals <span class="tag">36</span></label>
-      <label class="row is-off"><input type="checkbox" data-layer="highways" disabled /> Highways — NH / SH <span class="tag soon">soon</span></label>
+      <label class="row"><input type="checkbox" data-layer="highways" /> National Highways <span class="tag">MoRTH</span></label>
     </section>
 
     <section class="group" data-group="water">
-      <h3><span class="dot"></span>Rivers, Dams &amp; Lakes</h3>
+      <h3><span class="dot"></span>Rivers, Lakes &amp; Wetlands <span class="count"></span></h3>
       <label class="row"><input type="checkbox" data-layer="rivers" /> Rivers &amp; lake centrelines <span class="tag">1:10m</span></label>
-      <p class="layer-note"><span class="swatch river"></span> Major rivers and lake centrelines from Natural Earth 1:10m, clipped to India. Hover one for its length inside the country.</p>
-      <label class="row is-off"><input type="checkbox" disabled /> Dams &amp; canals <span class="tag soon">soon</span></label>
+      <label class="row"><input type="checkbox" data-layer="ramsar" /> Ramsar wetlands <span class="tag">99</span></label>
+      <p class="layer-note"><span class="swatch river"></span> Major rivers from Natural Earth 1:10m; wetlands of international importance from Bharatmaps. Hover one for its name.</p>
     </section>
 
     <section class="group" data-group="relief">
-      <h3><span class="dot"></span>Mountains &amp; Relief</h3>
-      <label class="row is-off"><input type="checkbox" disabled /> Ranges &amp; peaks <span class="tag soon">soon</span></label>
-      <label class="row is-off"><input type="checkbox" disabled /> Passes &amp; glaciers <span class="tag soon">soon</span></label>
+      <h3><span class="dot"></span>Mountains &amp; Glaciers <span class="count"></span></h3>
+      <label class="row"><input type="checkbox" data-layer="ranges" /> Ranges &amp; plateaus <span class="tag">17</span></label>
+      <label class="row"><input type="checkbox" data-layer="glaciers" /> Glaciers &amp; icefields <span class="tag">1:10m</span></label>
+      <p class="layer-note"><span class="swatch range"></span> Named ranges and plateaus, and glaciated areas, from Natural Earth. For elevation shading use <strong>Geographical</strong> at the bottom left.</p>
     </section>
 
     <section class="group" data-group="parks">
-      <h3><span class="dot"></span>Parks, Ramsar &amp; UNESCO</h3>
-      <label class="row is-off"><input type="checkbox" disabled /> National parks &amp; reserves <span class="tag soon">soon</span></label>
-      <label class="row is-off"><input type="checkbox" disabled /> Ramsar &amp; UNESCO sites <span class="tag soon">soon</span></label>
+      <h3><span class="dot"></span>Parks &amp; Sanctuaries <span class="count"></span></h3>
+      <label class="row"><input type="checkbox" data-layer="parks" /> National parks &amp; sanctuaries <span class="tag">615</span></label>
+      <p class="layer-note"><span class="swatch park"></span> MoEFCC boundaries via PM GatiShakti. Hover a park for its area and the year it was notified.</p>
     </section>
 
     <section class="group" data-group="grid">
-      <h3><span class="dot"></span>Borders &amp; Grids</h3>
+      <h3><span class="dot"></span>Borders &amp; Grids <span class="count"></span></h3>
       <label class="row"><input type="checkbox" data-layer="tropic" /> Tropic of Cancer 23.5°N</label>
       <label class="row"><input type="checkbox" data-layer="ist" /> IST meridian 82.5°E</label>
       <label class="row"><input type="checkbox" data-layer="graticule" /> Lat / lon graticule</label>
@@ -127,13 +156,21 @@
       <label class="row radio"><input type="radio" name="shade" value="area_km2" /> Mapped area (km²)</label>
     </section>
 
+    <details class="roadmap">
+      <summary>Not built yet (3)</summary>
+      <p class="row is-off"><span>Dams &amp; canals</span> <span class="tag soon">roadmap</span></p>
+      <p class="row is-off"><span>Mountain passes</span> <span class="tag soon">roadmap</span></p>
+      <p class="row is-off"><span>UNESCO World Heritage sites</span> <span class="tag soon">roadmap</span></p>
+      <p class="foot-note">These need a source this atlas can verify; they are not shipped as disabled checkboxes.</p>
+    </details>
+
     <div id="legend" class="legend" hidden></div>
     <p class="foot-note">Shading numbers are computed from the boundary file itself.</p>
   </div>
 </aside>
 
-<!-- ─────────────────────  study panel (right)  ───────────────────── -->
-<aside id="study" class="panel drawer study" hidden>
+<!-- ─────────────────────  study panel (left)  ───────────────────── -->
+<aside id="study" class="panel drawer study" hidden aria-label="Study notes">
   <header class="drawer-head">
     <div>
       <p class="eyebrow" id="study-eyebrow">State / UT</p>
@@ -144,9 +181,60 @@
   <div class="drawer-body" id="study-body"></div>
 </aside>
 
-<!-- ─────────────────────  bottom bits  ───────────────────── -->
-<div id="zoom-readout" class="pill mono">3.4×</div>
+<!-- ─────────────────────  bottom HUD  ───────────────────── -->
+<div id="hud-bl">
+  <button id="relief-toggle" class="pill-btn" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 19l6-11 4 6 3-4 5 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    Geographical
+  </button>
+  <div id="scalebar" class="pill mono">1.0× · 250 km · National overview</div>
+  <div id="relief-legend" class="panel legend-card" hidden>
+    <strong>Elevation key (metres)</strong>
+    <div class="ramp relief"></div>
+    <div class="ticks"><span>0</span><span>500</span><span>2,000</span><span>5,000+</span></div>
+    <p class="key-row"><span class="swatch river"></span>Rivers</p>
+  </div>
+</div>
+
+<div id="hud-br" class="ctrl-stack" role="group" aria-label="Map controls">
+  <button data-ctrl="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+  <button data-ctrl="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+  <button data-ctrl="pan" title="Pan the map" aria-label="Pan the map" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="15" height="15"><path d="M9 11V5.5a1.5 1.5 0 013 0V11m0-1.5a1.5 1.5 0 013 0V12m0-1a1.5 1.5 0 013 0v5a5 5 0 01-5 5h-2.2a5 5 0 01-3.6-1.6L5 15.5a1.6 1.6 0 012.3-2.2L9 15z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  </button>
+  <button data-ctrl="reset" title="Reset to India" aria-label="Reset to India">
+    <svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 10a8 8 0 1114 5M4 5v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
 <div id="status" class="pill status" hidden></div>
+
+<!-- boot failure banner: shown by the guard in <head> if the map never starts -->
+<div id="boot-error" class="boot-error panel" hidden role="alert">
+  <strong>The map did not start.</strong>
+  <p id="boot-error-msg">The map library or the basemap could not be loaded.</p>
+  <div class="boot-actions">
+    <button id="boot-retry" class="chip primary">Retry</button>
+    <button id="boot-dismiss" class="chip">Dismiss</button>
+  </div>
+</div>
+
+<!-- user guide -->
+<div id="guide" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="guide-title">
+  <div class="modal-card panel">
+    <header class="drawer-head">
+      <h2 id="guide-title">How to use the atlas</h2>
+      <button id="guide-close" class="ghost" title="Close">×</button>
+    </header>
+    <ol class="guide-steps">
+      <li><b>Pick a state</b> on the map to open its study notes on the left, with districts, capitals and exam pointers.</li>
+      <li><b>Layers</b> sit on the right. Filter them, or use a preset — Political, Physical, Ecology, Grids.</li>
+      <li><b>Geographical</b> (bottom left) adds elevation relief with rivers, for physiography questions.</li>
+      <li><b>Measure</b> (top left) shows distances between points; <b>Notes</b> lets you draw on the map and save a PNG.</li>
+      <li>Press <kbd>/</kbd> to search, <kbd>+</kbd>/<kbd>−</kbd> to zoom, <kbd>0</kbd> to reset the view, <kbd>Esc</kbd> to close panels.</li>
+    </ol>
+  </div>
+</div>
 
 <div id="notes-bar" class="panel" hidden>
   <span class="label">Notes</span>
@@ -165,11 +253,42 @@
 <footer id="attrib">
   <span>Boundaries: <a href="https://github.com/udit-001/india-maps-data" target="_blank" rel="noopener">india-maps-data</a> (derived from public sources; not an authoritative depiction).
   Basemap: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © OpenMapTiles, data © OpenStreetMap contributors.
+  Highways, parks: PM GatiShakti (MoRTH, MoEFCC), CC0. Rivers, ranges, glaciers: Natural Earth. Wetlands: Bharatmaps.
   Border depiction corrected with <a href="https://bharatmap.vkrishna04.me/" target="_blank" rel="noopener">bharatmap</a>.
-  Study notes: NCERT, MoEFCC, UNESCO. Personal educational project — the Survey of India publishes the authoritative boundary.</span>
+  Personal educational project — the Survey of India publishes the authoritative boundary.</span>
 </footer>
 
+<script>
+/* Boot guard: the module graph below is fetched from a CDN, so if it never
+   arrives the page must say so instead of sitting on a blank canvas. */
+(function () {
+  var done = false;
+  var banner = null;
+  function show(msg) {
+    if (done) return;
+    var el = document.getElementById('boot-error');
+    if (!el) return;
+    document.getElementById('boot-error-msg').textContent = msg;
+    el.hidden = false;
+    banner = el;
+  }
+  window.__bmBooted = function () { done = true; var el = document.getElementById('boot-error'); if (el) el.hidden = true; };
+  window.__bmFatal = show;
+  window.addEventListener('error', function (e) {
+    if (e && e.target && e.target.tagName === 'SCRIPT') show('A script failed to load. Check your connection, then retry.');
+  }, true);
+  setTimeout(function () {
+    show('The map library or the basemap did not load in time. Check your connection, then retry.');
+  }, 10000);
+  document.addEventListener('DOMContentLoaded', function () {
+    var retry = document.getElementById('boot-retry');
+    var dismiss = document.getElementById('boot-dismiss');
+    if (retry) retry.addEventListener('click', function () { location.reload(); });
+    if (dismiss) dismiss.addEventListener('click', function () { if (banner) banner.hidden = true; });
+  });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/bharatmap@0.2.0/dist/bharatmap.iife.js"></script>
-<script type="module" src="./assets/js/app.js"></script>
+<script type="module" src="./assets/js/app.js?v=2"></script>
 </body>
 </html>

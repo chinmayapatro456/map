@@ -112,11 +112,11 @@ a { color: var(--accent); }
 .icon-seg button.is-active { background: var(--accent); color: #fff; }
 
 /* search */
-.search-wrap { position: relative; }
+.search-wrap { position: relative; display: flex; align-items: center; }
 #search {
   width: 224px; padding: 7px 30px 7px 11px;
-  border: 1px solid var(--line); border-radius: 10px;
-  background: var(--panel-solid); color: var(--ink);
+  border: 1px solid transparent; border-radius: 10px;
+  background: transparent; color: var(--ink);
   font-size: 13px; outline: none;
 }
 #search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -127,7 +127,7 @@ a { color: var(--accent); }
   border: 1px solid var(--line); border-radius: 4px; padding: 3px 4px;
 }
 #search-results {
-  position: absolute; top: calc(100% + 6px); right: 0;
+  position: absolute; top: calc(100% + 6px); left: 0;
   width: 340px; max-height: 60vh; overflow: auto;
   background: var(--panel-solid); border: 1px solid var(--line);
   border-radius: 12px; box-shadow: var(--shadow); padding: 6px;
@@ -174,8 +174,8 @@ a { color: var(--accent); }
 /* layers drawer */
 #layers {
   top: calc(var(--hdr) + 12px);
-  left: 12px;
-  width: 268px;
+  right: 12px;
+  width: 288px;
   max-height: calc(100% - var(--hdr) - 76px);
 }
 #layers.is-collapsed .drawer-body { display: none; }
@@ -232,10 +232,10 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 
 /* study panel */
 .study {
-  top: calc(var(--hdr) + 12px);
-  right: 12px;
+  top: calc(var(--hdr) + 62px);
+  left: 12px;
   width: 376px;
-  max-height: calc(100% - var(--hdr) - 76px);
+  max-height: calc(100% - var(--hdr) - 126px);
 }
 .study .eyebrow {
   margin: 0 0 1px; font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent);
@@ -295,7 +295,6 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 #crumbs .crumb.is-current { color: var(--ink); font-weight: 600; }
 #crumbs .sep { color: var(--line); font-size: 11px; }
 
-#zoom-readout { right: 12px; bottom: 84px; color: var(--muted); font-size: 11.5px; }
 #status { left: 50%; transform: translateX(-50%); bottom: 84px; color: var(--ink); }
 #status.is-error { border-color: #ef4444; color: #ef4444; }
 
@@ -341,44 +340,202 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 
 /* --------------------------------------------------------- responsive */
 @media (max-width: 1080px) {
-  #search { width: 170px; }
+  #search { width: 180px; }
   .study { width: 330px; }
 }
 @media (max-width: 900px) {
   .brand-text small { display: none; }
-  #label-switch { display: none; }
-  #search { width: 140px; }
-  #layers { width: 240px; }
+  #layers { width: 260px; }
   #crumbs { left: 12px; transform: none; }
 }
 @media (max-width: 700px) {
   :root { --hdr: 54px; }
   #modes { display: none; }
-  #theme-switch { display: none; }
   .brand-text { display: none; }
-  .topbar-tools { flex: 1; }
-  .search-wrap { flex: 1; }
+  #hud-tl { right: 8px; }
+  #hud-tl .search-wrap { flex: 1; }
   #search { width: 100%; }
-  .icon-seg button { width: 26px; }
+  #hud-tl .icon-seg button { width: 28px; height: 28px; }
+  /* on a phone the collapsed drawer is a pill under the search box and the
+     open one is a sheet between the search box and the attribution strip */
   #layers {
-    left: 8px; right: 8px; width: auto;
-    top: auto; bottom: 50px; max-height: 52%;
+    left: auto; right: 8px; width: auto;
+    top: calc(var(--hdr) + 56px); bottom: auto; max-height: 46%;
   }
+  #layers:not(.is-collapsed) { left: 8px; right: 8px; width: auto; bottom: 52px; max-height: none; }
+  #layers.is-collapsed { border-radius: 999px; }
+  #layers.is-collapsed .drawer-head { padding: 7px 10px; align-items: center; }
+  #layers.is-collapsed .drawer-head h2 { font-size: 12px; }
   #layers.is-collapsed .drawer-body { display: none; }
   .study {
     left: 8px; right: 8px; width: auto; top: auto;
-    bottom: 50px; max-height: 62%; z-index: 26;
+    bottom: 52px; max-height: 58%; z-index: 26;
   }
   #crumbs { top: calc(var(--hdr) + 8px); font-size: 11px; }
-  #zoom-readout { bottom: 70px; right: 8px; }
-  #status { bottom: 70px; }
+  #hud-bl { left: 8px; bottom: 62px; gap: 6px; }
+  #scalebar { font-size: 10.5px; }
+  #hud-br { right: 8px; bottom: 62px; }
+  #relief-legend { width: 200px; }
+  #status { bottom: 118px; font-size: 11px; max-width: calc(100% - 24px); }
   #notes-bar { bottom: 34px; border-radius: 14px; justify-content: center; }
   #attrib { font-size: 9px; padding: 3px 8px; }
+  #options-menu { right: -4px; width: 250px; }
 }
 
-/* map controls sit clear of the attribution strip */
+/* the attribution strip is the only built-in control left */
 .maplibregl-ctrl-bottom-right { bottom: 26px; right: 6px; }
-.maplibregl-ctrl-bottom-left { bottom: 26px; left: 8px; }
+
+
+/* ==========================================================================
+   Phase-1 HUD: options menu, floating search, on-map controls, relief toggle,
+   boot banner and the user guide. Added on top of the original layout rules.
+   ========================================================================== */
+
+/* header utilities */
+.icon-btn {
+  border: 1px solid var(--line); background: var(--panel-solid); cursor: pointer;
+  width: 30px; height: 30px; border-radius: 9px; color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; opacity: .85;
+}
+.icon-btn:hover { opacity: 1; color: var(--accent); border-color: var(--accent); }
+.icon-btn[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: #fff; opacity: 1; }
+
+.menu-wrap { position: relative; }
+#options-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 40;
+  width: 272px; padding: 10px; box-shadow: var(--shadow);
+}
+.menu-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 4px; }
+.menu-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+#options-menu hr { border: 0; border-top: 1px solid var(--line); margin: 8px 2px; }
+.menu-item {
+  display: block; width: 100%; text-align: left; text-decoration: none;
+  border: 0; background: transparent; cursor: pointer; color: var(--ink);
+  padding: 7px 8px; border-radius: 8px; font-size: 12.5px;
+}
+.menu-item:hover { background: var(--accent-soft); color: var(--accent-ink); }
+.build-stamp {
+  margin: 8px 4px 0; padding-top: 7px; border-top: 1px solid var(--line);
+  font-size: 10.5px; color: var(--muted);
+}
+
+/* top-left floating search + study tools */
+#hud-tl {
+  position: absolute; z-index: 25; top: calc(var(--hdr) + 12px); left: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+#hud-tl .search-wrap {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 11px; box-shadow: var(--shadow); backdrop-filter: blur(12px);
+  padding: 2px 2px 2px 0;
+}
+#hud-tl .search-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+#hud-tl .icon-seg {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 11px; box-shadow: var(--shadow); backdrop-filter: blur(12px); padding: 3px;
+}
+#hud-tl .icon-seg button { width: 30px; height: 28px; }
+
+/* bottom-left: geographical toggle, scale/context bar, relief legend */
+#hud-bl {
+  position: absolute; z-index: 20; left: 12px; bottom: 46px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+}
+.pill-btn {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+  border-radius: 999px; padding: 7px 13px; font-size: 12px; box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+.pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+.pill-btn.is-active { background: #059669; border-color: #059669; color: #fff; }
+#scalebar {
+  position: static; font-size: 11.5px; color: var(--muted); padding: 4px 11px;
+  white-space: nowrap;
+}
+.legend-card { padding: 9px 11px; width: 232px; font-size: 11.5px; }
+.legend-card strong { display: block; margin-bottom: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.legend-card .ramp { height: 9px; border-radius: 3px; margin: 4px 0 3px; }
+.ramp.relief { background: linear-gradient(90deg, #2f6b3f, #8fbf6a, #e8dfa4, #c9a06a, #8a6a4a, #ffffff); }
+.legend-card .ticks { display: flex; justify-content: space-between; color: var(--muted); font-size: 10.5px; }
+.key-row { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+
+/* bottom-right control stack */
+.ctrl-stack {
+  position: absolute; z-index: 20; right: 12px; bottom: 46px;
+  display: flex; flex-direction: column; gap: 4px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 4px; backdrop-filter: blur(12px);
+}
+.ctrl-stack button {
+  width: 32px; height: 30px; border: 0; border-radius: 8px; cursor: pointer;
+  background: transparent; color: var(--ink); font-size: 17px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.ctrl-stack button:hover { background: var(--accent-soft); color: var(--accent-ink); }
+.ctrl-stack button.is-active { background: #7c3aed; color: #fff; }
+
+/* layer drawer extras */
+#layer-filter {
+  width: 100%; padding: 6px 10px; margin-bottom: 9px;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: var(--panel-solid); color: var(--ink); font-size: 12.5px; outline: none;
+}
+#layer-filter:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.group h3 .count {
+  margin-left: auto; font-size: 10px; font-weight: 500; color: var(--muted);
+  background: var(--accent-soft); border-radius: 999px; padding: 0 6px; letter-spacing: 0;
+}
+.row[hidden] { display: none; }
+.group[hidden] { display: none; }
+.swatch.range { background: #a16207; }
+.swatch.park { background: #15803d; }
+.roadmap { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 9px; }
+.roadmap summary {
+  cursor: pointer; font-size: 11px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--muted); font-weight: 600; list-style: none;
+}
+.roadmap summary::-webkit-details-marker { display: none; }
+.roadmap summary::before { content: '+ '; }
+.roadmap[open] summary::before { content: '– '; }
+.roadmap p.row { justify-content: space-between; cursor: default; }
+.roadmap .foot-note { margin-top: 4px; }
+
+/* boot failure banner */
+.boot-error {
+  position: absolute; z-index: 60; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(400px, calc(100% - 32px)); padding: 16px 18px;
+  border-color: #ef4444;
+}
+.boot-error strong { display: block; font-size: 14px; margin-bottom: 4px; color: #b91c1c; }
+.boot-error p { margin: 0 0 12px; font-size: 12.5px; color: var(--ink); }
+.boot-actions { display: flex; gap: 8px; }
+
+/* user guide */
+.modal {
+  position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center;
+  background: rgba(15, 23, 42, 0.35); backdrop-filter: blur(2px); padding: 16px;
+}
+.modal-card { width: min(520px, 100%); max-height: 80%; overflow: auto; }
+.guide-steps { margin: 0; padding: 0 22px 18px 34px; font-size: 13px; line-height: 1.55; }
+.guide-steps li { margin-bottom: 8px; }
+.guide-steps kbd {
+  font: 11px/1 ui-monospace, monospace; border: 1px solid var(--line);
+  border-radius: 4px; padding: 2px 4px; background: var(--panel-solid);
+}
+
+
+/* keep the bottom HUD clear of the drawers */
+#layers:not(.is-collapsed) ~ #hud-br { right: 312px; }
+#study:not([hidden]) ~ #hud-bl { left: 400px; }
+@media (max-width: 900px) {
+  #layers:not(.is-collapsed) ~ #hud-br { right: 12px; }
+  #study:not([hidden]) ~ #hud-bl { left: 12px; }
+}
 @media (max-width: 700px) {
-  .maplibregl-ctrl-bottom-right { bottom: 26px; }
+  /* on a phone the drawers are bottom sheets: get the floating controls out of the way */
+  #layers:not(.is-collapsed) ~ #hud-br,
+  #layers:not(.is-collapsed) ~ #hud-bl,
+  #study:not([hidden]) ~ #hud-br,
+  #study:not([hidden]) ~ #hud-bl { display: none; }
 }

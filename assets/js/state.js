@@ -21,12 +21,18 @@ export const app = {
     districts: true,
     capitals: false,
     rivers: false,
+    highways: false,
+    ranges: false,
+    glaciers: false,
+    parks: false,
+    ramsar: false,
     tropic: false,
     ist: false,
     graticule: false,
   },
   measure: null,
   notesTool: null,
+  relief: false,
   /* filled in by app.js so layers.js and the panel can talk without importing
      each other */
   hooks: {},

@@ -404,6 +404,17 @@ export function applyVisibility() {
   set('grid-tropic', app.layers.tropic);
   set('grid-ist', app.layers.ist);
   set('grid-graticule', app.layers.graticule);
+  set('highways-line', app.layers.highways);
+  set('highways-hit', app.layers.highways);
+  set('ranges-fill', app.layers.ranges);
+  set('ranges-line', app.layers.ranges);
+  set('ranges-label', app.layers.ranges);
+  set('glaciers-fill', app.layers.glaciers);
+  set('glaciers-line', app.layers.glaciers);
+  set('parks-fill', app.layers.parks);
+  set('parks-line', app.layers.parks);
+  set('ramsar-fill', app.layers.ramsar);
+  set('ramsar-line', app.layers.ramsar);
 }
 
 export function setVisibility(key, on) {
@@ -447,6 +458,22 @@ export function applyPaints() {
   });
   if (m.getLayer('capitals-dot')) m.setPaintProperty('capitals-dot', 'circle-color', P.selected);
   if (m.getLayer('capitals-label')) m.setPaintProperty('capitals-label', 'text-color', P.label);
+  if (m.getLayer('highways-line')) m.setPaintProperty('highways-line', 'line-color', P.highway);
+  if (m.getLayer('ranges-fill')) m.setPaintProperty('ranges-fill', 'fill-color', P.rangeFill);
+  if (m.getLayer('ranges-line')) m.setPaintProperty('ranges-line', 'line-color', P.range);
+  if (m.getLayer('ranges-label')) m.setPaintProperty('ranges-label', 'text-color', P.range);
+  if (m.getLayer('glaciers-fill')) m.setPaintProperty('glaciers-fill', 'fill-color', P.glacier);
+  if (m.getLayer('glaciers-line')) m.setPaintProperty('glaciers-line', 'line-color', P.glacier);
+  if (m.getLayer('parks-fill')) {
+    m.setPaintProperty('parks-fill', 'fill-color',
+      ['case', ['==', ['get', 'category'], 'National Park'], P.parkFill, P.park]);
+  }
+  if (m.getLayer('parks-line')) m.setPaintProperty('parks-line', 'line-color', P.park);
+  if (m.getLayer('ramsar-fill')) m.setPaintProperty('ramsar-fill', 'fill-color', P.ramsar);
+  if (m.getLayer('ramsar-line')) m.setPaintProperty('ramsar-line', 'line-color', P.ramsar);
+  if (m.getLayer('relief-hillshade')) {
+    Object.entries(hillshadePaint()).forEach(([k, v]) => m.setPaintProperty('relief-hillshade', k, v));
+  }
 }
 
 /* ----------------------------------------------------------------- legend */
@@ -678,6 +705,267 @@ export async function ensureRivers() {
   applyVisibility();
 }
 
+
+/* ---------------------------------------------- extra Explore overlays */
+/* highways, ranges, glaciers, parks and Ramsar wetlands are plain GeoJSON
+   files under data/themes, built by scripts/build-extra-layers.py. Each one is
+   fetched the first time its checkbox is ticked, then kept in app for rebuilds
+   after a basemap style change. */
+
+function beforeFirstSymbol(m) {
+  return m.getLayer('states-label') ? 'states-label' : undefined;
+}
+
+function bindHover(m, layerId, html) {
+  const flag = '__hover_' + layerId;
+  if (m[flag]) return;
+  m.on('mousemove', layerId, (e) => {
+    const f = e.features && e.features[0];
+    if (!f) return;
+    m.getCanvas().style.cursor = 'pointer';
+    if (!hoverPopup) {
+      hoverPopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8 });
+    }
+    hoverPopup.setLngLat(e.lngLat).setHTML(html(f.properties || {})).addTo(m);
+  });
+  m.on('mouseleave', layerId, () => {
+    m.getCanvas().style.cursor = '';
+    if (hoverPopup) hoverPopup.remove();
+  });
+  m[flag] = true;
+}
+
+const esc = (s) =>
+  String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])
+  );
+
+async function overlayData(key, file) {
+  if (!app[key]) app[key] = await getJSON(DATA + file);
+  return app[key];
+}
+
+/* National Highways, MoRTH through PM GatiShakti (CC0). */
+export async function ensureHighways() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('highways', '/themes/highways.geojson');
+  const P = pal();
+  if (!m.getSource('highways')) m.addSource('highways', { type: 'geojson', data });
+  const before = beforeFirstSymbol(m);
+  if (!m.getLayer('highways-hit')) {
+    m.addLayer({
+      id: 'highways-hit', type: 'line', source: 'highways',
+      paint: { 'line-color': '#000000', 'line-width': 10, 'line-opacity': 0 },
+    }, before);
+  }
+  if (!m.getLayer('highways-line')) {
+    m.addLayer({
+      id: 'highways-line', type: 'line', source: 'highways',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': P.highway,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.5, 6, 1.1, 9, 2.4],
+        'line-opacity': 0.9,
+      },
+    }, before);
+  }
+  bindHover(m, 'highways-hit', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' +
+    (p.km ? esc(p.km) + ' km in ' + esc(p.state) : 'National Highway') + '</span>');
+  applyVisibility();
+}
+
+/* Named ranges and plateaus, Natural Earth 1:10m (public domain). */
+export async function ensureRanges() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('ranges', '/themes/ranges.geojson');
+  const P = pal();
+  if (!m.getSource('ranges')) m.addSource('ranges', { type: 'geojson', data });
+  const before = beforeFirstSymbol(m);
+  if (!m.getLayer('ranges-fill')) {
+    m.addLayer({
+      id: 'ranges-fill', type: 'fill', source: 'ranges',
+      paint: { 'fill-color': P.rangeFill, 'fill-opacity': 0.16 },
+    }, before);
+  }
+  if (!m.getLayer('ranges-line')) {
+    m.addLayer({
+      id: 'ranges-line', type: 'line', source: 'ranges',
+      paint: { 'line-color': P.range, 'line-width': 1, 'line-opacity': 0.55, 'line-dasharray': [3, 2] },
+    }, before);
+  }
+  if (!m.getLayer('ranges-label')) {
+    m.addLayer({
+      id: 'ranges-label', type: 'symbol', source: 'ranges',
+      minzoom: 4.2,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 4.2, 9 * app.labelScale, 8, 12 * app.labelScale],
+        'text-font': LABEL_FONT,
+        'text-transform': 'uppercase',
+        'text-letter-spacing': 0.12,
+        'text-padding': 8,
+      },
+      paint: { 'text-color': P.range, 'text-halo-color': P.halo, 'text-halo-width': 1.6 },
+    }, before);
+  }
+  bindHover(m, 'ranges-fill', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' + esc(p.kind) + '</span>');
+  applyVisibility();
+}
+
+/* Glaciated areas, Natural Earth 1:10m (public domain). */
+export async function ensureGlaciers() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('glaciers', '/themes/glaciers.geojson');
+  const P = pal();
+  if (!m.getSource('glaciers')) m.addSource('glaciers', { type: 'geojson', data });
+  const before = beforeFirstSymbol(m);
+  if (!m.getLayer('glaciers-fill')) {
+    m.addLayer({
+      id: 'glaciers-fill', type: 'fill', source: 'glaciers',
+      paint: { 'fill-color': P.glacier, 'fill-opacity': 0.4 },
+    }, before);
+  }
+  if (!m.getLayer('glaciers-line')) {
+    m.addLayer({
+      id: 'glaciers-line', type: 'line', source: 'glaciers',
+      paint: { 'line-color': P.glacier, 'line-width': 0.8, 'line-opacity': 0.8 },
+    }, before);
+  }
+  bindHover(m, 'glaciers-fill', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">Glaciated area · Natural Earth</span>');
+  applyVisibility();
+}
+
+/* National parks and wildlife sanctuaries, MoEFCC through PM GatiShakti (CC0). */
+export async function ensureParks() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('parks', '/themes/parks.geojson');
+  const P = pal();
+  if (!m.getSource('parks')) m.addSource('parks', { type: 'geojson', data });
+  const before = beforeFirstSymbol(m);
+  if (!m.getLayer('parks-fill')) {
+    m.addLayer({
+      id: 'parks-fill', type: 'fill', source: 'parks',
+      paint: {
+        'fill-color': ['case', ['==', ['get', 'category'], 'National Park'], P.parkFill, P.park],
+        'fill-opacity': 0.28,
+      },
+    }, before);
+  }
+  if (!m.getLayer('parks-line')) {
+    m.addLayer({
+      id: 'parks-line', type: 'line', source: 'parks',
+      paint: { 'line-color': P.park, 'line-width': 0.9, 'line-opacity': 0.75 },
+    }, before);
+  }
+  bindHover(m, 'parks-fill', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' +
+    [esc(p.category), p.area_km2 ? p.area_km2.toLocaleString('en-IN') + ' km²' : '', p.state]
+      .filter(Boolean).join(' · ') + '</span>');
+  applyVisibility();
+}
+
+/* Ramsar wetlands, Bharatmaps / Parivesh (CC0). */
+export async function ensureRamsar() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('ramsar', '/themes/ramsar.geojson');
+  const P = pal();
+  if (!m.getSource('ramsar')) m.addSource('ramsar', { type: 'geojson', data });
+  const before = beforeFirstSymbol(m);
+  if (!m.getLayer('ramsar-fill')) {
+    m.addLayer({
+      id: 'ramsar-fill', type: 'fill', source: 'ramsar',
+      paint: { 'fill-color': P.ramsar, 'fill-opacity': 0.42 },
+    }, before);
+  }
+  if (!m.getLayer('ramsar-line')) {
+    m.addLayer({
+      id: 'ramsar-line', type: 'line', source: 'ramsar',
+      paint: { 'line-color': P.ramsar, 'line-width': 1, 'line-opacity': 0.9 },
+    }, before);
+  }
+  bindHover(m, 'ramsar-fill', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">Ramsar site · ' +
+    [esc(p.district), esc(p.state)].filter(Boolean).join(', ') + '</span>');
+  applyVisibility();
+}
+
+/* --------------------------------------------------- geographical relief */
+/* AWS Terrain Tiles (terrarium PNGs, no key) feed a hillshade plus real 3D
+   terrain. Rivers come on with it: hypsometry alone is hard to read. */
+const DEM_TILES = ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'];
+
+function hillshadePaint() {
+  const P = pal();
+  return {
+    'hillshade-shadow-color': P.reliefShadow,
+    'hillshade-highlight-color': P.reliefHighlight,
+    'hillshade-accent-color': P.reliefShadow,
+    'hillshade-exaggeration': 0.45,
+    'hillshade-illumination-direction': 315,
+  };
+}
+
+export async function setRelief(on) {
+  const m = app.map;
+  if (!m) return;
+  app.relief = on;
+  if (on) {
+    /* two sources over the same tiles: MapLibre renders a cleaner hillshade
+       when terrain and shading do not share one raster-dem source */
+    [['dem-hillshade', 'Elevation: AWS Terrain Tiles'], ['dem-terrain', null]].forEach(([id, attrib]) => {
+      if (m.getSource(id)) return;
+      const src = { type: 'raster-dem', tiles: DEM_TILES, encoding: 'terrarium', tileSize: 256, maxzoom: 12 };
+      if (attrib) src.attribution = attrib;
+      m.addSource(id, src);
+    });
+    if (!m.getLayer('relief-hillshade')) {
+      const before = m.getLayer('rivers-line') ? 'rivers-line' : beforeFirstSymbol(m);
+      m.addLayer({ id: 'relief-hillshade', type: 'hillshade', source: 'dem-hillshade', paint: hillshadePaint() }, before);
+    }
+    m.setLayoutProperty('relief-hillshade', 'visibility', 'visible');
+    try {
+      m.setTerrain({ source: 'dem-terrain', exaggeration: 1.2 });
+    } catch (err) {
+      console.warn('terrain unavailable:', err);
+    }
+    if (!app.layers.rivers) {
+      await ensureRivers();
+      app.layers.rivers = true;
+      const box = document.querySelector('[data-layer="rivers"]');
+      if (box) box.checked = true;
+      applyVisibility();
+    }
+  } else {
+    try {
+      m.setTerrain(null);
+    } catch (err) {
+      console.warn('terrain reset:', err);
+    }
+    if (m.getLayer('relief-hillshade')) {
+      m.setLayoutProperty('relief-hillshade', 'visibility', 'none');
+    }
+  }
+}
+
+/* Leaving Explore must not leave its overlays on the map under another mode. */
+export function clearModeLayers() {
+  const keys = ['capitals', 'rivers', 'highways', 'ranges', 'glaciers', 'parks', 'ramsar', 'tropic', 'ist', 'graticule'];
+  keys.forEach((k) => {
+    app.layers[k] = false;
+    const box = document.querySelector('[data-layer="' + k + '"]');
+    if (box) box.checked = false;
+  });
+  applyVisibility();
+}
+
 /* --------------------------------------------------- restore after setStyle */
 export function rebuild() {
   const m = app.map;
@@ -692,6 +980,12 @@ export function rebuild() {
   if (app.rivers) {
     ensureRivers().catch(() => {});
   }
+  if (app.highways) ensureHighways().catch(() => {});
+  if (app.ranges) ensureRanges().catch(() => {});
+  if (app.glaciers) ensureGlaciers().catch(() => {});
+  if (app.parks) ensureParks().catch(() => {});
+  if (app.ramsar) ensureRamsar().catch(() => {});
+  if (app.relief) setRelief(true).catch(() => {});
   if (app.gridGeo) ensureGrid();
   if (app.selectedId !== null) {
     m.setFeatureState({ source: 'states', id: app.selectedId }, { selected: true });

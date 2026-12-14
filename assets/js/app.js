@@ -15,15 +15,26 @@ if (savedTheme && STYLES[savedTheme]) {
   document.documentElement.dataset.theme = savedTheme;
 }
 
+/* --------------------------------------------------- boot failure handling */
+function fatal(msg) {
+  if (typeof window.__bmFatal === 'function') window.__bmFatal(msg);
+  setStatus(msg, true);
+}
+
 /* ------------------------------------------------------------- border fix */
 async function fixedStyle(name) {
   const url = STYLES[name] || STYLES.light;
   if (!window.BharatMap || !window.BharatMap.fixStyle) return url;
+  /* the border fix refetches the style; never let a slow fetch hold up boot */
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
   try {
     return await window.BharatMap.fixStyle(url);
   } catch (err) {
     console.warn('bharatmap border fix unavailable:', err);
     return url;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -50,17 +61,16 @@ async function boot() {
   });
 
   const map = app.map;
-  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
-  map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 120 }), 'bottom-left');
 
-  const showZoom = () => {
-    const el = document.getElementById('zoom-readout');
-    if (el) el.textContent = map.getZoom().toFixed(1) + '×';
-  };
-  map.on('zoom', showZoom);
-  map.on('load', showZoom);
+  /* the zoom, pan and reset buttons are ours (bottom right), so no
+     NavigationControl here — only the attribution stays built in */
+
+  map.on('zoom', updateScalebar);
+  map.on('move', updateScalebar);
+  map.on('load', updateScalebar);
 
   map.on('load', async () => {
+    app.mapLoaded = true;
     try {
       const [index, notes, indicators, statesGeo] = await Promise.all([
         getJSON(DATA + '/districts/_index.json'),
@@ -73,6 +83,7 @@ async function boot() {
       app.indicators = indicators;
       layers.loadStates(statesGeo);
       app.ready = true;
+      if (typeof window.__bmBooted === 'function') window.__bmBooted();
       /* a phone cannot show the country at the desktop framing — fit it */
       if (window.innerWidth <= 700) {
         map.fitBounds(INDIA_BOUNDS, { padding: { top: 54, bottom: 62, left: 6, right: 6 }, duration: 0 });
@@ -81,7 +92,7 @@ async function boot() {
       openFromUrl();
     } catch (err) {
       console.error(err);
-      setStatus('Could not load boundary data: ' + err.message, true);
+      fatal('Could not load the boundary data: ' + err.message);
     }
   });
 
@@ -89,9 +100,48 @@ async function boot() {
     if (app.ready) layers.rebuild();
   });
 
+  /* nothing on the page works if the basemap never finishes: say so. A slow
+     connection can take a while, so this only speaks up once it is clearly stuck. */
+  setTimeout(() => {
+    if (!app.mapLoaded) fatal('The basemap is taking too long to load. Check your connection, then retry.');
+  }, 20000);
+
   wireUI();
   initTools();
+  updateScalebar();
   await initSearch();
+}
+
+/* ------------------------------------------------------- scale / context bar */
+const CONTEXT = [
+  [5.0, 'National overview'],
+  [6.6, 'State view'],
+  [8.2, 'District view'],
+  [99, 'Local detail'],
+];
+
+function updateScalebar() {
+  const el = document.getElementById('scalebar');
+  if (!el || !app.map) return;
+  const map = app.map;
+  const z = map.getZoom();
+  const lat = map.getCenter().lat;
+  const mPerPx = (156543.03392 * Math.cos((lat * Math.PI) / 180)) / Math.pow(2, z);
+
+  /* a round distance that fits in ~110 px */
+  const target = mPerPx * 110;
+  const pow = Math.pow(10, Math.floor(Math.log10(target)));
+  const n = target / pow;
+  const nice = (n >= 5 ? 5 : n >= 2 ? 2 : 1) * pow;
+  const km = nice >= 1000 ? Math.round(nice / 1000) + ',000' : String(Math.round(nice));
+  const dist = nice >= 1000 ? Math.round(nice / 1000) + ' km' : Math.round(nice) + ' m';
+
+  const factor = Math.pow(2, z - 3.6);
+  const scale = factor >= 10 ? Math.round(factor) : factor.toFixed(1);
+  const ctx = CONTEXT.find((c) => z < c[0]) || CONTEXT[CONTEXT.length - 1];
+
+  el.textContent = scale + '× · ' + dist + ' · ' + ctx[1];
+  el.title = 'Zoom ' + z.toFixed(2) + ' · ' + km + ' across the scale bar';
 }
 
 /* --------------------------------------------------------------- actions */
@@ -131,13 +181,20 @@ function resetView() {
   layers.clearSelection();
   study.close();
   renderCrumbs('india');
+  if (app.map) app.map.fitBounds(INDIA_BOUNDS, { padding: layers.fitPadding(20), duration: 600 });
 
   /* on a phone the drawer would cover the map — start it collapsed */
-  if (window.innerWidth <= 700) {
-    document.getElementById('layers').classList.add('is-collapsed');
-    const t = document.getElementById('layers-toggle');
-    t.textContent = '+';
-    t.setAttribute('aria-expanded', 'false');
+  if (window.innerWidth <= 700) collapseLayers(true);
+}
+
+function collapseLayers(collapsed) {
+  const el = document.getElementById('layers');
+  if (!el) return;
+  el.classList.toggle('is-collapsed', collapsed);
+  const t = document.getElementById('layers-toggle');
+  if (t) {
+    t.textContent = collapsed ? '+' : '–';
+    t.setAttribute('aria-expanded', String(!collapsed));
   }
 }
 
@@ -172,6 +229,70 @@ function screenshot() {
   a.click();
 }
 
+/* ------------------------------------------------------------ options menu */
+function wireOptionsMenu() {
+  const btn = document.getElementById('btn-menu');
+  const menu = document.getElementById('options-menu');
+  if (!btn || !menu) return;
+  const setOpen = (open) => {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(menu.hidden);
+  });
+  document.addEventListener('click', (e) => {
+    if (menu.hidden) return;
+    if (!menu.contains(e.target) && e.target !== btn) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+  });
+
+  const guide = document.getElementById('guide');
+  const openGuide = () => { if (guide) guide.hidden = false; setOpen(false); };
+  const closeGuide = () => { if (guide) guide.hidden = true; };
+  document.getElementById('opt-guide')?.addEventListener('click', openGuide);
+  document.getElementById('guide-close')?.addEventListener('click', closeGuide);
+  guide?.addEventListener('click', (e) => { if (e.target === guide) closeGuide(); });
+
+  document.getElementById('opt-link')?.addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus('Link copied.');
+    } catch {
+      setStatus('Copy failed — the address bar has the same link.');
+    }
+    setOpen(false);
+    setTimeout(() => setStatus(''), 2400);
+  });
+}
+
+/* -------------------------------------------------------------- layer keys */
+const ENSURERS = {
+  capitals: () => layers.ensureCapitals(),
+  rivers: () => layers.ensureRivers(),
+  highways: () => layers.ensureHighways(),
+  ranges: () => layers.ensureRanges(),
+  glaciers: () => layers.ensureGlaciers(),
+  parks: () => layers.ensureParks(),
+  ramsar: () => layers.ensureRamsar(),
+};
+
+async function ensureFor(keys) {
+  const jobs = [];
+  Object.entries(keys).forEach(([k, on]) => {
+    if (on && ENSURERS[k]) jobs.push(ENSURERS[k]().catch((err) => {
+      console.error('layer ' + k, err);
+      setStatus('Could not load the ' + k + ' layer.', true);
+      setTimeout(() => setStatus(''), 3200);
+    }));
+  });
+  await Promise.all(jobs);
+}
+
 /* ------------------------------------------------------------------ wiring */
 function wireUI() {
   /* theme */
@@ -202,10 +323,12 @@ function wireUI() {
     });
   });
 
-  /* modes */
+  /* modes — only Explore exists; switching away clears its overlays so a
+     future mode never inherits another mode's layers */
   document.querySelectorAll('.mode').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (btn.dataset.mode === 'explore') return;
+      layers.clearModeLayers();
       setStatus(btn.textContent + ' mode is not built yet — the Explore atlas comes first.');
       setTimeout(() => setStatus(''), 3200);
     });
@@ -215,29 +338,25 @@ function wireUI() {
   document.querySelectorAll('[data-layer]').forEach((box) => {
     box.addEventListener('change', async () => {
       const key = box.dataset.layer;
-      if (key === 'capitals' && box.checked) await layers.ensureCapitals();
-      if (key === 'rivers' && box.checked) await layers.ensureRivers();
-      if ((key === 'tropic' || key === 'ist' || key === 'graticule') && box.checked) {
-        layers.ensureGrid();
-      }
+      if (box.checked) await ensureFor({ [key]: true });
       layers.setVisibility(key, box.checked);
     });
   });
 
   /* presets */
   const PRESETS = {
-    political: { states: true, 'state-labels': true, districts: true, capitals: true, rivers: false, tropic: false, ist: false, graticule: false },
-    physical: { states: true, 'state-labels': true, districts: true, capitals: false, rivers: true, tropic: true, ist: false, graticule: false },
-    grids: { states: true, 'state-labels': true, districts: true, capitals: false, rivers: false, tropic: true, ist: true, graticule: true },
-    clear: { states: true, 'state-labels': false, districts: true, capitals: false, rivers: false, tropic: false, ist: false, graticule: false },
+    political: { states: true, 'state-labels': true, districts: true, capitals: true, highways: true, rivers: false, ranges: false, glaciers: false, parks: false, ramsar: false, tropic: false, ist: false, graticule: false },
+    physical: { states: true, 'state-labels': true, districts: true, capitals: false, highways: false, rivers: true, ranges: true, glaciers: true, parks: false, ramsar: false, tropic: true, ist: false, graticule: false },
+    ecology: { states: true, 'state-labels': true, districts: true, capitals: false, highways: false, rivers: true, ranges: false, glaciers: false, parks: true, ramsar: true, tropic: false, ist: false, graticule: false },
+    grids: { states: true, 'state-labels': true, districts: true, capitals: false, highways: false, rivers: false, ranges: false, glaciers: false, parks: false, ramsar: false, tropic: true, ist: true, graticule: true },
+    clear: { states: true, 'state-labels': false, districts: true, capitals: false, highways: false, rivers: false, ranges: false, glaciers: false, parks: false, ramsar: false, tropic: false, ist: false, graticule: false },
   };
 
   document.querySelectorAll('[data-preset]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const preset = PRESETS[btn.dataset.preset];
       if (!preset) return;
-      if (preset.capitals) await layers.ensureCapitals();
-      if (preset.rivers) await layers.ensureRivers();
+      await ensureFor(preset);
       if (preset.tropic || preset.ist || preset.graticule) layers.ensureGrid();
       Object.entries(preset).forEach(([k, v]) => {
         app.layers[k] = v;
@@ -247,6 +366,25 @@ function wireUI() {
       layers.applyVisibility();
     });
   });
+
+  /* layer filter */
+  const filter = document.getElementById('layer-filter');
+  if (filter) {
+    filter.addEventListener('input', () => {
+      const q = filter.value.trim().toLowerCase();
+      document.querySelectorAll('#layers .group').forEach((group) => {
+        let shown = 0;
+        group.querySelectorAll('.row').forEach((row) => {
+          const hit = !q || row.textContent.toLowerCase().includes(q);
+          row.hidden = !hit;
+          if (hit) shown += 1;
+        });
+        group.hidden = shown === 0;
+        const count = group.querySelector('.count');
+        if (count) count.textContent = q ? '' : count.dataset.n || '';
+      });
+    });
+  }
 
   /* data shading */
   document.querySelectorAll('input[name="shade"]').forEach((radio) => {
@@ -267,13 +405,62 @@ function wireUI() {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
     else document.exitFullscreen?.();
   });
-  on('layers-toggle', () => {
-    const el = document.getElementById('layers');
-    const collapsed = el.classList.toggle('is-collapsed');
-    document.getElementById('layers-toggle').textContent = collapsed ? '+' : '–';
-    document.getElementById('layers-toggle').setAttribute('aria-expanded', String(!collapsed));
-  });
+  on('layers-toggle', () => collapseLayers(!document.getElementById('layers').classList.contains('is-collapsed')));
   on('study-close', () => study.close());
+
+  /* geographical relief */
+  const relief = document.getElementById('relief-toggle');
+  if (relief) {
+    relief.addEventListener('click', async () => {
+      const on2 = !app.relief;
+      relief.setAttribute('aria-pressed', String(on2));
+      relief.classList.toggle('is-active', on2);
+      const legend = document.getElementById('relief-legend');
+      if (legend) legend.hidden = !on2;
+      try {
+        await layers.setRelief(on2);
+      } catch (err) {
+        console.error('relief', err);
+        setStatus('Elevation tiles could not be loaded.', true);
+        setTimeout(() => setStatus(''), 3200);
+      }
+    });
+  }
+
+  /* map controls */
+  document.querySelectorAll('[data-ctrl]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const kind = btn.dataset.ctrl;
+      const map = app.map;
+      if (!map) return;
+      if (kind === 'zoom-in') map.zoomIn({ duration: 300 });
+      else if (kind === 'zoom-out') map.zoomOut({ duration: 300 });
+      else if (kind === 'pan') {
+        const on2 = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(on2));
+        btn.classList.toggle('is-active', on2);
+        if (on2) map.dragPan.disable();
+        else map.dragPan.enable();
+        map.getCanvas().style.cursor = on2 ? 'grab' : '';
+      } else if (kind === 'reset') {
+        resetView();
+      }
+    });
+  });
+
+  /* keyboard: +, −, 0, Esc (search owns "/") */
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
+    if (e.key === '+' || e.key === '=') app.map?.zoomIn({ duration: 250 });
+    else if (e.key === '-' || e.key === '_') app.map?.zoomOut({ duration: 250 });
+    else if (e.key === '0') resetView();
+    else if (e.key === 'Escape') {
+      const guide = document.getElementById('guide');
+      if (guide && !guide.hidden) guide.hidden = true;
+      else study.close();
+    }
+  });
 
   /* hooks used by the layer and panel modules */
   app.hooks.crumbs = renderCrumbs;
@@ -291,14 +478,18 @@ function wireUI() {
   app.hooks.screenshot = screenshot;
 
   renderCrumbs('india');
+  wireOptionsMenu();
+  document.querySelectorAll('#layers .group').forEach((g) => {
+    const count = g.querySelector('.count');
+    if (count) {
+      const n = g.querySelectorAll('.row').length;
+      count.dataset.n = String(n);
+      count.textContent = String(n);
+    }
+  });
 
   /* on a phone the drawer would cover the map — start it collapsed */
-  if (window.innerWidth <= 700) {
-    document.getElementById('layers').classList.add('is-collapsed');
-    const t = document.getElementById('layers-toggle');
-    t.textContent = '+';
-    t.setAttribute('aria-expanded', 'false');
-  }
+  if (window.innerWidth <= 700) collapseLayers(true);
 }
 
 /* deep link: ?s=<state-slug> */
@@ -312,4 +503,7 @@ function openFromUrl() {
 /* exposed for debugging in the browser console */
 window.BM = app;
 
-boot();
+boot().catch((err) => {
+  console.error(err);
+  fatal('The map could not start: ' + (err && err.message ? err.message : err));
+});
