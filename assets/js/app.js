@@ -813,6 +813,11 @@ function wireUI() {
   /* PHASE-1 / PHASE-6 need these three, and they live here so neither module
      has to import layers.js or tools.js */
   app.hooks.ensureLayer = async (levels) => {
+    /* the World atlas is fetched only when it is opened, so a world question
+       loads it first */
+    if ((levels || []).includes('world') && !(app.world && app.world.geo)) {
+      try { await world.enter(); } catch (err) { console.warn('world', err); }
+    }
     const keys = {};
     (levels || []).forEach((level) => {
       const map = { state: 'states', district: 'districts', capital: 'capitals', river: 'rivers', range: 'ranges', park: 'parks', ramsar: 'ramsar', highway: 'highways' };
@@ -823,6 +828,7 @@ function wireUI() {
     await ensureFor(keys);
   };
   app.hooks.applyVisibility = layers.applyVisibility;
+  app.hooks.setMode = (mode, opts) => setMode(mode, opts);
   app.hooks.notesCanvas = notesCanvas;
   app.hooks.studioRefresh = () => { if (app.studio) app.studio.refresh(); };
 

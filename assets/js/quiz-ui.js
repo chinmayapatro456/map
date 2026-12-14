@@ -333,6 +333,8 @@ function renderPlay() {
   $('quiz-streak').textContent = round.streak + ' in a row';
 
   const q = item.q;
+  /* a country question is asked on the world map, everything else on India */
+  syncModeFor(q.level);
   $('quiz-question').textContent = q.question;
   const answer = $('quiz-answer');
   answer.innerHTML = '';
@@ -426,6 +428,19 @@ function renderPlay() {
   }
 
   if (round.mode === 'timed') startTimer();
+}
+
+/* Mixed decks (Daily 10, timed) can move between the India atlas and the world
+   atlas, so the mode follows the question rather than the round. */
+let modeTimer = null;
+function syncModeFor(level) {
+  if (!app.hooks.setMode) return;
+  const want = level === 'world' ? 'world' : 'explore';
+  if (app.mode === want) return;
+  clearTimeout(modeTimer);
+  modeTimer = setTimeout(() => {
+    app.hooks.setMode(want, { silent: true, keepCamera: true });
+  }, 30);
 }
 
 function hint(text) {
