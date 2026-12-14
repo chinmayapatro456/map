@@ -1,0 +1,385 @@
+/* ==========================================================================
+   practice.css — UPSC Practice mode: quiz sheet, drills, spaced repetition.
+   Loaded after style.css; it only reads that file's custom properties, so all
+   three themes (light / atlas / dark) keep working. Every rule is scoped under
+   #practice-* so nothing here can leak into the atlas panels.
+   ========================================================================== */
+
+/* ------------------------------------------------------------- launcher */
+#practice-launch {
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+#practice-launch:hover { border-color: var(--accent); color: var(--accent); }
+#practice-launch .pq-badge {
+  font-variant-numeric: tabular-nums;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+#practice-launch.is-floating {
+  position: absolute;
+  z-index: 24;
+  left: 12px;
+  bottom: 46px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------------------------------------------------------------- shell */
+#practice-root {
+  position: absolute;
+  z-index: 44;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 24px));
+  max-height: min(72vh, 720px);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: var(--glass);
+  backdrop-filter: var(--glass);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.pq-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.pq-head .pq-title { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.pq-head h2 { margin: 0; font-size: 14px; letter-spacing: -0.01em; }
+.pq-head .pq-sub { font-size: 11px; color: var(--muted); }
+.pq-head .pq-grow { flex: 1; }
+
+.pq-timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid transparent;
+}
+.pq-timer.is-low { background: rgba(217, 119, 6, 0.16); color: var(--accent-warn); border-color: var(--accent-warn); }
+
+.pq-score {
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--muted);
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.pq-icon {
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  color: var(--muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 1;
+  font-size: 14px;
+}
+.pq-icon:hover { color: var(--accent); border-color: var(--accent); }
+
+/* --------------------------------------------------------------- filters */
+.pq-filters { padding: 10px 12px 4px; border-bottom: 1px solid var(--line); }
+.pq-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 7px; }
+.pq-row .pq-label {
+  font-size: 10px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 2px;
+  min-width: 62px;
+}
+.pq-chip {
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.pq-chip:hover { color: var(--ink); border-color: var(--accent); }
+.pq-chip.is-on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.pq-chip .pq-n { opacity: .65; font-variant-numeric: tabular-nums; margin-left: 4px; }
+
+.pq-actions { display: flex; flex-wrap: wrap; gap: 7px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.pq-btn {
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.pq-btn:hover { border-color: var(--accent); color: var(--accent); }
+.pq-btn.pq-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.pq-btn.pq-primary:hover { filter: brightness(1.06); color: #fff; }
+.pq-btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+/* ------------------------------------------------------------------ body */
+.pq-body { padding: 12px; overflow: auto; }
+
+.pq-question {
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin: 0 0 4px;
+  white-space: pre-line;
+}
+.pq-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.pq-tag {
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.pq-tag.pq-type { color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
+
+.pq-hint {
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--accent-soft);
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin: 0 0 10px;
+}
+
+/* options — pair-match, identify-highlighted */
+.pq-options { display: grid; gap: 7px; }
+.pq-opt {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+}
+.pq-opt:hover:not([disabled]) { border-color: var(--accent); }
+.pq-opt .pq-key {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 12px;
+  min-width: 14px;
+}
+.pq-opt.is-right { border-color: #15803d; background: rgba(21, 128, 61, 0.12); }
+.pq-opt.is-right .pq-key { color: #15803d; }
+.pq-opt.is-wrong { border-color: #b91c1c; background: rgba(185, 28, 28, 0.10); }
+.pq-opt.is-wrong .pq-key { color: #b91c1c; }
+
+/* order-sequence */
+.pq-order { display: grid; gap: 7px; margin-bottom: 10px; }
+.pq-item {
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.pq-item:hover:not([disabled]) { border-color: var(--accent); }
+.pq-item .pq-rank {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  flex: none;
+}
+.pq-item.is-placed { border-color: var(--accent); }
+.pq-item.is-right { border-color: #15803d; }
+.pq-item.is-wrong { border-color: #b91c1c; }
+
+/* optional-drill */
+.pq-sites { display: grid; gap: 6px; margin-bottom: 10px; }
+.pq-site {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 6px 10px;
+  background: var(--panel-solid);
+  font-size: 13px;
+}
+.pq-site .pq-n { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 16px; }
+.pq-site .pq-site-name { flex: 1; min-width: 0; }
+.pq-site.is-done { border-color: var(--accent); background: var(--accent-soft); }
+.pq-site .pq-btn { padding: 3px 9px; font-size: 11.5px; }
+
+.pq-notepad { margin-top: 4px; }
+.pq-notepad label { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+.pq-notepad textarea {
+  width: 100%;
+  min-height: 62px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 10px;
+  background: var(--panel-solid);
+  color: var(--ink);
+  font: 13px/1.5 var(--font);
+}
+.pq-count { font-size: 11.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.pq-count.is-over { color: var(--accent-warn); font-weight: 600; }
+
+/* input — name-it, district and country questions */
+.pq-input-row { display: flex; gap: 7px; flex-wrap: wrap; }
+.pq-input-row input[type="text"] {
+  flex: 1 1 220px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 11px;
+  background: var(--panel-solid);
+  color: var(--ink);
+  font: 13.5px var(--font);
+}
+.pq-input-row input[type="text"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* feedback */
+.pq-feedback { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.pq-verdict { font-size: 13px; font-weight: 700; margin: 0 0 6px; }
+.pq-verdict.is-right { color: #15803d; }
+.pq-verdict.is-wrong { color: #b91c1c; }
+.pq-verdict.is-skip { color: var(--muted); }
+.pq-explain { font-size: 13px; line-height: 1.55; margin: 0 0 6px; }
+.pq-source { font-size: 11.5px; color: var(--muted); margin: 0; }
+.pq-keypoints { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.6; color: var(--ink); }
+.pq-keypoints li { margin-bottom: 2px; }
+
+/* -------------------------------------------------------------- dashboard */
+.pq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.pq-stat {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--panel-solid);
+}
+.pq-stat .pq-stat-n { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.pq-stat .pq-stat-l { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+
+.pq-topic { margin-bottom: 7px; }
+.pq-topic .pq-topic-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 3px;
+  color: var(--ink);
+}
+.pq-topic .pq-topic-head span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+.pq-bar { height: 6px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+.pq-bar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+
+.pq-note { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0 0 10px; }
+
+/* ----------------------------------------------------------------- footer */
+.pq-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.pq-foot .pq-grow { flex: 1; }
+.pq-progress { height: 4px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; flex: 1 1 90px; max-width: 220px; }
+.pq-progress > i { display: block; height: 100%; background: var(--accent); }
+
+/* toast shown while a map-click question waits for a click */
+#practice-toast {
+  position: absolute;
+  z-index: 43;
+  left: 50%;
+  top: calc(var(--hdr) + 12px);
+  transform: translateX(-50%);
+  background: var(--panel-solid);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  box-shadow: var(--shadow);
+  max-width: calc(100% - 24px);
+  text-align: center;
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 700px) {
+  #practice-root {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 74vh;
+    transform: none;
+    border-radius: 16px 16px 0 0;
+    border-bottom: 0;
+  }
+  .pq-body { padding: 10px 10px 14px; }
+  .pq-filters, .pq-actions, .pq-head, .pq-foot { padding-left: 10px; padding-right: 10px; }
+  .pq-row .pq-label { min-width: 100%; }
+  .pq-chip { font-size: 11px; padding: 3px 9px; }
+  #practice-toast { top: calc(var(--hdr) + 8px); font-size: 11.5px; }
+  #practice-launch.is-floating { bottom: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #practice-root, #practice-toast { transition: none; animation: none; }
+}
+
+/* keyboard focus must stay visible in all three themes */
+#practice-root button:focus-visible,
+#practice-root input:focus-visible,
+#practice-root textarea:focus-visible,
+#practice-launch:focus-visible,
+#practice-toast:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

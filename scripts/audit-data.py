@@ -188,7 +188,8 @@ def main():
         qs = questions.get("questions", questions) if isinstance(questions, dict) else questions
         seen = set()
         bad = []
-        types = {"map-click", "identify-highlighted", "name-it", "locate-in-region"}
+        types = {"map-click", "identify-highlighted", "name-it", "locate-in-region",
+                 "order-sequence", "pair-match", "optional-drill"}
         for q in qs:
             qid = q.get("id")
             if not qid:
@@ -215,6 +216,42 @@ def main():
                     bad.append(f"{qid}: answer_code {code!r} does not resolve to a state, district, country or feature id")
             if q.get("pyq"):
                 bad.append(f"{qid}: carries a pyq tag — PYQ links must be verified against upsc.gov.in first")
+            # the practice formats carry their answer in a structured field as well
+            # as in answer_code; check the structure, not only the code
+            if q.get("type") == "order-sequence":
+                codes = [i.get("code") for i in q.get("items") or []]
+                order = q.get("answer_order") or []
+                if len(codes) < 3:
+                    bad.append(f"{qid}: order-sequence needs at least 3 items")
+                elif sorted(order) != sorted(codes):
+                    bad.append(f"{qid}: answer_order is not a permutation of its items")
+                elif q.get("answer_code") not in order:
+                    bad.append(f"{qid}: answer_code is not one of its own answer_order codes")
+            if q.get("type") == "pair-match":
+                pairs = q.get("pairs") or []
+                idx = q.get("answer_index")
+                choices = q.get("choices") or []
+                if len(pairs) < 3:
+                    bad.append(f"{qid}: pair-match needs 3 pairs")
+                if len(choices) != 4:
+                    bad.append(f"{qid}: pair-match needs the four UPSC choices")
+                if not isinstance(idx, int) or not 0 <= idx < len(choices):
+                    bad.append(f"{qid}: answer_index {idx!r} is not one of its choices")
+                else:
+                    n_correct = sum(1 for p in pairs if p.get("correct"))
+                    expect = {0: 3, 1: 0, 2: 1, 3: 2}[n_correct]
+                    if idx != expect:
+                        bad.append(f"{qid}: answer_index {idx} does not match {n_correct} correct pairs")
+                if any(p.get("code") not in feature_ids for p in pairs):
+                    bad.append(f"{qid}: a pair carries a code that is not in feature-ids.json")
+            if q.get("type") == "optional-drill":
+                sites = q.get("sites") or []
+                if len(sites) < 8:
+                    bad.append(f"{qid}: optional-drill needs at least 8 sites, has {len(sites)}")
+                if not q.get("model_key_points"):
+                    bad.append(f"{qid}: optional-drill has no model_key_points")
+                if any(s.get("code") not in feature_ids for s in sites):
+                    bad.append(f"{qid}: a drill site carries a code that is not in feature-ids.json")
         if bad:
             for b in bad[:25]:
                 fail(b)

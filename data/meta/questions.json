@@ -1,9 +1,9 @@
 {
  "_meta": {
-  "schema": "HOW-TO-EXTEND.md §7, plus optional exam, region, difficulty, choices, origin",
+  "schema": "HOW-TO-EXTEND.md §7, plus optional exam, region, difficulty, choices, origin, and the practice-format fields: items + answer_order + direction + axis (order-sequence), pairs + answer_index (pair-match), sites + model_key_points + notepad_words (optional-drill)",
   "note": "Answers are codes: st_code, dt_code, iso3, or a fid from data/meta/feature-ids.json. origin=derived means the answer was computed from this atlas's own layers; origin=curated means it was written from the named source. No pyq field: see SOURCES-NOTES.md.",
   "generated": "2026-12-15",
-  "count": 337
+  "count": 438
  },
  "questions": [
   {
@@ -12,7 +12,7 @@
    "question": "Click the state formed on 2 June 2014.",
    "answer_code": "36",
    "level": "state",
-   "explain": "Telangana, the 29th state, was carved out of Andhra Pradesh.",
+   "explain": "Telangana was carved out of Andhra Pradesh on 2 June 2014 and was the 29th state at the time. After the 2019 reorganisation India has 28 states and 8 union territories.",
    "tags": [
     "polity",
     "statehood"
@@ -1053,10 +1053,10 @@
   {
    "id": "q059",
    "type": "map-click",
-   "question": "Click the state or UT whose capital is Port Blair.",
+   "question": "Click the state or UT whose capital is Sri Vijaya Puram (formerly Port Blair).",
    "answer_code": "35",
    "level": "state",
-   "explain": "Port Blair is the capital of Andaman and Nicobar Islands.",
+   "explain": "Sri Vijaya Puram (formerly Port Blair) is the capital of Andaman and Nicobar Islands.",
    "tags": [
     "polity",
     "capitals"
@@ -1704,7 +1704,7 @@
    "question": "Name the capital of Andaman and Nicobar Islands.",
    "answer_code": "cap:port-blair",
    "level": "capital",
-   "explain": "Port Blair is the capital of Andaman and Nicobar Islands.",
+   "explain": "Sri Vijaya Puram (formerly Port Blair) is the capital of Andaman and Nicobar Islands.",
    "tags": [
     "polity",
     "capitals"
@@ -2331,10 +2331,10 @@
   {
    "id": "q130",
    "type": "map-click",
-   "question": "Click the district in which Port Blair, the capital of Andaman and Nicobar Islands, is located.",
+   "question": "Click the district in which Sri Vijaya Puram (formerly Port Blair), the capital of Andaman and Nicobar Islands, is located.",
    "answer_code": "640",
    "level": "district",
-   "explain": "Port Blair lies in South Andaman district, Andaman and Nicobar Islands.",
+   "explain": "Sri Vijaya Puram (formerly Port Blair) lies in South Andaman district, Andaman and Nicobar Islands.",
    "tags": [
     "polity",
     "districts"
@@ -6240,6 +6240,5040 @@
     "20"
    ],
    "region": "coast"
+  },
+  {
+   "id": "q338",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from north to south.",
+   "answer_code": "riv:indus",
+   "level": "river",
+   "explain": "Reading north to south, by the midpoint of each mapped river course: Indus (34.6°N), Ravi (32.6°N), Sutlej (31.0°N), Dihang (28.6°N).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:indus",
+     "label": "Indus"
+    },
+    {
+     "code": "riv:ravi",
+     "label": "Ravi"
+    },
+    {
+     "code": "riv:sutlej",
+     "label": "Sutlej"
+    },
+    {
+     "code": "riv:dihang",
+     "label": "Dihang"
+    }
+   ],
+   "answer_order": [
+    "riv:indus",
+    "riv:ravi",
+    "riv:sutlej",
+    "riv:dihang"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q339",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from north to south.",
+   "answer_code": "riv:jhelum",
+   "level": "river",
+   "explain": "Reading north to south, by the midpoint of each mapped river course: Jhelum (34.3°N), Ravi (32.6°N), Sutlej (31.0°N), Dihang (28.6°N).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:ravi",
+     "label": "Ravi"
+    },
+    {
+     "code": "riv:sutlej",
+     "label": "Sutlej"
+    },
+    {
+     "code": "riv:dihang",
+     "label": "Dihang"
+    },
+    {
+     "code": "riv:jhelum",
+     "label": "Jhelum"
+    }
+   ],
+   "answer_order": [
+    "riv:jhelum",
+    "riv:ravi",
+    "riv:sutlej",
+    "riv:dihang"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q340",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from north to south.",
+   "answer_code": "riv:chenab",
+   "level": "river",
+   "explain": "Reading north to south, by the midpoint of each mapped river course: Chenab (33.4°N), Beas (31.7°N), Dihang (28.6°N), Ghaghara (26.7°N).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:dihang",
+     "label": "Dihang"
+    },
+    {
+     "code": "riv:ghaghara",
+     "label": "Ghaghara"
+    },
+    {
+     "code": "riv:chenab",
+     "label": "Chenab"
+    },
+    {
+     "code": "riv:beas",
+     "label": "Beas"
+    }
+   ],
+   "answer_order": [
+    "riv:chenab",
+    "riv:beas",
+    "riv:dihang",
+    "riv:ghaghara"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q341",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from north to south.",
+   "answer_code": "riv:ravi",
+   "level": "river",
+   "explain": "Reading north to south, by the midpoint of each mapped river course: Ravi (32.6°N), Sutlej (31.0°N), Dihang (28.6°N), Ghaghara (26.7°N).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:ghaghara",
+     "label": "Ghaghara"
+    },
+    {
+     "code": "riv:ravi",
+     "label": "Ravi"
+    },
+    {
+     "code": "riv:sutlej",
+     "label": "Sutlej"
+    },
+    {
+     "code": "riv:dihang",
+     "label": "Dihang"
+    }
+   ],
+   "answer_order": [
+    "riv:ravi",
+    "riv:sutlej",
+    "riv:dihang",
+    "riv:ghaghara"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q342",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from north to south.",
+   "answer_code": "riv:beas",
+   "level": "river",
+   "explain": "Reading north to south, by the midpoint of each mapped river course: Beas (31.7°N), Dihang (28.6°N), Ghaghara (26.7°N), Betwa (25.1°N).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:beas",
+     "label": "Beas"
+    },
+    {
+     "code": "riv:dihang",
+     "label": "Dihang"
+    },
+    {
+     "code": "riv:ghaghara",
+     "label": "Ghaghara"
+    },
+    {
+     "code": "riv:betwa",
+     "label": "Betwa"
+    }
+   ],
+   "answer_order": [
+    "riv:beas",
+    "riv:dihang",
+    "riv:ghaghara",
+    "riv:betwa"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q343",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from north to south.",
+   "answer_code": "riv:sutlej",
+   "level": "river",
+   "explain": "Reading north to south, by the midpoint of each mapped river course: Sutlej (31.0°N), Dihang (28.6°N), Ghaghara (26.7°N), Betwa (25.1°N).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:dihang",
+     "label": "Dihang"
+    },
+    {
+     "code": "riv:ghaghara",
+     "label": "Ghaghara"
+    },
+    {
+     "code": "riv:betwa",
+     "label": "Betwa"
+    },
+    {
+     "code": "riv:sutlej",
+     "label": "Sutlej"
+    }
+   ],
+   "answer_order": [
+    "riv:sutlej",
+    "riv:dihang",
+    "riv:ghaghara",
+    "riv:betwa"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q344",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from north to south.",
+   "answer_code": "riv:dihang",
+   "level": "river",
+   "explain": "Reading north to south, by the midpoint of each mapped river course: Dihang (28.6°N), Ghaghara (26.7°N), Betwa (25.1°N), Sankh (22.9°N).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:betwa",
+     "label": "Betwa"
+    },
+    {
+     "code": "riv:sankh",
+     "label": "Sankh"
+    },
+    {
+     "code": "riv:dihang",
+     "label": "Dihang"
+    },
+    {
+     "code": "riv:ghaghara",
+     "label": "Ghaghara"
+    }
+   ],
+   "answer_order": [
+    "riv:dihang",
+    "riv:ghaghara",
+    "riv:betwa",
+    "riv:sankh"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q345",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from east to west.",
+   "answer_code": "riv:luhit",
+   "level": "river",
+   "explain": "Reading east to west, by the midpoint of each mapped river course: Luhit (96.4°E), Balak (93.2°E), Mamas (90.8°E), Tista (88.4°E).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:luhit",
+     "label": "Luhit"
+    },
+    {
+     "code": "riv:balak",
+     "label": "Balak"
+    },
+    {
+     "code": "riv:mamas",
+     "label": "Mamas"
+    },
+    {
+     "code": "riv:tista",
+     "label": "Tista"
+    }
+   ],
+   "answer_order": [
+    "riv:luhit",
+    "riv:balak",
+    "riv:mamas",
+    "riv:tista"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q346",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from east to west.",
+   "answer_code": "riv:dihang",
+   "level": "river",
+   "explain": "Reading east to west, by the midpoint of each mapped river course: Dihang (95.1°E), Balak (93.2°E), Mamas (90.8°E), Tista (88.4°E).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:balak",
+     "label": "Balak"
+    },
+    {
+     "code": "riv:mamas",
+     "label": "Mamas"
+    },
+    {
+     "code": "riv:tista",
+     "label": "Tista"
+    },
+    {
+     "code": "riv:dihang",
+     "label": "Dihang"
+    }
+   ],
+   "answer_order": [
+    "riv:dihang",
+    "riv:balak",
+    "riv:mamas",
+    "riv:tista"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q347",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from east to west.",
+   "answer_code": "riv:balak",
+   "level": "river",
+   "explain": "Reading east to west, by the midpoint of each mapped river course: Balak (93.2°E), Mamas (90.8°E), Tista (88.4°E), Sapt (86.7°E).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:tista",
+     "label": "Tista"
+    },
+    {
+     "code": "riv:sapt",
+     "label": "Sapt"
+    },
+    {
+     "code": "riv:balak",
+     "label": "Balak"
+    },
+    {
+     "code": "riv:mamas",
+     "label": "Mamas"
+    }
+   ],
+   "answer_order": [
+    "riv:balak",
+    "riv:mamas",
+    "riv:tista",
+    "riv:sapt"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q348",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from east to west.",
+   "answer_code": "riv:brahmaputra",
+   "level": "river",
+   "explain": "Reading east to west, by the midpoint of each mapped river course: Brahmaputra (93.1°E), Mamas (90.8°E), Tista (88.4°E), Sapt (86.7°E).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:sapt",
+     "label": "Sapt"
+    },
+    {
+     "code": "riv:brahmaputra",
+     "label": "Brahmaputra"
+    },
+    {
+     "code": "riv:mamas",
+     "label": "Mamas"
+    },
+    {
+     "code": "riv:tista",
+     "label": "Tista"
+    }
+   ],
+   "answer_order": [
+    "riv:brahmaputra",
+    "riv:mamas",
+    "riv:tista",
+    "riv:sapt"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q349",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from east to west.",
+   "answer_code": "riv:kaladan",
+   "level": "river",
+   "explain": "Reading east to west, by the midpoint of each mapped river course: Kaladan (92.9°E), Mamas (90.8°E), Tista (88.4°E), Sapt (86.7°E).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:kaladan",
+     "label": "Kaladan"
+    },
+    {
+     "code": "riv:mamas",
+     "label": "Mamas"
+    },
+    {
+     "code": "riv:tista",
+     "label": "Tista"
+    },
+    {
+     "code": "riv:sapt",
+     "label": "Sapt"
+    }
+   ],
+   "answer_order": [
+    "riv:kaladan",
+    "riv:mamas",
+    "riv:tista",
+    "riv:sapt"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q350",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from east to west.",
+   "answer_code": "riv:mamas",
+   "level": "river",
+   "explain": "Reading east to west, by the midpoint of each mapped river course: Mamas (90.8°E), Tista (88.4°E), Sapt (86.7°E), Gandak (84.5°E).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:tista",
+     "label": "Tista"
+    },
+    {
+     "code": "riv:sapt",
+     "label": "Sapt"
+    },
+    {
+     "code": "riv:gandak",
+     "label": "Gandak"
+    },
+    {
+     "code": "riv:mamas",
+     "label": "Mamas"
+    }
+   ],
+   "answer_order": [
+    "riv:mamas",
+    "riv:tista",
+    "riv:sapt",
+    "riv:gandak"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q351",
+   "type": "order-sequence",
+   "question": "Arrange these four rivers in order from east to west.",
+   "answer_code": "riv:tista",
+   "level": "river",
+   "explain": "Reading east to west, by the midpoint of each mapped river course: Tista (88.4°E), Sapt (86.7°E), Gandak (84.5°E), Ghaghara (82.3°E).",
+   "tags": [
+    "drainage",
+    "rivers"
+   ],
+   "source": "Computed from this atlas's river geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "riv:gandak",
+     "label": "Gandak"
+    },
+    {
+     "code": "riv:ghaghara",
+     "label": "Ghaghara"
+    },
+    {
+     "code": "riv:tista",
+     "label": "Tista"
+    },
+    {
+     "code": "riv:sapt",
+     "label": "Sapt"
+    }
+   ],
+   "answer_order": [
+    "riv:tista",
+    "riv:sapt",
+    "riv:gandak",
+    "riv:ghaghara"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q352",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from north to south.",
+   "answer_code": "park:karakoram-wildlife-sanctuary",
+   "level": "park",
+   "explain": "Reading north to south, by the centre of each mapped protected area: Karakoram Wildlife Sanctuary (34.9°N), Sechu Tuan Wildlife Sanctuary (33.0°N), Nangal Wildlife Sanctuary (31.4°N), Binsar Wildlife Sanctuary (29.7°N).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:karakoram-wildlife-sanctuary",
+     "label": "Karakoram Wildlife Sanctuary"
+    },
+    {
+     "code": "park:sechu-tuan-wildlife-sanctuary",
+     "label": "Sechu Tuan Wildlife Sanctuary"
+    },
+    {
+     "code": "park:nangal-wildlife-sanctuary",
+     "label": "Nangal Wildlife Sanctuary"
+    },
+    {
+     "code": "park:binsar-wildlife-sanctuary",
+     "label": "Binsar Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:karakoram-wildlife-sanctuary",
+    "park:sechu-tuan-wildlife-sanctuary",
+    "park:nangal-wildlife-sanctuary",
+    "park:binsar-wildlife-sanctuary"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q353",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from north to south.",
+   "answer_code": "park:kishan-ganga-wildlife-sanctuary",
+   "level": "park",
+   "explain": "Reading north to south, by the centre of each mapped protected area: Kishan Ganga Wildlife Sanctuary (34.6°N), Gamgul Siyabehi Wildlife Sanctuary (32.9°N), Harike Wildlife Sanctuary (31.2°N), Nandhaur Wildlife Sanctuary (29.1°N).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:gamgul-siyabehi-wildlife-sanctuary",
+     "label": "Gamgul Siyabehi Wildlife Sanctuary"
+    },
+    {
+     "code": "park:harike-wildlife-sanctuary",
+     "label": "Harike Wildlife Sanctuary"
+    },
+    {
+     "code": "park:nandhaur-wildlife-sanctuary",
+     "label": "Nandhaur Wildlife Sanctuary"
+    },
+    {
+     "code": "park:kishan-ganga-wildlife-sanctuary",
+     "label": "Kishan Ganga Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:kishan-ganga-wildlife-sanctuary",
+    "park:gamgul-siyabehi-wildlife-sanctuary",
+    "park:harike-wildlife-sanctuary",
+    "park:nandhaur-wildlife-sanctuary"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q354",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from north to south.",
+   "answer_code": "park:kazinag-national-park",
+   "level": "park",
+   "explain": "Reading north to south, by the centre of each mapped protected area: Kazinag National Park (34.2°N), Tundah Wildlife Sanctuary (32.6°N), Chail Wildlife Sanctuary (31.0°N), Nandhaur Wildlife Sanctuary (29.1°N).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:chail-wildlife-sanctuary",
+     "label": "Chail Wildlife Sanctuary"
+    },
+    {
+     "code": "park:nandhaur-wildlife-sanctuary",
+     "label": "Nandhaur Wildlife Sanctuary"
+    },
+    {
+     "code": "park:kazinag-national-park",
+     "label": "Kazinag National Park"
+    },
+    {
+     "code": "park:tundah-wildlife-sanctuary",
+     "label": "Tundah Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:kazinag-national-park",
+    "park:tundah-wildlife-sanctuary",
+    "park:chail-wildlife-sanctuary",
+    "park:nandhaur-wildlife-sanctuary"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q355",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from north to south.",
+   "answer_code": "park:thajawas-baltal-wildlife-sanctury",
+   "level": "park",
+   "explain": "Reading north to south, by the centre of each mapped protected area: Thajawas Baltal Wildlife Sanctury (34.2°N), Tundah Wildlife Sanctuary (32.6°N), Chail Wildlife Sanctuary (31.0°N), Nandhaur Wildlife Sanctuary (29.1°N).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:nandhaur-wildlife-sanctuary",
+     "label": "Nandhaur Wildlife Sanctuary"
+    },
+    {
+     "code": "park:thajawas-baltal-wildlife-sanctury",
+     "label": "Thajawas Baltal Wildlife Sanctury"
+    },
+    {
+     "code": "park:tundah-wildlife-sanctuary",
+     "label": "Tundah Wildlife Sanctuary"
+    },
+    {
+     "code": "park:chail-wildlife-sanctuary",
+     "label": "Chail Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:thajawas-baltal-wildlife-sanctury",
+    "park:tundah-wildlife-sanctuary",
+    "park:chail-wildlife-sanctuary",
+    "park:nandhaur-wildlife-sanctuary"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q356",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from north to south.",
+   "answer_code": "park:limber-wildlife-sanctuary",
+   "level": "park",
+   "explain": "Reading north to south, by the centre of each mapped protected area: Limber Wildlife Sanctuary (34.2°N), Kalatop Khajjiar Wildlife Santuary (32.5°N), Churdhar Wildlife Sanctuary (30.9°N), Nandhaur Wildlife Sanctuary (29.1°N).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:limber-wildlife-sanctuary",
+     "label": "Limber Wildlife Sanctuary"
+    },
+    {
+     "code": "park:kalatop-khajjiar-wildlife-santuary",
+     "label": "Kalatop Khajjiar Wildlife Santuary"
+    },
+    {
+     "code": "park:churdhar-wildlife-sanctuary",
+     "label": "Churdhar Wildlife Sanctuary"
+    },
+    {
+     "code": "park:nandhaur-wildlife-sanctuary",
+     "label": "Nandhaur Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:limber-wildlife-sanctuary",
+    "park:kalatop-khajjiar-wildlife-santuary",
+    "park:churdhar-wildlife-sanctuary",
+    "park:nandhaur-wildlife-sanctuary"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q357",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from north to south.",
+   "answer_code": "park:lachipora-wildlife-sanctuary",
+   "level": "park",
+   "explain": "Reading north to south, by the centre of each mapped protected area: Lachipora Wildlife Sanctuary (34.2°N), Kalatop Khajjiar Wildlife Santuary (32.5°N), Churdhar Wildlife Sanctuary (30.9°N), Nandhaur Wildlife Sanctuary (29.1°N).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:kalatop-khajjiar-wildlife-santuary",
+     "label": "Kalatop Khajjiar Wildlife Santuary"
+    },
+    {
+     "code": "park:churdhar-wildlife-sanctuary",
+     "label": "Churdhar Wildlife Sanctuary"
+    },
+    {
+     "code": "park:nandhaur-wildlife-sanctuary",
+     "label": "Nandhaur Wildlife Sanctuary"
+    },
+    {
+     "code": "park:lachipora-wildlife-sanctuary",
+     "label": "Lachipora Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:lachipora-wildlife-sanctuary",
+    "park:kalatop-khajjiar-wildlife-santuary",
+    "park:churdhar-wildlife-sanctuary",
+    "park:nandhaur-wildlife-sanctuary"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q358",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from north to south.",
+   "answer_code": "park:dachigam-national-park",
+   "level": "park",
+   "explain": "Reading north to south, by the centre of each mapped protected area: Dachigam National Park (34.1°N), Jasrota Wildlife Sanctuary (32.5°N), Churdhar Wildlife Sanctuary (30.9°N), Nandhaur Wildlife Sanctuary (29.1°N).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:churdhar-wildlife-sanctuary",
+     "label": "Churdhar Wildlife Sanctuary"
+    },
+    {
+     "code": "park:nandhaur-wildlife-sanctuary",
+     "label": "Nandhaur Wildlife Sanctuary"
+    },
+    {
+     "code": "park:dachigam-national-park",
+     "label": "Dachigam National Park"
+    },
+    {
+     "code": "park:jasrota-wildlife-sanctuary",
+     "label": "Jasrota Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:dachigam-national-park",
+    "park:jasrota-wildlife-sanctuary",
+    "park:churdhar-wildlife-sanctuary",
+    "park:nandhaur-wildlife-sanctuary"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q359",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from north to south.",
+   "answer_code": "park:overa-aru-wildlife-sanctuary",
+   "level": "park",
+   "explain": "Reading north to south, by the centre of each mapped protected area: Overa Aru Wildlife Sanctuary (34.1°N), Jasrota Wildlife Sanctuary (32.5°N), Churdhar Wildlife Sanctuary (30.9°N), Nandhaur Wildlife Sanctuary (29.1°N).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:nandhaur-wildlife-sanctuary",
+     "label": "Nandhaur Wildlife Sanctuary"
+    },
+    {
+     "code": "park:overa-aru-wildlife-sanctuary",
+     "label": "Overa Aru Wildlife Sanctuary"
+    },
+    {
+     "code": "park:jasrota-wildlife-sanctuary",
+     "label": "Jasrota Wildlife Sanctuary"
+    },
+    {
+     "code": "park:churdhar-wildlife-sanctuary",
+     "label": "Churdhar Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:overa-aru-wildlife-sanctuary",
+    "park:jasrota-wildlife-sanctuary",
+    "park:churdhar-wildlife-sanctuary",
+    "park:nandhaur-wildlife-sanctuary"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q360",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from east to west.",
+   "answer_code": "park:kamlang-wildlife-sanctuary",
+   "level": "park",
+   "explain": "Reading east to west, by the centre of each mapped protected area: Kamlang Wildlife Sanctuary (96.6°E), Fakim Wild Life Sanctuary (94.9°E), Murlen National Park (93.3°E), Deepor Beel Wildlife Sanctuary (91.7°E).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:kamlang-wildlife-sanctuary",
+     "label": "Kamlang Wildlife Sanctuary"
+    },
+    {
+     "code": "park:fakim-wild-life-sanctuary",
+     "label": "Fakim Wild Life Sanctuary"
+    },
+    {
+     "code": "park:murlen-national-park",
+     "label": "Murlen National Park"
+    },
+    {
+     "code": "park:deepor-beel-wildlife-sanctuary",
+     "label": "Deepor Beel Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:kamlang-wildlife-sanctuary",
+    "park:fakim-wild-life-sanctuary",
+    "park:murlen-national-park",
+    "park:deepor-beel-wildlife-sanctuary"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q361",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from east to west.",
+   "answer_code": "park:mahao-wildlife-sanctuary",
+   "level": "park",
+   "explain": "Reading east to west, by the centre of each mapped protected area: Mahao Wildlife Sanctuary (95.9°E), Hoollongapar Gibbon Wildlife Santuary (94.3°E), James (92.7°E), Mans National Park (91.0°E).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:hoollongapar-gibbon-wildlife-santuary",
+     "label": "Hoollongapar Gibbon Wildlife Santuary"
+    },
+    {
+     "code": "park:james",
+     "label": "James"
+    },
+    {
+     "code": "park:mans-national-park",
+     "label": "Mans National Park"
+    },
+    {
+     "code": "park:mahao-wildlife-sanctuary",
+     "label": "Mahao Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:mahao-wildlife-sanctuary",
+    "park:hoollongapar-gibbon-wildlife-santuary",
+    "park:james",
+    "park:mans-national-park"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q362",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from east to west.",
+   "answer_code": "park:dibang-wildlife-sanctuary",
+   "level": "park",
+   "explain": "Reading east to west, by the centre of each mapped protected area: Dibang  Wildlife Sanctuary (95.6°E), Ringba Roba WLS (93.9°E), Orang National Park (92.3°E), Siju Wildlife Sanctuary (90.7°E).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:orang-national-park",
+     "label": "Orang National Park"
+    },
+    {
+     "code": "park:siju-wildlife-sanctuary",
+     "label": "Siju Wildlife Sanctuary"
+    },
+    {
+     "code": "park:dibang-wildlife-sanctuary",
+     "label": "Dibang  Wildlife Sanctuary"
+    },
+    {
+     "code": "park:ringba-roba-wls",
+     "label": "Ringba Roba WLS"
+    }
+   ],
+   "answer_order": [
+    "park:dibang-wildlife-sanctuary",
+    "park:ringba-roba-wls",
+    "park:orang-national-park",
+    "park:siju-wildlife-sanctuary"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q363",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from east to west.",
+   "answer_code": "park:dihing-patkai-national-park",
+   "level": "park",
+   "explain": "Reading east to west, by the centre of each mapped protected area: Dihing Patkai National Park (95.4°E), Nambar Doigurung Wildlife Sanctuary (93.8°E), Rowa Wildlife Sanctuary (92.2°E), Chakrashila Wildlife Santuary (90.3°E).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:chakrashila-wildlife-santuary",
+     "label": "Chakrashila Wildlife Santuary"
+    },
+    {
+     "code": "park:dihing-patkai-national-park",
+     "label": "Dihing Patkai National Park"
+    },
+    {
+     "code": "park:nambar-doigurung-wildlife-sanctuary",
+     "label": "Nambar Doigurung Wildlife Sanctuary"
+    },
+    {
+     "code": "park:rowa-wildlife-sanctuary",
+     "label": "Rowa Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:dihing-patkai-national-park",
+    "park:nambar-doigurung-wildlife-sanctuary",
+    "park:rowa-wildlife-sanctuary",
+    "park:chakrashila-wildlife-santuary"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q364",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from east to west.",
+   "answer_code": "park:daying-ering-wildlife-sanctuary",
+   "level": "park",
+   "explain": "Reading east to west, by the centre of each mapped protected area: Daying Ering Wildlife Sanctuary (95.4°E), Nambar Doigurung Wildlife Sanctuary (93.8°E), Rowa Wildlife Sanctuary (92.2°E), Chakrashila Wildlife Santuary (90.3°E).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:daying-ering-wildlife-sanctuary",
+     "label": "Daying Ering Wildlife Sanctuary"
+    },
+    {
+     "code": "park:nambar-doigurung-wildlife-sanctuary",
+     "label": "Nambar Doigurung Wildlife Sanctuary"
+    },
+    {
+     "code": "park:rowa-wildlife-sanctuary",
+     "label": "Rowa Wildlife Sanctuary"
+    },
+    {
+     "code": "park:chakrashila-wildlife-santuary",
+     "label": "Chakrashila Wildlife Santuary"
+    }
+   ],
+   "answer_order": [
+    "park:daying-ering-wildlife-sanctuary",
+    "park:nambar-doigurung-wildlife-sanctuary",
+    "park:rowa-wildlife-sanctuary",
+    "park:chakrashila-wildlife-santuary"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q365",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from east to west.",
+   "answer_code": "park:dirbu-saikhowa-national-park",
+   "level": "park",
+   "explain": "Reading east to west, by the centre of each mapped protected area: Dirbu Saikhowa National Park (95.3°E), Rangapahar Nagaland Zoological Park (93.7°E), Porbitora Wildlife Santuary (92.1°E), Chakrashila Wildlife Santuary (90.3°E).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:rangapahar-nagaland-zoological-park",
+     "label": "Rangapahar Nagaland Zoological Park"
+    },
+    {
+     "code": "park:porbitora-wildlife-santuary",
+     "label": "Porbitora Wildlife Santuary"
+    },
+    {
+     "code": "park:chakrashila-wildlife-santuary",
+     "label": "Chakrashila Wildlife Santuary"
+    },
+    {
+     "code": "park:dirbu-saikhowa-national-park",
+     "label": "Dirbu Saikhowa National Park"
+    }
+   ],
+   "answer_order": [
+    "park:dirbu-saikhowa-national-park",
+    "park:rangapahar-nagaland-zoological-park",
+    "park:porbitora-wildlife-santuary",
+    "park:chakrashila-wildlife-santuary"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q366",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from east to west.",
+   "answer_code": "park:bherjan-borajan-padumoni-wildlife-santuary",
+   "level": "park",
+   "explain": "Reading east to west, by the centre of each mapped protected area: Bherjan Borajan Padumoni Wildlife Santuary (95.3°E), Bunning Wildlife Sanctuary (93.6°E), Amchang Wildlife Santuary (91.9°E), Nokrek Ridge National Park (90.3°E).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:amchang-wildlife-santuary",
+     "label": "Amchang Wildlife Santuary"
+    },
+    {
+     "code": "park:nokrek-ridge-national-park",
+     "label": "Nokrek Ridge National Park"
+    },
+    {
+     "code": "park:bherjan-borajan-padumoni-wildlife-santuary",
+     "label": "Bherjan Borajan Padumoni Wildlife Santuary"
+    },
+    {
+     "code": "park:bunning-wildlife-sanctuary",
+     "label": "Bunning Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:bherjan-borajan-padumoni-wildlife-santuary",
+    "park:bunning-wildlife-sanctuary",
+    "park:amchang-wildlife-santuary",
+    "park:nokrek-ridge-national-park"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q367",
+   "type": "order-sequence",
+   "question": "Arrange these four national parks and sanctuaries in order from east to west.",
+   "answer_code": "park:fakim-national-park",
+   "level": "park",
+   "explain": "Reading east to west, by the centre of each mapped protected area: Fakim National Park (95.0°E), Kailam Wildlife Santuary (93.4°E), Nongkhyllem Wildlife Sanctuary (91.8°E), Buxa Tiger Reserve (89.6°E).",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "Computed from this atlas's protected-area geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "park:buxa-tiger-reserve",
+     "label": "Buxa Tiger Reserve"
+    },
+    {
+     "code": "park:fakim-national-park",
+     "label": "Fakim National Park"
+    },
+    {
+     "code": "park:kailam-wildlife-santuary",
+     "label": "Kailam Wildlife Santuary"
+    },
+    {
+     "code": "park:nongkhyllem-wildlife-sanctuary",
+     "label": "Nongkhyllem Wildlife Sanctuary"
+    }
+   ],
+   "answer_order": [
+    "park:fakim-national-park",
+    "park:kailam-wildlife-santuary",
+    "park:nongkhyllem-wildlife-sanctuary",
+    "park:buxa-tiger-reserve"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q368",
+   "type": "order-sequence",
+   "question": "Arrange these four state capitals in order from north to south.",
+   "answer_code": "cap:leh",
+   "level": "capital",
+   "explain": "Reading north to south, by each capital's mapped point: Leh (34.2°N), Shimla (31.1°N), New Delhi (28.6°N), Itanagar (27.1°N).",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Computed from this atlas's capital coordinates",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "cap:leh",
+     "label": "Leh"
+    },
+    {
+     "code": "cap:shimla",
+     "label": "Shimla"
+    },
+    {
+     "code": "cap:new-delhi",
+     "label": "New Delhi"
+    },
+    {
+     "code": "cap:itanagar",
+     "label": "Itanagar"
+    }
+   ],
+   "answer_order": [
+    "cap:leh",
+    "cap:shimla",
+    "cap:new-delhi",
+    "cap:itanagar"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q369",
+   "type": "order-sequence",
+   "question": "Arrange these four state capitals in order from north to south.",
+   "answer_code": "cap:srinagar-summer",
+   "level": "capital",
+   "explain": "Reading north to south, by each capital's mapped point: Srinagar (summer) (34.1°N), Shimla (31.1°N), New Delhi (28.6°N), Itanagar (27.1°N).",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Computed from this atlas's capital coordinates",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "cap:shimla",
+     "label": "Shimla"
+    },
+    {
+     "code": "cap:new-delhi",
+     "label": "New Delhi"
+    },
+    {
+     "code": "cap:itanagar",
+     "label": "Itanagar"
+    },
+    {
+     "code": "cap:srinagar-summer",
+     "label": "Srinagar (summer)"
+    }
+   ],
+   "answer_order": [
+    "cap:srinagar-summer",
+    "cap:shimla",
+    "cap:new-delhi",
+    "cap:itanagar"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q370",
+   "type": "order-sequence",
+   "question": "Arrange these four state capitals in order from north to south.",
+   "answer_code": "cap:shimla",
+   "level": "capital",
+   "explain": "Reading north to south, by each capital's mapped point: Shimla (31.1°N), New Delhi (28.6°N), Itanagar (27.1°N), Shillong (25.6°N).",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Computed from this atlas's capital coordinates",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "cap:itanagar",
+     "label": "Itanagar"
+    },
+    {
+     "code": "cap:shillong",
+     "label": "Shillong"
+    },
+    {
+     "code": "cap:shimla",
+     "label": "Shimla"
+    },
+    {
+     "code": "cap:new-delhi",
+     "label": "New Delhi"
+    }
+   ],
+   "answer_order": [
+    "cap:shimla",
+    "cap:new-delhi",
+    "cap:itanagar",
+    "cap:shillong"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q371",
+   "type": "order-sequence",
+   "question": "Arrange these four state capitals in order from north to south.",
+   "answer_code": "cap:chandigarh",
+   "level": "capital",
+   "explain": "Reading north to south, by each capital's mapped point: Chandigarh (30.7°N), New Delhi (28.6°N), Itanagar (27.1°N), Shillong (25.6°N).",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Computed from this atlas's capital coordinates",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "cap:shillong",
+     "label": "Shillong"
+    },
+    {
+     "code": "cap:chandigarh",
+     "label": "Chandigarh"
+    },
+    {
+     "code": "cap:new-delhi",
+     "label": "New Delhi"
+    },
+    {
+     "code": "cap:itanagar",
+     "label": "Itanagar"
+    }
+   ],
+   "answer_order": [
+    "cap:chandigarh",
+    "cap:new-delhi",
+    "cap:itanagar",
+    "cap:shillong"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q372",
+   "type": "order-sequence",
+   "question": "Arrange these four state capitals in order from north to south.",
+   "answer_code": "cap:dehradun",
+   "level": "capital",
+   "explain": "Reading north to south, by each capital's mapped point: Dehradun (30.3°N), New Delhi (28.6°N), Itanagar (27.1°N), Shillong (25.6°N).",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Computed from this atlas's capital coordinates",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "cap:dehradun",
+     "label": "Dehradun"
+    },
+    {
+     "code": "cap:new-delhi",
+     "label": "New Delhi"
+    },
+    {
+     "code": "cap:itanagar",
+     "label": "Itanagar"
+    },
+    {
+     "code": "cap:shillong",
+     "label": "Shillong"
+    }
+   ],
+   "answer_order": [
+    "cap:dehradun",
+    "cap:new-delhi",
+    "cap:itanagar",
+    "cap:shillong"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q373",
+   "type": "order-sequence",
+   "question": "Arrange these four state capitals in order from north to south.",
+   "answer_code": "cap:new-delhi",
+   "level": "capital",
+   "explain": "Reading north to south, by each capital's mapped point: New Delhi (28.6°N), Itanagar (27.1°N), Shillong (25.6°N), Agartala (23.8°N).",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Computed from this atlas's capital coordinates",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "cap:itanagar",
+     "label": "Itanagar"
+    },
+    {
+     "code": "cap:shillong",
+     "label": "Shillong"
+    },
+    {
+     "code": "cap:agartala",
+     "label": "Agartala"
+    },
+    {
+     "code": "cap:new-delhi",
+     "label": "New Delhi"
+    }
+   ],
+   "answer_order": [
+    "cap:new-delhi",
+    "cap:itanagar",
+    "cap:shillong",
+    "cap:agartala"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q374",
+   "type": "order-sequence",
+   "question": "Arrange these four state capitals in order from north to south.",
+   "answer_code": "cap:gangtok",
+   "level": "capital",
+   "explain": "Reading north to south, by each capital's mapped point: Gangtok (27.3°N), Kohima (25.7°N), Agartala (23.8°N), Raipur (21.3°N).",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Computed from this atlas's capital coordinates",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "cap:agartala",
+     "label": "Agartala"
+    },
+    {
+     "code": "cap:raipur",
+     "label": "Raipur"
+    },
+    {
+     "code": "cap:gangtok",
+     "label": "Gangtok"
+    },
+    {
+     "code": "cap:kohima",
+     "label": "Kohima"
+    }
+   ],
+   "answer_order": [
+    "cap:gangtok",
+    "cap:kohima",
+    "cap:agartala",
+    "cap:raipur"
+   ],
+   "direction": "north-to-south",
+   "axis": "lat"
+  },
+  {
+   "id": "q375",
+   "type": "order-sequence",
+   "question": "Arrange these four Ramsar wetlands in order from east to west.",
+   "answer_code": "ram:loktak-lake",
+   "level": "ramsar",
+   "explain": "Reading east to west, by the centre of each mapped wetland: Loktak Lake (93.8°E), Deepor Beel (91.6°E), Sundarban (88.8°E), Bhitarkanika Mangroves (86.8°E).",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Computed from this atlas's Ramsar geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "ram:loktak-lake",
+     "label": "Loktak Lake"
+    },
+    {
+     "code": "ram:deepor-beel",
+     "label": "Deepor Beel"
+    },
+    {
+     "code": "ram:sundarban",
+     "label": "Sundarban"
+    },
+    {
+     "code": "ram:bhitarkanika-mangroves",
+     "label": "Bhitarkanika Mangroves"
+    }
+   ],
+   "answer_order": [
+    "ram:loktak-lake",
+    "ram:deepor-beel",
+    "ram:sundarban",
+    "ram:bhitarkanika-mangroves"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q376",
+   "type": "order-sequence",
+   "question": "Arrange these four Ramsar wetlands in order from east to west.",
+   "answer_code": "ram:pala",
+   "level": "ramsar",
+   "explain": "Reading east to west, by the centre of each mapped wetland: Pala (92.9°E), Sundarban (88.8°E), Bhitarkanika Mangroves (86.8°E), Tampara (85.0°E).",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Computed from this atlas's Ramsar geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "ram:sundarban",
+     "label": "Sundarban"
+    },
+    {
+     "code": "ram:bhitarkanika-mangroves",
+     "label": "Bhitarkanika Mangroves"
+    },
+    {
+     "code": "ram:tampara",
+     "label": "Tampara"
+    },
+    {
+     "code": "ram:pala",
+     "label": "Pala"
+    }
+   ],
+   "answer_order": [
+    "ram:pala",
+    "ram:sundarban",
+    "ram:bhitarkanika-mangroves",
+    "ram:tampara"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q377",
+   "type": "order-sequence",
+   "question": "Arrange these four Ramsar wetlands in order from east to west.",
+   "answer_code": "ram:deepor-beel",
+   "level": "ramsar",
+   "explain": "Reading east to west, by the centre of each mapped wetland: Deepor Beel (91.6°E), Sundarban (88.8°E), Bhitarkanika Mangroves (86.8°E), Tampara (85.0°E).",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Computed from this atlas's Ramsar geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "ram:bhitarkanika-mangroves",
+     "label": "Bhitarkanika Mangroves"
+    },
+    {
+     "code": "ram:tampara",
+     "label": "Tampara"
+    },
+    {
+     "code": "ram:deepor-beel",
+     "label": "Deepor Beel"
+    },
+    {
+     "code": "ram:sundarban",
+     "label": "Sundarban"
+    }
+   ],
+   "answer_order": [
+    "ram:deepor-beel",
+    "ram:sundarban",
+    "ram:bhitarkanika-mangroves",
+    "ram:tampara"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q378",
+   "type": "order-sequence",
+   "question": "Arrange these four Ramsar wetlands in order from east to west.",
+   "answer_code": "ram:rudrasagar-lake",
+   "level": "ramsar",
+   "explain": "Reading east to west, by the centre of each mapped wetland: Rudrasagar Lake (91.3°E), Sundarban (88.8°E), Bhitarkanika Mangroves (86.8°E), Tampara (85.0°E).",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Computed from this atlas's Ramsar geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "ram:tampara",
+     "label": "Tampara"
+    },
+    {
+     "code": "ram:rudrasagar-lake",
+     "label": "Rudrasagar Lake"
+    },
+    {
+     "code": "ram:sundarban",
+     "label": "Sundarban"
+    },
+    {
+     "code": "ram:bhitarkanika-mangroves",
+     "label": "Bhitarkanika Mangroves"
+    }
+   ],
+   "answer_order": [
+    "ram:rudrasagar-lake",
+    "ram:sundarban",
+    "ram:bhitarkanika-mangroves",
+    "ram:tampara"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q379",
+   "type": "order-sequence",
+   "question": "Arrange these four Ramsar wetlands in order from east to west.",
+   "answer_code": "ram:sundarban",
+   "level": "ramsar",
+   "explain": "Reading east to west, by the centre of each mapped wetland: Sundarban (88.8°E), Bhitarkanika Mangroves (86.8°E), Tampara (85.0°E), Bakhira (83.1°E).",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Computed from this atlas's Ramsar geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "ram:sundarban",
+     "label": "Sundarban"
+    },
+    {
+     "code": "ram:bhitarkanika-mangroves",
+     "label": "Bhitarkanika Mangroves"
+    },
+    {
+     "code": "ram:tampara",
+     "label": "Tampara"
+    },
+    {
+     "code": "ram:bakhira",
+     "label": "Bakhira"
+    }
+   ],
+   "answer_order": [
+    "ram:sundarban",
+    "ram:bhitarkanika-mangroves",
+    "ram:tampara",
+    "ram:bakhira"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q380",
+   "type": "order-sequence",
+   "question": "Arrange these four Ramsar wetlands in order from east to west.",
+   "answer_code": "ram:east-kolkata-wetlands",
+   "level": "ramsar",
+   "explain": "Reading east to west, by the centre of each mapped wetland: East Kolkata Wetlands (88.5°E), Bhitarkanika Mangroves (86.8°E), Tampara (85.0°E), Bakhira (83.1°E).",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Computed from this atlas's Ramsar geometry",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "items": [
+    {
+     "code": "ram:bhitarkanika-mangroves",
+     "label": "Bhitarkanika Mangroves"
+    },
+    {
+     "code": "ram:tampara",
+     "label": "Tampara"
+    },
+    {
+     "code": "ram:bakhira",
+     "label": "Bakhira"
+    },
+    {
+     "code": "ram:east-kolkata-wetlands",
+     "label": "East Kolkata Wetlands"
+    }
+   ],
+   "answer_order": [
+    "ram:east-kolkata-wetlands",
+    "ram:bhitarkanika-mangroves",
+    "ram:tampara",
+    "ram:bakhira"
+   ],
+   "direction": "east-to-west",
+   "axis": "lon"
+  },
+  {
+   "id": "q381",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Sri Vijaya Puram (formerly Port Blair) — Andaman and Nicobar Islands\n2. Amaravati — Bihar\n3. Itanagar — Chandigarh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:port-blair",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Sri Vijaya Puram (formerly Port Blair) is in Andaman and Nicobar Islands. Pair 2 is wrong: Amaravati is in Andhra Pradesh, not Bihar. Pair 3 is wrong: Itanagar is in Arunachal Pradesh, not Chandigarh.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Sri Vijaya Puram (formerly Port Blair)",
+     "value": "Andaman and Nicobar Islands",
+     "correct": true,
+     "code": "cap:port-blair"
+    },
+    {
+     "label": "Amaravati",
+     "value": "Bihar",
+     "correct": false,
+     "code": "cap:amaravati"
+    },
+    {
+     "label": "Itanagar",
+     "value": "Chandigarh",
+     "correct": false,
+     "code": "cap:itanagar"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q382",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Amaravati — Andhra Pradesh\n2. Itanagar — Bihar\n3. Dispur — Assam\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:amaravati",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Amaravati is in Andhra Pradesh. Pair 2 is wrong: Itanagar is in Arunachal Pradesh, not Bihar. Pair 3 is correctly matched: Dispur is in Assam.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Amaravati",
+     "value": "Andhra Pradesh",
+     "correct": true,
+     "code": "cap:amaravati"
+    },
+    {
+     "label": "Itanagar",
+     "value": "Bihar",
+     "correct": false,
+     "code": "cap:itanagar"
+    },
+    {
+     "label": "Dispur",
+     "value": "Assam",
+     "correct": true,
+     "code": "cap:dispur"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q383",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Itanagar — Arunachal Pradesh\n2. Dispur — Assam\n3. Patna — Bihar\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:itanagar",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Itanagar is in Arunachal Pradesh. Pair 2 is correctly matched: Dispur is in Assam. Pair 3 is correctly matched: Patna is in Bihar.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Itanagar",
+     "value": "Arunachal Pradesh",
+     "correct": true,
+     "code": "cap:itanagar"
+    },
+    {
+     "label": "Dispur",
+     "value": "Assam",
+     "correct": true,
+     "code": "cap:dispur"
+    },
+    {
+     "label": "Patna",
+     "value": "Bihar",
+     "correct": true,
+     "code": "cap:patna"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q384",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Dispur — Assam\n2. Patna — Bihar\n3. Raipur — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:dispur",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Dispur is in Assam. Pair 2 is correctly matched: Patna is in Bihar. Pair 3 is wrong: Raipur is in Chhattisgarh, not Arunachal Pradesh.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Dispur",
+     "value": "Assam",
+     "correct": true,
+     "code": "cap:dispur"
+    },
+    {
+     "label": "Patna",
+     "value": "Bihar",
+     "correct": true,
+     "code": "cap:patna"
+    },
+    {
+     "label": "Raipur",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "cap:raipur"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q385",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Patna — Andaman and Nicobar Islands\n2. Raipur — Andhra Pradesh\n3. Daman — Dadra and Nagar Haveli and Daman and Diu\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:daman",
+   "level": "capital",
+   "explain": "Pair 1 is wrong: Patna is in Bihar, not Andaman and Nicobar Islands. Pair 2 is wrong: Raipur is in Chhattisgarh, not Andhra Pradesh. Pair 3 is correctly matched: Daman is in Dadra and Nagar Haveli and Daman and Diu.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Patna",
+     "value": "Andaman and Nicobar Islands",
+     "correct": false,
+     "code": "cap:patna"
+    },
+    {
+     "label": "Raipur",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "cap:raipur"
+    },
+    {
+     "label": "Daman",
+     "value": "Dadra and Nagar Haveli and Daman and Diu",
+     "correct": true,
+     "code": "cap:daman"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q386",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Raipur — Chhattisgarh\n2. Daman — Dadra and Nagar Haveli and Daman and Diu\n3. New Delhi — Delhi\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:raipur",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Raipur is in Chhattisgarh. Pair 2 is correctly matched: Daman is in Dadra and Nagar Haveli and Daman and Diu. Pair 3 is correctly matched: New Delhi is in Delhi.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Raipur",
+     "value": "Chhattisgarh",
+     "correct": true,
+     "code": "cap:raipur"
+    },
+    {
+     "label": "Daman",
+     "value": "Dadra and Nagar Haveli and Daman and Diu",
+     "correct": true,
+     "code": "cap:daman"
+    },
+    {
+     "label": "New Delhi",
+     "value": "Delhi",
+     "correct": true,
+     "code": "cap:new-delhi"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q387",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Daman — Dadra and Nagar Haveli and Daman and Diu\n2. New Delhi — Andhra Pradesh\n3. Panaji — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:daman",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Daman is in Dadra and Nagar Haveli and Daman and Diu. Pair 2 is wrong: New Delhi is in Delhi, not Andhra Pradesh. Pair 3 is wrong: Panaji is in Goa, not Arunachal Pradesh.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Daman",
+     "value": "Dadra and Nagar Haveli and Daman and Diu",
+     "correct": true,
+     "code": "cap:daman"
+    },
+    {
+     "label": "New Delhi",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "cap:new-delhi"
+    },
+    {
+     "label": "Panaji",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "cap:panaji"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q388",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. New Delhi — Delhi\n2. Panaji — Andhra Pradesh\n3. Gandhinagar — Gujarat\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:new-delhi",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: New Delhi is in Delhi. Pair 2 is wrong: Panaji is in Goa, not Andhra Pradesh. Pair 3 is correctly matched: Gandhinagar is in Gujarat.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "New Delhi",
+     "value": "Delhi",
+     "correct": true,
+     "code": "cap:new-delhi"
+    },
+    {
+     "label": "Panaji",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "cap:panaji"
+    },
+    {
+     "label": "Gandhinagar",
+     "value": "Gujarat",
+     "correct": true,
+     "code": "cap:gandhinagar"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q389",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Panaji — Goa\n2. Gandhinagar — Gujarat\n3. Shimla — Himachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:panaji",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Panaji is in Goa. Pair 2 is correctly matched: Gandhinagar is in Gujarat. Pair 3 is correctly matched: Shimla is in Himachal Pradesh.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Panaji",
+     "value": "Goa",
+     "correct": true,
+     "code": "cap:panaji"
+    },
+    {
+     "label": "Gandhinagar",
+     "value": "Gujarat",
+     "correct": true,
+     "code": "cap:gandhinagar"
+    },
+    {
+     "label": "Shimla",
+     "value": "Himachal Pradesh",
+     "correct": true,
+     "code": "cap:shimla"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q390",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Gandhinagar — Gujarat\n2. Shimla — Himachal Pradesh\n3. Srinagar (summer) — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:gandhinagar",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Gandhinagar is in Gujarat. Pair 2 is correctly matched: Shimla is in Himachal Pradesh. Pair 3 is wrong: Srinagar (summer) is in Jammu and Kashmir, not Arunachal Pradesh.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Gandhinagar",
+     "value": "Gujarat",
+     "correct": true,
+     "code": "cap:gandhinagar"
+    },
+    {
+     "label": "Shimla",
+     "value": "Himachal Pradesh",
+     "correct": true,
+     "code": "cap:shimla"
+    },
+    {
+     "label": "Srinagar (summer)",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "cap:srinagar-summer"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q391",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Shimla — Andaman and Nicobar Islands\n2. Srinagar (summer) — Andhra Pradesh\n3. Ranchi — Jharkhand\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:ranchi",
+   "level": "capital",
+   "explain": "Pair 1 is wrong: Shimla is in Himachal Pradesh, not Andaman and Nicobar Islands. Pair 2 is wrong: Srinagar (summer) is in Jammu and Kashmir, not Andhra Pradesh. Pair 3 is correctly matched: Ranchi is in Jharkhand.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Shimla",
+     "value": "Andaman and Nicobar Islands",
+     "correct": false,
+     "code": "cap:shimla"
+    },
+    {
+     "label": "Srinagar (summer)",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "cap:srinagar-summer"
+    },
+    {
+     "label": "Ranchi",
+     "value": "Jharkhand",
+     "correct": true,
+     "code": "cap:ranchi"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q392",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Srinagar (summer) — Jammu and Kashmir\n2. Ranchi — Jharkhand\n3. Bengaluru — Karnataka\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:srinagar-summer",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Srinagar (summer) is in Jammu and Kashmir. Pair 2 is correctly matched: Ranchi is in Jharkhand. Pair 3 is correctly matched: Bengaluru is in Karnataka.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Srinagar (summer)",
+     "value": "Jammu and Kashmir",
+     "correct": true,
+     "code": "cap:srinagar-summer"
+    },
+    {
+     "label": "Ranchi",
+     "value": "Jharkhand",
+     "correct": true,
+     "code": "cap:ranchi"
+    },
+    {
+     "label": "Bengaluru",
+     "value": "Karnataka",
+     "correct": true,
+     "code": "cap:bengaluru"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q393",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Ranchi — Jharkhand\n2. Bengaluru — Andhra Pradesh\n3. Thiruvananthapuram — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:ranchi",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Ranchi is in Jharkhand. Pair 2 is wrong: Bengaluru is in Karnataka, not Andhra Pradesh. Pair 3 is wrong: Thiruvananthapuram is in Kerala, not Arunachal Pradesh.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Ranchi",
+     "value": "Jharkhand",
+     "correct": true,
+     "code": "cap:ranchi"
+    },
+    {
+     "label": "Bengaluru",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "cap:bengaluru"
+    },
+    {
+     "label": "Thiruvananthapuram",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "cap:thiruvananthapuram"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q394",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Bengaluru — Karnataka\n2. Thiruvananthapuram — Andhra Pradesh\n3. Leh — Ladakh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:bengaluru",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Bengaluru is in Karnataka. Pair 2 is wrong: Thiruvananthapuram is in Kerala, not Andhra Pradesh. Pair 3 is correctly matched: Leh is in Ladakh.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Bengaluru",
+     "value": "Karnataka",
+     "correct": true,
+     "code": "cap:bengaluru"
+    },
+    {
+     "label": "Thiruvananthapuram",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "cap:thiruvananthapuram"
+    },
+    {
+     "label": "Leh",
+     "value": "Ladakh",
+     "correct": true,
+     "code": "cap:leh"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q395",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Thiruvananthapuram — Kerala\n2. Leh — Ladakh\n3. Kavaratti — Lakshadweep\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:thiruvananthapuram",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Thiruvananthapuram is in Kerala. Pair 2 is correctly matched: Leh is in Ladakh. Pair 3 is correctly matched: Kavaratti is in Lakshadweep.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Thiruvananthapuram",
+     "value": "Kerala",
+     "correct": true,
+     "code": "cap:thiruvananthapuram"
+    },
+    {
+     "label": "Leh",
+     "value": "Ladakh",
+     "correct": true,
+     "code": "cap:leh"
+    },
+    {
+     "label": "Kavaratti",
+     "value": "Lakshadweep",
+     "correct": true,
+     "code": "cap:kavaratti"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q396",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Leh — Ladakh\n2. Kavaratti — Lakshadweep\n3. Bhopal — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:leh",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Leh is in Ladakh. Pair 2 is correctly matched: Kavaratti is in Lakshadweep. Pair 3 is wrong: Bhopal is in Madhya Pradesh, not Arunachal Pradesh.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Leh",
+     "value": "Ladakh",
+     "correct": true,
+     "code": "cap:leh"
+    },
+    {
+     "label": "Kavaratti",
+     "value": "Lakshadweep",
+     "correct": true,
+     "code": "cap:kavaratti"
+    },
+    {
+     "label": "Bhopal",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "cap:bhopal"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q397",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Kavaratti — Andaman and Nicobar Islands\n2. Bhopal — Andhra Pradesh\n3. Mumbai — Maharashtra\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:mumbai",
+   "level": "capital",
+   "explain": "Pair 1 is wrong: Kavaratti is in Lakshadweep, not Andaman and Nicobar Islands. Pair 2 is wrong: Bhopal is in Madhya Pradesh, not Andhra Pradesh. Pair 3 is correctly matched: Mumbai is in Maharashtra.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Kavaratti",
+     "value": "Andaman and Nicobar Islands",
+     "correct": false,
+     "code": "cap:kavaratti"
+    },
+    {
+     "label": "Bhopal",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "cap:bhopal"
+    },
+    {
+     "label": "Mumbai",
+     "value": "Maharashtra",
+     "correct": true,
+     "code": "cap:mumbai"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q398",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Bhopal — Madhya Pradesh\n2. Mumbai — Maharashtra\n3. Imphal — Manipur\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:bhopal",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Bhopal is in Madhya Pradesh. Pair 2 is correctly matched: Mumbai is in Maharashtra. Pair 3 is correctly matched: Imphal is in Manipur.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Bhopal",
+     "value": "Madhya Pradesh",
+     "correct": true,
+     "code": "cap:bhopal"
+    },
+    {
+     "label": "Mumbai",
+     "value": "Maharashtra",
+     "correct": true,
+     "code": "cap:mumbai"
+    },
+    {
+     "label": "Imphal",
+     "value": "Manipur",
+     "correct": true,
+     "code": "cap:imphal"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q399",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Mumbai — Maharashtra\n2. Imphal — Andhra Pradesh\n3. Shillong — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:mumbai",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Mumbai is in Maharashtra. Pair 2 is wrong: Imphal is in Manipur, not Andhra Pradesh. Pair 3 is wrong: Shillong is in Meghalaya, not Arunachal Pradesh.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Mumbai",
+     "value": "Maharashtra",
+     "correct": true,
+     "code": "cap:mumbai"
+    },
+    {
+     "label": "Imphal",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "cap:imphal"
+    },
+    {
+     "label": "Shillong",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "cap:shillong"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q400",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Imphal — Manipur\n2. Shillong — Andhra Pradesh\n3. Aizawl — Mizoram\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:imphal",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Imphal is in Manipur. Pair 2 is wrong: Shillong is in Meghalaya, not Andhra Pradesh. Pair 3 is correctly matched: Aizawl is in Mizoram.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Imphal",
+     "value": "Manipur",
+     "correct": true,
+     "code": "cap:imphal"
+    },
+    {
+     "label": "Shillong",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "cap:shillong"
+    },
+    {
+     "label": "Aizawl",
+     "value": "Mizoram",
+     "correct": true,
+     "code": "cap:aizawl"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q401",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Shillong — Meghalaya\n2. Aizawl — Mizoram\n3. Kohima — Nagaland\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:shillong",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Shillong is in Meghalaya. Pair 2 is correctly matched: Aizawl is in Mizoram. Pair 3 is correctly matched: Kohima is in Nagaland.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Shillong",
+     "value": "Meghalaya",
+     "correct": true,
+     "code": "cap:shillong"
+    },
+    {
+     "label": "Aizawl",
+     "value": "Mizoram",
+     "correct": true,
+     "code": "cap:aizawl"
+    },
+    {
+     "label": "Kohima",
+     "value": "Nagaland",
+     "correct": true,
+     "code": "cap:kohima"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q402",
+   "type": "pair-match",
+   "question": "Consider the following pairs (capital — state):\n\n1. Aizawl — Mizoram\n2. Kohima — Nagaland\n3. Bhubaneswar — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "cap:aizawl",
+   "level": "capital",
+   "explain": "Pair 1 is correctly matched: Aizawl is in Mizoram. Pair 2 is correctly matched: Kohima is in Nagaland. Pair 3 is wrong: Bhubaneswar is in Odisha, not Arunachal Pradesh.",
+   "tags": [
+    "polity",
+    "capitals"
+   ],
+   "source": "Government of India state profiles, computed against this atlas's capitals layer",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Aizawl",
+     "value": "Mizoram",
+     "correct": true,
+     "code": "cap:aizawl"
+    },
+    {
+     "label": "Kohima",
+     "value": "Nagaland",
+     "correct": true,
+     "code": "cap:kohima"
+    },
+    {
+     "label": "Bhubaneswar",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "cap:bhubaneswar"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q403",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Chilika Lake — Odisha\n2. Ashtamudi Wetland — Andhra Pradesh\n3. Ropar Lake — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:chilika-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Chilika Lake is in Odisha. Pair 2 is wrong: Ashtamudi Wetland is in Kerala, not Andhra Pradesh. Pair 3 is wrong: Ropar Lake is in Punjab, not Arunachal Pradesh.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Chilika Lake",
+     "value": "Odisha",
+     "correct": true,
+     "code": "ram:chilika-lake"
+    },
+    {
+     "label": "Ashtamudi Wetland",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "ram:ashtamudi-wetland"
+    },
+    {
+     "label": "Ropar Lake",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "ram:ropar-lake"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q404",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Ashtamudi Wetland — Kerala\n2. Ropar Lake — Andhra Pradesh\n3. Loktak Lake — Manipur\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:ashtamudi-wetland",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Ashtamudi Wetland is in Kerala. Pair 2 is wrong: Ropar Lake is in Punjab, not Andhra Pradesh. Pair 3 is correctly matched: Loktak Lake is in Manipur.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Ashtamudi Wetland",
+     "value": "Kerala",
+     "correct": true,
+     "code": "ram:ashtamudi-wetland"
+    },
+    {
+     "label": "Ropar Lake",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "ram:ropar-lake"
+    },
+    {
+     "label": "Loktak Lake",
+     "value": "Manipur",
+     "correct": true,
+     "code": "ram:loktak-lake"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q405",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Ropar Lake — Punjab\n2. Loktak Lake — Manipur\n3. Keoladeo National Park — Rajasthan\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:ropar-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Ropar Lake is in Punjab. Pair 2 is correctly matched: Loktak Lake is in Manipur. Pair 3 is correctly matched: Keoladeo National Park is in Rajasthan.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Ropar Lake",
+     "value": "Punjab",
+     "correct": true,
+     "code": "ram:ropar-lake"
+    },
+    {
+     "label": "Loktak Lake",
+     "value": "Manipur",
+     "correct": true,
+     "code": "ram:loktak-lake"
+    },
+    {
+     "label": "Keoladeo National Park",
+     "value": "Rajasthan",
+     "correct": true,
+     "code": "ram:keoladeo-national-park"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q406",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Loktak Lake — Manipur\n2. Keoladeo National Park — Rajasthan\n3. Hokera Wetland — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:loktak-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Loktak Lake is in Manipur. Pair 2 is correctly matched: Keoladeo National Park is in Rajasthan. Pair 3 is wrong: Hokera Wetland is in Jammu & Kashmir UT, not Arunachal Pradesh.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Loktak Lake",
+     "value": "Manipur",
+     "correct": true,
+     "code": "ram:loktak-lake"
+    },
+    {
+     "label": "Keoladeo National Park",
+     "value": "Rajasthan",
+     "correct": true,
+     "code": "ram:keoladeo-national-park"
+    },
+    {
+     "label": "Hokera Wetland",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "ram:hokera-wetland"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q407",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Keoladeo National Park — Andaman and Nicobar Islands\n2. Hokera Wetland — Andhra Pradesh\n3. Rudrasagar Lake — Tripura\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:rudrasagar-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is wrong: Keoladeo National Park is in Rajasthan, not Andaman and Nicobar Islands. Pair 2 is wrong: Hokera Wetland is in Jammu & Kashmir UT, not Andhra Pradesh. Pair 3 is correctly matched: Rudrasagar Lake is in Tripura.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Keoladeo National Park",
+     "value": "Andaman and Nicobar Islands",
+     "correct": false,
+     "code": "ram:keoladeo-national-park"
+    },
+    {
+     "label": "Hokera Wetland",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "ram:hokera-wetland"
+    },
+    {
+     "label": "Rudrasagar Lake",
+     "value": "Tripura",
+     "correct": true,
+     "code": "ram:rudrasagar-lake"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q408",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Hokera Wetland — Jammu & Kashmir UT\n2. Rudrasagar Lake — Tripura\n3. Sambhar Lake — Rajasthan\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:hokera-wetland",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Hokera Wetland is in Jammu & Kashmir UT. Pair 2 is correctly matched: Rudrasagar Lake is in Tripura. Pair 3 is correctly matched: Sambhar Lake is in Rajasthan.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Hokera Wetland",
+     "value": "Jammu & Kashmir UT",
+     "correct": true,
+     "code": "ram:hokera-wetland"
+    },
+    {
+     "label": "Rudrasagar Lake",
+     "value": "Tripura",
+     "correct": true,
+     "code": "ram:rudrasagar-lake"
+    },
+    {
+     "label": "Sambhar Lake",
+     "value": "Rajasthan",
+     "correct": true,
+     "code": "ram:sambhar-lake"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q409",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Rudrasagar Lake — Tripura\n2. Sambhar Lake — Andhra Pradesh\n3. Kanjli — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:rudrasagar-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Rudrasagar Lake is in Tripura. Pair 2 is wrong: Sambhar Lake is in Rajasthan, not Andhra Pradesh. Pair 3 is wrong: Kanjli is in Punjab, not Arunachal Pradesh.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Rudrasagar Lake",
+     "value": "Tripura",
+     "correct": true,
+     "code": "ram:rudrasagar-lake"
+    },
+    {
+     "label": "Sambhar Lake",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "ram:sambhar-lake"
+    },
+    {
+     "label": "Kanjli",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "ram:kanjli"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q410",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Sambhar Lake — Rajasthan\n2. Kanjli — Andhra Pradesh\n3. Upper Ganga River — Uttar Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:sambhar-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Sambhar Lake is in Rajasthan. Pair 2 is wrong: Kanjli is in Punjab, not Andhra Pradesh. Pair 3 is correctly matched: Upper Ganga River is in Uttar Pradesh.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Sambhar Lake",
+     "value": "Rajasthan",
+     "correct": true,
+     "code": "ram:sambhar-lake"
+    },
+    {
+     "label": "Kanjli",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "ram:kanjli"
+    },
+    {
+     "label": "Upper Ganga River",
+     "value": "Uttar Pradesh",
+     "correct": true,
+     "code": "ram:upper-ganga-river"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q411",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Kanjli — Punjab\n2. Upper Ganga River — Uttar Pradesh\n3. Deepor Beel — Assam\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:kanjli",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Kanjli is in Punjab. Pair 2 is correctly matched: Upper Ganga River is in Uttar Pradesh. Pair 3 is correctly matched: Deepor Beel is in Assam.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Kanjli",
+     "value": "Punjab",
+     "correct": true,
+     "code": "ram:kanjli"
+    },
+    {
+     "label": "Upper Ganga River",
+     "value": "Uttar Pradesh",
+     "correct": true,
+     "code": "ram:upper-ganga-river"
+    },
+    {
+     "label": "Deepor Beel",
+     "value": "Assam",
+     "correct": true,
+     "code": "ram:deepor-beel"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q412",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Upper Ganga River — Uttar Pradesh\n2. Deepor Beel — Assam\n3. Vembanad-Kol Wetland — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:upper-ganga-river",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Upper Ganga River is in Uttar Pradesh. Pair 2 is correctly matched: Deepor Beel is in Assam. Pair 3 is wrong: Vembanad-Kol Wetland is in Kerala, not Arunachal Pradesh.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Upper Ganga River",
+     "value": "Uttar Pradesh",
+     "correct": true,
+     "code": "ram:upper-ganga-river"
+    },
+    {
+     "label": "Deepor Beel",
+     "value": "Assam",
+     "correct": true,
+     "code": "ram:deepor-beel"
+    },
+    {
+     "label": "Vembanad-Kol Wetland",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "ram:vembanad-kol-wetland"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q413",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Deepor Beel — Andaman and Nicobar Islands\n2. Vembanad-Kol Wetland — Andhra Pradesh\n3. Mansar (Surinsar-Mansar Lake) — Jammu & Kashmir UT\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:mansar-surinsar-mansar-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is wrong: Deepor Beel is in Assam, not Andaman and Nicobar Islands. Pair 2 is wrong: Vembanad-Kol Wetland is in Kerala, not Andhra Pradesh. Pair 3 is correctly matched: Mansar (Surinsar-Mansar Lake) is in Jammu & Kashmir UT.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Deepor Beel",
+     "value": "Andaman and Nicobar Islands",
+     "correct": false,
+     "code": "ram:deepor-beel"
+    },
+    {
+     "label": "Vembanad-Kol Wetland",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "ram:vembanad-kol-wetland"
+    },
+    {
+     "label": "Mansar (Surinsar-Mansar Lake)",
+     "value": "Jammu & Kashmir UT",
+     "correct": true,
+     "code": "ram:mansar-surinsar-mansar-lake"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q414",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Vembanad-Kol Wetland — Kerala\n2. Mansar (Surinsar-Mansar Lake) — Jammu & Kashmir UT\n3. Kolleru Lake — Andhra Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:vembanad-kol-wetland",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Vembanad-Kol Wetland is in Kerala. Pair 2 is correctly matched: Mansar (Surinsar-Mansar Lake) is in Jammu & Kashmir UT. Pair 3 is correctly matched: Kolleru Lake is in Andhra Pradesh.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Vembanad-Kol Wetland",
+     "value": "Kerala",
+     "correct": true,
+     "code": "ram:vembanad-kol-wetland"
+    },
+    {
+     "label": "Mansar (Surinsar-Mansar Lake)",
+     "value": "Jammu & Kashmir UT",
+     "correct": true,
+     "code": "ram:mansar-surinsar-mansar-lake"
+    },
+    {
+     "label": "Kolleru Lake",
+     "value": "Andhra Pradesh",
+     "correct": true,
+     "code": "ram:kolleru-lake"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q415",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Mansar (Surinsar-Mansar Lake) — Jammu & Kashmir UT\n2. Kolleru Lake — Arunachal Pradesh\n3. Point Calimere Wildlife and Bird Sanctuary — Assam\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:mansar-surinsar-mansar-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Mansar (Surinsar-Mansar Lake) is in Jammu & Kashmir UT. Pair 2 is wrong: Kolleru Lake is in Andhra Pradesh, not Arunachal Pradesh. Pair 3 is wrong: Point Calimere Wildlife and Bird Sanctuary is in Tamil Nadu, not Assam.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Mansar (Surinsar-Mansar Lake)",
+     "value": "Jammu & Kashmir UT",
+     "correct": true,
+     "code": "ram:mansar-surinsar-mansar-lake"
+    },
+    {
+     "label": "Kolleru Lake",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "ram:kolleru-lake"
+    },
+    {
+     "label": "Point Calimere Wildlife and Bird Sanctuary",
+     "value": "Assam",
+     "correct": false,
+     "code": "ram:point-calimere-wildlife-and-bird-sanctuary"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q416",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Kolleru Lake — Andhra Pradesh\n2. Point Calimere Wildlife and Bird Sanctuary — Arunachal Pradesh\n3. Wular Lake — Jammu & Kashmir UT\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:kolleru-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Kolleru Lake is in Andhra Pradesh. Pair 2 is wrong: Point Calimere Wildlife and Bird Sanctuary is in Tamil Nadu, not Arunachal Pradesh. Pair 3 is correctly matched: Wular Lake is in Jammu & Kashmir UT.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Kolleru Lake",
+     "value": "Andhra Pradesh",
+     "correct": true,
+     "code": "ram:kolleru-lake"
+    },
+    {
+     "label": "Point Calimere Wildlife and Bird Sanctuary",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "ram:point-calimere-wildlife-and-bird-sanctuary"
+    },
+    {
+     "label": "Wular Lake",
+     "value": "Jammu & Kashmir UT",
+     "correct": true,
+     "code": "ram:wular-lake"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q417",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Point Calimere Wildlife and Bird Sanctuary — Tamil Nadu\n2. Wular Lake — Jammu & Kashmir UT\n3. Tsomoriri — Ladakh UT\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:point-calimere-wildlife-and-bird-sanctuary",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Point Calimere Wildlife and Bird Sanctuary is in Tamil Nadu. Pair 2 is correctly matched: Wular Lake is in Jammu & Kashmir UT. Pair 3 is correctly matched: Tsomoriri is in Ladakh UT.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Point Calimere Wildlife and Bird Sanctuary",
+     "value": "Tamil Nadu",
+     "correct": true,
+     "code": "ram:point-calimere-wildlife-and-bird-sanctuary"
+    },
+    {
+     "label": "Wular Lake",
+     "value": "Jammu & Kashmir UT",
+     "correct": true,
+     "code": "ram:wular-lake"
+    },
+    {
+     "label": "Tsomoriri",
+     "value": "Ladakh UT",
+     "correct": true,
+     "code": "ram:tsomoriri"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q418",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Wular Lake — Jammu & Kashmir UT\n2. Tsomoriri — Ladakh UT\n3. East Kolkata Wetlands — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:wular-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Wular Lake is in Jammu & Kashmir UT. Pair 2 is correctly matched: Tsomoriri is in Ladakh UT. Pair 3 is wrong: East Kolkata Wetlands is in West Bengal, not Arunachal Pradesh.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Wular Lake",
+     "value": "Jammu & Kashmir UT",
+     "correct": true,
+     "code": "ram:wular-lake"
+    },
+    {
+     "label": "Tsomoriri",
+     "value": "Ladakh UT",
+     "correct": true,
+     "code": "ram:tsomoriri"
+    },
+    {
+     "label": "East Kolkata Wetlands",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "ram:east-kolkata-wetlands"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q419",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Tsomoriri — Andaman and Nicobar Islands\n2. East Kolkata Wetlands — Andhra Pradesh\n3. Bhoj Wetland — Madhya Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:bhoj-wetland",
+   "level": "ramsar",
+   "explain": "Pair 1 is wrong: Tsomoriri is in Ladakh UT, not Andaman and Nicobar Islands. Pair 2 is wrong: East Kolkata Wetlands is in West Bengal, not Andhra Pradesh. Pair 3 is correctly matched: Bhoj Wetland is in Madhya Pradesh.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Tsomoriri",
+     "value": "Andaman and Nicobar Islands",
+     "correct": false,
+     "code": "ram:tsomoriri"
+    },
+    {
+     "label": "East Kolkata Wetlands",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "ram:east-kolkata-wetlands"
+    },
+    {
+     "label": "Bhoj Wetland",
+     "value": "Madhya Pradesh",
+     "correct": true,
+     "code": "ram:bhoj-wetland"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q420",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. East Kolkata Wetlands — West Bengal\n2. Bhoj Wetland — Madhya Pradesh\n3. Surinsar (Surinsar-Mansar Lake) — Jammu & Kashmir UT\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:east-kolkata-wetlands",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: East Kolkata Wetlands is in West Bengal. Pair 2 is correctly matched: Bhoj Wetland is in Madhya Pradesh. Pair 3 is correctly matched: Surinsar (Surinsar-Mansar Lake) is in Jammu & Kashmir UT.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "East Kolkata Wetlands",
+     "value": "West Bengal",
+     "correct": true,
+     "code": "ram:east-kolkata-wetlands"
+    },
+    {
+     "label": "Bhoj Wetland",
+     "value": "Madhya Pradesh",
+     "correct": true,
+     "code": "ram:bhoj-wetland"
+    },
+    {
+     "label": "Surinsar (Surinsar-Mansar Lake)",
+     "value": "Jammu & Kashmir UT",
+     "correct": true,
+     "code": "ram:surinsar-surinsar-mansar-lake"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q421",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Bhoj Wetland — Madhya Pradesh\n2. Surinsar (Surinsar-Mansar Lake) — Andhra Pradesh\n3. Harike Lake — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:bhoj-wetland",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Bhoj Wetland is in Madhya Pradesh. Pair 2 is wrong: Surinsar (Surinsar-Mansar Lake) is in Jammu & Kashmir UT, not Andhra Pradesh. Pair 3 is wrong: Harike Lake is in Punjab, not Arunachal Pradesh.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Bhoj Wetland",
+     "value": "Madhya Pradesh",
+     "correct": true,
+     "code": "ram:bhoj-wetland"
+    },
+    {
+     "label": "Surinsar (Surinsar-Mansar Lake)",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "ram:surinsar-surinsar-mansar-lake"
+    },
+    {
+     "label": "Harike Lake",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "ram:harike-lake"
+    }
+   ],
+   "answer_index": 0
+  },
+  {
+   "id": "q422",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Surinsar (Surinsar-Mansar Lake) — Jammu & Kashmir UT\n2. Harike Lake — Andhra Pradesh\n3. Sasthamkotta Lake — Kerala\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:surinsar-surinsar-mansar-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Surinsar (Surinsar-Mansar Lake) is in Jammu & Kashmir UT. Pair 2 is wrong: Harike Lake is in Punjab, not Andhra Pradesh. Pair 3 is correctly matched: Sasthamkotta Lake is in Kerala.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Surinsar (Surinsar-Mansar Lake)",
+     "value": "Jammu & Kashmir UT",
+     "correct": true,
+     "code": "ram:surinsar-surinsar-mansar-lake"
+    },
+    {
+     "label": "Harike Lake",
+     "value": "Andhra Pradesh",
+     "correct": false,
+     "code": "ram:harike-lake"
+    },
+    {
+     "label": "Sasthamkotta Lake",
+     "value": "Kerala",
+     "correct": true,
+     "code": "ram:sasthamkotta-lake"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q423",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Harike Lake — Punjab\n2. Sasthamkotta Lake — Kerala\n3. Nalsarovar — Gujarat\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:harike-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Harike Lake is in Punjab. Pair 2 is correctly matched: Sasthamkotta Lake is in Kerala. Pair 3 is correctly matched: Nalsarovar is in Gujarat.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Harike Lake",
+     "value": "Punjab",
+     "correct": true,
+     "code": "ram:harike-lake"
+    },
+    {
+     "label": "Sasthamkotta Lake",
+     "value": "Kerala",
+     "correct": true,
+     "code": "ram:sasthamkotta-lake"
+    },
+    {
+     "label": "Nalsarovar",
+     "value": "Gujarat",
+     "correct": true,
+     "code": "ram:nalsarovar"
+    }
+   ],
+   "answer_index": 2
+  },
+  {
+   "id": "q424",
+   "type": "pair-match",
+   "question": "Consider the following pairs (Ramsar wetland — state):\n\n1. Sasthamkotta Lake — Kerala\n2. Nalsarovar — Gujarat\n3. Chandertal Wetland — Arunachal Pradesh\n\nHow many of the above pairs are correctly matched?",
+   "answer_code": "ram:sasthamkotta-lake",
+   "level": "ramsar",
+   "explain": "Pair 1 is correctly matched: Sasthamkotta Lake is in Kerala. Pair 2 is correctly matched: Nalsarovar is in Gujarat. Pair 3 is wrong: Chandertal Wetland is in Himachal Pradesh, not Arunachal Pradesh.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "choices": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "pairs": [
+    {
+     "label": "Sasthamkotta Lake",
+     "value": "Kerala",
+     "correct": true,
+     "code": "ram:sasthamkotta-lake"
+    },
+    {
+     "label": "Nalsarovar",
+     "value": "Gujarat",
+     "correct": true,
+     "code": "ram:nalsarovar"
+    },
+    {
+     "label": "Chandertal Wetland",
+     "value": "Arunachal Pradesh",
+     "correct": false,
+     "code": "ram:chandertal-wetland"
+    }
+   ],
+   "answer_index": 1
+  },
+  {
+   "id": "q425",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 protected areas in Maharashtra. Then write a 30-word note on any two of them.\n\n1. Melghat Wildlife Sanctuary (Maharashtra)\n2. Tadoba National Park (Maharashtra)\n3. Extended New Bor Sanctuary (Maharashtra)\n4. Bor Wildlife Sanctuary (Maharashtra)\n5. New Bor Wildlife Sanctuary (Maharashtra)\n6. Kanhargaon Wildlife Sanctuary (Maharashtra)\n7. Andhari Wildlife Sanctuary (Maharashtra)\n8. Koyana Wildlife Sanctuary (Maharashtra)\n9. Pranhita Wildlife Sanctuary (Maharashtra)\n10. GIB Wildlife Sanctuary (Maharashtra)",
+   "answer_code": "park:melghat-wildlife-sanctuary",
+   "level": "park",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "MoEFCC protected areas via PM GatiShakti (CC0)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "park:melghat-wildlife-sanctuary",
+     "label": "Melghat Wildlife Sanctuary",
+     "state": "Maharashtra"
+    },
+    {
+     "code": "park:tadoba-national-park",
+     "label": "Tadoba National Park",
+     "state": "Maharashtra"
+    },
+    {
+     "code": "park:extended-new-bor-sanctuary",
+     "label": "Extended New Bor Sanctuary",
+     "state": "Maharashtra"
+    },
+    {
+     "code": "park:bor-wildlife-sanctuary",
+     "label": "Bor Wildlife Sanctuary",
+     "state": "Maharashtra"
+    },
+    {
+     "code": "park:new-bor-wildlife-sanctuary",
+     "label": "New Bor Wildlife Sanctuary",
+     "state": "Maharashtra"
+    },
+    {
+     "code": "park:kanhargaon-wildlife-sanctuary",
+     "label": "Kanhargaon Wildlife Sanctuary",
+     "state": "Maharashtra"
+    },
+    {
+     "code": "park:andhari-wildlife-sanctuary",
+     "label": "Andhari Wildlife Sanctuary",
+     "state": "Maharashtra"
+    },
+    {
+     "code": "park:koyana-wildlife-sanctuary",
+     "label": "Koyana Wildlife Sanctuary",
+     "state": "Maharashtra"
+    },
+    {
+     "code": "park:pranhita-wildlife-sanctuary",
+     "label": "Pranhita Wildlife Sanctuary",
+     "state": "Maharashtra"
+    },
+    {
+     "code": "park:gib-wildlife-sanctuary",
+     "label": "GIB Wildlife Sanctuary",
+     "state": "Maharashtra"
+    }
+   ],
+   "model_key_points": [
+    "Melghat Wildlife Sanctuary — 779 km², Sanctuary, notified 1985, Maharashtra",
+    "Tadoba National Park — 116 km², National Park, notified 1955, Maharashtra",
+    "Extended New Bor Sanctuary — 61 km², Sanctuary, notified 1970, Maharashtra",
+    "Bor Wildlife Sanctuary — 61 km², Sanctuary, notified 1970, Maharashtra",
+    "New Bor Wildlife Sanctuary — 61 km², Sanctuary, notified 2012, Maharashtra",
+    "Kanhargaon Wildlife Sanctuary — 0 km², Sanctuary, Maharashtra",
+    "Andhari Wildlife Sanctuary — 509 km², Sanctuary, notified 1986, Maharashtra",
+    "Koyana Wildlife Sanctuary — 424 km², Sanctuary, notified 1985, Maharashtra",
+    "Pranhita Wildlife Sanctuary — 420 km², Sanctuary, notified 2014, Maharashtra",
+    "GIB Wildlife Sanctuary — 367 km², Sanctuary, notified 1979, Maharashtra"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q426",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 protected areas in Andaman & Nicobar. Then write a 30-word note on any two of them.\n\n1. Mahatma Gandhi Marine National Park (Andaman & Nicobar)\n2. Saddle Peak National Park (Andaman & Nicobar)\n3. Campbell Bay National Park (Andaman & Nicobar)\n4. Galathea National Park (Andaman & Nicobar)\n5. Mount Harriet National Park (Andaman & Nicobar)\n6. Loha Barrak Crocodile Sanctuary (Andaman & Nicobar)\n7. Spike (Andaman & Nicobar)\n8. Defence (Andaman & Nicobar)\n9. Buchanan (Andaman & Nicobar)\n10. KYD (Andaman & Nicobar)",
+   "answer_code": "park:mahatma-gandhi-marine-national-park",
+   "level": "park",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "MoEFCC protected areas via PM GatiShakti (CC0)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "park:mahatma-gandhi-marine-national-park",
+     "label": "Mahatma Gandhi Marine National Park",
+     "state": "Andaman & Nicobar"
+    },
+    {
+     "code": "park:saddle-peak-national-park",
+     "label": "Saddle Peak National Park",
+     "state": "Andaman & Nicobar"
+    },
+    {
+     "code": "park:campbell-bay-national-park",
+     "label": "Campbell Bay National Park",
+     "state": "Andaman & Nicobar"
+    },
+    {
+     "code": "park:galathea-national-park",
+     "label": "Galathea National Park",
+     "state": "Andaman & Nicobar"
+    },
+    {
+     "code": "park:mount-harriet-national-park",
+     "label": "Mount Harriet National Park",
+     "state": "Andaman & Nicobar"
+    },
+    {
+     "code": "park:loha-barrak-crocodile-sanctuary",
+     "label": "Loha Barrak Crocodile Sanctuary",
+     "state": "Andaman & Nicobar"
+    },
+    {
+     "code": "park:spike",
+     "label": "Spike",
+     "state": "Andaman & Nicobar"
+    },
+    {
+     "code": "park:defence",
+     "label": "Defence",
+     "state": "Andaman & Nicobar"
+    },
+    {
+     "code": "park:buchanan",
+     "label": "Buchanan",
+     "state": "Andaman & Nicobar"
+    },
+    {
+     "code": "park:kyd",
+     "label": "KYD",
+     "state": "Andaman & Nicobar"
+    }
+   ],
+   "model_key_points": [
+    "Mahatma Gandhi Marine National Park — 282 km², National Park, notified 1983, Andaman & Nicobar",
+    "Saddle Peak National Park — 32 km², National Park, notified 1987, Andaman & Nicobar",
+    "Campbell Bay National Park — 426 km², National Park, notified 1992, Andaman & Nicobar",
+    "Galathea National Park — 110 km², National Park, notified 1992, Andaman & Nicobar",
+    "Mount Harriet National Park — 47 km², National Park, notified 1987, Andaman & Nicobar",
+    "Loha Barrak Crocodile Sanctuary — 22 km², Sanctuary, notified 1987, Andaman & Nicobar",
+    "Spike — 12 km², Sanctuary, notified 1987, Andaman & Nicobar",
+    "Defence — 10 km², Sanctuary, notified 1987, Andaman & Nicobar",
+    "Buchanan — 9 km², Sanctuary, notified 1987, Andaman & Nicobar",
+    "KYD — 8 km², Sanctuary, notified 1987, Andaman & Nicobar"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q427",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 protected areas in Karnataka. Then write a 30-word note on any two of them.\n\n1. Bandipur National Park (Karnataka)\n2. Kudremukh National Park (Karnataka)\n3. Biligiri Rangantha Swamy Temple Tiger Reserve (Karnataka)\n4. Bhadra Tiger Reserve (Karnataka)\n5. Brahmagiri Wildlife Sanctuary (Karnataka)\n6. Pushpagiri Wildlife Sanctuary (Karnataka)\n7. Adichunchunagiri Wildlife Sanctuary (Karnataka)\n8. Ranganathittu Bird Sanctuary (Karnataka)\n9. Cauvery Wildlife Sanctuary (Karnataka)\n10. Sharavathy Wildlife Sanctuary (Karnataka)",
+   "answer_code": "park:bandipur-national-park",
+   "level": "park",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "MoEFCC protected areas via PM GatiShakti (CC0)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "park:bandipur-national-park",
+     "label": "Bandipur National Park",
+     "state": "Karnataka"
+    },
+    {
+     "code": "park:kudremukh-national-park",
+     "label": "Kudremukh National Park",
+     "state": "Karnataka"
+    },
+    {
+     "code": "park:biligiri-rangantha-swamy-temple-tiger-reserve",
+     "label": "Biligiri Rangantha Swamy Temple Tiger Reserve",
+     "state": "Karnataka"
+    },
+    {
+     "code": "park:bhadra-tiger-reserve",
+     "label": "Bhadra Tiger Reserve",
+     "state": "Karnataka"
+    },
+    {
+     "code": "park:brahmagiri-wildlife-sanctuary",
+     "label": "Brahmagiri Wildlife Sanctuary",
+     "state": "Karnataka"
+    },
+    {
+     "code": "park:pushpagiri-wildlife-sanctuary",
+     "label": "Pushpagiri Wildlife Sanctuary",
+     "state": "Karnataka"
+    },
+    {
+     "code": "park:adichunchunagiri-wildlife-sanctuary",
+     "label": "Adichunchunagiri Wildlife Sanctuary",
+     "state": "Karnataka"
+    },
+    {
+     "code": "park:ranganathittu-bird-sanctuary",
+     "label": "Ranganathittu Bird Sanctuary",
+     "state": "Karnataka"
+    },
+    {
+     "code": "park:cauvery-wildlife-sanctuary",
+     "label": "Cauvery Wildlife Sanctuary",
+     "state": "Karnataka"
+    },
+    {
+     "code": "park:sharavathy-wildlife-sanctuary",
+     "label": "Sharavathy Wildlife Sanctuary",
+     "state": "Karnataka"
+    }
+   ],
+   "model_key_points": [
+    "Bandipur National Park — 874 km², National Park, notified 1974, Karnataka",
+    "Kudremukh National Park — 600 km², National Park, notified 1987, Karnataka",
+    "Biligiri Rangantha Swamy Temple Tiger Reserve — 540 km², Sanctuary, notified 1987, Karnataka",
+    "Bhadra Tiger Reserve — 500 km², Sanctuary, notified 1974, Karnataka",
+    "Brahmagiri Wildlife Sanctuary — 181 km², Sanctuary, notified 1974, Karnataka",
+    "Pushpagiri Wildlife Sanctuary — 103 km², Sanctuary, notified 1987, Karnataka",
+    "Adichunchunagiri Wildlife Sanctuary — 1 km², Sanctuary, notified 1981, Karnataka",
+    "Ranganathittu Bird Sanctuary — 1 km², Sanctuary, notified 1940, Karnataka",
+    "Cauvery Wildlife Sanctuary — 1,028 km², Sanctuary, notified 1987, Karnataka",
+    "Sharavathy Wildlife Sanctuary — 930 km², Sanctuary, notified 1974, 2019, Karnataka"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q428",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 protected areas in Madhya Pradesh. Then write a 30-word note on any two of them.\n\n1. Kanha National Park (Madhya Pradesh)\n2. Satpura National Park (Madhya Pradesh)\n3. Bori Wildlife Sanctuary (Madhya Pradesh)\n4. Bandhavgarh National Park (Madhya Pradesh)\n5. Pench National Park (Madhya Pradesh)\n6. Noradehi WL Sanctuary (Madhya Pradesh)\n7. Ratapani WL Sanctuary (Madhya Pradesh)\n8. Kuno Palpur Wildlife Santuary (Madhya Pradesh)\n9. Panna National Park (Madhya Pradesh)\n10. Ghatigaon Santuary (Madhya Pradesh)",
+   "answer_code": "park:kanha-national-park",
+   "level": "park",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "MoEFCC protected areas via PM GatiShakti (CC0)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "park:kanha-national-park",
+     "label": "Kanha National Park",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "code": "park:satpura-national-park",
+     "label": "Satpura National Park",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "code": "park:bori-wildlife-sanctuary",
+     "label": "Bori Wildlife Sanctuary",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "code": "park:bandhavgarh-national-park",
+     "label": "Bandhavgarh National Park",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "code": "park:pench-national-park",
+     "label": "Pench National Park",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "code": "park:noradehi-wl-sanctuary",
+     "label": "Noradehi WL Sanctuary",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "code": "park:ratapani-wl-sanctuary",
+     "label": "Ratapani WL Sanctuary",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "code": "park:kuno-palpur-wildlife-santuary",
+     "label": "Kuno Palpur Wildlife Santuary",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "code": "park:panna-national-park",
+     "label": "Panna National Park",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "code": "park:ghatigaon-santuary",
+     "label": "Ghatigaon Santuary",
+     "state": "Madhya Pradesh"
+    }
+   ],
+   "model_key_points": [
+    "Kanha National Park — 940 km², National Park, notified 1955, Madhya Pradesh",
+    "Satpura National Park — 585 km², National Park, notified 1981, Madhya Pradesh",
+    "Bori Wildlife Sanctuary — 486 km², Sanctuary, notified 1977, Madhya Pradesh",
+    "Bandhavgarh National Park — 449 km², National Park, notified 1968, Madhya Pradesh",
+    "Pench National Park — 293 km², National Park, notified 1975, Madhya Pradesh",
+    "Noradehi WL Sanctuary — 1,197 km², Sanctuary, notified 1984, Madhya Pradesh",
+    "Ratapani WL Sanctuary — 911 km², Sanctuary, notified 1978, Madhya Pradesh",
+    "Kuno Palpur Wildlife Santuary — 749 km², Sanctuary, notified 2018, Madhya Pradesh",
+    "Panna National Park — 543 km², National Park, notified 1981, Madhya Pradesh",
+    "Ghatigaon Santuary — 511 km², Sanctuary, notified 1981, Madhya Pradesh"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q429",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 protected areas in Himachal Pradesh. Then write a 30-word note on any two of them.\n\n1. Great Himalayan National Park (Himachal Pradesh)\n2. Kibber Wildlife Sanctuary (Himachal Pradesh)\n3. Dhauladhar Wildlife Sanctuary (Himachal Pradesh)\n4. Khir Ganga National Park (Himachal Pradesh)\n5. Pin Valley National Park (Himachal Pradesh)\n6. Rupi Bhava Sanctuary (Himachal Pradesh)\n7. Kugti Wildlife Sanctuary (Himachal Pradesh)\n8. Sechu Tuan Wildlife Sanctuary (Himachal Pradesh)\n9. Rakchham Chitkul Wildlife Sanctuary (Himachal Pradesh)\n10. Pong Dam Wildlife Sanctuary (Himachal Pradesh)",
+   "answer_code": "park:great-himalayan-national-park",
+   "level": "park",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "MoEFCC protected areas via PM GatiShakti (CC0)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "park:great-himalayan-national-park",
+     "label": "Great Himalayan National Park",
+     "state": "Himachal Pradesh"
+    },
+    {
+     "code": "park:kibber-wildlife-sanctuary",
+     "label": "Kibber Wildlife Sanctuary",
+     "state": "Himachal Pradesh"
+    },
+    {
+     "code": "park:dhauladhar-wildlife-sanctuary",
+     "label": "Dhauladhar Wildlife Sanctuary",
+     "state": "Himachal Pradesh"
+    },
+    {
+     "code": "park:khir-ganga-national-park",
+     "label": "Khir Ganga National Park",
+     "state": "Himachal Pradesh"
+    },
+    {
+     "code": "park:pin-valley-national-park",
+     "label": "Pin Valley National Park",
+     "state": "Himachal Pradesh"
+    },
+    {
+     "code": "park:rupi-bhava-sanctuary",
+     "label": "Rupi Bhava Sanctuary",
+     "state": "Himachal Pradesh"
+    },
+    {
+     "code": "park:kugti-wildlife-sanctuary",
+     "label": "Kugti Wildlife Sanctuary",
+     "state": "Himachal Pradesh"
+    },
+    {
+     "code": "park:sechu-tuan-wildlife-sanctuary",
+     "label": "Sechu Tuan Wildlife Sanctuary",
+     "state": "Himachal Pradesh"
+    },
+    {
+     "code": "park:rakchham-chitkul-wildlife-sanctuary",
+     "label": "Rakchham Chitkul Wildlife Sanctuary",
+     "state": "Himachal Pradesh"
+    },
+    {
+     "code": "park:pong-dam-wildlife-sanctuary",
+     "label": "Pong Dam Wildlife Sanctuary",
+     "state": "Himachal Pradesh"
+    }
+   ],
+   "model_key_points": [
+    "Great Himalayan National Park — 754 km², National Park, notified 1984, Himachal Pradesh",
+    "Kibber Wildlife Sanctuary — 2,220 km², Sanctuary, notified 1992, Himachal Pradesh",
+    "Dhauladhar Wildlife Sanctuary — 983 km², Sanctuary, notified 1994, Himachal Pradesh",
+    "Khir Ganga National Park — 710 km², National Park, notified 2010, Himachal Pradesh",
+    "Pin Valley National Park — 675 km², National Park, notified 1987, Himachal Pradesh",
+    "Rupi Bhava Sanctuary — 503 km², Sanctuary, notified 1982, Himachal Pradesh",
+    "Kugti Wildlife Sanctuary — 406 km², Sanctuary, notified 1962, Himachal Pradesh",
+    "Sechu Tuan Wildlife Sanctuary — 390 km², Sanctuary, notified 1962, Himachal Pradesh",
+    "Rakchham Chitkul Wildlife Sanctuary — 304 km², Sanctuary, notified 1989, Himachal Pradesh",
+    "Pong Dam Wildlife Sanctuary — 208 km², Sanctuary, notified 1982, Himachal Pradesh"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q430",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 protected areas in Tamil Nadu. Then write a 30-word note on any two of them.\n\n1. Pulicat Lake Bird Wildlife Santuary (Tamil Nadu)\n2. Point Calimere Wildlife Sanctuary B-Block (Tamil Nadu)\n3. Mudumalai Tiger Resrve (Tamil Nadu)\n4. Mukurthi National Park (Tamil Nadu)\n5. Point Calimere Wildlife Sanctuary A-Block (Tamil Nadu)\n6. Gulf of Mannar Marine National Park (Tamil Nadu)\n7. Vedanthangal Bird Sanctuary (Tamil Nadu)\n8. Kodaikanal Wildlife Santuary (Tamil Nadu)\n9. Cauvery North Wildlife Sanctuary (Tamil Nadu)\n10. Grizzled Squirrel Wildlife Santuary (Tamil Nadu)",
+   "answer_code": "park:pulicat-lake-bird-wildlife-santuary",
+   "level": "park",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "MoEFCC protected areas via PM GatiShakti (CC0)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "park:pulicat-lake-bird-wildlife-santuary",
+     "label": "Pulicat Lake Bird Wildlife Santuary",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "park:point-calimere-wildlife-sanctuary-b-block",
+     "label": "Point Calimere Wildlife Sanctuary B-Block",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "park:mudumalai-tiger-resrve",
+     "label": "Mudumalai Tiger Resrve",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "park:mukurthi-national-park",
+     "label": "Mukurthi National Park",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "park:point-calimere-wildlife-sanctuary-a-block",
+     "label": "Point Calimere Wildlife Sanctuary A-Block",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "park:gulf-of-mannar-marine-national-park",
+     "label": "Gulf of Mannar Marine National Park",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "park:vedanthangal-bird-sanctuary",
+     "label": "Vedanthangal Bird Sanctuary",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "park:kodaikanal-wildlife-santuary",
+     "label": "Kodaikanal Wildlife Santuary",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "park:cauvery-north-wildlife-sanctuary",
+     "label": "Cauvery North Wildlife Sanctuary",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "park:grizzled-squirrel-wildlife-santuary",
+     "label": "Grizzled Squirrel Wildlife Santuary",
+     "state": "Tamil Nadu"
+    }
+   ],
+   "model_key_points": [
+    "Pulicat Lake Bird Wildlife Santuary — 154 km², Sanctuary, notified 1980, Tamil Nadu",
+    "Point Calimere Wildlife Sanctuary B-Block — 124 km², Sanctuary, notified 2013, Tamil Nadu",
+    "Mudumalai Tiger Resrve — 103 km², National Park/Sanctuary, notified 1990, Tamil Nadu",
+    "Mukurthi National Park — 78 km², National Park, notified 1990, Tamil Nadu",
+    "Point Calimere Wildlife Sanctuary A-Block — 17 km², Sanctuary, notified 1967, Tamil Nadu",
+    "Gulf of Mannar Marine National Park — 6 km², National Park, notified 1980, Tamil Nadu",
+    "Vedanthangal Bird Sanctuary — 0 km², Sanctuary, notified 1936, Tamil Nadu",
+    "Kodaikanal Wildlife Santuary — 609 km², Sanctuary, notified 2013, Tamil Nadu",
+    "Cauvery North Wildlife Sanctuary — 504 km², Sanctuary, notified 2014, Tamil Nadu",
+    "Grizzled Squirrel Wildlife Santuary — 485 km², Sanctuary, notified 1988, Tamil Nadu"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q431",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 protected areas in Rajasthan. Then write a 30-word note on any two of them.\n\n1. Desert National Park (Rajasthan)\n2. Kumbhalgarh Wildlife Sanctuary (Rajasthan)\n3. Ranthambore National Park (Rajasthan)\n4. Sariska Santuary (Rajasthan)\n5. Keoladeo National Park (Rajasthan)\n6. Phulwari Ki Nal Wildlife Sanctuary (Rajasthan)\n7. Keladevi Sanctuary (Rajasthan)\n8. Tadgarh Raoli Wildlife Sanctuary (Rajasthan)\n9. Sitamata Wildlife Sanctuary (Rajasthan)\n10. Mount Abu Wildlife Sanctuary (Rajasthan)",
+   "answer_code": "park:desert-national-park",
+   "level": "park",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "MoEFCC protected areas via PM GatiShakti (CC0)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "park:desert-national-park",
+     "label": "Desert National Park",
+     "state": "Rajasthan"
+    },
+    {
+     "code": "park:kumbhalgarh-wildlife-sanctuary",
+     "label": "Kumbhalgarh Wildlife Sanctuary",
+     "state": "Rajasthan"
+    },
+    {
+     "code": "park:ranthambore-national-park",
+     "label": "Ranthambore National Park",
+     "state": "Rajasthan"
+    },
+    {
+     "code": "park:sariska-santuary",
+     "label": "Sariska Santuary",
+     "state": "Rajasthan"
+    },
+    {
+     "code": "park:keoladeo-national-park",
+     "label": "Keoladeo National Park",
+     "state": "Rajasthan"
+    },
+    {
+     "code": "park:phulwari-ki-nal-wildlife-sanctuary",
+     "label": "Phulwari Ki Nal Wildlife Sanctuary",
+     "state": "Rajasthan"
+    },
+    {
+     "code": "park:keladevi-sanctuary",
+     "label": "Keladevi Sanctuary",
+     "state": "Rajasthan"
+    },
+    {
+     "code": "park:tadgarh-raoli-wildlife-sanctuary",
+     "label": "Tadgarh Raoli Wildlife Sanctuary",
+     "state": "Rajasthan"
+    },
+    {
+     "code": "park:sitamata-wildlife-sanctuary",
+     "label": "Sitamata Wildlife Sanctuary",
+     "state": "Rajasthan"
+    },
+    {
+     "code": "park:mount-abu-wildlife-sanctuary",
+     "label": "Mount Abu Wildlife Sanctuary",
+     "state": "Rajasthan"
+    }
+   ],
+   "model_key_points": [
+    "Desert National Park — 3,162 km², National Park, notified 1992, Rajasthan",
+    "Kumbhalgarh Wildlife Sanctuary — 609 km², Sanctuary, notified 1971, Rajasthan",
+    "Ranthambore National Park — 282 km², National Park, notified 1980, Rajasthan",
+    "Sariska Santuary — 219 km², Sanctuary, notified 1955, Rajasthan",
+    "Keoladeo National Park — 29 km², National Park, notified 1981, Rajasthan",
+    "Phulwari Ki Nal Wildlife Sanctuary — 693 km², Sanctuary, notified 1983, Rajasthan",
+    "Keladevi Sanctuary — 676 km², Sanctuary, notified 1983, Rajasthan",
+    "Tadgarh Raoli Wildlife Sanctuary — 495 km², Sanctuary, notified 1983, Rajasthan",
+    "Sitamata Wildlife Sanctuary — 423 km², Sanctuary, notified 1979, Rajasthan",
+    "Mount Abu Wildlife Sanctuary — 326 km², Sanctuary, notified 1960, Rajasthan"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q432",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 protected areas in Gujarat. Then write a 30-word note on any two of them.\n\n1. Kachchh Desert Sanctuary (Gujarat)\n2. Gir Wildlife Sanctuary (Gujarat)\n3. Gir National Park (Gujarat)\n4. Girnar Wildlife Sanctuary (Gujarat)\n5. Black Buck Velavadar National Park (Gujarat)\n6. Wild Ass Sanctuary (Gujarat)\n7. North Block Wildlife Sanctuary (Gujarat)\n8. Shoolpaneshwar Wildlife Sanctuary (Gujarat)\n9. Balaram Ambaji Wildlife Sanctuary (Gujarat)\n10. Narayan Sarovar Wildlife Sanctuary (Gujarat)",
+   "answer_code": "park:kachchh-desert-sanctuary",
+   "level": "park",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "MoEFCC protected areas via PM GatiShakti (CC0)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "park:kachchh-desert-sanctuary",
+     "label": "Kachchh Desert Sanctuary",
+     "state": "Gujarat"
+    },
+    {
+     "code": "park:gir-wildlife-sanctuary",
+     "label": "Gir Wildlife Sanctuary",
+     "state": "Gujarat"
+    },
+    {
+     "code": "park:gir-national-park",
+     "label": "Gir National Park",
+     "state": "Gujarat"
+    },
+    {
+     "code": "park:girnar-wildlife-sanctuary",
+     "label": "Girnar Wildlife Sanctuary",
+     "state": "Gujarat"
+    },
+    {
+     "code": "park:black-buck-velavadar-national-park",
+     "label": "Black Buck Velavadar National Park",
+     "state": "Gujarat"
+    },
+    {
+     "code": "park:wild-ass-sanctuary",
+     "label": "Wild Ass Sanctuary",
+     "state": "Gujarat"
+    },
+    {
+     "code": "park:north-block-wildlife-sanctuary",
+     "label": "North Block Wildlife Sanctuary",
+     "state": "Gujarat"
+    },
+    {
+     "code": "park:shoolpaneshwar-wildlife-sanctuary",
+     "label": "Shoolpaneshwar Wildlife Sanctuary",
+     "state": "Gujarat"
+    },
+    {
+     "code": "park:balaram-ambaji-wildlife-sanctuary",
+     "label": "Balaram Ambaji Wildlife Sanctuary",
+     "state": "Gujarat"
+    },
+    {
+     "code": "park:narayan-sarovar-wildlife-sanctuary",
+     "label": "Narayan Sarovar Wildlife Sanctuary",
+     "state": "Gujarat"
+    }
+   ],
+   "model_key_points": [
+    "Kachchh Desert Sanctuary — 7,506 km², Sanctuary, notified 1986, Gujarat",
+    "Gir Wildlife Sanctuary — 1,153 km², Sanctuary, notified 1965, Gujarat",
+    "Gir National Park — 259 km², National Park, notified 1975, Gujarat",
+    "Girnar Wildlife Sanctuary — 179 km², Sanctuary, notified 2008, Gujarat",
+    "Black Buck Velavadar National Park — 34 km², National Park, notified 1976, Gujarat",
+    "Wild Ass Sanctuary — 4,954 km², Sanctuary, notified 1973, Gujarat",
+    "North Block Wildlife Sanctuary — 1,153 km², Sanctuary, notified 1965, Gujarat",
+    "Shoolpaneshwar Wildlife Sanctuary — 608 km², Sanctuary, notified 1982, Gujarat",
+    "Balaram Ambaji Wildlife Sanctuary — 542 km², Sanctuary, notified 1989, Gujarat",
+    "Narayan Sarovar Wildlife Sanctuary — 443 km², Sanctuary, notified 1995, Gujarat"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q433",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 protected areas in Assam. Then write a 30-word note on any two of them.\n\n1. Kaziranga National Park Core (Assam)\n2. Bornadi Wildlife Sanctuary (Assam)\n3. Bherjan Borajan Padumoni Wildlife Santuary (Assam)\n4. Mans National Park (Assam)\n5. Marat Longri Wildlife Sanctuary (Assam)\n6. Dirbu Saikhowa National Park (Assam)\n7. Barail Wildlife Santuary (Assam)\n8. North Karbi Anglong Wildlife Sanctuary (Assam)\n9. East Karbi Anglong Wildlife Sanctury (Assam)\n10. Sonai Rupai  Wildlife Santuary (Assam)",
+   "answer_code": "park:kaziranga-national-park-core",
+   "level": "park",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "MoEFCC protected areas via PM GatiShakti (CC0)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "park:kaziranga-national-park-core",
+     "label": "Kaziranga National Park Core",
+     "state": "Assam"
+    },
+    {
+     "code": "park:bornadi-wildlife-sanctuary",
+     "label": "Bornadi Wildlife Sanctuary",
+     "state": "Assam"
+    },
+    {
+     "code": "park:bherjan-borajan-padumoni-wildlife-santuary",
+     "label": "Bherjan Borajan Padumoni Wildlife Santuary",
+     "state": "Assam"
+    },
+    {
+     "code": "park:mans-national-park",
+     "label": "Mans National Park",
+     "state": "Assam"
+    },
+    {
+     "code": "park:marat-longri-wildlife-sanctuary",
+     "label": "Marat Longri Wildlife Sanctuary",
+     "state": "Assam"
+    },
+    {
+     "code": "park:dirbu-saikhowa-national-park",
+     "label": "Dirbu Saikhowa National Park",
+     "state": "Assam"
+    },
+    {
+     "code": "park:barail-wildlife-santuary",
+     "label": "Barail Wildlife Santuary",
+     "state": "Assam"
+    },
+    {
+     "code": "park:north-karbi-anglong-wildlife-sanctuary",
+     "label": "North Karbi Anglong Wildlife Sanctuary",
+     "state": "Assam"
+    },
+    {
+     "code": "park:east-karbi-anglong-wildlife-sanctury",
+     "label": "East Karbi Anglong Wildlife Sanctury",
+     "state": "Assam"
+    },
+    {
+     "code": "park:sonai-rupai-wildlife-santuary",
+     "label": "Sonai Rupai  Wildlife Santuary",
+     "state": "Assam"
+    }
+   ],
+   "model_key_points": [
+    "Kaziranga National Park Core — 859 km², National Park, notified 1974, Assam",
+    "Bornadi Wildlife Sanctuary — 26 km², Sanctuary, notified 1980, Assam",
+    "Bherjan Borajan Padumoni Wildlife Santuary — 7 km², Sanctuary, notified 1999, Assam",
+    "Mans National Park — 500 km², National Park, notified 1990, Assam",
+    "Marat Longri Wildlife Sanctuary — 451 km², Sanctuary, notified 2003, Assam",
+    "Dirbu Saikhowa National Park — 340 km², National Park, notified 1999, Assam",
+    "Barail Wildlife Santuary — 326 km², Sanctuary, notified 2004, Assam",
+    "North Karbi Anglong Wildlife Sanctuary — 222 km², Sanctuary, notified 2000, Assam",
+    "East Karbi Anglong Wildlife Sanctury — 222 km², Sanctuary, notified 2000, Assam",
+    "Sonai Rupai  Wildlife Santuary — 220 km², Sanctuary, notified 1998, Assam"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q434",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 protected areas in Kerala. Then write a 30-word note on any two of them.\n\n1. Periyar Wildlife Sanctuary Tiger Reserve (Kerala)\n2. Eravikulam National Park (Kerala)\n3. Silent Valley National Park (Kerala)\n4. Wayanad Wildlife Sanctuary (Kerala)\n5. Parambikulam Wildlife Sanctuary Tiger Reserve (Kerala)\n6. Karimpuzha Wildlife Sanctuary (Kerala)\n7. Neyyar Wildlife Sanctuary (Kerala)\n8. Peechi-Vazhani Wildlife Sanctuary (Kerala)\n9. Shenduruney Wildlife Sanctuary (Kerala)\n10. Chinnar Wildlife Sanctuary (Kerala)",
+   "answer_code": "park:periyar-wildlife-sanctuary-tiger-reserve",
+   "level": "park",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "MoEFCC protected areas via PM GatiShakti (CC0)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "park:periyar-wildlife-sanctuary-tiger-reserve",
+     "label": "Periyar Wildlife Sanctuary Tiger Reserve",
+     "state": "Kerala"
+    },
+    {
+     "code": "park:eravikulam-national-park",
+     "label": "Eravikulam National Park",
+     "state": "Kerala"
+    },
+    {
+     "code": "park:silent-valley-national-park",
+     "label": "Silent Valley National Park",
+     "state": "Kerala"
+    },
+    {
+     "code": "park:wayanad-wildlife-sanctuary",
+     "label": "Wayanad Wildlife Sanctuary",
+     "state": "Kerala"
+    },
+    {
+     "code": "park:parambikulam-wildlife-sanctuary-tiger-reserve",
+     "label": "Parambikulam Wildlife Sanctuary Tiger Reserve",
+     "state": "Kerala"
+    },
+    {
+     "code": "park:karimpuzha-wildlife-sanctuary",
+     "label": "Karimpuzha Wildlife Sanctuary",
+     "state": "Kerala"
+    },
+    {
+     "code": "park:neyyar-wildlife-sanctuary",
+     "label": "Neyyar Wildlife Sanctuary",
+     "state": "Kerala"
+    },
+    {
+     "code": "park:peechi-vazhani-wildlife-sanctuary",
+     "label": "Peechi-Vazhani Wildlife Sanctuary",
+     "state": "Kerala"
+    },
+    {
+     "code": "park:shenduruney-wildlife-sanctuary",
+     "label": "Shenduruney Wildlife Sanctuary",
+     "state": "Kerala"
+    },
+    {
+     "code": "park:chinnar-wildlife-sanctuary",
+     "label": "Chinnar Wildlife Sanctuary",
+     "state": "Kerala"
+    }
+   ],
+   "model_key_points": [
+    "Periyar Wildlife Sanctuary Tiger Reserve — 427 km², Sanctuary, notified 1950, Kerala",
+    "Eravikulam National Park — 97 km², National Park, notified 1978, Kerala",
+    "Silent Valley National Park — 90 km², National Park, notified 1984, Kerala",
+    "Wayanad Wildlife Sanctuary — 344 km², Sanctuary, notified 1973, Kerala",
+    "Parambikulam Wildlife Sanctuary Tiger Reserve — 285 km², Sanctuary, notified 1973, Kerala",
+    "Karimpuzha Wildlife Sanctuary — 228 km², Sanctuary, notified 2019, Kerala",
+    "Neyyar Wildlife Sanctuary — 128 km², Sanctuary, notified 1958, Kerala",
+    "Peechi-Vazhani Wildlife Sanctuary — 125 km², Sanctuary, notified 1958, Kerala",
+    "Shenduruney Wildlife Sanctuary — 100 km², Sanctuary, notified 1984, Kerala",
+    "Chinnar Wildlife Sanctuary — 90 km², Sanctuary, notified 1984, Kerala"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q435",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 protected areas in Uttar Pradesh. Then write a 30-word note on any two of them.\n\n1. Hastinapur Wildlife Sanctury (Uttar Pradesh)\n2. Chambal Wildlife Sanctuary (Uttar Pradesh)\n3. Kaimur Wildlife Santuary (Uttar Pradesh)\n4. Sohelwa Wildlife Santuary (Uttar Pradesh)\n5. Sohagibarwa Wildlife Santuary (Uttar Pradesh)\n6. Lakh Bahosi Bird Santuary (Uttar Pradesh)\n7. Chandraprabha Wildlife Sanctury (Uttar Pradesh)\n8. Jai Prakash Narayan-Surhatal Bird Santuary (Uttar Pradesh)\n9. Bakhira Wildlife Sanctuary (Uttar Pradesh)\n10. Parvati Aranga Bird Sanctuary (Uttar Pradesh)",
+   "answer_code": "park:hastinapur-wildlife-sanctury",
+   "level": "park",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "MoEFCC protected areas via PM GatiShakti (CC0)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "park:hastinapur-wildlife-sanctury",
+     "label": "Hastinapur Wildlife Sanctury",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "park:chambal-wildlife-sanctuary",
+     "label": "Chambal Wildlife Sanctuary",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "park:kaimur-wildlife-santuary",
+     "label": "Kaimur Wildlife Santuary",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "park:sohelwa-wildlife-santuary",
+     "label": "Sohelwa Wildlife Santuary",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "park:sohagibarwa-wildlife-santuary",
+     "label": "Sohagibarwa Wildlife Santuary",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "park:lakh-bahosi-bird-santuary",
+     "label": "Lakh Bahosi Bird Santuary",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "park:chandraprabha-wildlife-sanctury",
+     "label": "Chandraprabha Wildlife Sanctury",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "park:jai-prakash-narayan-surhatal-bird-santuary",
+     "label": "Jai Prakash Narayan-Surhatal Bird Santuary",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "park:bakhira-wildlife-sanctuary",
+     "label": "Bakhira Wildlife Sanctuary",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "park:parvati-aranga-bird-sanctuary",
+     "label": "Parvati Aranga Bird Sanctuary",
+     "state": "Uttar Pradesh"
+    }
+   ],
+   "model_key_points": [
+    "Hastinapur Wildlife Sanctury — 2,073 km², Sanctuary, notified 1986, Uttar Pradesh",
+    "Chambal Wildlife Sanctuary — 635 km², Sanctuary, notified 1979, Uttar Pradesh",
+    "Kaimur Wildlife Santuary — 501 km², Sanctuary, notified 1982, Uttar Pradesh",
+    "Sohelwa Wildlife Santuary — 452 km², Sanctuary, notified 1988, Uttar Pradesh",
+    "Sohagibarwa Wildlife Santuary — 428 km², Sanctuary, notified 1987, Uttar Pradesh",
+    "Lakh Bahosi Bird Santuary — 80 km², Sanctuary, notified 1988, Uttar Pradesh",
+    "Chandraprabha Wildlife Sanctury — 78 km², Sanctuary, notified 1957, Uttar Pradesh",
+    "Jai Prakash Narayan-Surhatal Bird Santuary — 34 km², Sanctuary, notified 1991, Uttar Pradesh",
+    "Bakhira Wildlife Sanctuary — 29 km², Sanctuary, notified 1990, Uttar Pradesh",
+    "Parvati Aranga Bird Sanctuary — 11 km², Sanctuary, notified 1990, Uttar Pradesh"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q436",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 protected areas in Andhra Pradesh. Then write a 30-word note on any two of them.\n\n1. Pulicat Bird Sanctuary (Andhra Pradesh)\n2. Nagarjuna Sagar-Srisailam Wildlife Sanctuary (Andhra Pradesh)\n3. Gundla Brahmeswaram Wildlife Sanctuary (Andhra Pradesh)\n4. Sri Lankamalleswara Wildlife Sanctuary (Andhra Pradesh)\n5. Papikonda National Park (Andhra Pradesh)\n6. Nellapattu Bird Sanctuary (Andhra Pradesh)\n7. Great Indian Bustard-Rollapadu Wildlife Sanctuary (Andhra Pradesh)\n8. Koundinya Wildlife Sanctuary (Andhra Pradesh)\n9. Sri Venkateswara National Park (Andhra Pradesh)\n10. Kolleru Old Bird Sanctuary (Andhra Pradesh)",
+   "answer_code": "park:pulicat-bird-sanctuary",
+   "level": "park",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "protected-areas"
+   ],
+   "source": "MoEFCC protected areas via PM GatiShakti (CC0)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "park:pulicat-bird-sanctuary",
+     "label": "Pulicat Bird Sanctuary",
+     "state": "Andhra Pradesh"
+    },
+    {
+     "code": "park:nagarjuna-sagar-srisailam-wildlife-sanctuary",
+     "label": "Nagarjuna Sagar-Srisailam Wildlife Sanctuary",
+     "state": "Andhra Pradesh"
+    },
+    {
+     "code": "park:gundla-brahmeswaram-wildlife-sanctuary",
+     "label": "Gundla Brahmeswaram Wildlife Sanctuary",
+     "state": "Andhra Pradesh"
+    },
+    {
+     "code": "park:sri-lankamalleswara-wildlife-sanctuary",
+     "label": "Sri Lankamalleswara Wildlife Sanctuary",
+     "state": "Andhra Pradesh"
+    },
+    {
+     "code": "park:papikonda-national-park",
+     "label": "Papikonda National Park",
+     "state": "Andhra Pradesh"
+    },
+    {
+     "code": "park:nellapattu-bird-sanctuary",
+     "label": "Nellapattu Bird Sanctuary",
+     "state": "Andhra Pradesh"
+    },
+    {
+     "code": "park:great-indian-bustard-rollapadu-wildlife-sanctuary",
+     "label": "Great Indian Bustard-Rollapadu Wildlife Sanctuary",
+     "state": "Andhra Pradesh"
+    },
+    {
+     "code": "park:koundinya-wildlife-sanctuary",
+     "label": "Koundinya Wildlife Sanctuary",
+     "state": "Andhra Pradesh"
+    },
+    {
+     "code": "park:sri-venkateswara-national-park",
+     "label": "Sri Venkateswara National Park",
+     "state": "Andhra Pradesh"
+    },
+    {
+     "code": "park:kolleru-old-bird-sanctuary",
+     "label": "Kolleru Old Bird Sanctuary",
+     "state": "Andhra Pradesh"
+    }
+   ],
+   "model_key_points": [
+    "Pulicat Bird Sanctuary — 6 km², Sanctuary, notified 1988, Andhra Pradesh",
+    "Nagarjuna Sagar-Srisailam Wildlife Sanctuary — 5 km², Sanctuary, notified 1976, Andhra Pradesh",
+    "Gundla Brahmeswaram Wildlife Sanctuary — 1,194 km², Sanctuary, notified 1990, Andhra Pradesh",
+    "Sri Lankamalleswara Wildlife Sanctuary — 1,031 km², Sanctuary, notified 1997, Andhra Pradesh",
+    "Papikonda National Park — 1,013 km², National Park, notified 2008, Andhra Pradesh",
+    "Nellapattu Bird Sanctuary — 600 km², Sanctuary, notified 1976, Andhra Pradesh",
+    "Great Indian Bustard-Rollapadu Wildlife Sanctuary — 464 km², Sanctuary, notified 1988, Andhra Pradesh",
+    "Koundinya Wildlife Sanctuary — 358 km², Sanctuary, notified 1990, Andhra Pradesh",
+    "Sri Venkateswara National Park — 354 km², National Park, notified 1989, Andhra Pradesh",
+    "Kolleru Old Bird Sanctuary — 309 km², Sanctuary, notified 1953, Andhra Pradesh"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q437",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 Ramsar wetlands in Tamil Nadu. Then write a 30-word note on any two of them.\n\n1. Point Calimere Wildlife and Bird Sanctuary (Thiruvarur, Tamil Nadu)\n2. Karaivetti (Ariyalurtamil Nadu, Tamil Nadu)\n3. Vedanthangal (Chengalpattutamil Nadu, Tamil Nadu)\n4. Karikili (Chengalpattutamil Nadu, Tamil Nadu)\n5. Pichavaram (Cuddaloretamil Nadu, Tamil Nadu)\n6. Vellode (Erodetamil Nadu, Tamil Nadu)\n7. Vembannur (Kanniyakumaritamil Nadu, Tamil Nadu)\n8. Suchindram Theroor (Kanniyakumaritamil Nadu, Tamil Nadu)\n9. Longwood Shola (The Nilgiristamil Nadu, Tamil Nadu)\n10. Kanjirankulam (Ramanathapuramtamil Nadu, Tamil Nadu)",
+   "answer_code": "ram:point-calimere-wildlife-and-bird-sanctuary",
+   "level": "ramsar",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "ram:point-calimere-wildlife-and-bird-sanctuary",
+     "label": "Point Calimere Wildlife and Bird Sanctuary",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "ram:karaivetti",
+     "label": "Karaivetti",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "ram:vedanthangal",
+     "label": "Vedanthangal",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "ram:karikili",
+     "label": "Karikili",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "ram:pichavaram",
+     "label": "Pichavaram",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "ram:vellode",
+     "label": "Vellode",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "ram:vembannur",
+     "label": "Vembannur",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "ram:suchindram-theroor",
+     "label": "Suchindram Theroor",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "ram:longwood-shola",
+     "label": "Longwood Shola",
+     "state": "Tamil Nadu"
+    },
+    {
+     "code": "ram:kanjirankulam",
+     "label": "Kanjirankulam",
+     "state": "Tamil Nadu"
+    }
+   ],
+   "model_key_points": [
+    "Point Calimere Wildlife and Bird Sanctuary — Thiruvarur, Tamil Nadu",
+    "Karaivetti — Ariyalurtamil Nadu, Tamil Nadu",
+    "Vedanthangal — Chengalpattutamil Nadu, Tamil Nadu",
+    "Karikili — Chengalpattutamil Nadu, Tamil Nadu",
+    "Pichavaram — Cuddaloretamil Nadu, Tamil Nadu",
+    "Vellode — Erodetamil Nadu, Tamil Nadu",
+    "Vembannur — Kanniyakumaritamil Nadu, Tamil Nadu",
+    "Suchindram Theroor — Kanniyakumaritamil Nadu, Tamil Nadu",
+    "Longwood Shola — The Nilgiristamil Nadu, Tamil Nadu",
+    "Kanjirankulam — Ramanathapuramtamil Nadu, Tamil Nadu"
+   ],
+   "notepad_words": 30
+  },
+  {
+   "id": "q438",
+   "type": "optional-drill",
+   "question": "Geography Optional Paper II drill. On a blind outline map, locate these 10 Ramsar wetlands in Uttar Pradesh. Then write a 30-word note on any two of them.\n\n1. Upper Ganga River (Bulandshahr, Uttar Pradesh)\n2. Sur Sarovar (Agrauttar Pradesh, Uttar Pradesh)\n3. Sarsai Nawar (Etawahuttar Pradesh, Uttar Pradesh)\n4. Parvati Arga (Gondauttar Pradesh, Uttar Pradesh)\n5. Sandi (Hardoiuttar Pradesh, Uttar Pradesh)\n6. Samaspur (Rae Bareliuttar Pradesh, Uttar Pradesh)\n7. Nawabganj (Unnaouttar Pradesh, Uttar Pradesh)\n8. Saman (Mainpuriuttar Pradesh, Uttar Pradesh)\n9. Haiderpur (Muzaffarnagaruttar Pradesh, Uttar Pradesh)\n10. Bakhira (Sant Kabir Nagaruttar Pradesh, Uttar Pradesh)",
+   "answer_code": "ram:upper-ganga-river",
+   "level": "ramsar",
+   "explain": "Ten sites, each with its state, and for protected areas its area and year of notification, read from this atlas's own layer. Check your own note against the model key points before you mark the drill done.",
+   "tags": [
+    "ecology",
+    "ramsar"
+   ],
+   "source": "Bharatmaps / Parivesh Ramsar layer (MoEFCC)",
+   "origin": "derived",
+   "difficulty": 3,
+   "exam": [
+    "upsc"
+   ],
+   "sites": [
+    {
+     "code": "ram:upper-ganga-river",
+     "label": "Upper Ganga River",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "ram:sur-sarovar",
+     "label": "Sur Sarovar",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "ram:sarsai-nawar",
+     "label": "Sarsai Nawar",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "ram:parvati-arga",
+     "label": "Parvati Arga",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "ram:sandi",
+     "label": "Sandi",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "ram:samaspur",
+     "label": "Samaspur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "ram:nawabganj",
+     "label": "Nawabganj",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "ram:saman",
+     "label": "Saman",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "ram:haiderpur",
+     "label": "Haiderpur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "code": "ram:bakhira",
+     "label": "Bakhira",
+     "state": "Uttar Pradesh"
+    }
+   ],
+   "model_key_points": [
+    "Upper Ganga River — Bulandshahr, Uttar Pradesh",
+    "Sur Sarovar — Agrauttar Pradesh, Uttar Pradesh",
+    "Sarsai Nawar — Etawahuttar Pradesh, Uttar Pradesh",
+    "Parvati Arga — Gondauttar Pradesh, Uttar Pradesh",
+    "Sandi — Hardoiuttar Pradesh, Uttar Pradesh",
+    "Samaspur — Rae Bareliuttar Pradesh, Uttar Pradesh",
+    "Nawabganj — Unnaouttar Pradesh, Uttar Pradesh",
+    "Saman — Mainpuriuttar Pradesh, Uttar Pradesh",
+    "Haiderpur — Muzaffarnagaruttar Pradesh, Uttar Pradesh",
+    "Bakhira — Sant Kabir Nagaruttar Pradesh, Uttar Pradesh"
+   ],
+   "notepad_words": 30
   }
  ]
 }

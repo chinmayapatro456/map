@@ -46,11 +46,98 @@ def norm(text):
     return re.sub(r"[^a-z0-9]+", "", (text or "").lower())
 
 
+# ------------------------------------------------ practice-format helpers
+# The three drill formats added for the Practice engine — order-sequence,
+# pair-match and optional-drill — are all DERIVED from this atlas's own layers:
+# the ordering, the pairs and the site lists are read from the geometry and the
+# attributes, so re-running this script after a data fix re-derives them instead
+# of keeping a stale answer.
+
+# A capital renamed after this atlas's source data was captured. Only the display
+# text changes: the answer stays a code, and the fid keeps its original slug.
+CAPITAL_RENAMES = {
+    "Port Blair": "Sri Vijaya Puram (formerly Port Blair)",
+}
+
+
+def display_name(name):
+    return CAPITAL_RENAMES.get(name, name)
+
+
+def midpoint(geom):
+    """A representative point: the midpoint of a line, an interior point of a polygon."""
+    g = shape(geom)
+    if g.geom_type == "MultiLineString":
+        g = max(g.geoms, key=lambda part: part.length)
+    if g.geom_type in ("LineString", "LinearRing"):
+        return g.interpolate(0.5, normalized=True)
+    return g.representative_point()
+
+
+def layer_points(rel, prefix, fids):
+    """[{code, label, lon, lat, props}] for every named feature that has a fid."""
+    geo = load(rel)
+    out, seen = [], set()
+    for feat in geo["features"]:
+        props = feat["properties"]
+        name = props.get("name")
+        if not name:
+            continue
+        code = prefix + slug(name)
+        if code not in fids or code in seen:
+            continue
+        pt = midpoint(feat["geometry"])
+        seen.add(code)
+        out.append({"code": code, "label": name, "lon": round(pt.x, 4),
+                    "lat": round(pt.y, 4), "props": props})
+    return out
+
+
+def order_groups(items, axis, reverse, gap, n_groups, want=4):
+    """Groups of `want` items, consecutive picks at least `gap` degrees apart on `axis`."""
+    seq = sorted(items, key=lambda d: d[axis], reverse=reverse)
+    groups, seen = [], set()
+    for start in range(0, max(1, len(seq) - want + 1)):
+        picked = []
+        for it in seq[start:]:
+            if picked and abs(it[axis] - picked[-1][axis]) < gap:
+                continue
+            picked.append(it)
+            if len(picked) == want:
+                break
+        if len(picked) < want:
+            continue
+        key = tuple(sorted(p["code"] for p in picked))
+        if key in seen:
+            continue
+        seen.add(key)
+        groups.append(picked)
+        if len(groups) >= n_groups:
+            break
+    return groups
+
+
+# Optional Paper II drills: a region and the states that make it up. The sites
+# inside each drill are still read from the layers — nothing is typed by hand.
+DRILL_REGIONS = [
+    ("Western Ghats", ["Kerala", "Karnataka", "Tamil Nadu", "Goa", "Maharashtra"]),
+    ("Himalayan states", ["Jammu and Kashmir", "Ladakh", "Himachal Pradesh", "Uttarakhand", "Sikkim"]),
+    ("North-East", ["Assam", "Arunachal Pradesh", "Manipur", "Meghalaya", "Mizoram",
+                     "Nagaland", "Tripura", "Sikkim"]),
+    ("east coast", ["West Bengal", "Odisha", "Andhra Pradesh", "Tamil Nadu", "Puducherry"]),
+    ("west coast", ["Gujarat", "Maharashtra", "Goa", "Karnataka", "Kerala"]),
+    ("central Indian plateau", ["Madhya Pradesh", "Chhattisgarh", "Jharkhand", "Odisha", "Maharashtra"]),
+    ("Ganga plain", ["Uttar Pradesh", "Bihar", "West Bengal", "Uttarakhand", "Haryana", "Punjab"]),
+    ("Thar and Kachchh", ["Rajasthan", "Gujarat"]),
+]
+
+
 # --------------------------------------------------------------- curated facts
 # (st_code, date, act/source, explain)
 STATEHOOD = [
     ("36", "2 June 2014", "Andhra Pradesh Reorganisation Act, 2014",
-     "Telangana, the 29th state, was carved out of Andhra Pradesh."),
+     "Telangana was carved out of Andhra Pradesh on 2 June 2014 and was the 29th state at the time. "
+     "After the 2019 reorganisation India has 28 states and 8 union territories."),
     ("05", "9 November 2000", "Uttar Pradesh Reorganisation Act, 2000",
      "Uttarakhand (then Uttaranchal) was carved out of Uttar Pradesh."),
     ("22", "1 November 2000", "Madhya Pradesh Reorganisation Act, 2000",
@@ -291,7 +378,8 @@ def main():
     qs = []
     counter = [0]
 
-    def add(type_, question, answer_code, level, explain, tags, source, origin, choices=None, region=None, difficulty=1, exam=None):
+    def add(type_, question, answer_code, level, explain, tags, source, origin,
+            choices=None, region=None, difficulty=1, exam=None, **extra):
         counter[0] += 1
         q = {
             "id": f"q{counter[0]:03d}",
@@ -310,6 +398,9 @@ def main():
             q["choices"] = choices
         if region:
             q["region"] = region
+        # practice-format fields: items/answer_order (order-sequence), pairs and
+        # answer_index (pair-match), sites and model_key_points (optional-drill)
+        q.update({k: v for k, v in extra.items() if v is not None})
         qs.append(q)
 
     # ---------------------------------------------------------- 1. statehood
@@ -324,9 +415,9 @@ def main():
             continue
         cap_first[st_code] = entries[0]
     for st_code, entry in sorted(cap_first.items(), key=lambda kv: int(kv[0])):
-        add("map-click", f"Click the state or UT whose capital is {entry['name']}.",
+        add("map-click", f"Click the state or UT whose capital is {display_name(entry['name'])}.",
             st_code, "state",
-            f"{entry['name']} is the capital of {st_name.get(st_code, entry['state'])}.",
+            f"{display_name(entry['name'])} is the capital of {st_name.get(st_code, entry['state'])}.",
             ["polity", "capitals"], "Government of India state profiles", "derived", difficulty=1)
 
     # --------------------------------------------------- 3. name the capital
@@ -336,7 +427,7 @@ def main():
             continue
         add("name-it", f"Name the capital of {st_name.get(st_code, entry['state'])}.",
             fid, "capital",
-            f"{entry['name']} is the capital of {st_name.get(st_code, entry['state'])}.",
+            f"{display_name(entry['name'])} is the capital of {st_name.get(st_code, entry['state'])}.",
             ["polity", "capitals"], "Government of India state profiles", "derived", difficulty=1)
 
     # --------------------------------------- 4. the district a capital sits in
@@ -346,9 +437,9 @@ def main():
         if not props:
             continue
         add("map-click",
-            f"Click the district in which {entry['name']}, the capital of {st_name.get(st_code, entry['state'])}, is located.",
+            f"Click the district in which {display_name(entry['name'])}, the capital of {st_name.get(st_code, entry['state'])}, is located.",
             str(props["dt_code"]), "district",
-            f"{entry['name']} lies in {props['district']} district, {props['st_nm']}.",
+            f"{display_name(entry['name'])} lies in {props['district']} district, {props['st_nm']}.",
             ["polity", "districts"], "Computed from this atlas's district boundaries", "derived", difficulty=2)
         district_qs += 1
 
@@ -472,10 +563,201 @@ def main():
             ["physiography", "coastline"], "Computed from this atlas's state boundaries", "derived",
             region="coast", difficulty=2, choices=[code, "23", "06", "20"])
 
+    # ------------------------ 13. order-sequence drills (derived, N→S / E→W)
+    river_pts = layer_points("data/themes/rivers.geojson", "riv:", fids)
+    park_pts = layer_points("data/themes/parks.geojson", "park:", fids)
+    ramsar_pts = layer_points("data/themes/ramsar.geojson", "ram:", fids)
+    cap_pts = []
+    cap_name_uses = {}
+    for st_code, entry in cap_first.items():
+        cap_name_uses[entry["name"]] = cap_name_uses.get(entry["name"], 0) + 1
+    for st_code, entry in cap_first.items():
+        fid = "cap:" + slug(entry["name"])
+        if fid in fids and entry.get("lon") is not None:
+            cap_pts.append({"code": fid, "label": display_name(entry["name"]),
+                            "lon": entry["lon"], "lat": entry["lat"],
+                            "props": {"state": st_name.get(st_code, entry.get("state")),
+                                      "shared": cap_name_uses[entry["name"]] > 1}})
+
+    # famous parks first: UPSC asks about the ones a candidate has heard of
+    park_pts.sort(key=lambda d: (0 if any(w.lower() in d["label"].lower() for w in FAMOUS_PARKS) else 1,
+                                 -(d["props"].get("area_km2") or 0)))
+
+    def add_order(items, level, kind, axis, reverse, gap, n_groups, tags, source, basis):
+        if axis == "lat":
+            direction = "north to south" if reverse else "south to north"
+            unit = "°N"
+        else:
+            direction = "east to west" if reverse else "west to east"
+            unit = "°E"
+        made = 0
+        for gi, group in enumerate(order_groups(items, axis, reverse, gap, n_groups)):
+            codes = [d["code"] for d in group]
+            shown = group[gi % len(group):] + group[:gi % len(group)]
+            listing = ", ".join(f"{d['label']} ({d[axis]:.1f}{unit})" for d in group)
+            add("order-sequence",
+                f"Arrange these four {kind} in order from {direction}.",
+                codes[0], level,
+                f"Reading {direction}, by {basis}: {listing}.",
+                tags, source, "derived", difficulty=3,
+                items=[{"code": d["code"], "label": d["label"]} for d in shown],
+                answer_order=codes, direction=direction.replace(" ", "-"), axis=axis)
+            made += 1
+        return made
+
+    order_qs = 0
+    order_qs += add_order(river_pts, "river", "rivers", "lat", True, 1.6, 7,
+                          ["drainage", "rivers"],
+                          "Computed from this atlas's river geometry",
+                          "the midpoint of each mapped river course")
+    order_qs += add_order(river_pts, "river", "rivers", "lon", True, 1.6, 7,
+                          ["drainage", "rivers"],
+                          "Computed from this atlas's river geometry",
+                          "the midpoint of each mapped river course")
+    order_qs += add_order(park_pts, "park", "national parks and sanctuaries", "lat", True, 1.6, 8,
+                          ["ecology", "protected-areas"],
+                          "Computed from this atlas's protected-area geometry",
+                          "the centre of each mapped protected area")
+    order_qs += add_order(park_pts, "park", "national parks and sanctuaries", "lon", True, 1.6, 8,
+                          ["ecology", "protected-areas"],
+                          "Computed from this atlas's protected-area geometry",
+                          "the centre of each mapped protected area")
+    order_qs += add_order(cap_pts, "capital", "state capitals", "lat", True, 1.5, 7,
+                          ["polity", "capitals"],
+                          "Computed from this atlas's capital coordinates",
+                          "each capital's mapped point")
+    order_qs += add_order(ramsar_pts, "ramsar", "Ramsar wetlands", "lon", True, 1.6, 6,
+                          ["ecology", "ramsar"],
+                          "Computed from this atlas's Ramsar geometry",
+                          "the centre of each mapped wetland")
+
+    # ------------------------------ 14. pair-match (UPSC "how many pairs?")
+    # Only pairs whose second half is a single, unambiguous value in the layer are
+    # used: a capital belongs to exactly one state, and a Ramsar wetland sits in
+    # one state. A protected area that straddles two states is left out, because
+    # "wrong state" would then not be provably wrong.
+    pair_qs = 0
+
+    def add_pairs(items, value_key, header, level, tags, source, n_groups):
+        cands = [d for d in items if d["props"].get(value_key)]
+        used = set()
+        cycle = [1, 2, 3, 2, 1, 3]
+        pool = sorted(st_by_name)
+        made = 0
+        for start in range(len(cands) - 2):
+            if made >= n_groups:
+                break
+            trio = cands[start:start + 3]
+            if len(trio) < 3:
+                break
+            values = [d["props"][value_key] for d in trio]
+            if len(set(values)) < 3:
+                continue
+            key = tuple(sorted(d["code"] for d in trio))
+            if key in used:
+                continue
+            n_correct = cycle[made % len(cycle)]
+            flags = [True] * n_correct + [False] * (3 - n_correct)
+            shift = made % 3
+            flags = flags[shift:] + flags[:shift]
+            wrong_pool = [s for s in pool if s not in values]
+            pairs, lines, why = [], [], []
+            for j, d in enumerate(trio):
+                true_value = d["props"][value_key]
+                value = true_value if flags[j] else wrong_pool[j % len(wrong_pool)]
+                pairs.append({"label": d["label"], "value": value,
+                              "correct": flags[j], "code": d["code"]})
+                lines.append(f"{j + 1}. {d['label']} — {value}")
+                if flags[j]:
+                    why.append(f"Pair {j + 1} is correctly matched: {d['label']} is in {true_value}.")
+                else:
+                    why.append(f"Pair {j + 1} is wrong: {d['label']} is in {true_value}, not {value}.")
+            used.add(key)
+            add("pair-match",
+                f"Consider the following pairs ({header}):\n\n" + "\n".join(lines) +
+                "\n\nHow many of the above pairs are correctly matched?",
+                next(p["code"] for p in pairs if p["correct"]), level,
+                " ".join(why), tags, source, "derived", difficulty=3,
+                choices=["Only one", "Only two", "All three", "None"],
+                pairs=pairs, answer_index={0: 3, 1: 0, 2: 1, 3: 2}[n_correct])
+            made += 1
+        return made
+
+    pair_qs += add_pairs([d for d in cap_pts if not d["props"].get("shared")], "state",
+                         "capital — state", "capital", ["polity", "capitals"],
+                         "Government of India state profiles, computed against this atlas's capitals layer", 22)
+    pair_qs += add_pairs(ramsar_pts, "state", "Ramsar wetland — state", "ramsar",
+                         ["ecology", "ramsar"],
+                         "Bharatmaps / Parivesh Ramsar layer (MoEFCC), computed from this atlas", 22)
+
+    # ------------------- 15. optional-drill (Geography Optional Paper II)
+    drill_qs = 0
+
+    def add_drill(sites, where, theme, level, tags, source):
+        nonlocal drill_qs
+        sites = sites[:10]
+        if len(sites) < 8:
+            return 0
+        lines = []
+        key_points = []
+        for i, d in enumerate(sites):
+            p = d["props"]
+            where_bits = [b for b in (p.get("district"), p.get("state")) if b]
+            lines.append(f"{i + 1}. {d['label']}" + (f" ({', '.join(where_bits)})" if where_bits else ""))
+            bits = [d["label"]]
+            if isinstance(p.get("area_km2"), (int, float)):
+                bits.append(f"{p['area_km2']:,.0f} km²")
+            if p.get("category"):
+                bits.append(p["category"])
+            if p.get("since"):
+                bits.append(f"notified {p['since']}")
+            if where_bits:
+                bits.append(", ".join(where_bits))
+            key_points.append(bits[0] + (" — " + ", ".join(bits[1:]) if len(bits) > 1 else ""))
+        add("optional-drill",
+            f"Geography Optional Paper II drill. On a blind outline map, locate these {len(sites)} "
+            f"{theme} {where}. Then write a 30-word note on any two of them.\n\n"
+            + "\n".join(lines),
+            sites[0]["code"], level,
+            f"Ten sites, each with its state, and for protected areas its area and year of "
+            f"notification, read from this atlas's own layer. Check your own note against the "
+            f"model key points before you mark the drill done.",
+            tags, source, "derived", difficulty=3,
+            sites=[{"code": d["code"], "label": d["label"],
+                    "state": d["props"].get("state")} for d in sites],
+            model_key_points=key_points, notepad_words=30)
+        drill_qs += 1
+        return 1
+
+    # One drill per state, ordered by how many sites that state holds. Framing the
+    # drill by state keeps the claim to what the layer actually records: a park is
+    # in a state, not in a physiographic region this build does not delineate.
+    park_by_state = {}
+    for d in park_pts:
+        st = d["props"].get("state")
+        if st:
+            park_by_state.setdefault(st, []).append(d)
+    for st, sites in sorted(park_by_state.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:12]:
+        add_drill(sites, f"in {st}", "protected areas", "park", ["ecology", "protected-areas"],
+                  "MoEFCC protected areas via PM GatiShakti (CC0)")
+
+    ramsar_by_state = {}
+    for d in ramsar_pts:
+        st = d["props"].get("state")
+        if st:
+            ramsar_by_state.setdefault(st, []).append(d)
+    for st, sites in sorted(ramsar_by_state.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        if drill_qs >= 16:
+            break
+        add_drill(sites, f"in {st}", "Ramsar wetlands", "ramsar", ["ecology", "ramsar"],
+                  "Bharatmaps / Parivesh Ramsar layer (MoEFCC)")
+
     # ------------------------------------------------------------- write out
     payload = {
         "_meta": {
-            "schema": "HOW-TO-EXTEND.md §7, plus optional exam, region, difficulty, choices, origin",
+            "schema": "HOW-TO-EXTEND.md §7, plus optional exam, region, difficulty, choices, origin, and the "
+                      "practice-format fields: items + answer_order + direction + axis (order-sequence), "
+                      "pairs + answer_index (pair-match), sites + model_key_points + notepad_words (optional-drill)",
             "note": "Answers are codes: st_code, dt_code, iso3, or a fid from data/meta/feature-ids.json. "
                     "origin=derived means the answer was computed from this atlas's own layers; origin=curated "
                     "means it was written from the named source. No pyq field: see SOURCES-NOTES.md.",
@@ -496,6 +778,7 @@ def main():
     print("  by type: ", dict(types))
     print("  by origin:", dict(origins))
     print(f"  district questions: {district_qs}, ramsar: {ramsar_qs}, parks: {park_qs}")
+    print(f"  practice drills: order-sequence {order_qs}, pair-match {pair_qs}, optional-drill {drill_qs}")
     print(f"  tropic states: {sorted(tropic_states)}")
     print(f"  IST states: {sorted(ist_states)}")
 
