@@ -114,6 +114,7 @@ PROVENANCE = {
             "Core and buffer areas are NTCA's per-reserve figures. They add up to 84,865.45 sq km, while NTCA's own total row reads 84,487.83 sq km; the 378 sq km gap is in their table and is not corrected here.",
             "Point geometry marks an approximate reserve centroid. Reserves are areas, so a pin can sit outside the notified boundary.",
             "Areas are as notified, not as resurveyed; several reserves have pending boundary rationalisation.",
+            "core_pa names the national park or sanctuary that forms the notified core; where a reserve has several, only the main one is named.",
         ],
         "status": "live",
     },
@@ -527,6 +528,70 @@ TIGER = [
 ]
 
 
+# The national park / sanctuary that forms each reserve's notified core, as named
+# in the NTCA notification. Where a reserve has several, the main one is named.
+CORE_PA = {
+    "Bandipur": "Bandipur National Park",
+    "Corbett": "Jim Corbett National Park",
+    "Kanha": "Kanha National Park",
+    "Manas": "Manas National Park",
+    "Melghat": "Gugamal National Park and Melghat Sanctuary",
+    "Palamau": "Palamau (Betla) National Park",
+    "Ranthambore": "Ranthambore National Park",
+    "Simlipal": "Simlipal National Park",
+    "Sundarban": "Sundarban National Park",
+    "Periyar": "Periyar National Park",
+    "Sariska": "Sariska National Park",
+    "Buxa": "Buxa National Park",
+    "Indravati": "Indravati National Park",
+    "Namdapha": "Namdapha National Park",
+    "Nagarjunsagar-Srisailam": "Srisailam Sanctuary and Rajiv Gandhi (NSTR) Sanctuary",
+    "Dudhwa": "Dudhwa National Park",
+    "Kalakad-Mundanthurai": "Kalakad and Mundanthurai sanctuaries",
+    "Valmiki": "Valmiki National Park",
+    "Pench (Madhya Pradesh)": "Pench National Park (Madhya Pradesh)",
+    "Tadoba-Andhari": "Tadoba National Park and Andhari Sanctuary",
+    "Bandhavgarh": "Bandhavgarh National Park",
+    "Panna": "Panna National Park",
+    "Dampa": "Dampa Sanctuary",
+    "Bhadra": "Bhadra Sanctuary",
+    "Pench (Maharashtra)": "Pench National Park (Maharashtra)",
+    "Pakke": "Pakke (Pakhui) Sanctuary",
+    "Nameri": "Nameri National Park",
+    "Satpura": "Satpura National Park with Bori and Pachmarhi sanctuaries",
+    "Anamalai": "Anamalai National Park (Indira Gandhi WLS)",
+    "Udanti-Sitanadi": "Udanti and Sitanadi sanctuaries",
+    "Satkosia": "Satkosia Gorge Sanctuary",
+    "Kaziranga": "Kaziranga National Park",
+    "Achanakmar": "Achanakmar Sanctuary",
+    "Kali": "Anshi (Kali) National Park",
+    "Sanjay-Dubri": "Sanjay National Park and Dubri Sanctuary",
+    "Mudumalai": "Mudumalai National Park",
+    "Nagarhole": "Nagarhole (Rajiv Gandhi) National Park",
+    "Parambikulam": "Parambikulam Sanctuary",
+    "Sahyadri": "Chandoli National Park and Koyna Sanctuary",
+    "Biligiri Ranganatha Temple": "Biligiri Rangaswamy Temple Sanctuary",
+    "Kawal": "Kawal Sanctuary",
+    "Sathyamangalam": "Sathyamangalam Sanctuary",
+    "Mukundara Hills": "Mukundara Hills (Darrah) National Park",
+    "Nawegaon-Nagzira": "Nawegaon National Park and Nagzira Sanctuary",
+    "Amrabad": "Amrabad Sanctuary (NSTR core, Telangana)",
+    "Pilibhit": "Pilibhit forest division core",
+    "Bor": "Bor Sanctuary and National Park",
+    "Rajaji": "Rajaji National Park",
+    "Orang": "Orang National Park",
+    "Kamlang": "Kamlang Sanctuary",
+    "Srivilliputhur-Megamalai": "Srivilliputhur Grizzled Squirrel and Megamalai sanctuaries",
+    "Ramgarh Vishdhari": "Ramgarh Vishdhari Sanctuary",
+    "Ranipur": "Ranipur Sanctuary",
+    "Veerangana Durgavati": "Durgavati Sanctuary and Rani Durgavati Sanctuary",
+    "Dholpur-Karauli": "Dholpur and Karauli sanctuaries",
+    "Guru Ghasidas-Tamor Pingla": "Guru Ghasidas National Park and Tamor Pingla Sanctuary",
+    "Ratapani": "Ratapani Sanctuary",
+    "Madhav": "Madhav National Park",
+}
+
+
 def build_tiger():
     out = []
     for i, (name, st, lon, lat, year, total, core, buf) in enumerate(TIGER, 1):
@@ -536,7 +601,8 @@ def build_tiger():
             f"{total:,.0f} sq km of core and buffer.",
             "NTCA list of tiger reserves (Dec 2026); PIB notifications", False,
             serial=i, notified_year=year, area_km2=total,
-            core_km2=core, buffer_km2=buf))
+            core_km2=core, buffer_km2=buf,
+            core_pa=CORE_PA.get(name, "core area per NTCA notification")))
     return collection(meta_for("tiger-reserves"), out)
 
 
@@ -1126,6 +1192,10 @@ def main():
 
     tiger = build_tiger()
     total = sum(f["properties"]["area_km2"] for f in tiger["features"])
+    missing = [f["properties"]["name"] for f in tiger["features"]
+               if not f["properties"].get("core_pa")]
+    if missing:
+        raise SystemExit("tiger-reserves: no core_pa for " + ", ".join(missing))
     # every row must add up: total = core + buffer, as NTCA publishes them
     for f in tiger["features"]:
         pr = f["properties"]

@@ -15,7 +15,7 @@ Everything below is copy-paste ready. Agent 2 owns only the files listed in
 | --- | --- | --- | --- |
 | `data/themes/passes.geojson` | 35 | 18 KB | Mountain passes, with the route each one connects |
 | `data/themes/dams.geojson` | 37 | 19 KB | Dams, barrages and hydel projects, with river and purpose |
-| `data/themes/tiger-reserves.geojson` | 58 | 31 KB | Every NTCA tiger reserve, with notification year, core, buffer and total area |
+| `data/themes/tiger-reserves.geojson` | 58 | 32 KB | Every NTCA tiger reserve, with notification year, core, buffer, total area and the core national park/sanctuary |
 | `data/themes/biosphere-reserves.geojson` | 18 | 11 KB | All 18 Indian biosphere reserves; `mab: true` on the 12 UNESCO MAB sites |
 | `data/themes/unesco.geojson` | 45 | 24 KB | Every UNESCO World Heritage property in India, with type and inscription year |
 | `data/themes/ports-waterways.geojson` | 20 | 12 KB | 13 major ports (12 operating + Vadhavan) + Haldia dock complex + NW-1 to NW-6 as lines |
@@ -27,7 +27,7 @@ Everything below is copy-paste ready. Agent 2 owns only the files listed in
 Shared property block on every India feature, as the brief fixes it:
 `{fid, name, state, st_code, category, exam_note, source}` plus layer-specific
 fields (`connects`, `river`, `purpose`, `notified_year`, `area_km2`, `core_km2`,
-`buffer_km2`, `mab`, `mab_status`, `designated_year`, `heritage_type`,
+`buffer_km2`, `core_pa`, `mab`, `mab_status`, `designated_year`, `heritage_type`,
 `year_inscribed`, `status`, `length_km`) and two honesty fields, `verified` and
 `coord_note`.
 

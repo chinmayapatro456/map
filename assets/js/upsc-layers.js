@@ -54,7 +54,7 @@ export const UPSC_LAYERS = {
     kind: 'points',
     minzoom: 5,
     color: { light: '#b91c1c', atlas: '#8f2d1b', dark: '#f87171' },
-    fields: ['notified_year', 'area_km2'],
+    fields: ['core_pa', 'notified_year', 'area_km2'],
   },
   'biosphere-reserves': {
     file: '/themes/biosphere-reserves.geojson',
@@ -164,6 +164,7 @@ function tooltip(key, props) {
   add('Inscribed', props.year_inscribed);
   add('MAB', props.mab_status);
   add('Designated', props.designated_year);
+  add('Core', props.core_pa);
   add('Notified', props.notified_year);
   add('Area', props.area_km2 ? num(props.area_km2) + ' km²' : null);
   add('Status', props.status);
