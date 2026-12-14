@@ -6,12 +6,19 @@
 <title>Bharat Map — India educational atlas</title>
 <meta name="description" content="Interactive map of India: 28 states and 8 union territories with district drill-down, national highways, rivers, ranges, glaciers, national parks and Ramsar wetlands, study notes, search and distance measurement — plus a world atlas of 242 countries, twelve geopolitical blocs and shareable views. Built for exam revision." />
 <meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#0f766e" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Bharat Map" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 6l4 6-4 2 3 5-3 7-4-6 3-3-3-4z' fill='%23fff'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
 <link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet" />
-<link href="./assets/css/style.css?v=4" rel="stylesheet" />
+<link href="./assets/css/style.css?v=5" rel="stylesheet" />
 </head>
 <body>
 
@@ -32,6 +39,7 @@
     <button class="mode" data-mode="mapsplus">Maps+</button>
     <button class="mode" data-mode="economy">Economy</button>
     <button class="mode" data-mode="history">History &amp; Art</button>
+    <button class="mode" data-mode="practice">Practice</button>
     <button class="mode" data-mode="world">World</button>
   </nav>
 
@@ -68,11 +76,11 @@
           </div>
         </div>
         <hr />
-        <button class="menu-item" id="opt-guide" role="menuitem">User guide</button>
+        <button class="menu-item" id="opt-guide" role="menuitem">User guide &amp; shortcuts</button>
         <button class="menu-item" id="opt-link" role="menuitem">Copy link to this view</button>
         <a class="menu-item" href="./docs/HOW-TO-EXTEND.md" role="menuitem">How to extend the atlas</a>
         <button class="menu-item" id="opt-sources" role="menuitem" data-open-sources>Data sources &amp; licences</button>
-        <p class="build-stamp">Build 4 · 15 Dec 2026 · 787 districts, 337 questions</p>
+        <p class="build-stamp">Build 5 · 15 Dec 2026 · 787 districts, 337 questions</p>
       </div>
     </div>
   </div>
@@ -104,6 +112,7 @@
 
 <!-- ─────────────────────  layer drawer (right)  ───────────────────── -->
 <aside id="layers" class="panel drawer" aria-label="Layers">
+  <div class="sheet-handle" role="button" tabindex="0" aria-label="Drag to resize the layers panel" aria-expanded="true"><span></span></div>
   <header class="drawer-head">
     <div>
       <h2 id="drawer-title">Layers</h2>
@@ -113,6 +122,8 @@
         <option value="mapsplus">Maps+</option>
         <option value="economy">Economy</option>
         <option value="history">History &amp; Art</option>
+        <option value="practice">Practice</option>
+        <option value="world">World</option>
       </select>
     </div>
     <button id="layers-toggle" class="ghost" aria-expanded="true" title="Collapse">–</button>
@@ -178,13 +189,12 @@
       <label class="row radio"><input type="radio" name="shade" value="area_km2" /> Mapped area (km²)</label>
     </section>
 
-    <details class="roadmap">
-      <summary>Not built yet (3)</summary>
-      <p class="row is-off"><span>Dams &amp; canals</span> <span class="tag soon">roadmap</span></p>
-      <p class="row is-off"><span>Mountain passes</span> <span class="tag soon">roadmap</span></p>
-      <p class="row is-off"><span>UNESCO World Heritage sites</span> <span class="tag soon">roadmap</span></p>
-      <p class="foot-note">These need a source this atlas can verify; they are not shipped as disabled checkboxes.</p>
-    </details>
+    <section class="group" data-group="upsc" id="upsc-group" hidden>
+      <h3><span class="dot"></span>UPSC overlays <span class="count"></span></h3>
+      <div id="upsc-rows"></div>
+      <p class="foot-note" id="upsc-note"></p>
+    </section>
+    <p class="foot-note" id="upsc-pending">High-yield overlays — passes, dams, tiger reserves, UNESCO sites, ports, places in news — appear here as live checkboxes once their files ship with provenance, not as dead rows.</p>
     </div><!-- /explore -->
 
     <!-- Maps+ and Economy: filled by thematic.js -->
@@ -196,6 +206,11 @@
       <div id="history-panel"></div>
     </div>
 
+    <!-- Practice: mounted by assets/js/practice.js when that module ships -->
+    <div class="mode-panel" data-mode-panel="practice" hidden>
+      <div id="practice-panel" class="practice-panel"></div>
+    </div>
+
     <div id="legend" class="legend" hidden></div>
     <p class="foot-note">Shading numbers are computed from the boundary file itself.</p>
     <p class="foot-note" id="vintage-badge">Districts: <b>787</b> mapped · Local Government Directory listed 790 on 13 Dec 2026 · boundaries 2026 vintage, OSM-derived. <button class="linkish" data-open-sources>Data &amp; sources</button></p>
@@ -205,6 +220,7 @@
 
 <!-- ─────────────────────  world drawer (right)  ───────────────────── -->
 <aside id="world" class="panel drawer" hidden aria-label="World atlas">
+  <div class="sheet-handle" role="button" tabindex="0" aria-label="Drag to resize the world panel" aria-expanded="true"><span></span></div>
   <header class="drawer-head">
     <div>
       <p class="eyebrow">World atlas</p>
@@ -251,6 +267,7 @@
 
 <!-- ─────────────────────  study panel (left)  ───────────────────── -->
 <aside id="study" class="panel drawer study" hidden aria-label="Study notes">
+  <div class="sheet-handle" role="button" tabindex="0" aria-label="Drag down to close the study notes"><span></span></div>
   <header class="drawer-head">
     <div>
       <p class="eyebrow" id="study-eyebrow">State / UT</p>
@@ -266,6 +283,10 @@
   <button id="relief-toggle" class="pill-btn" aria-pressed="false">
     <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 19l6-11 4 6 3-4 5 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
     Geographical
+  </button>
+  <button id="blank-toggle" class="pill-btn" aria-pressed="false" title="Blank map — hide every label (B)">
+    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 15l2.5-4 2 2.5 1.5-2 2 3.5z" fill="currentColor"/></svg>
+    Blank
   </button>
   <div id="scalebar" class="pill mono">1.0× · 250 km · National overview</div>
   <div id="relief-legend" class="panel legend-card" hidden>
@@ -314,6 +335,7 @@
       <button class="guide-tab is-active" data-guide-tab="controls" role="tab" aria-selected="true">Controls &amp; icons</button>
       <button class="guide-tab" data-guide-tab="study" role="tab" aria-selected="false">Study workflow</button>
       <button class="guide-tab" data-guide-tab="world" role="tab" aria-selected="false">World &amp; sharing</button>
+      <button class="guide-tab" data-guide-tab="keys" role="tab" aria-selected="false">Keyboard</button>
     </div>
 
     <div class="guide-body" data-guide-panel="controls">
@@ -330,6 +352,7 @@
         <span><kbd>0</kbd> reset view</span>
         <span><kbd>Esc</kbd> close panels</span>
       </div>
+      <p class="guide-lede">The full list is on the <b>Keyboard</b> tab.</p>
     </div>
 
     <div class="guide-body" data-guide-panel="study" hidden>
@@ -350,6 +373,20 @@
         <li><b>Click a country</b> for its dossier: population, GDP, GDP per person, income group and every bloc it belongs to.</li>
         <li><b>Share</b> the share icon in the header copies a link to the exact mode, layers, bloc and zoom you are looking at.</li>
       </ol>
+    </div>
+
+    <div class="guide-body" data-guide-panel="keys" hidden>
+      <p class="guide-lede">Shortcuts stay out of the way while you type: they are ignored inside any text box or search field.</p>
+      <dl class="key-table">
+        <div><dt><kbd>/</kbd></dt><dd>Jump to universal search and start typing.</dd></div>
+        <div><dt><kbd>Q</kbd></dt><dd>Open <b>Practice</b> mode.</dd></div>
+        <div><dt><kbd>B</kbd></dt><dd>Blank map — hide every label for a blind recall pass. Press again to restore.</dd></div>
+        <div><dt><kbd>R</kbd></dt><dd>Reset the view: India in Explore, the world in World mode.</dd></div>
+        <div><dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Zoom in and out.</dd></div>
+        <div><dt><kbd>0</kbd></dt><dd>Reset the view, same as <kbd>R</kbd>.</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Close the open dialog, the study panel or the options menu.</dd></div>
+      </dl>
+      <p class="guide-lede">On a phone the layers, world and study panels are <b>bottom sheets</b> — drag the handle down to collapse, up to open.</p>
     </div>
 
     <footer class="guide-foot">
@@ -433,6 +470,6 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bharatmap@0.2.0/dist/bharatmap.iife.js"></script>
-<script type="module" src="./assets/js/app.js?v=4"></script>
+<script type="module" src="./assets/js/app.js?v=5"></script>
 </body>
 </html>

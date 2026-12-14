@@ -883,3 +883,165 @@ body.is-notes-mode #hud-br { display: none !important; }
 .legend .ticks.four span:first-child { text-align: left; }
 .legend .ticks.four span:nth-child(2) { text-align: center; }
 .legend .ticks.four span:nth-child(3) { text-align: center; }
+
+/* ==========================================================================
+   Phase 5 — Agent 5 shell pass.
+   Mobile bottom sheets, 44 px touch targets, motion safety, visible focus,
+   the Practice panel shell and the blank-map (blind) mode.
+   Every rule here reuses the theme custom properties above, so light, atlas
+   and dark all keep WCAG AA contrast.
+   ========================================================================== */
+
+/* ---------------------------------------------------- visible focus (2.4.7) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* the search field already draws its own ring */
+#search:focus-visible { outline: none; }
+/* the map canvas takes focus for keyboard panning; a ring around the whole
+   canvas would be noise, so mark it with an inset shadow instead */
+#map canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+/* ------------------------------------------------------- motion safety (2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------- bottom-sheet drag handle */
+.sheet-handle {
+  display: none; flex: none;
+  align-items: center; justify-content: center;
+  height: 18px; cursor: grab; touch-action: none;
+  background: transparent; border: 0; padding: 0;
+}
+.sheet-handle span {
+  display: block; width: 40px; height: 4px; border-radius: 999px; background: var(--line);
+}
+.sheet-handle:active { cursor: grabbing; }
+.sheet-handle:focus-visible span { background: var(--accent); }
+
+/* --------------------------------------------------------- blank map mode */
+#blank-toggle.is-active {
+  background: var(--accent-tool); border-color: var(--accent-tool); color: #fff;
+}
+body.is-blank #crumbs,
+body.is-blank #scalebar { opacity: .35; }
+
+/* --------------------------------------------------------- practice panel */
+.practice-panel { display: grid; gap: 10px; padding-bottom: 4px; }
+.practice-card {
+  border: 1px dashed var(--line); border-radius: 12px; padding: 12px 13px;
+  background: var(--accent-soft);
+}
+.practice-card h3 { margin: 2px 0 6px; font-size: 14px; line-height: 1.3; }
+.practice-card p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.practice-card p:last-child { margin-bottom: 0; }
+.practice-stat { display: flex; align-items: baseline; gap: 7px; margin: 0 0 8px; }
+.practice-stat b { font-size: 22px; line-height: 1; color: var(--ink); font-weight: 600; }
+.practice-stat span { font-size: 12px; color: var(--muted); }
+.practice-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+/* --------------------------------------------- keyboard table in the guide */
+.guide-lede { margin: 8px 0 0; padding: 0 22px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.key-table { margin: 0; padding: 10px 22px 4px; display: grid; gap: 0; }
+.key-table > div {
+  display: flex; gap: 12px; align-items: baseline;
+  padding: 7px 0; border-bottom: 1px solid var(--line);
+}
+.key-table > div:last-child { border-bottom: 0; }
+.key-table dt { flex: none; min-width: 76px; }
+.key-table dd { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.key-table kbd, .guide-lede kbd {
+  font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px;
+  background: var(--panel-solid); color: var(--ink);
+}
+
+/* ==========================================================================
+   Phones: drawers become bottom sheets and every control grows to a thumb.
+   These rules sit after the Phase-1 block on purpose, so they win on equal
+   specificity without rewriting it.
+   ========================================================================== */
+@media (max-width: 700px) {
+  .sheet-handle { display: flex; }
+
+  /* the sheet floats above the attribution strip, which must stay readable */
+  #layers, #world, #study,
+  #layers:not(.is-collapsed), #world:not(.is-collapsed) {
+    left: 0; right: 0; width: auto;
+    top: auto; bottom: 44px;
+    max-height: 52vh;
+    border-radius: 16px 16px 0 0;
+    border-left: 0; border-right: 0; border-bottom: 0;
+    box-shadow: 0 -12px 32px rgba(15, 23, 42, .20);
+    overflow: hidden;
+    transition: transform .22s ease;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  #layers.is-collapsed, #world.is-collapsed {
+    border-radius: 16px 16px 0 0; max-height: 60px;
+  }
+  #layers.is-collapsed .drawer-head, #world.is-collapsed .drawer-head {
+    padding: 2px 12px 10px; align-items: center;
+  }
+  #layers.is-collapsed .drawer-head h2 { font-size: 13px; }
+  /* a collapsed bar carries the panel's name and nothing else, so the map
+     keeps its height; the mode picker comes back with the sheet */
+  #layers.is-collapsed .drawer-blurb,
+  #layers.is-collapsed #mode-select,
+  #layers.is-collapsed .eyebrow { display: none; }
+  #layers .drawer-body, #world .drawer-body, #study .drawer-body {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 18px;
+  }
+  #study { z-index: 26; }
+  #study .sheet-handle span { background: var(--accent); opacity: .5; }
+
+  /* the on-map controls step out of the way of the sheet */
+  #layers.is-collapsed ~ #hud-bl,
+  #world.is-collapsed ~ #hud-bl,
+  #layers.is-collapsed ~ #hud-br,
+  #world.is-collapsed ~ #hud-br { bottom: 112px; }
+  #study:not([hidden]) ~ #hud-bl { display: none; }
+
+  /* ---------------------------------------------------- 44 px touch targets */
+  .icon-btn { width: 44px; height: 44px; border-radius: 12px; }
+  .icon-btn svg { width: 18px; height: 18px; }
+  #hud-tl .icon-seg button { width: 44px; height: 44px; }
+  .ctrl-stack { gap: 3px; }
+  .ctrl-stack button { width: 44px; height: 44px; font-size: 20px; border-radius: 11px; }
+  .ghost { width: 44px; height: 44px; border-radius: 11px; font-size: 19px; }
+  #mode-select { min-height: 44px; font-size: 14px; padding: 8px 10px; }
+  .search-wrap { min-height: 44px; }
+  #search { min-height: 44px; font-size: 16px; } /* 16 px also stops iOS zoom-on-focus */
+  .search-wrap kbd { display: none; }
+  .row { min-height: 44px; padding: 8px 0; font-size: 13.5px; }
+  .row input[type="checkbox"], .row input[type="radio"] { width: 20px; height: 20px; flex: none; }
+  .row.inline { min-height: 44px; }
+  .chip { min-height: 44px; padding: 10px 13px; font-size: 12.5px; }
+  .pill-btn { min-height: 44px; padding: 0 14px; font-size: 12.5px; }
+  .menu-item { min-height: 44px; display: flex; align-items: center; }
+  .guide-tab { min-height: 44px; }
+  #search-results .hit { min-height: 44px; }
+  .seg button { min-height: 38px; padding: 5px 11px; }
+  /* the guide needs four tabs on a narrow screen */
+  .guide-tabs { flex-wrap: wrap; }
+  /* the reference-line pills float over the map: keep them compact */
+  #world-pills .chip { min-height: 32px; padding: 4px 9px; }
+  #world-pills .chip { font-size: 10.5px; }
+}
