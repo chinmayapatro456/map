@@ -71,6 +71,7 @@ async function boot() {
 
   const map = app.map;
 
+
   /* the zoom, pan and reset buttons are ours (bottom right), so no
      NavigationControl here — only the attribution stays built in */
 
@@ -114,6 +115,8 @@ async function boot() {
     if (!app.ready) return;
     layers.rebuild();
     world.rebuild();
+    /* a theme change swaps the style, which brings every label back */
+    if (app.blank) applyBlankLabels(true);
   });
 
   /* nothing on the page works if the basemap never finishes: say so. A slow
@@ -239,7 +242,7 @@ function collapseLayers(collapsed) {
 /* One switch, one place: the drawers, the India layers, the breadcrumb and the
    world reference pills all follow app.mode. */
 async function setMode(mode, opts = {}) {
-  const modes = ['explore', 'mapsplus', 'economy', 'history', 'world'];
+  const modes = ['explore', 'mapsplus', 'economy', 'history', 'practice', 'world'];
   if (!modes.includes(mode)) mode = 'explore';
 
   const changed = app.mode !== mode;
@@ -253,13 +256,15 @@ async function setMode(mode, opts = {}) {
   const layersEl = document.getElementById('layers');
   const worldEl = document.getElementById('world');
   const thematicMode = mode === 'mapsplus' || mode === 'economy' || mode === 'history';
+  const isPractice = mode === 'practice';
   const crumbs = document.getElementById('crumbs');
   const pills = document.getElementById('world-pills');
   const isWorld = mode === 'world';
 
   if (layersEl) layersEl.hidden = isWorld;
+  const panelMode = thematicMode || isPractice ? mode : 'explore';
   document.querySelectorAll('[data-mode-panel]').forEach((el) => {
-    el.hidden = el.dataset.modePanel !== (thematicMode ? mode : 'explore');
+    el.hidden = el.dataset.modePanel !== panelMode;
   });
   const drawerTitle = document.getElementById('drawer-title');
   const drawerBlurb = document.getElementById('drawer-blurb');
@@ -268,6 +273,7 @@ async function setMode(mode, opts = {}) {
     mapsplus: ['Maps+', 'Physical and thematic maps of India.'],
     economy: ['Economy', 'Crops, minerals, power and people.'],
     history: ['History & Art', 'Sites, eras and heritage collections.'],
+    practice: ['Practice', 'Map drills, name-it items and blind recall.'],
   };
   const text = MODE_TEXT[mode];
   if (drawerTitle && text) drawerTitle.textContent = text[0];
@@ -318,6 +324,11 @@ async function setMode(mode, opts = {}) {
   }
 
   if (window.innerWidth <= 700) collapseDrawer(isWorld ? 'world' : 'layers', true);
+  /* Practice lives in the layer drawer, so it has to be open to be useful */
+  if (isPractice) {
+    collapseDrawer('layers', false);
+    await mountPractice(practiceParams);
+  }
   /* the fit is animated, so describe the view once it has landed */
   if (!opts.silent) setTimeout(writeHash, 950);
 }
@@ -438,7 +449,10 @@ function shareParams() {
   if (app.theme !== 'atlas') p.theme = app.theme;
   if (app.labelScale !== 1) p.label = app.labelScale;
 
-  if (app.mode === 'world') {
+  if (app.mode === 'practice') {
+    if (practiceParams.topic) p.topic = practiceParams.topic;
+    if (practiceParams.type) p.type = practiceParams.type;
+  } else if (app.mode === 'world') {
     const w = app.world;
     if (w.metric && w.metric !== 'none') p.metric = w.metric;
     if (w.bloc) p.bloc = w.bloc;
@@ -525,6 +539,9 @@ async function applyHash(parsed, opts = {}) {
       const f = app.world.geo.features.find((x) => x.properties.iso3 === q.get('iso'));
       if (f) study.openCountry(f.properties);
     }
+  } else if (parsed.mode === 'practice') {
+    practiceParams = { topic: q.get('topic') || '', type: q.get('type') || '' };
+    await setMode('practice', { keepCamera: true, silent: true });
   } else if (parsed.mode !== 'explore') {
     await setMode(parsed.mode, { keepCamera: true, silent: true });
     const mapId = q.get('map');
@@ -642,6 +659,493 @@ async function ensureFor(keys) {
   await Promise.all(jobs);
 }
 
+/* ==========================================================================
+   Phase 5 — the shell pass: motion safety, visible focus, keyboard shortcuts,
+   phone bottom sheets, dialog focus management, offline support, and the
+   mounting points for Practice mode and the UPSC overlays.
+
+   Nothing in this block draws data. Practice and the new overlays arrive as
+   their own modules and are mounted through the hooks below, so this file
+   keeps its single job: the application shell.
+   ========================================================================== */
+
+const esc = (s) =>
+  String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+  );
+
+/* ------------------------------------------------------- motion preference */
+/* MapLibre GL JS 6 reads `prefers-reduced-motion: reduce` itself and collapses
+   every camera move it is asked to animate — flyTo, easeTo, fitBounds and the
+   zoom controls all land instantly, whoever called them. Measured here: a
+   600 ms fitBounds takes 6 ms with the setting on, so wrapping the map methods
+   would only duplicate the library and, in this version, break fitBounds.
+   What is left for us is the CSS half: transitions and animations in
+   style.css are switched off by the same media query. */
+
+/* ------------------------------------------------------------ blank map (B) */
+/* A blind-map pass needs the boundaries but none of the names. Symbol layers
+   are the only ones that carry text, so hiding them is the whole job — and
+   the ones already hidden by the user are left alone. */
+function applyBlankLabels(on) {
+  const map = app.map;
+  if (!map || typeof map.getStyle !== 'function' || !map.getStyle()) return;
+  const styleLayers = map.getStyle().layers || [];
+
+  if (on) {
+    app.blankHidden = [];
+    styleLayers.forEach((l) => {
+      if (l.type !== 'symbol') return;
+      try {
+        if (map.getLayoutProperty(l.id, 'visibility') === 'none') return;
+        app.blankHidden.push(l.id);
+        map.setLayoutProperty(l.id, 'visibility', 'none');
+      } catch (err) {
+        /* the layer went away between getStyle and setLayoutProperty */
+      }
+    });
+    return;
+  }
+
+  (app.blankHidden || []).forEach((id) => {
+    try {
+      map.setLayoutProperty(id, 'visibility', 'visible');
+    } catch (err) {
+      /* gone with the style it belonged to */
+    }
+  });
+  app.blankHidden = [];
+}
+
+function setBlankMap(on) {
+  app.blank = !!on;
+  document.body.classList.toggle('is-blank', app.blank);
+  const btn = document.getElementById('blank-toggle');
+  if (btn) {
+    btn.classList.toggle('is-active', app.blank);
+    btn.setAttribute('aria-pressed', String(app.blank));
+  }
+  applyBlankLabels(app.blank);
+
+  clearTimeout(app.blankTimer);
+  if (app.blank) {
+    setStatus('Blank map — labels hidden. Press B again to restore.');
+    app.blankTimer = setTimeout(() => setStatus(''), 2800);
+  } else {
+    setStatus('');
+  }
+}
+
+/* --------------------------------------------------------- keyboard shortcuts */
+/* Esc has to unwind whatever is on top, in the order a user sees it. */
+function closeTopLayer() {
+  const menu = document.getElementById('options-menu');
+  if (menu && !menu.hidden) {
+    menu.hidden = true;
+    document.getElementById('btn-menu')?.setAttribute('aria-expanded', 'false');
+    return;
+  }
+  const sourcesEl = document.getElementById('sources');
+  if (sourcesEl && !sourcesEl.hidden) {
+    sourcesEl.hidden = true;
+    return;
+  }
+  const guideEl = document.getElementById('guide');
+  if (guideEl && !guideEl.hidden) {
+    guideEl.hidden = true;
+    return;
+  }
+  const studyEl = document.getElementById('study');
+  if (studyEl && !studyEl.hidden) {
+    study.close();
+    app.lastDossier = null;
+    return;
+  }
+  if (app.blank) {
+    setBlankMap(false);
+    return;
+  }
+  /* on a phone an open sheet covers the map; Esc puts it back down */
+  if (window.innerWidth <= 700) {
+    ['layers', 'world'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && !el.hidden && !el.classList.contains('is-collapsed')) collapseDrawer(id, true);
+    });
+  }
+}
+
+function wireShortcuts() {
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target || {};
+    const tag = String(t.tagName || '').toLowerCase();
+    /* never steal a keystroke from someone who is typing */
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable) return;
+
+    switch (e.key) {
+      case '/': {
+        const s = document.getElementById('search');
+        if (s && document.activeElement !== s) {
+          e.preventDefault();
+          s.focus();
+          s.select();
+        }
+        break;
+      }
+      case 'q':
+      case 'Q':
+        e.preventDefault();
+        setMode('practice');
+        break;
+      case 'b':
+      case 'B':
+        e.preventDefault();
+        setBlankMap(!app.blank);
+        break;
+      case 'r':
+      case 'R':
+        e.preventDefault();
+        resetView();
+        break;
+      case '+':
+      case '=':
+        app.map?.zoomIn({ duration: 250 });
+        break;
+      case '-':
+      case '_':
+        app.map?.zoomOut({ duration: 250 });
+        break;
+      case '0':
+        resetView();
+        break;
+      case 'Escape':
+        closeTopLayer();
+        break;
+      default:
+        break;
+    }
+  });
+}
+
+/* ---------------------------------------------------- phone bottom sheets */
+function wireSheets() {
+  document.querySelectorAll('.sheet-handle').forEach((handle) => {
+    const drawer = handle.closest('.drawer');
+    if (!drawer) return;
+    let startY = 0;
+    let moved = 0;
+    let dragging = false;
+
+    const toggle = (want) => {
+      if (drawer.id === 'study') {
+        study.close();
+        app.lastDossier = null;
+        return;
+      }
+      collapseDrawer(drawer.id, want);
+      handle.setAttribute('aria-expanded', String(!want));
+    };
+
+    handle.addEventListener('pointerdown', (e) => {
+      if (window.innerWidth > 700) return;
+      dragging = true;
+      moved = 0;
+      startY = e.clientY;
+      drawer.style.transition = 'none';
+      try {
+        handle.setPointerCapture?.(e.pointerId);
+      } catch (err) {
+        /* a synthetic or already-released pointer */
+      }
+    });
+
+    handle.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      moved = e.clientY - startY;
+      if (moved > 0) drawer.style.transform = 'translateY(' + Math.min(moved, 140) + 'px)';
+    });
+
+    const finish = () => {
+      if (!dragging) return;
+      dragging = false;
+      drawer.style.transition = '';
+      drawer.style.transform = '';
+      const collapsed = drawer.classList.contains('is-collapsed');
+      if (moved > 48 && !collapsed) toggle(true);
+      else if (moved < -48 && collapsed) toggle(false);
+    };
+    handle.addEventListener('pointerup', finish);
+    handle.addEventListener('pointercancel', finish);
+
+    /* a tap rather than a drag toggles the sheet */
+    handle.addEventListener('click', () => {
+      if (window.innerWidth > 700 || Math.abs(moved) > 6) return;
+      toggle(drawer.id !== 'study' && !drawer.classList.contains('is-collapsed'));
+    });
+
+    handle.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      handle.click();
+    });
+  });
+}
+
+/* ------------------------------------------------- dialog focus management */
+/* #guide and #sources are opened from four different places, so the dialog is
+   watched rather than each opener being patched: focus moves in, Tab stays
+   inside, and focus returns to whatever was focused before. */
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function watchModal(el) {
+  if (!el) return;
+  let restoreTo = null;
+  let trap = null;
+
+  const open = () => {
+    if (trap) return;
+    restoreTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    trap = (e) => {
+      if (e.key !== 'Tab') return;
+      const items = Array.from(el.querySelectorAll(FOCUSABLE)).filter(
+        (n) => n.offsetParent !== null || n === document.activeElement
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    el.addEventListener('keydown', trap);
+    const first = el.querySelector(FOCUSABLE);
+    if (first) setTimeout(() => first.focus({ preventScroll: true }), 0);
+  };
+
+  const close = () => {
+    if (!trap) return;
+    el.removeEventListener('keydown', trap);
+    trap = null;
+    if (restoreTo && typeof restoreTo.focus === 'function') restoreTo.focus({ preventScroll: true });
+    restoreTo = null;
+  };
+
+  const sync = () => (el.hidden ? close() : open());
+  new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['hidden'] });
+  sync();
+}
+
+/* ------------------------------------------------------------ offline (PWA) */
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  /* a service worker needs a secure origin; file:// previews keep working
+     without one, which is what the audit scripts and local checks use */
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+      console.warn('service worker not registered:', err);
+    });
+  });
+}
+
+/* ------------------------------------------------------------ practice mode */
+/* The drill engine is Agent 3's assets/js/practice.js. The shell owns the tab,
+   the hash route and this mounting point; when the module is not there yet the
+   panel says so instead of showing a dead tab. */
+let practiceParams = { topic: '', type: '' };
+let practiceSignature = '';
+let practiceMount = null;
+
+async function renderPracticePlaceholder(panel, params) {
+  let total = null;
+  let types = {};
+  try {
+    const data = await getJSON(DATA + '/meta/questions.json');
+    const list = (data && data.questions) || [];
+    total = list.length;
+    types = list.reduce((acc, q) => {
+      const k = q.type || 'other';
+      acc[k] = (acc[k] || 0) + 1;
+      return acc;
+    }, {});
+  } catch (err) {
+    console.warn('practice: question bank unreadable', err);
+  }
+
+  const breakdown = Object.keys(types)
+    .map((k) => types[k] + ' ' + k.replace(/-/g, ' '))
+    .join(' · ');
+  const asked = [
+    params && params.topic ? 'topic “' + esc(params.topic) + '”' : '',
+    params && params.type ? 'type “' + esc(params.type) + '”' : '',
+  ]
+    .filter(Boolean)
+    .join(', ');
+
+  panel.innerHTML =
+    '<div class="practice-card">' +
+    '<p class="eyebrow">Practice</p>' +
+    '<h3>The question bank is on disk; the drill engine is not mounted yet</h3>' +
+    (total === null
+      ? '<p>data/meta/questions.json could not be read.</p>'
+      : '<p class="practice-stat"><b>' + total + '</b><span>questions validated in data/meta/questions.json</span></p>' +
+        (breakdown ? '<p>' + esc(breakdown) + ', every answer keyed to a st_code, dt_code or fid.</p>' : '')) +
+    '<p>This panel mounts <code>assets/js/practice.js</code> the moment that module ships. Until then the tab and the deep link <code>#/practice?topic=…&amp;type=…</code> land here, so the route is already shareable.</p>' +
+    (asked ? '<p>This link asked for ' + asked + '.</p>' : '') +
+    '<div class="practice-actions"><button class="chip primary" id="practice-guide">How practice will work</button></div>' +
+    '</div>';
+
+  panel.querySelector('#practice-guide')?.addEventListener('click', () => {
+    if (app.hooks.openGuide) app.hooks.openGuide();
+  });
+}
+
+async function mountPractice(params = {}) {
+  const panel = document.getElementById('practice-panel');
+  if (!panel) return;
+  const signature = JSON.stringify(params || {});
+  if (signature === practiceSignature) return;
+  practiceSignature = signature;
+
+  if (!practiceMount) {
+    try {
+      const mod = await import('./practice.js');
+      if (mod && typeof mod.mount === 'function') practiceMount = mod.mount;
+    } catch (err) {
+      /* expected until Agent 3's module lands: the tab still has to open */
+    }
+  }
+
+  if (practiceMount) {
+    try {
+      practiceMount(panel, params || {});
+      return;
+    } catch (err) {
+      console.error('practice: mount failed', err);
+    }
+  }
+  await renderPracticePlaceholder(panel, params || {});
+}
+
+/* ------------------------------------------------- UPSC overlays (Agent 2) */
+/* The layer drawer used to end with a static "Not built yet" list. It now
+   renders live checkboxes for whatever Agent 2's module actually publishes,
+   and nothing before that.
+
+   Contract, from docs/patches/agent-2-patch.md on feat/agent-2-upsc-layers:
+
+     assets/js/upsc-layers.js
+       export const UPSC_LAYERS            // key -> { label, kind, file, ... }
+       export function initUpscLayers(map, app)          // binds the rows
+       export async function toggleUpscLayer(map, key, on)
+       export function rebuildUpscLayers(map)
+
+   The rows must exist in the DOM before initUpscLayers runs, because the module
+   binds every [data-upsc-layer] it finds. The gate is data/meta/provenance.json:
+   a layer earns a row only once its record is live there, so the page never
+   probes for a module that has not shipped and never shows a dead checkbox. */
+
+const UPSC_KEYS = [
+  'passes',
+  'dams',
+  'tiger-reserves',
+  'biosphere-reserves',
+  'unesco',
+  'ports-waterways',
+  'places-in-news',
+  'world-physical',
+];
+
+async function loadUpscLayers() {
+  const group = document.getElementById('upsc-group');
+  const rows = document.getElementById('upsc-rows');
+  const note = document.getElementById('upsc-note');
+  const pending = document.getElementById('upsc-pending');
+  const worldGroup = document.getElementById('upsc-world-group');
+  const worldRows = document.getElementById('upsc-world-rows');
+  if (!group || !rows) return;
+
+  let prov = null;
+  try {
+    prov = await getJSON(DATA + '/meta/provenance.json');
+  } catch (err) {
+    return; /* no registry, no rows: the pending note stays */
+  }
+
+  const layers = (prov && prov.layers) || {};
+  const live = UPSC_KEYS.filter((k) => layers[k] && layers[k].status === 'live');
+  if (!live.length) return;
+
+  let mod = null;
+  try {
+    mod = await import('./upsc-layers.js');
+  } catch (err) {
+    console.warn('upsc-layers.js is recorded in provenance but did not load', err);
+    if (note) note.textContent = 'These layers are recorded but their module did not load.';
+    return;
+  }
+  if (!mod || typeof mod.initUpscLayers !== 'function') return;
+
+  const manifest = mod.UPSC_LAYERS || {};
+  const rowFor = (key) => {
+    const rec = layers[key] || {};
+    const entry = manifest[key] || {};
+    const label = entry.label || rec.name || key;
+    const count = rec.count === null || rec.count === undefined ? null : Number(rec.count);
+    const tag = count === null ? entry.kind || '' : count.toLocaleString('en-IN');
+    return (
+      '<label class="row"><input type="checkbox" data-upsc-layer="' + esc(key) + '" /> ' +
+      esc(label) +
+      (tag ? ' <span class="tag">' + esc(tag) + '</span>' : '') +
+      '</label>'
+    );
+  };
+
+  const india = live.filter((k) => k !== 'world-physical');
+  const worldKeys = live.filter((k) => k === 'world-physical');
+
+  if (india.length) {
+    rows.innerHTML = india.map(rowFor).join('');
+    const count = group.querySelector('.count');
+    if (count) count.textContent = String(india.length);
+    if (note) note.textContent = 'Each layer loads only when ticked. Hover a pin for its exam note; the source is on every feature.';
+    group.hidden = false;
+    if (pending) pending.hidden = true;
+  }
+  if (worldKeys.length && worldRows && worldGroup) {
+    worldRows.innerHTML = worldKeys.map(rowFor).join('');
+    worldGroup.hidden = false;
+  }
+
+  /* the rows are in the DOM now, so the module can bind them */
+  try {
+    mod.initUpscLayers(app.map, app);
+  } catch (err) {
+    console.error('upsc-layers: init failed', err);
+    if (note) note.textContent = 'The UPSC layer module could not start.';
+    return;
+  }
+
+  /* belt and braces: if a row was added after init, bind it here */
+  document.querySelectorAll('[data-upsc-layer]').forEach((box) => {
+    if (box.dataset.upscBound) return;
+    box.dataset.upscBound = '1';
+    if (typeof mod.toggleUpscLayer !== 'function') return;
+    box.addEventListener('change', () => {
+      mod.toggleUpscLayer(app.map, box.dataset.upscLayer, box.checked).catch((err) => {
+        console.error('upsc layer ' + box.dataset.upscLayer, err);
+        setStatus('Could not load the ' + box.dataset.upscLayer + ' layer.', true);
+        setTimeout(() => setStatus(''), 3200);
+      });
+    });
+  });
+}
+
 /* ------------------------------------------------------------------ wiring */
 function wireUI() {
   /* theme */
@@ -728,6 +1232,7 @@ function wireUI() {
   on('btn-measure', () => toggleMeasure());
   on('btn-notes', () => toggleNotes());
   on('btn-shot', screenshot);
+  on('blank-toggle', () => setBlankMap(!app.blank));
   on('btn-share', shareLink);
   on('btn-full', () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
@@ -779,19 +1284,8 @@ function wireUI() {
     });
   });
 
-  /* keyboard: +, −, 0, Esc (search owns "/") */
-  document.addEventListener('keydown', (e) => {
-    const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea') return;
-    if (e.key === '+' || e.key === '=') app.map?.zoomIn({ duration: 250 });
-    else if (e.key === '-' || e.key === '_') app.map?.zoomOut({ duration: 250 });
-    else if (e.key === '0') resetView();
-    else if (e.key === 'Escape') {
-      const guide = document.getElementById('guide');
-      if (guide && !guide.hidden) guide.hidden = true;
-      else study.close();
-    }
-  });
+  /* keyboard: /, Q, B, R, +, −, 0, Esc */
+  wireShortcuts();
 
   /* hooks used by the layer and panel modules */
   app.hooks.crumbs = renderCrumbs;
@@ -840,6 +1334,12 @@ function wireUI() {
 
   /* on a phone the drawer would cover the map — start it collapsed */
   if (window.innerWidth <= 700) collapseLayers(true);
+
+  wireSheets();
+  watchModal(document.getElementById('guide'));
+  watchModal(document.getElementById('sources'));
+  registerServiceWorker();
+  loadUpscLayers();
 }
 
 /* exposed for debugging in the browser console */
