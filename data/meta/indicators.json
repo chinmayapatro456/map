@@ -1,0 +1,146 @@
+{
+  "01": {
+    "area_km2": 53426.9,
+    "districts": 22
+  },
+  "02": {
+    "area_km2": 56005.0,
+    "districts": 12
+  },
+  "03": {
+    "area_km2": 50393.4,
+    "districts": 22
+  },
+  "04": {
+    "area_km2": 81.0,
+    "districts": 1
+  },
+  "05": {
+    "area_km2": 53457.7,
+    "districts": 13
+  },
+  "06": {
+    "area_km2": 44474.9,
+    "districts": 22
+  },
+  "07": {
+    "area_km2": 1398.8,
+    "districts": 1
+  },
+  "08": {
+    "area_km2": 343841.0,
+    "districts": 33
+  },
+  "09": {
+    "area_km2": 241999.2,
+    "districts": 75
+  },
+  "10": {
+    "area_km2": 94380.7,
+    "districts": 38
+  },
+  "11": {
+    "area_km2": 7059.4,
+    "districts": 4
+  },
+  "12": {
+    "area_km2": 82495.6,
+    "districts": 25
+  },
+  "13": {
+    "area_km2": 16835.4,
+    "districts": 11
+  },
+  "14": {
+    "area_km2": 22198.0,
+    "districts": 16
+  },
+  "15": {
+    "area_km2": 21148.0,
+    "districts": 10
+  },
+  "16": {
+    "area_km2": 10210.0,
+    "districts": 8
+  },
+  "17": {
+    "area_km2": 22472.4,
+    "districts": 11
+  },
+  "18": {
+    "area_km2": 78698.6,
+    "districts": 33
+  },
+  "19": {
+    "area_km2": 84324.6,
+    "districts": 23
+  },
+  "20": {
+    "area_km2": 80137.8,
+    "districts": 24
+  },
+  "21": {
+    "area_km2": 156451.2,
+    "districts": 30
+  },
+  "22": {
+    "area_km2": 135576.3,
+    "districts": 27
+  },
+  "23": {
+    "area_km2": 309437.4,
+    "districts": 52
+  },
+  "24": {
+    "area_km2": 185294.6,
+    "districts": 34
+  },
+  "26": {
+    "area_km2": 539.4,
+    "districts": 3
+  },
+  "27": {
+    "area_km2": 309300.7,
+    "districts": 35
+  },
+  "29": {
+    "area_km2": 192862.1,
+    "districts": 30
+  },
+  "30": {
+    "area_km2": 3574.0,
+    "districts": 2
+  },
+  "31": {
+    "area_km2": 2.3,
+    "districts": 1
+  },
+  "32": {
+    "area_km2": 39005.1,
+    "districts": 14
+  },
+  "33": {
+    "area_km2": 131335.1,
+    "districts": 37
+  },
+  "34": {
+    "area_km2": 278.9,
+    "districts": 4
+  },
+  "35": {
+    "area_km2": 6263.7,
+    "districts": 3
+  },
+  "36": {
+    "area_km2": 112942.2,
+    "districts": 33
+  },
+  "37": {
+    "area_km2": 163979.2,
+    "districts": 13
+  },
+  "38": {
+    "area_km2": 169196.9,
+    "districts": 2
+  }
+}
