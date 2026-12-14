@@ -1034,15 +1034,40 @@ async function mountPractice(params = {}) {
 
 /* ------------------------------------------------- UPSC overlays (Agent 2) */
 /* The layer drawer used to end with a static "Not built yet" list. It now
-   renders live checkboxes from whatever is actually published: a layer earns
-   a row when data/meta/provenance.json lists it as a live overlay, and
-   assets/js/upsc-layers.js supplies the draw and toggle functions. Nothing is
-   listed before its file and its provenance exist. */
+   renders live checkboxes for whatever Agent 2's module actually publishes,
+   and nothing before that.
+
+   Contract, from docs/patches/agent-2-patch.md on feat/agent-2-upsc-layers:
+
+     assets/js/upsc-layers.js
+       export const UPSC_LAYERS            // key -> { label, kind, file, ... }
+       export function initUpscLayers(map, app)          // binds the rows
+       export async function toggleUpscLayer(map, key, on)
+       export function rebuildUpscLayers(map)
+
+   The rows must exist in the DOM before initUpscLayers runs, because the module
+   binds every [data-upsc-layer] it finds. The gate is data/meta/provenance.json:
+   a layer earns a row only once its record is live there, so the page never
+   probes for a module that has not shipped and never shows a dead checkbox. */
+
+const UPSC_KEYS = [
+  'passes',
+  'dams',
+  'tiger-reserves',
+  'biosphere-reserves',
+  'unesco',
+  'ports-waterways',
+  'places-in-news',
+  'world-physical',
+];
+
 async function loadUpscLayers() {
   const group = document.getElementById('upsc-group');
   const rows = document.getElementById('upsc-rows');
   const note = document.getElementById('upsc-note');
   const pending = document.getElementById('upsc-pending');
+  const worldGroup = document.getElementById('upsc-world-group');
+  const worldRows = document.getElementById('upsc-world-rows');
   if (!group || !rows) return;
 
   let prov = null;
@@ -1052,52 +1077,73 @@ async function loadUpscLayers() {
     return; /* no registry, no rows: the pending note stays */
   }
 
-  const overlays = Object.entries((prov && prov.layers) || {}).filter(
-    ([, rec]) => rec && rec.kind === 'upsc-overlay' && rec.status === 'live'
-  );
-  if (!overlays.length) return;
+  const layers = (prov && prov.layers) || {};
+  const live = UPSC_KEYS.filter((k) => layers[k] && layers[k].status === 'live');
+  if (!live.length) return;
 
   let mod = null;
   try {
     mod = await import('./upsc-layers.js');
   } catch (err) {
-    console.warn('upsc-layers.js is listed in provenance but did not load', err);
-    if (note) note.textContent = 'These layers are documented but their module did not load.';
+    console.warn('upsc-layers.js is recorded in provenance but did not load', err);
+    if (note) note.textContent = 'These layers are recorded but their module did not load.';
     return;
   }
-  if (!mod || (typeof mod.setVisibility !== 'function' && typeof mod.ensure !== 'function')) return;
+  if (!mod || typeof mod.initUpscLayers !== 'function') return;
 
-  rows.innerHTML = overlays
-    .map(([key, rec]) => {
-      const tag = rec.count === null || rec.count === undefined ? rec.source || '' : Number(rec.count).toLocaleString('en-IN');
-      return (
-        '<label class="row"><input type="checkbox" data-upsc="' + esc(key) + '" /> ' +
-        esc(rec.name || key) +
-        (tag ? ' <span class="tag">' + esc(tag) + '</span>' : '') +
-        '</label>'
-      );
-    })
-    .join('');
+  const manifest = mod.UPSC_LAYERS || {};
+  const rowFor = (key) => {
+    const rec = layers[key] || {};
+    const entry = manifest[key] || {};
+    const label = entry.label || rec.name || key;
+    const count = rec.count === null || rec.count === undefined ? null : Number(rec.count);
+    const tag = count === null ? entry.kind || '' : count.toLocaleString('en-IN');
+    return (
+      '<label class="row"><input type="checkbox" data-upsc-layer="' + esc(key) + '" /> ' +
+      esc(label) +
+      (tag ? ' <span class="tag">' + esc(tag) + '</span>' : '') +
+      '</label>'
+    );
+  };
 
-  rows.querySelectorAll('[data-upsc]').forEach((box) => {
-    box.addEventListener('change', async () => {
-      const key = box.dataset.upsc;
-      try {
-        if (typeof mod.setVisibility === 'function') await mod.setVisibility(key, box.checked);
-        else if (box.checked) await mod.ensure(key);
-      } catch (err) {
-        console.error('upsc layer ' + key, err);
-        setStatus('Could not load the ' + key + ' layer.', true);
+  const india = live.filter((k) => k !== 'world-physical');
+  const worldKeys = live.filter((k) => k === 'world-physical');
+
+  if (india.length) {
+    rows.innerHTML = india.map(rowFor).join('');
+    const count = group.querySelector('.count');
+    if (count) count.textContent = String(india.length);
+    if (note) note.textContent = 'Each layer loads only when ticked. Hover a pin for its exam note; the source is on every feature.';
+    group.hidden = false;
+    if (pending) pending.hidden = true;
+  }
+  if (worldKeys.length && worldRows && worldGroup) {
+    worldRows.innerHTML = worldKeys.map(rowFor).join('');
+    worldGroup.hidden = false;
+  }
+
+  /* the rows are in the DOM now, so the module can bind them */
+  try {
+    mod.initUpscLayers(app.map, app);
+  } catch (err) {
+    console.error('upsc-layers: init failed', err);
+    if (note) note.textContent = 'The UPSC layer module could not start.';
+    return;
+  }
+
+  /* belt and braces: if a row was added after init, bind it here */
+  document.querySelectorAll('[data-upsc-layer]').forEach((box) => {
+    if (box.dataset.upscBound) return;
+    box.dataset.upscBound = '1';
+    if (typeof mod.toggleUpscLayer !== 'function') return;
+    box.addEventListener('change', () => {
+      mod.toggleUpscLayer(app.map, box.dataset.upscLayer, box.checked).catch((err) => {
+        console.error('upsc layer ' + box.dataset.upscLayer, err);
+        setStatus('Could not load the ' + box.dataset.upscLayer + ' layer.', true);
         setTimeout(() => setStatus(''), 3200);
-      }
+      });
     });
   });
-
-  const count = group.querySelector('.count');
-  if (count) count.textContent = String(overlays.length);
-  if (note) note.textContent = 'Live overlays, each with its own provenance record.';
-  group.hidden = false;
-  if (pending) pending.hidden = true;
 }
 
 /* ------------------------------------------------------------------ wiring */

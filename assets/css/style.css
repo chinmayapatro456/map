@@ -1045,3 +1045,15 @@ body.is-blank #scalebar { opacity: .35; }
   #world-pills .chip { min-height: 32px; padding: 4px 9px; }
   #world-pills .chip { font-size: 10.5px; }
 }
+
+/* ------------------------------------ Agent 2: UPSC layer tooltip (patch §5) */
+.upsc-popup .maplibregl-popup-content { padding: 10px 12px; max-width: 300px; }
+.upsc-tt { font: 12.5px/1.45 var(--font); color: var(--ink); }
+.upsc-tt-head { display: flex; flex-direction: column; gap: 1px; margin-bottom: 6px; }
+.upsc-tt-head b { font-size: 13.5px; }
+.upsc-tt-head span { font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.upsc-tt-note { margin: 0 0 7px; color: var(--ink); }
+.upsc-tt-row { display: flex; justify-content: space-between; gap: 12px; padding: 1.5px 0; border-top: 1px solid var(--line); }
+.upsc-tt-row span { color: var(--muted); }
+.upsc-tt-row b { font-weight: 600; text-align: right; }
+.upsc-tt-src { margin-top: 7px; font-size: 10px; color: var(--muted); }
