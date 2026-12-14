@@ -81,11 +81,17 @@ map/
 │   ├── themes/
 │   │   └── rivers.geojson        40 rivers, clipped to India (97 KB)
 │   └── raw/india-districts.geojson   the one download everything derives from
+├── schemas/                      JSON Schemas for every data file (Phase 8)
+├── tests/                        Playwright smoke tests, desktop + mobile
+├── .github/workflows/            validation, Lighthouse, weekly link check
 └── scripts/
     ├── build-data.py             the boundary + notes data layer, in one command
     ├── build-rivers.py           Natural Earth rivers → clipped, merged, simplified
     ├── build-extra-layers.py     highways, parks, Ramsar, ranges, glaciers
-    └── build-world.py            countries + bloc membership for the World mode
+    ├── build-world.py            countries + bloc membership for the World mode
+    ├── validate.mjs              schemas + data invariants (npm run validate)
+    ├── check-links.mjs           every cited source URL still answers
+    └── serve.mjs                 dependency-free static server for local checks
 ```
 
 The split is deliberate: geometry lives in `data/`, facts live in `data/notes/` and
@@ -194,12 +200,39 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+or, with the validation tooling installed:
+
+```bash
+npm ci
+npm run serve          # http://127.0.0.1:4173/
+npm run validate       # schemas + data invariants, about half a second
+npm test               # Playwright smoke tests, desktop + Pixel 7
+```
+
 To reproduce the `/map/` subfolder that Pages uses:
 
 ```bash
 mkdir -p /tmp/preview && cp -r . /tmp/preview/map
 cd /tmp/preview && python3 -m http.server 8000   # http://localhost:8000/map/
 ```
+
+## Checking a change
+
+The site has no build step, so the checks are the build step. CI runs them on every
+pull request; run them before you push:
+
+| Command | What it proves |
+|---|---|
+| `npm run validate` | every data file matches its JSON Schema in `schemas/`; `st_code` coverage, duplicate ids, name-keyed answers, district counts, GeoJSON size and WGS 84, closed and non-self-intersecting rings, and layer checkboxes wired in both `index.html` and `state.js` |
+| `npm test` | the page loads with 36 states, every layer toggle adds its MapLibre layer, clicking a state opens its notes, the World atlas loads, a shared link restores a view — at 1440 px and at Pixel 7 |
+| `npm run check:links` | every source URL the atlas cites still answers |
+
+A state added to one file and forgotten in another fails in the first command, in under a
+second, naming the `st_code`. Full details, including the known data defects the checks
+found and the three ways to watch the gate fail on purpose, are in
+[`docs/PHASE-8-NOTES.md`](docs/PHASE-8-NOTES.md). How to contribute, and the rules a data
+change has to follow, are in [`CONTRIBUTING.md`](CONTRIBUTING.md); the licences behind
+every layer are consolidated in [`LICENSES.md`](LICENSES.md).
 
 ## Deploying
 

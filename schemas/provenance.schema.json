@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chinmayapatro456.github.io/map/schemas/provenance.schema.json",
+  "title": "data/meta/provenance.json",
+  "description": "Per-layer provenance, surfaced in the Data & Sources modal. Every shipped layer needs a source, a licence and an as-of date; a layer that cannot carry all three does not ship.",
+  "type": "object",
+  "required": ["layers"],
+  "properties": {
+    "_meta": { "type": "object", "additionalProperties": true },
+    "layers": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/layer" }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "layer": {
+      "type": "object",
+      "required": ["source", "licence", "as_of"],
+      "properties": {
+        "source": { "type": "string", "minLength": 3 },
+        "url": { "type": "string", "format": "uri" },
+        "licence": { "type": "string", "minLength": 2 },
+        "as_of": {
+          "type": "string",
+          "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$",
+          "description": "Vintage or retrieval date: YYYY, YYYY-MM or YYYY-MM-DD."
+        },
+        "vintage": { "type": "string" },
+        "limitations": { "type": "string" },
+        "file": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

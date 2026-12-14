@@ -15,3 +15,12 @@ Thumbs.db
 # local scratch
 /tmp/
 *.log
+
+# Phase 8: validation and test tooling
+node_modules/
+package-lock.json.bak
+test-results/
+playwright-report/
+.lighthouseci/
+blob-report/
+.playwright/

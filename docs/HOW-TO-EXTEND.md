@@ -3,6 +3,13 @@
 Short recipes for the things you will actually want to change. Every one of them is a
 data edit, not a code rewrite.
 
+Before you commit, run `npm run validate`. It checks every data file against its schema in
+`schemas/`, and catches the mistakes this document's recipes can cause: an `st_code` present
+in one file and missing in another, a checkbox in `index.html` that `DEFAULT_LAYERS` does not
+know about, a GeoJSON over 2 MB or outside WGS 84, a question answered with a name instead of
+a code. `npm test` then loads the page and clicks through it. Both run in CI on every pull
+request — see `CONTRIBUTING.md`.
+
 ## 1. Edit a state's study notes
 
 Open `data/notes/states-notes.json`. Entries are keyed by Census `st_code` (the same key

@@ -1,0 +1,86 @@
+/* helpers.mjs — shared plumbing for the smoke tests.
+
+   Two jobs:
+     1. Make the tests hermetic. The basemap style comes from OpenFreeMap; tests
+        replace it with a one-layer style so no test can fail because a tile CDN
+        was slow or unreachable. The app's own data files still come from the
+        local server.
+     2. Boot the app and hand back the console output, so each test can assert
+        that the page did not throw while it worked. */
+
+import { expect } from '@playwright/test';
+
+export const STUB_STYLE = {
+  version: 8,
+  name: 'test-basemap',
+  sources: {},
+  layers: [
+    { id: 'background', type: 'background', paint: { 'background-color': '#f4ead6' } },
+  ],
+};
+
+/* Console noise that comes from the stubbed basemap, not from the app. Anything
+   else — a real exception, a failed fetch of our own data — is a failure. */
+const IGNORED = [
+  /glyphs?/i,
+  /sprite/i,
+  /Failed to load resource.*(fonts|tile|openfreemap)/i,
+  /AbortError/i,
+  /WebGL/i,
+  /Failed to load resource.*favicon/i,
+];
+
+export function watchConsole(page) {
+  const errors = [];
+  const pageErrors = [];
+  page.on('console', (msg) => {
+    if (msg.type() !== 'error' && msg.type() !== 'warning') return;
+    const text = msg.text();
+    if (IGNORED.some((re) => re.test(text))) return;
+    if (msg.type() === 'error') errors.push(text);
+  });
+  page.on('pageerror', (err) => pageErrors.push(String(err)));
+  return { errors, pageErrors };
+}
+
+/* Replace the basemap style with the stub, then open the site and wait until the
+   app says it is ready (`window.BM.ready`), which happens after the boundary
+   file, the notes, the indicators and the district index have all loaded. */
+export async function openAtlas(page, { hash = '' } = {}) {
+  await page.route('**/tiles.openfreemap.org/**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(STUB_STYLE),
+    })
+  );
+
+  const logs = watchConsole(page);
+  await page.goto('/' + hash, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.BM && window.BM.ready === true, null, { timeout: 45_000 });
+  return logs;
+}
+
+export function expectCleanConsole(logs) {
+  expect(logs.pageErrors, 'uncaught exceptions').toEqual([]);
+  expect(logs.errors, 'console errors').toEqual([]);
+}
+
+/* On a phone the drawers start collapsed, so a test that needs the layer panel
+   opens it the way a user would. */
+export async function openLayersPanel(page) {
+  const panel = page.locator('#layers');
+  if (await panel.evaluate((el) => el.classList.contains('is-collapsed'))) {
+    await page.locator('#layers-toggle').click();
+  }
+  await expect(panel).toBeVisible();
+}
+
+export async function setLayer(page, key, on = true) {
+  const box = page.locator(`[data-layer="${key}"]`);
+  if ((await box.isChecked()) !== on) await box.setChecked(on);
+}
+
+export async function stateCount(page) {
+  return page.evaluate(() => window.BM.statesGeo.features.length);
+}
