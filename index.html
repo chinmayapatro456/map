@@ -212,6 +212,21 @@
 <div id="mode-marker" class="pill mode-marker" hidden></div>
 <div id="world-pills" class="pills" hidden aria-label="Latitude and longitude reference lines"></div>
 
+<!-- History & Art only: walk the six collections in the order they happened.
+     Built from data/history/sites.json; see wireEraBar in app.js. -->
+<div id="era-bar" class="era-bar" hidden aria-label="Era timeline">
+  <button id="era-prev" class="era-step" type="button" aria-label="Previous era">
+    <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+  </button>
+  <p class="era-now" aria-live="polite">
+    <span id="era-name">Pick an era</span>
+    <span id="era-years"></span>
+  </p>
+  <button id="era-next" class="era-step" type="button" aria-label="Next era">
+    <svg class="ico era-next-ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+  </button>
+</div>
+
 <!-- ─────────────────────  layer drawer (right)  ───────────────────── -->
 <aside id="layers" class="panel drawer" aria-label="Layers">
   <div class="sheet-handle" role="button" tabindex="0" aria-label="Drag to resize the layers panel" aria-expanded="true"><span></span></div>

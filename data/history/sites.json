@@ -207,7 +207,8 @@
      "note": "Fatehabad site with Hakra ware and a silver artefact hoard.",
      "in_india": true
     }
-   ]
+   ],
+   "from": -3300
   },
   "ashokan": {
    "title": "Ashokan edict, pillar and rock-inscription sites",
@@ -463,7 +464,8 @@
      "note": "Major Rock Edicts in Kharoshthi near Mardan.",
      "in_india": false
     }
-   ]
+   ],
+   "from": -268
   },
   "buddhist": {
    "title": "Major Buddhist sacred sites",
@@ -671,7 +673,8 @@
      "note": "Home of the Dalai Lama and the Tibetan government-in-exile at McLeod Ganj.",
      "in_india": true
     }
-   ]
+   ],
+   "from": -500
   },
   "jain": {
    "title": "Jain tirthas, temples and council sites",
@@ -799,7 +802,8 @@
      "note": "Ancient Valabhi, seat of a major Jain council and monastic centre.",
      "in_india": true
     }
-   ]
+   ],
+   "from": -500
   },
   "bhakti": {
    "title": "Bhakti, Sufi and Advaita centres",
@@ -975,7 +979,8 @@
      "note": "Shrine on Dal Lake held to house a relic of the Prophet.",
      "in_india": true
     }
-   ]
+   ],
+   "from": 600
   },
   "sikh": {
    "title": "Five Sikh Takhts and other major gurdwaras",
@@ -1055,7 +1060,8 @@
      "note": "Kapurthala district town where Guru Nanak is said to have received his calling.",
      "in_india": true
     }
-   ]
+   ],
+   "from": 1400
   }
  }
 }

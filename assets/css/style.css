@@ -51,31 +51,32 @@
   --hue-grid: #94a3b8;
 }
 
-/* Atlas — the default. Warm parchment, sepia ink, glass panels over the map. */
+/* Atlas — the default. A cool, bright atlas: white glass panels over a blue
+   sea, indigo for anything the reader can act on. */
 html[data-theme="atlas"] {
-  --ink: #2a2119;
-  --muted: #66543a;
-  --line: rgba(122, 92, 52, 0.24);
-  --panel: rgba(253, 248, 238, 0.90);
-  --panel-solid: #fdf8ee;
-  --bg: #efe4cf;
-  /* 4.88:1 on the map background and 6.15:1 for white on it — the earlier
-     #9a5b18 dropped to 4.29:1 wherever the glass panel let the map through */
-  --accent: #8f5314;
-  --accent-soft: rgba(143, 83, 20, 0.13);
-  --accent-ink: #7a4712;
-  --accent-relief: #2f6b3f;
-  --accent-tool: #6b21a8;
-  --accent-warn: #a3541a;
-  --shadow: 0 10px 26px rgba(80, 55, 20, 0.14), 0 1px 2px rgba(80, 55, 20, 0.10);
+  --ink: #1f2a37;
+  --muted: #5a6b7d;
+  --line: rgba(28, 46, 74, 0.14);
+  --panel: rgba(255, 255, 255, 0.92);
+  --panel-solid: #ffffff;
+  --bg: #cfe1f2;
+  /* 8.1:1 on white and 6.9:1 on the glass panel — indigo holds its contrast
+     over pale water in a way the earlier sepia could not */
+  --accent: #4338ca;
+  --accent-soft: rgba(67, 56, 202, 0.10);
+  --accent-ink: #3730a3;
+  --accent-relief: #15803d;
+  --accent-tool: #6d28d9;
+  --accent-warn: #b45309;
+  --shadow: 0 10px 26px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.08);
   --hue-water: #1e5aa8;
-  --hue-parks: #3f7a3a;
-  --hue-relief: #8a6a2a;
+  --hue-parks: #2f7d32;
+  --hue-relief: #a16207;
   --hue-ice: #4d8fbf;
-  --hue-transport: #6b6152;
-  --hue-political: #9a5b18;
-  --hue-mining: #7a4712;
-  --hue-grid: #a08a6a;
+  --hue-transport: #64748b;
+  --hue-political: #6d5bd0;
+  --hue-mining: #9a3412;
+  --hue-grid: #94a3b8;
 }
 
 html[data-theme="dark"] {
@@ -1607,6 +1608,45 @@ html[data-theme="dark"] {
 .mode-marker span {
   font-size: 11px; color: var(--muted);
   overflow: hidden; text-overflow: ellipsis;
+}
+/* the same path grammar as #crumbs, so "where am I" reads the same at the top
+   of the map and after a state is opened */
+.mode-marker .crumb { font-size: 11.5px; color: var(--muted); }
+.mode-marker .crumb.is-current { color: var(--ink); font-weight: 600; }
+.mode-marker .sep { color: var(--muted); opacity: .55; margin: 0 1px; font-size: 11px; }
+
+/* the era scrubber — History & Art only, sitting just above the dock */
+.era-bar {
+  position: absolute; z-index: 23;
+  left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--attrib-h, 40px) + 66px);
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 8px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass);
+  max-width: min(560px, calc(100vw - 32px));
+}
+.era-step {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel-solid);
+  color: var(--ink); cursor: pointer;
+}
+.era-step:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+.era-step:disabled { opacity: .35; cursor: default; }
+.era-step .ico { width: 14px; height: 14px; }
+.era-next-ico { transform: rotate(180deg); }
+.era-now {
+  margin: 0; display: flex; align-items: baseline; gap: 8px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding: 0 4px;
+}
+.era-now #era-name { font-size: 12px; font-weight: 600; color: var(--ink); }
+.era-now #era-years { font-size: 11px; color: var(--muted); }
+@media (max-width: 700px) {
+  .era-bar { bottom: 84px; }
+  .era-now #era-years { display: none; }
 }
 
 /* ------------------------------------------------------------------ drawer */

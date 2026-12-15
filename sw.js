@@ -11,7 +11,7 @@
  *   { type: 'CACHE_DATA', url }   — proactively cache an enabled thematic layer
  */
 
-const VERSION = 'v21';
+const VERSION = 'v22';
 const SHELL = 'bm-shell-' + VERSION;
 const DATA = 'bm-data-' + VERSION;
 const KEEP = [SHELL, DATA];
@@ -46,6 +46,7 @@ const SHELL_FILES = [
   './assets/js/quiz-ui.js',
   './assets/js/pwa.js',
   './assets/js/a11y.js',
+  './assets/js/basemap.js',
   './assets/js/i18n.js',
   './data/meta/district-codes.json',
   './data/meta/feature-ids.json',

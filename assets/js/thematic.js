@@ -88,6 +88,12 @@ export function applyMap(map) {
   if (app.hooks.studyRefresh) app.hooks.studyRefresh();
 }
 
+/* leaving a thematic mode clears its paint; the card that described that paint
+   has to go with it, or the drawer keeps describing a map nobody is looking at */
+export function resetMapInfo() {
+  renderMapInfo(null);
+}
+
 export function clearThematic() {
   layers.setNumeric('none', null);
   app.activeMap = null;
@@ -445,9 +451,26 @@ export function historyCollections() {
     key,
     title: c.title || key,
     era: c.era || '',
+    /* `from` is the opening year the collection's own `era` string states,
+       signed and negative for BCE: it exists to put the collections in
+       chronological order for the era scrubber, and is not a new claim */
+    from: Number.isFinite(c.from) ? c.from : null,
     count: (c.sites || []).length,
     source: c.source_name || '',
   }));
+}
+
+/* the six collections as a timeline: oldest first, undated ones last */
+export function historyEras() {
+  return historyCollections()
+    .filter((c) => c.from !== null)
+    .sort((a, b) => a.from - b.from);
+}
+
+/* re-render the open history drawer, so the chips agree with the scrubber */
+export function refreshHistoryPanel() {
+  const box = document.getElementById('history-panel');
+  if (box) renderHistoryPanel(box);
 }
 
 /* ------------------------------------------------------------ history panel */

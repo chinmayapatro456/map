@@ -626,6 +626,13 @@ export function setNumeric(key, map) {
   recomputeProps();
   applyPaints();
   renderLegend();
+  announceActiveMap();
+}
+
+/* the header breadcrumb names the map that is actually painted, so it has to
+   hear about every change of shade — one event, no import back into app.js */
+function announceActiveMap() {
+  document.dispatchEvent(new CustomEvent('bm:activemap'));
 }
 
 /* paint one categorical series: classes is [{label, color}] */
@@ -639,7 +646,9 @@ export function setCategory(key, classes, map) {
   recomputeProps();
   applyPaints();
   renderLegend();
+  announceActiveMap();
 }
+
 
 /* write __v / __c back onto the boundary features and push them to the source */
 function recomputeProps() {

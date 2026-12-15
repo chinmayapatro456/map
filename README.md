@@ -15,6 +15,9 @@ This is an independent personal study project, not affiliated with that site.
 | Feature | Where it lives |
 |---|---|
 | Full-screen map, pan/zoom, scale bar, zoom readout | `index.html`, `assets/js/app.js` |
+| **A base map the atlas owns**: sea background, land fill and coast from the 241 countries already in `data/world/`, with neighbour-country and sea names drawn when the tile host is unreachable — so a basemap outage degrades to a real map instead of a cream wireframe | `assets/js/basemap.js` |
+| **Header breadcrumb** naming the map actually painted (`India › Maps+ › Population density`), refreshed by a `bm:activemap` event rather than by polling | `assets/js/app.js`, `assets/js/layers.js` |
+| **Era scrubber** in History & Art: `‹` and `›` walk the six collections in the order they happened, oldest first | `assets/js/app.js`, `data/history/sites.json` |
 | 36 state/UT polygons, hover highlight, one label per state | `data/india-states.geojson`, `assets/js/layers.js` |
 | Click a state → zoom, breadcrumb, districts, study panel | `assets/js/study-panel.js` |
 | 787 districts in 36 per-state files, loaded only when clicked, with a boundary-vintage badge | `data/districts/*.geojson` |
