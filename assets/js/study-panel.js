@@ -199,6 +199,37 @@ function wireTabs() {
   });
 }
 
+/* ------------------------------------------------------------ study cards */
+/* A dossier is a revision interface, not a wall of notes. Each section is its
+   own collapsible card with a heading, an optional exam tag, and — where the
+   question bank has a matching topic — its own drill. */
+function studyCard(opts) {
+  const { title, icon, tag, body, open, topic } = opts;
+  if (!body) return '';
+  const practice = topic
+    ? '<button class="linkish" data-practise="' + esc(topic) + '">Practise this topic</button>'
+    : '';
+  return (
+    '<details class="study-card"' + (open ? ' open' : '') + '>' +
+    '<summary>' +
+    (icon ? '<svg class="ico" aria-hidden="true"><use href="#' + icon + '"/></svg>' : '') +
+    esc(title) +
+    (tag ? '<span class="exam-tag">' + esc(tag) + '</span>' : '') +
+    '</summary>' +
+    '<div class="study-card-body">' + body + (practice ? '<p class="foot-note">' + practice + '</p>' : '') + '</div>' +
+    '</details>'
+  );
+}
+
+/* wire the in-card drill buttons once per render */
+function wirePractise() {
+  body().querySelectorAll('[data-practise]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (app.hooks.setMode) app.hooks.setMode('practice', { topic: btn.dataset.practise });
+    });
+  });
+}
+
 /* --------------------------------------------------------- shared fragments */
 function activeMapCard(stCode) {
   const m = app.activeMap;
@@ -286,13 +317,6 @@ function examNotesBlock(note) {
         .join('')}</ul></div>`
     );
   }
-  if (note.heritage_sites && note.heritage_sites.length) {
-    bits.push(
-      `<div class="field"><h4>Heritage &amp; sites</h4><div class="chips">${note.heritage_sites
-        .map((h) => '<span class="chip plain">' + esc(h) + '</span>')
-        .join('')}</div></div>`
-    );
-  }
   return bits.join('') || '<p class="tab-note">No exam notes for this state yet.</p>';
 }
 
@@ -330,23 +354,79 @@ export function openState(props) {
       <div class="stat"><dt>Mapped area</dt><dd>${ind.area_km2 ? fmt(ind.area_km2) + ' km²' : '—'}</dd></div>
       <div class="stat"><dt>State code</dt><dd>${esc(code || '—')}</dd></div>
     </div>
+
+    <div class="study-actions">
+      <button id="locate-state" class="primary">
+        <svg class="ico" aria-hidden="true"><use href="#i-locate"/></svg>Locate on map
+      </button>
+      <button id="show-layers">
+        <svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>Show related layers
+      </button>
+      <button id="copy-link">
+        <svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>Copy link
+      </button>
+    </div>
+
     ${activeMapCard(code)}
+
+    ${studyCard({
+      title: 'Physical setting',
+      icon: 'i-mountain',
+      tag: 'GS I — Geography',
+      topic: 'physiography',
+      open: true,
+      body: note.zone
+        ? `<p>${esc(note.zone)}</p>`
+        : '<p>No physiographic note for this state yet.</p>',
+    })}
+
+    ${studyCard({
+      title: 'Drainage',
+      icon: 'i-lines',
+      tag: 'GS I — Geography',
+      topic: 'drainage',
+      body: note.drainage
+        ? `<p>${esc(note.drainage)}</p>`
+        : '<p>No drainage note for this state yet.</p>',
+    })}
+
+    ${studyCard({
+      title: 'Environment & vegetation',
+      icon: 'i-shapes',
+      tag: 'GS III — Environment',
+      topic: 'ecology',
+      body: note.forest
+        ? `<p>${esc(note.forest)}</p>`
+        : '<p>No forest note for this state yet.</p>',
+    })}
+
+    ${studyCard({
+      title: 'History & heritage',
+      icon: 'i-landmark',
+      tag: 'GS I — Culture',
+      body: (note.heritage_sites && note.heritage_sites.length)
+        ? `<div class="chips">${note.heritage_sites
+            .map((h) => '<span class="chip plain">' + esc(h) + '</span>')
+            .join('')}</div>`
+        : '',
+    })}
+
     ${rankingList(5)}
-    ${note.zone ? `<div class="field"><h4>Physiographic zone</h4><p>${esc(note.zone)}</p></div>` : ''}
-    ${note.drainage ? `<div class="field"><h4>Drainage</h4><p>${esc(note.drainage)}</p></div>` : ''}
-    ${note.forest ? `<div class="field"><h4>Forest &amp; vegetation</h4><p>${esc(note.forest)}</p></div>` : ''}
-    <div class="field">
-      <h4>Districts — click to zoom</h4>
-      <div class="chips">${
+
+    ${studyCard({
+      title: 'Districts — click to zoom',
+      icon: 'i-map',
+      body: `<div class="chips">${
         chips.map((d) => `<button data-district="${esc(d)}">${esc(d)}</button>`).join('') ||
         '<span class="chip plain">No district file listed</span>'
-      }</div>
-    </div>
+      }</div>`,
+    })}
+
     <div class="study-actions">
       <button id="back-india">Back to India</button>
-      <button id="copy-link">Copy link</button>
     </div>
-    <p class="foot-note">Area is computed from the boundary file, so it differs slightly from Census figures. Notes: NCERT, MoEFCC, UNESCO.</p>
+    <p class="foot-note">Area is computed from the boundary file, so it differs slightly from Census figures.
+    Notes: NCERT, MoEFCC, UNESCO. Exam tags mark where the fact sits in the syllabus, not a claim of importance.</p>
   `;
 
   /* the State PSC tab only exists for the five states that have a pack on disk */
@@ -363,6 +443,7 @@ export function openState(props) {
 
   wireTabs();
   wireGoto();
+  wirePractise();
   wireQuiz(code, name);
   if (hasPsc) fillPscTab(code, body().querySelector('[data-psc-body]'));
 
@@ -376,6 +457,23 @@ export function openState(props) {
 
   const back = document.getElementById('back-india');
   if (back) back.addEventListener('click', () => { if (app.hooks.resetView) app.hooks.resetView(); });
+
+  const locate = document.getElementById('locate-state');
+  if (locate) {
+    locate.addEventListener('click', () => {
+      if (app.hooks.selectState) app.hooks.selectState(name, { fit: true });
+    });
+  }
+
+  /* "show related layers" is not "turn everything on": it is the three that
+     explain this dossier — rivers and ranges for physiography, parks for the
+     environment note */
+  const rel = document.getElementById('show-layers');
+  if (rel) {
+    rel.addEventListener('click', () => {
+      if (app.hooks.showLayers) app.hooks.showLayers(['rivers', 'ranges', 'parks']);
+    });
+  }
 
   const copy = document.getElementById('copy-link');
   if (copy) {

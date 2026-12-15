@@ -380,8 +380,8 @@ export async function toggleUpscLayer(map, key, visible) {
 
   /* the drawer row reports what is happening: a 289 KB file must not load
      with zero feedback */
-  const emit = (state, count) =>
-    document.dispatchEvent(new CustomEvent('bm:upsc-state', { detail: { key, state, count } }));
+  const emit = (state, count, reason) =>
+    document.dispatchEvent(new CustomEvent('bm:upsc-state', { detail: { key, state, count, reason } }));
 
   if (!visible) {
     const id = layerIds(key);
@@ -407,9 +407,13 @@ export async function toggleUpscLayer(map, key, visible) {
     } catch (err) {
       store.visible[key] = false;
       if (box) box.checked = false;
-      setStatus('Could not load ' + cfg.label.toLowerCase() + '.', true);
-      emit('error');
-      setTimeout(() => setStatus(''), 3000);
+      /* name the file that failed: the row keeps its own Retry, so the toast
+         does not have to be the only place the failure is reported */
+      const reason = err && err.message ? err.message : 'request failed';
+      console.error('upsc layer ' + key, err);
+      setStatus('Could not load ' + cfg.label.toLowerCase() + ' — ' + reason, true);
+      emit('error', null, reason);
+      setTimeout(() => setStatus(''), 4000);
       return false;
     }
     setStatus('');

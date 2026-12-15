@@ -581,13 +581,43 @@ export function renderLegend() {
   if (!app.map) return;
   const P = pal();
   const map = app.activeMap;
+  const overlays = overlayGroups();
+
+  /* Every symbol on the map gets a legend row. When overlays are on top of a
+     shading, the card groups them so a reader can collapse the one they are
+     not currently reading. */
+  const emit = (shading) => {
+    const groups = [];
+    if (shading) groups.push(shading);
+    overlays.forEach((g) => groups.push(g));
+    if (!groups.length) {
+      legend.clearLegend();
+      return;
+    }
+    if (groups.length === 1) {
+      /* one series: no disclosure triangles for a single row */
+      const only = groups[0];
+      legend.setLegend({ ...only, title: only.title || 'Map key' });
+      return;
+    }
+    legend.setLegend({
+      title: shading ? shading.title : 'Map key',
+      unit: shading ? shading.unit : '',
+      vintage: shading ? shading.vintage : '',
+      groups: groups.map((g, i) => ({
+        ...g,
+        /* with several series on, the card's heading already names the shading */
+        title: g.title || (i === 0 ? 'Shading' : 'Layer ' + (i + 1)),
+      })),
+    });
+  };
 
   if (app.relief && app.shadeKind === 'none') {
-    legend.setLegend({
+    emit({
       title: 'Elevation (metres)',
       ramp: ['#2f6b3f', '#8fbf6a', '#e8dfa4', '#c9a06a', '#8a6a4a', '#ffffff'],
       ticks: ['0', '500', '2,000', '5,000+'],
-      note: 'Rivers are drawn on top of the hillshade.',
+      note: 'Hillshade and 3D terrain; rivers are drawn on top.',
       source: 'AWS Terrain Tiles (Terrarium encoding)',
     });
     return;
@@ -599,32 +629,106 @@ export function renderLegend() {
       legend.clearLegend();
       return;
     }
-    legend.setLegend({
+    emit({
       title: map ? map.title : 'Categories',
       classes,
       source: sourceText(map),
+      vintage: map && map.year ? 'As of ' + map.year : '',
     });
     return;
   }
 
   const r = shadeRange();
   if (!r) {
-    legend.clearLegend();
+    if (overlays.length) {
+      /* nothing shaded, but the reader still needs the key for what is on */
+      legend.setLegend({ title: 'Map key', groups: overlays });
+    } else {
+      legend.clearLegend();
+    }
     return;
   }
-  const label = map ? map.title : r.key === 'districts' ? 'Districts per state / UT' : 'Mapped area (km²)';
-  const unit = map && map.unit ? ' (' + map.unit + ')' : '';
+  const label = map ? map.title : r.key === 'districts' ? 'Districts per state / UT' : 'Mapped area';
   const digits = r.max - r.min < 12 ? 2 : 0;
   const fmtv = (v) => (digits ? Number(v).toFixed(2) : Math.round(v).toLocaleString('en-IN'));
-  legend.setLegend({
-    title: label + unit,
+  emit({
+    title: label,
+    unit: map && map.unit ? map.unit : r.key === 'area_km2' ? 'km²' : 'count',
     ramp: P.ramp,
     ticks: r.ticks.map(fmtv),
     /* the classes are quantiles, not equal intervals: say so, because an
        equal-interval ramp on skewed data hides the story */
     note: 'Four quantile classes — each colour holds about a quarter of the ' + (app.index.length || 36) + ' states and UTs.',
     source: sourceText(map) || 'Computed from this atlas\u2019s own boundary and indicator files.',
+    vintage: map && map.year ? 'As of ' + map.year : '',
   });
+}
+
+/* the key for whatever overlays are currently drawn, in the order a learner
+   reads them: water, landform, life, lines, points */
+function overlayGroups() {
+  const P = pal();
+  const on = (k) => Boolean(app.layers && app.layers[k]);
+  const g = [];
+  if (on('rivers')) {
+    g.push({
+      title: 'Rivers & lakes',
+      classes: [{ color: P.river, label: 'Major river or lake centreline' }],
+      source: 'Natural Earth 1:10m',
+    });
+  }
+  if (on('ranges')) {
+    g.push({
+      title: 'Ranges & plateaus',
+      classes: [{ color: P.range, label: 'Named range or plateau' }],
+      source: 'Natural Earth 1:10m',
+    });
+  }
+  if (on('glaciers')) {
+    g.push({
+      title: 'Glaciers',
+      classes: [{ color: P.glacier, label: 'Glaciated area or icefield' }],
+      source: 'Natural Earth 1:10m',
+    });
+  }
+  if (on('parks')) {
+    g.push({
+      title: 'Parks & sanctuaries',
+      classes: [{ color: P.parkFill, label: 'Protected area boundary' }],
+      source: 'MoEFCC via PM GatiShakti, CC0',
+      note: '615 mapped of the 683 the ministry counts.',
+    });
+  }
+  if (on('ramsar')) {
+    g.push({
+      title: 'Ramsar wetlands',
+      classes: [{ color: P.ramsar, label: 'Wetland of international importance' }],
+      source: 'Bharatmaps',
+      note: '99 mapped of 103 designated on 15 Oct 2026.',
+    });
+  }
+  if (on('highways')) {
+    g.push({
+      title: 'National Highways',
+      classes: [{ color: P.highway, label: 'Mapped road segment' }],
+      source: 'MoRTH via PM GatiShakti, CC0',
+      note: '8,105 segments — not a count of numbered NHs.',
+    });
+  }
+  if (on('capitals')) {
+    g.push({
+      title: 'Capitals',
+      classes: [{ color: P.special, label: 'State or UT capital' }],
+      source: 'data/meta/capitals.json',
+    });
+  }
+  if (on('tropic') || on('ist') || on('graticule')) {
+    g.push({
+      title: 'Reference lines',
+      classes: [{ color: P.grid, label: 'Grid, Tropic of Cancer or IST meridian' }],
+    });
+  }
+  return g;
 }
 
 /* the small grey line under a legend: where the numbers come from */

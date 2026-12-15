@@ -37,14 +37,16 @@ This is an independent personal study project, not affiliated with that site.
 | **Geographical** relief toggle: hillshade + 3D terrain from AWS Terrain Tiles, with an elevation key and rivers | `assets/js/layers.js` |
 | On-map controls: zoom in/out, pan lock, reset to India, and a live scale + context bar (`1.0× · 250 km · National overview`) | `assets/js/app.js` |
 | Layer drawer on the right with a `Filter layers…` box, per-group counts and five presets | `index.html`, `assets/js/app.js` |
-| Options menu (theme, label size, user guide, copy link) and a boot-failure banner with Retry | `index.html`, `assets/js/app.js` |
+| Options menu (theme, label size, user guide, copy link) and a boot banner that names the actual failure — module, basemap, container or data — with a Retry that rebuilds only what failed and falls back to a plain background when the basemap host is down | `index.html`, `assets/js/app.js` |
 | Tropic of Cancer 23.5°N, IST meridian 82.5°E, lat/lon graticule | generated in `assets/js/layers.js` |
 | Three themes (Light / Atlas / Dark), label sizes A / A+ / A++ | `assets/css/style.css`, `assets/js/app.js` |
 | Measure distance (great-circle, multi-point) and freehand notes (pen, highlighter, eraser, undo, save PNG) | `assets/js/tools.js` |
 | **World atlas**: 242 countries, choropleths (population, GDP, GDP per person, income group, continent), 12 geopolitical blocs, the five latitude/longitude reference lines, per-country dossiers and a searchable country list | `assets/js/world.js`, `data/world/` |
 | Shareable views: `#/explore?layers=…&s=kerala&z=5.4` and `#/world?metric=pop&bloc=brics`, plus a **share** button and *Copy link to this view*. The back button walks views (modes, maps, states) because discrete changes are pushed to history; camera moves are not | `assets/js/router.js`, `assets/js/app.js` |
 | **Real paths**: `/economy/rice-production` and `/explore/kerala` are generated stub pages with their own title, description and canonical link, so a shared link is readable and indexable. `404.html` routes anything without a stub back into the atlas | `scripts/build-routes.py`, `404.html`, `assets/js/router.js` |
-| One **tool dock** (Search / Layers / Study / Measure / Notes / More), one legend card for every series, one mode control, and a three-step first-run tour that acts on the map | `index.html`, `assets/js/legend.js`, `assets/js/tour.js` |
+| **Four navigation destinations** — Explore, Thematic Atlas (Maps+, Economy, History & Art as sub-modes), Practice, World — kept separate from the **tool dock** (Search / Layers / Study / Measure / Notes / More), so "what am I studying?" never looks like "what am I doing on this map?" | `index.html`, `assets/js/app.js` |
+| One legend card for every series, grouped per layer with units, vintage and the caveat that matters, and a three-step first-run tour that acts on the map | `index.html`, `assets/js/legend.js`, `assets/js/tour.js` |
+| One **icon family** in a single inline sprite (24 px grid, 1.75 stroke) — see `docs/ICON-SYSTEM.md` | `index.html`, `docs/ICON-SYSTEM.md` |
 | Default **Atlas** theme with DM Sans, frosted glass panels and semantic accent colours (relief, tools, warnings) | `assets/css/style.css` |
 | User guide: three tabs (controls, study workflow, world & sharing) with *don't show on startup* | `index.html`, `assets/js/app.js` |
 

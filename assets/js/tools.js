@@ -872,7 +872,7 @@ function stateSummary(code, name, rec, features) {
     '<div><p class="eyebrow">Border inspector</p><h3 style="margin:0 0 6px;font-size:15px">' +
     esc(name) +
     '</h3></div>' +
-    '<button id="border-card-close" class="ghost" title="Close">×</button></div>' +
+    '<button id="border-card-close" class="ghost icon-only" title="Close the border note"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">Close the border note</span></button></div>' +
     '<p class="tab-note">' +
     neighbours.length +
     ' land ' +
@@ -907,7 +907,7 @@ function countrySummary(iso, name, rec, features) {
     '<div><p class="eyebrow">Border inspector</p><h3 style="margin:0 0 6px;font-size:15px">' +
     esc(name) +
     '</h3></div>' +
-    '<button id="border-card-close" class="ghost" title="Close">×</button></div>' +
+    '<button id="border-card-close" class="ghost icon-only" title="Close the border note"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">Close the border note</span></button></div>' +
     '<p class="tab-note">' +
     neighbours.length +
     ' land ' +
@@ -1038,7 +1038,7 @@ function outlineCard() {
   el.innerHTML =
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">' +
     '<div><p class="eyebrow">Mains practice</p><h3 style="margin:0 0 4px;font-size:15px">Printable outline map</h3></div>' +
-    '<button id="outline-card-close" class="ghost" title="Close">×</button></div>' +
+    '<button id="outline-card-close" class="ghost icon-only" title="Close the outline note"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">Close the outline note</span></button></div>' +
     '<p class="tab-note">A4 sheet with clean borders, a north arrow and a scale bar. Your ink strokes are carried over.</p>' +
     '<label style="display:flex;gap:8px;align-items:center;font-size:12.5px;margin:6px 0">' +
     '<input type="checkbox" id="opt-tropic" checked> Tropic of Cancer (23.5°N)</label>' +
@@ -1070,13 +1070,13 @@ function openOutlineCard() {
 /* The three tools need a home, so this rail mounts
    itself into the existing top-left stack and steps aside if real buttons are added
    there later (see docs/patches/agent-4-patch.md). */
+/* One icon family, same 24 px grid and 1.75 stroke as the rest of the app, and
+   a visible label: three unlabelled glyphs beside the search box was the least
+   discoverable part of the interface. */
 const ICONS = {
-  blank:
-    '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 3"/></svg>',
-  border:
-    '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 4h7v7H4zM13 13h7v7h-7zM11 7h2M7 11v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
-  print:
-    '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 9V4h10v5M7 18H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  blank: '<svg class="ico" aria-hidden="true"><use href="#i-blank"/></svg>',
+  border: '<svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg>',
+  print: '<svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>',
 };
 
 function mountToolRail() {
@@ -1090,13 +1090,13 @@ function mountToolRail() {
   rail.setAttribute('aria-label', 'Mains practice tools');
   rail.innerHTML =
     '<button id="btn-blank-map" title="Blind map — hide every label" aria-label="Blind map" aria-pressed="false">' +
-    ICONS.blank +
+    ICONS.blank + '<span>Blind</span>' +
     '</button>' +
     '<button id="btn-border-inspector" title="Border &amp; neighbour inspector" aria-label="Border and neighbour inspector" aria-pressed="false">' +
-    ICONS.border +
+    ICONS.border + '<span>Border</span>' +
     '</button>' +
     '<button id="btn-outline" title="Printable outline map" aria-label="Printable outline map">' +
-    ICONS.print +
+    ICONS.print + '<span>Outline</span>' +
     '</button>';
   host.appendChild(rail);
 }

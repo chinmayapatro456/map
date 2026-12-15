@@ -684,7 +684,7 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 .row.inline { font-size: 11.5px; color: var(--muted); padding: 0; }
 
 /* the Geographical relief belongs to the India atlas */
-html[data-mode="world"] #relief-toggle,
+html[data-mode="world"] #relief-toggle { display: none; }
 
 /* keep the bottom HUD clear of the drawers */
 #layers:not(.is-collapsed) ~ #hud-br,
@@ -863,6 +863,9 @@ body.is-notes-mode #hud-br { display: none !important; }
 #ink-sizes button, #ink-patterns button { font-size: 10.5px; padding: 4px 6px; min-width: 24px; }
 #ink-patterns button { min-width: auto; }
 
+/* these two belong to the phone layout; the @media wrapper was lost and the
+   stray brace made them apply at every width */
+@media (max-width: 700px) {
   #notes-bar { font-size: 11px; gap: 6px; }
   .swatches button { width: 15px; height: 15px; }
 }
@@ -1392,4 +1395,631 @@ html[data-mode="practice"] #active-map { display: none; }
   #world.is-collapsed .drawer-body { display: none !important; }
   #layers.is-collapsed .drawer-head,
   #world.is-collapsed .drawer-head { border-bottom: 0; padding-bottom: 8px; }
+}
+
+/* ==========================================================================
+   Phase 7 — the atlas pass.
+
+   The audit's two structural points drive this section:
+     1. navigation (what am I studying?) and tools (what am I doing on this
+        map?) are different ideas and must not look alike;
+     2. the interface should read as a printed study atlas, so reading
+        surfaces are near-opaque and the map keeps the colour.
+   Every rule reuses the theme tokens, so Light, Atlas and Dark all follow.
+   Spacing uses the 4 / 8 / 12 / 16 / 24 / 32 scale.
+   ========================================================================== */
+
+:root {
+  /* the spacing scale, so panels stop inventing 10, 14 and 18 px */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  /* surfaces: reading panels are near-opaque, floating controls are not */
+  --surface: rgba(255, 254, 250, 0.96);
+  --surface-float: rgba(255, 254, 250, 0.82);
+  --radius-card: 14px;
+  --radius-ctl: 10px;
+  --focus-ring: 0 0 0 3px var(--accent-soft);
+}
+
+html[data-theme="atlas"] {
+  --surface: rgba(253, 248, 238, 0.96);
+  --surface-float: rgba(253, 248, 238, 0.84);
+}
+
+html[data-theme="dark"] {
+  --surface: rgba(15, 23, 35, 0.96);
+  --surface-float: rgba(15, 23, 35, 0.86);
+}
+
+/* reading surfaces lose the glass; small floating controls keep it */
+.panel { background: var(--surface); }
+#topbar, #dock, .pill, .pills { background: var(--surface-float); }
+
+/* ------------------------------------------------------------------- icons */
+/* One family: 24 x 24 viewBox drawn at 18 px (compact) or 20 px (prominent),
+   1.75 stroke, round caps. Nothing else in the UI draws a symbol. */
+.ico {
+  width: 18px; height: 18px; flex: none;
+  display: inline-block; vertical-align: -3px;
+  pointer-events: none;
+}
+.dock-btn .ico { width: 20px; height: 20px; }
+.icon-btn .ico { width: 18px; height: 18px; }
+.ghost .ico { width: 16px; height: 16px; }
+.pill-btn .ico { width: 16px; height: 16px; }
+.group h3 .ico { width: 14px; height: 14px; opacity: .75; }
+.mode .ico { width: 16px; height: 16px; }
+
+/* a compact icon-only button still gets a 44 px hit area on touch */
+.icon-only { display: inline-flex; align-items: center; justify-content: center; }
+
+/* ------------------------------------------------------------------ header */
+#topbar { gap: var(--s3); padding: 0 var(--s3); }
+
+.brand-text small { letter-spacing: .08em; }
+
+/* primary navigation: destinations, not actions */
+#modes { gap: var(--s1); align-items: center; }
+.mode {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 12px; border-radius: var(--radius-ctl);
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  border: 1px solid transparent;
+}
+.mode:hover { background: var(--accent-soft); color: var(--ink); }
+.mode.is-active {
+  background: var(--accent); border-color: var(--accent);
+  color: #fff; font-weight: 600;
+}
+.mode .caret { width: 14px; height: 14px; opacity: .7; }
+.mode.is-active .caret { opacity: .9; }
+.mode-wrap { position: relative; display: flex; }
+
+/* the sub-mode menu hangs under its button, not under the header edge */
+#thematic-menu {
+  position: absolute; top: calc(100% + 6px); left: 0;
+  min-width: 262px; padding: 6px; z-index: 60;
+}
+#thematic-menu .menu-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  text-align: left; border-radius: 9px; padding: 8px 10px;
+}
+#thematic-menu .menu-item span { display: flex; flex-direction: column; line-height: 1.25; }
+#thematic-menu .menu-item small {
+  font-size: 11px; color: var(--muted); font-weight: 400;
+}
+#thematic-menu .menu-item.is-active { background: var(--accent-soft); }
+#thematic-menu .menu-item.is-active span { color: var(--accent-ink); font-weight: 600; }
+
+/* utilities: quieter than navigation, all the same geometry */
+.topbar-tools { gap: var(--s2); }
+.util-group { display: flex; align-items: center; gap: 2px; }
+.util-div { width: 1px; height: 22px; background: var(--line); flex: none; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: var(--radius-ctl);
+  border: 1px solid transparent; background: transparent;
+  color: var(--muted); cursor: pointer;
+}
+.icon-btn:hover { background: var(--accent-soft); color: var(--accent-ink); }
+.icon-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* the header sheds its three least urgent utilities before it shrinks them all */
+@media (max-width: 1180px) {
+  .util-group #btn-share,
+  .util-group #btn-full,
+  .util-group #btn-shot { display: none; }
+}
+@media (min-width: 1181px) {
+  .menu .util-overflow { display: none; }
+}
+
+/* ------------------------------------------------------------ mode marker */
+.mode-marker {
+  top: calc(var(--hdr) + 44px); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: baseline; gap: 7px; padding: 4px 12px;
+  max-width: min(94vw, 560px); white-space: nowrap; overflow: hidden;
+}
+.mode-marker b { font-size: 11.5px; letter-spacing: .02em; }
+.mode-marker span {
+  font-size: 11px; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ------------------------------------------------------------------ drawer */
+.drawer-head { align-items: center; padding: 12px var(--s4) 10px; }
+.drawer-head h2 { font-size: 16px; font-weight: 600; letter-spacing: -.005em; }
+.drawer-head-actions { display: flex; align-items: center; gap: var(--s2); }
+.drawer-blurb { font-size: 11px; letter-spacing: .02em; text-transform: none; font-weight: 400; }
+
+/* "3 on" — a compact answer to "what have I switched on?" */
+.active-count {
+  font-size: 10.5px; font-variant-numeric: tabular-nums;
+  color: var(--accent-ink); background: var(--accent-soft);
+  border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+}
+#layers-toggle .ico { transition: transform .18s ease; }
+#layers-toggle.is-collapsed .ico { transform: rotate(180deg); }
+
+/* filter with its own clear control */
+.filter-wrap { position: relative; display: flex; align-items: center; margin-bottom: var(--s3); }
+#layer-filter {
+  width: 100%; padding: 8px 32px 8px 11px;
+  border: 1px solid var(--line); border-radius: var(--radius-ctl);
+  background: var(--panel-solid); color: var(--ink);
+  font-size: 13px; outline: none;
+}
+#layer-filter:focus { border-color: var(--accent); box-shadow: var(--focus-ring); }
+.filter-clear {
+  position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border: 0; border-radius: 7px;
+  background: var(--accent-soft); color: var(--accent-ink); cursor: pointer;
+}
+.filter-clear .ico { width: 13px; height: 13px; }
+
+/* presets: named study routes, each with a one-line reason */
+.presets { gap: 6px; margin-bottom: 6px; }
+.chip {
+  padding: 5px 11px; font-size: 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.chip.quiet { color: var(--muted); border-style: dashed; }
+.preset-desc {
+  margin: 0 0 var(--s3); font-size: 11.5px; line-height: 1.45;
+  color: var(--muted); min-height: 2.6em;
+}
+
+/* the active-layer strip */
+.active-layers {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  margin: 0 0 var(--s3); padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: var(--radius-ctl);
+  background: var(--accent-soft);
+}
+.active-label {
+  font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent-ink); font-weight: 700; margin-right: 2px;
+}
+.active-chips { display: contents; }
+.active-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid var(--line); background: var(--panel-solid);
+  border-radius: 999px; padding: 2px 6px 2px 9px;
+  font-size: 11px; color: var(--ink); cursor: pointer;
+}
+.active-chip:hover { border-color: var(--accent-warn); color: var(--accent-warn); }
+.active-chip .ico { width: 11px; height: 11px; opacity: .6; }
+.active-more { font-size: 10.5px; color: var(--muted); }
+
+/* ------------------------------------------------------------------- groups */
+.group { border-top: 1px solid var(--line); padding: var(--s3) 0 6px; }
+.group h3 {
+  margin: 0 0 7px; font-size: 10.5px; letter-spacing: .08em;
+  color: var(--muted); font-weight: 700; gap: 7px;
+}
+.group h3 .count {
+  margin-left: auto; font-size: 10px; letter-spacing: 0;
+  text-transform: none; font-weight: 500; color: var(--muted);
+  background: var(--accent-soft); border-radius: 999px; padding: 1px 7px;
+}
+.group h3 .count:empty { display: none; }
+
+/* a layer row: [checkbox] [swatch] name … [tag] [state] */
+.row {
+  display: flex; align-items: center; gap: var(--s2);
+  padding: 6px 4px; font-size: 13px; line-height: 1.35;
+  border-radius: 8px;
+}
+.row:hover { background: var(--accent-soft); }
+.row input[type="checkbox"], .row input[type="radio"] {
+  flex: none; width: 15px; height: 15px; accent-color: var(--accent); margin: 0;
+}
+.row-name { flex: 1; min-width: 0; }
+.row .tag {
+  margin-left: 0; flex: none; font-size: 10px; padding: 1px 7px;
+  background: var(--accent-soft); color: var(--muted);
+}
+.row:has(input:checked) .row-name { font-weight: 500; }
+
+/* the swatch column: colour *and* shape, so meaning never rests on colour */
+.sw {
+  flex: none; width: 14px; height: 14px; border-radius: 3px;
+  display: inline-block; position: relative;
+}
+.sw-line { background: none; }
+.sw-line::after {
+  content: ""; position: absolute; inset: 6px 0; border-radius: 2px; background: var(--accent);
+}
+.sw-area { background: var(--accent-soft); border: 1.5px solid var(--accent); }
+.sw-label { background: none; }
+.sw-label::after {
+  content: ""; position: absolute; inset: 5px 1px;
+  border-top: 2px dotted var(--accent); border-bottom: 2px dotted var(--accent);
+}
+.sw-point { background: none; }
+.sw-point::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--panel-solid);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.sw-range { background: none; }
+.sw-range::after {
+  content: ""; position: absolute; inset: 3px 0;
+  border-top: 2px solid #a16207; border-radius: 2px;
+}
+.sw-glacier { background: #bfe3f5; border: 1.5px solid #4d8fbf; }
+.sw-river { background: none; }
+.sw-river::after {
+  content: ""; position: absolute; inset: 6px 0; border-radius: 2px; background: #1e5aa8;
+}
+html[data-theme="dark"] .sw-river::after { background: #60a5fa; }
+.sw-wet { background: #9fd8e6; border: 1.5px solid #2f7f96; border-radius: 50%; }
+.sw-park { background: #cfe3c4; border: 1.5px solid #3f7a3a; }
+.sw-road { background: none; }
+.sw-road::after {
+  content: ""; position: absolute; inset: 5px 0;
+  border-top: 2px dashed #9a3b12;
+}
+.sw-special { background: none; }
+.sw-special::after {
+  content: ""; position: absolute; inset: 6px 0;
+  border-top: 2px dashed var(--accent-warn);
+}
+.sw-grid { background: none; }
+.sw-grid::after {
+  content: ""; position: absolute; inset: 2px;
+  border: 1px solid var(--line); background:
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 4px);
+}
+.sw-none { background: none; border: 1.5px dashed var(--line); }
+.sw-ramp {
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent));
+  border: 1px solid var(--line);
+}
+.sw-upsc { background: none; }
+.sw-upsc::after {
+  content: ""; position: absolute; inset: 3px;
+  border: 1.5px solid var(--accent-tool); border-radius: 50% 50% 50% 2px;
+  transform: rotate(45deg);
+}
+
+/* per-row load state: words and a glyph, never colour alone */
+.row-state {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  font-size: 10px; color: var(--muted); white-space: nowrap;
+}
+.row-state .ico { width: 11px; height: 11px; }
+.row-state.is-on { color: var(--accent-relief); }
+.row-state.is-error { color: var(--accent-warn); }
+.row-retry {
+  border: 1px solid currentColor; background: transparent; cursor: pointer;
+  border-radius: 999px; padding: 0 6px; font-size: 10px; color: inherit;
+}
+.row-retry:hover { background: var(--accent-warn); color: #fff; }
+.spinner {
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 1.5px solid var(--line); border-top-color: var(--accent);
+  animation: bm-spin .8s linear infinite;
+}
+@keyframes bm-spin { to { transform: rotate(360deg); } }
+
+.layer-note { margin: 2px 0 6px 31px; font-size: 11px; line-height: 1.45; }
+.foot-note { font-size: 11px; line-height: 1.5; }
+.linkish { font-size: 11.5px; }
+
+/* ------------------------------------------------------------------ legend */
+#legend.legend-card { width: 268px; }
+.legend-head strong {
+  font-size: 11px; text-transform: none; letter-spacing: 0;
+  color: var(--ink); font-weight: 600;
+}
+#legend .legend-unit {
+  margin: 0 0 4px; font-size: 10.5px; color: var(--muted);
+}
+#legend .legend-group { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+#legend .legend-group:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+#legend .legend-group > summary {
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; list-style: none; font-size: 11px; font-weight: 600;
+  color: var(--ink); padding: 2px 0;
+}
+#legend .legend-group > summary::-webkit-details-marker { display: none; }
+#legend .legend-group > summary::after {
+  content: ""; width: 7px; height: 7px; flex: none;
+  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg); margin-left: 8px;
+}
+#legend .legend-group[open] > summary::after { transform: rotate(-135deg); }
+#legend .legend-vintage { margin: 5px 0 0; font-size: 10px; color: var(--muted); }
+#legend .legend-sample {
+  display: inline-block; width: 16px; height: 3px; border-radius: 2px;
+  margin-right: 6px; vertical-align: middle;
+}
+
+/* ------------------------------------------------------------ study panel */
+/* The dossier is a revision interface: sections you can close, exam tags only
+   where the fact really belongs to an exam, and actions that carry the
+   selected state into the next view. */
+.study-card {
+  border: 1px solid var(--line); border-radius: var(--radius-card);
+  margin: 0 0 var(--s2); background: var(--panel-solid); overflow: hidden;
+}
+.study-card > summary {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 11px; cursor: pointer; list-style: none;
+  font-size: 12.5px; font-weight: 600; color: var(--ink);
+}
+.study-card > summary::-webkit-details-marker { display: none; }
+.study-card > summary::after {
+  content: ""; width: 7px; height: 7px; flex: none; margin-left: auto;
+  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg);
+}
+.study-card[open] > summary::after { transform: rotate(-135deg); }
+.study-card > summary .ico { width: 14px; height: 14px; color: var(--accent); }
+.study-card-body { padding: 0 11px 10px; }
+.study-card-body p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.55; }
+.study-card-body p:last-child { margin-bottom: 0; }
+
+/* exam relevance, stated quietly and only where it is true */
+.exam-tag {
+  display: inline-block; margin-left: auto; flex: none;
+  font-size: 9.5px; letter-spacing: .04em; text-transform: none;
+  color: var(--accent-ink); background: var(--accent-soft);
+  border-radius: 999px; padding: 1px 7px; font-weight: 600;
+}
+.study-card > summary .exam-tag { margin-left: 0; }
+
+.study-actions { flex-wrap: wrap; gap: 6px; margin-top: var(--s3); }
+.study-actions button, .study-actions a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  flex: 1 1 auto; min-width: 104px; padding: 8px 10px;
+  border-radius: var(--radius-ctl); font-size: 12px;
+  border: 1px solid var(--line); background: var(--panel-solid);
+  color: var(--ink); text-decoration: none; cursor: pointer;
+}
+.study-actions button:hover, .study-actions a:hover {
+  border-color: var(--accent); color: var(--accent-ink);
+}
+.study-actions .ico { width: 14px; height: 14px; }
+.study-actions .primary {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+.study-actions .primary:hover { color: #fff; opacity: .92; }
+
+.study-tabs { gap: 3px; padding: 3px; }
+.study-tabs button { font-size: 11.5px; padding: 6px 8px; }
+
+/* ---------------------------------------------------------------- practice */
+/* Correct and wrong are spelled out with a glyph and a word; the tint is a
+   second signal, never the only one. */
+.q-choice { gap: 9px; }
+.q-choice .q-mark { flex: none; width: 16px; display: inline-flex; }
+.q-choice .q-mark .ico { width: 14px; height: 14px; }
+.q-choice.is-right { border-color: #15803d; border-width: 2px; }
+.q-choice.is-wrong { border-color: #b91c1c; border-width: 2px; }
+.q-feedback { display: flex; align-items: center; gap: 7px; }
+.q-feedback .ico { width: 15px; height: 15px; flex: none; }
+.practice-exit {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: transparent; cursor: pointer;
+  font-size: 11.5px; color: var(--muted); padding: 2px 0;
+}
+.practice-exit:hover { color: var(--accent-ink); }
+.practice-exit .ico { width: 13px; height: 13px; }
+.q-progress { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------ boot banner */
+.boot-error {
+  position: absolute; z-index: 70; left: 50%; top: calc(var(--hdr) + 72px);
+  transform: translateX(-50%);
+  width: min(420px, calc(100% - 24px));
+  padding: 14px 16px; border-radius: var(--radius-card);
+  border-left: 4px solid var(--accent-warn);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .22);
+}
+.boot-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.boot-head .ico { width: 16px; height: 16px; color: var(--accent-warn); }
+.boot-error strong { font-size: 13.5px; }
+.boot-error p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.boot-error[data-kind="dead"] { border-left-color: #b91c1c; }
+.boot-error[data-kind="dead"] .ico { color: #b91c1c; }
+.boot-detail {
+  font: 10.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--accent-soft); border-radius: 7px; padding: 6px 8px;
+  word-break: break-all;
+}
+.boot-actions { display: flex; gap: 8px; margin-top: 4px; }
+
+/* ------------------------------------------------------- menus and options */
+.menu { border-radius: var(--radius-card); padding: 6px; }
+.menu-item {
+  display: flex; align-items: center; gap: 8px;
+  border-radius: 9px; padding: 7px 9px; font-size: 12.5px;
+}
+.menu-item .ico { width: 15px; height: 15px; color: var(--muted); }
+
+/* ---------------------------------------------------------- phone treatment */
+/* Keep the destinations and the tool labels visible: an icon-only dock at
+   420 px is how a first-time reader loses Measure and Notes for good. */
+@media (max-width: 700px) {
+  :root { --hdr: 96px; }
+  .brand-text small { display: block; }
+  .mode { padding: 7px 9px; font-size: 12px; gap: 5px; }
+  .mode .ico { width: 15px; height: 15px; }
+  .mode-marker { top: calc(var(--hdr) + 8px); font-size: 10.5px; padding: 3px 10px; }
+  #crumbs, #world-pills { top: calc(var(--hdr) + 8px); }
+  .mode-marker { top: calc(var(--hdr) + 40px); }
+  .drawer-head h2 { font-size: 15px; }
+  .row { font-size: 13.5px; min-height: 44px; }
+  .row-state { font-size: 11px; }
+  .study-card > summary { min-height: 44px; }
+  #thematic-menu { min-width: min(84vw, 300px); }
+}
+
+@media (max-width: 420px) {
+  /* labels stay; the type gets smaller and the icons carry the rest */
+  .dock-btn span { display: block; font-size: 9px; }
+  .dock-btn { min-height: 46px; padding: 5px 2px; }
+  .dock-btn .ico { width: 19px; height: 19px; }
+  .mode span:not(.fresh) { font-size: 11.5px; }
+  .brand-text small { display: none; }
+  .active-label { display: none; }
+}
+
+/* ---------------------------------------------------------------- print */
+@media print {
+  .mode-marker, .active-layers, .preset-desc { display: none !important; }
+}
+
+/* ------------------------------------------------------- first-run welcome */
+/* Three ways in, each one a destination rather than a paragraph of advice. */
+.welcome { padding: 4px 22px 12px; }
+.welcome-lede {
+  margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--muted);
+}
+.welcome-actions { display: grid; gap: 8px; }
+.welcome-btn {
+  display: flex; align-items: center; gap: 11px; width: 100%;
+  text-align: left; cursor: pointer;
+  padding: 11px 13px; border-radius: var(--radius-card);
+  border: 1px solid var(--line); background: var(--panel-solid); color: var(--ink);
+}
+.welcome-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.welcome-btn .ico { width: 20px; height: 20px; color: var(--accent); }
+.welcome-btn span { display: flex; flex-direction: column; line-height: 1.3; font-size: 13px; font-weight: 600; }
+.welcome-btn small { font-size: 11px; font-weight: 400; color: var(--muted); }
+
+/* ==========================================================================
+   Phase 7 corrections — panel geometry and narrow-screen reach.
+
+   The earlier passes left three contradictions behind: the phone block that
+   re-declared `#layers` clobbered the collapsed-pill geometry, the drawers were
+   anchored to the top while their radius and shadow pointed at the floor, and
+   the legend kept the study panel's own corner. These rules resolve them in
+   one place, at the end of the file.
+   ========================================================================== */
+
+/* the legend and the scale bar move out from under an open study panel */
+@media (min-width: 901px) {
+  #study:not([hidden]) ~ #legend.legend-card { left: 400px; }
+  #study:not([hidden]) ~ #hud-bl { left: 400px; }
+}
+
+@media (max-width: 700px) {
+  /* the wordmark stays: a bare logo tells a first-time reader nothing */
+  .brand-text { display: flex; }
+  .brand-text strong { font-size: 13.5px; }
+
+  /* four destinations must fit 360 px: the icons step aside before the labels */
+  #modes { gap: 2px; }
+  .mode { padding: 6px 8px; font-size: 11.5px; gap: 4px; }
+  #modes .mode .ico { display: none; }
+  #mode-thematic .caret { display: inline-block; }
+
+  /* collapsed drawer = a pill at the top right; open drawer = a sheet that
+     drops from the header and leaves the map visible below it */
+  #layers.is-collapsed,
+  #world.is-collapsed {
+    left: auto; right: 8px; width: auto; max-width: calc(100% - 16px);
+    top: calc(var(--hdr) + 8px); bottom: auto;
+    max-height: none; height: auto; border-radius: 999px;
+    box-shadow: var(--shadow);
+  }
+  #layers.is-collapsed .sheet-handle,
+  #world.is-collapsed .sheet-handle { display: none; }
+  #layers:not(.is-collapsed),
+  #world:not(.is-collapsed),
+  #study {
+    left: 8px; right: 8px; width: auto;
+    top: calc(var(--hdr) + 8px); bottom: auto;
+    max-height: 62vh;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .20);
+  }
+
+  /* the dock clears the attribution strip; the floating cards clear the dock */
+  #dock { bottom: 46px; }
+  #legend.legend-card { left: 8px; right: 8px; width: auto; bottom: 114px; }
+  #hint-chip { bottom: 118px; }
+  #status { bottom: 172px; }
+  #hud-bl { bottom: 112px; }
+
+  /* the active mode tab already says which mode this is */
+  .mode-marker { display: none; }
+}
+
+/* --- phones: the attribution strip and the dock must both stay readable --- */
+@media (max-width: 700px) {
+  /* the strip can run to four lines at 360 px; it keeps its whole text, the
+     dock simply sits above it instead of on top of it */
+  #attrib { font-size: 8.5px; line-height: 1.3; padding: 3px 8px; }
+  #dock { bottom: 62px; }
+  #legend.legend-card { bottom: 130px; }
+  #hint-chip { bottom: 134px; }
+  #status { bottom: 188px; }
+  #hud-bl { bottom: 128px; }
+  /* a two-line tool label is worse than a smaller one */
+  .dock-btn span { white-space: nowrap; }
+  .dock-btn { padding: 5px 1px; }
+}
+
+/* the legend sits above the scale bar cluster, never on top of it */
+@media (min-width: 901px) {
+  #legend.legend-card { bottom: 176px; }
+  #study:not([hidden]) ~ #legend.legend-card { left: 400px; }
+}
+
+/* the Mains practice rail: labelled, so the three tools are findable */
+/* `#hud-tl .icon-seg button` is (1,1,1), so this needs two ids to win */
+#hud-tl #mains-tools { gap: 2px; padding: 3px; }
+#hud-tl #mains-tools button {
+  /* flex: none matters: with the default flex-shrink the rail squeezed the
+     labels down to 30 px and they overlapped */
+  flex: none; width: auto; height: 32px; padding: 0 9px; gap: 5px;
+  font-size: 11.5px; color: var(--muted);
+}
+#hud-tl #mains-tools button:hover { color: var(--accent-ink); }
+#hud-tl #mains-tools button.is-active { background: var(--accent); color: #fff; }
+#hud-tl #mains-tools .ico { width: 14px; height: 14px; }
+@media (max-width: 1100px) {
+  /* below this the rail would crowd the search field: the labels step aside
+     first, and the accessible name stays */
+  #hud-tl #mains-tools button span { display: none; }
+  #hud-tl #mains-tools button { padding: 0 7px; }
+}
+
+/* ------------------------------------------------------- dark-theme contrast */
+/* The Dark theme's accent is a bright teal, so white on it is 1.86:1 — under
+   WCAG AA for the active mode tab and every primary chip. Dark ink on the same
+   accent is 8.98:1, so the filled states invert instead of glowing. */
+html[data-theme="dark"] .mode.is-active,
+html[data-theme="dark"] .chip.primary,
+html[data-theme="dark"] .icon-btn[aria-pressed="true"],
+html[data-theme="dark"] .study-actions .primary,
+html[data-theme="dark"] #mains-tools button.is-active,
+html[data-theme="dark"] .filter-clear,
+html[data-theme="dark"] .guide-tab.is-active,
+html[data-theme="dark"] .map-row.is-active,
+html[data-theme="dark"] .row-retry:hover {
+  color: #06221f;
+}
+html[data-theme="dark"] .mode.is-active .fresh { background: #06221f; }
+html[data-theme="dark"] .chip.primary:hover { color: #06221f; }
+html[data-theme="dark"] .study-actions .primary:hover { color: #06221f; }
+
+/* The mode nav used to scroll horizontally, which made it a scroll container:
+   the Thematic Atlas menu was clipped to the nav's own box and rendered over the
+   buttons. Four destinations fit, so it wraps instead of scrolling. */
+#modes {
+  overflow: visible;
+  flex-wrap: wrap;
+  row-gap: 2px;
+  align-content: center;
 }

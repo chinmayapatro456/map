@@ -556,8 +556,11 @@ export function bindPanel() {
       const el = document.getElementById('world');
       const collapsed = !el.classList.contains('is-collapsed');
       el.classList.toggle('is-collapsed', collapsed);
-      toggle.textContent = collapsed ? '+' : '–';
+      toggle.classList.toggle('is-collapsed', collapsed);
       toggle.setAttribute('aria-expanded', String(!collapsed));
+      const label = toggle.querySelector('.sr-only');
+      if (label) label.textContent = (collapsed ? 'Expand' : 'Collapse') + ' the world panel';
+      toggle.title = (collapsed ? 'Expand' : 'Collapse') + ' the world panel';
     });
   }
 }

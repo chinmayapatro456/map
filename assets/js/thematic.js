@@ -379,7 +379,7 @@ export function renderActiveBar() {
   el.hidden = false;
   el.innerHTML =
     '<div class="active-head"><span class="eyebrow">Now showing</span>' +
-    '<button id="active-clear" class="ghost" title="Clear this map">×</button></div>' +
+    '<button id="active-clear" class="ghost icon-only" title="Clear this map"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">Clear this map</span></button></div>' +
     '<strong>' + esc(m.title) + '</strong>' +
     '<p class="active-meta">' +
     esc([m.year, m.unit, m.coverage].filter(Boolean).join(' · ')) +

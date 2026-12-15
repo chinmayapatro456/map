@@ -424,16 +424,19 @@ function viewRun() {
       q.choices
         .map((code, k) => {
           const label = labelFor(code, q);
-          const cls = session.answered
-            ? code === q.answer_code
-              ? ' is-right'
-              : session.picked === false && session.choicesPicked === code
-                ? ' is-wrong'
-                : ''
-            : '';
+          const isRight = session.answered && code === q.answer_code;
+          const isWrong = session.answered && !isRight && session.choicesPicked === code;
+          const cls = isRight ? ' is-right' : isWrong ? ' is-wrong' : '';
+          /* the tint is the second signal: the word and the glyph come first */
+          const mark = isRight
+            ? '<span class="q-mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Correct:</span></span>'
+            : isWrong
+              ? '<span class="q-mark"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">Wrong:</span></span>'
+              : '<span class="q-mark" aria-hidden="true"></span>';
           return (
             '<button class="q-choice' + cls + '" data-code="' + esc(code) + '"' +
-            (session.answered ? ' disabled' : '') + '><span class="q-key">' + (k + 1) + '</span>' + esc(label) + '</button>'
+            (session.answered ? ' disabled' : '') + '>' + mark +
+            '<span class="q-key">' + (k + 1) + '</span>' + esc(label) + '</button>'
           );
         })
         .join('') +
@@ -451,13 +454,21 @@ function viewRun() {
   }
 
   const feedback = session.feedback
-    ? '<p class="q-feedback ' + session.feedback.kind + '" role="status">' + esc(session.feedback.text) + '</p>'
+    ? '<p class="q-feedback ' + session.feedback.kind + '" role="status">' +
+      '<svg class="ico" aria-hidden="true"><use href="' +
+      (session.feedback.kind === 'ok' ? '#i-check' : '#i-alert') +
+      '"/></svg>' +
+      esc(session.feedback.text) +
+      '</p>'
     : '';
 
   return (
     '<div class="practice-card q-card">' +
     '<div class="q-head"><span class="eyebrow">Question ' + i + ' of ' + n + '</span>' +
-    '<span class="q-score">' + right + ' right</span></div>' +
+    '<span class="q-score">' + right + ' right · ' +
+    (session.answered ? Math.round((right / (session.index + 1)) * 100) : 0) + '% so far</span></div>' +
+    '<button class="practice-exit" id="p-exit">' +
+    '<svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>Exit practice</button>' +
     '<div class="q-bar" aria-hidden="true"><span style="width:' + Math.round((session.index / n) * 100) + '%"></span></div>' +
     '<p class="q-prompt">' + esc(q.question) + '</p>' +
     '<p class="q-hint">' + esc(hintFor(q)) + '</p>' +
@@ -486,6 +497,7 @@ function viewSummary() {
     '<div class="practice-actions">' +
     (s.wrong ? '<button class="chip primary" id="p-retry">Retry the ' + s.wrong + ' I missed</button>' : '') +
     '<button class="chip" id="p-new">New drill</button>' +
+    '<button class="chip" id="p-exit">Back to the map</button>' +
     '</div>' +
     topicTable() +
     '</div>'
@@ -535,6 +547,12 @@ function wire() {
     render();
   });
   on('p-retry', retryWrong);
+  /* leaving a drill hands the map back where it was: setMode restores the
+     India extent and the layers the reader had before practising */
+  on('p-exit', () => {
+    if (app.hooks.setMode) app.hooks.setMode('explore');
+    else if (app.hooks.resetView) app.hooks.resetView();
+  });
   on('q-next', advance);
   on('q-skip', () => {
     if (!session.answered) score(false);

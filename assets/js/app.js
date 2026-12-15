@@ -30,8 +30,43 @@ if (savedTheme && STYLES[savedTheme]) {
 }
 
 /* --------------------------------------------------- boot failure handling */
-function fatal(msg) {
-  if (typeof window.__bmFatal === 'function') window.__bmFatal(msg);
+/* Every failure gets its own sentence. "Check your connection" for all of them
+   was the single least useful thing this page could say, because the atlas has
+   three independent network dependencies: the MapLibre module (unpkg), the
+   basemap style and tiles (openfreemap), and the atlas data (same origin). */
+const BOOT_COPY = {
+  lib: [
+    'The map library did not load',
+    'MapLibre is fetched from unpkg.com and the request failed, so no map can be drawn.',
+    'Check whether a content blocker or an offline connection is stopping unpkg.com, then retry.',
+  ],
+  style: [
+    'The basemap did not load — the atlas is running without it',
+    'The basemap style JSON from tiles.openfreemap.org did not arrive. Boundaries, layers and study notes still work on a plain background.',
+    'Retry when the connection is back to get the full basemap and its place labels.',
+  ],
+  data: [
+    'The boundary data did not load',
+    'The map is up, but the India boundary files did not arrive, so there is nothing to click.',
+    'Retry — the basemap is already cached, so this only refetches the data.',
+  ],
+  container: [
+    'The map has no space to draw in',
+    'The map container had no width or height when MapLibre started, which happens if the page is hidden during load.',
+    'Bring the tab to the front and retry.',
+  ],
+};
+
+function bootFail(kind, detail) {
+  const [title, msg, hint] = BOOT_COPY[kind] || BOOT_COPY.lib;
+  const full = hint ? msg + ' ' + hint : msg;
+  if (typeof window.__bmFatal === 'function') window.__bmFatal(full, detail || '');
+  setStatus(title, true);
+}
+
+/* kept for the callers that only have a message */
+function fatal(msg, detail) {
+  if (typeof window.__bmFatal === 'function') window.__bmFatal(msg, detail || '');
   setStatus(msg, true);
 }
 
@@ -52,6 +87,56 @@ async function fixedStyle(name) {
   }
 }
 
+/* ------------------------------------------------------- the fallback style */
+/* A basemap provider outage must not take the atlas down with it. This style
+   has no tile sources at all: one background layer, plus the glyph endpoint so
+   boundary labels still have a chance to render. Every layer this app adds on
+   top of it works unchanged. */
+const BASEMAP_FALLBACK = {
+  version: 8,
+  glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  sources: {},
+  layers: [{ id: 'bm-background', type: 'background', paint: { 'background-color': '#efe4cf' } }],
+};
+
+const FALLBACK_BG = {
+  light: '#eef2f7',
+  atlas: '#efe4cf',
+  dark: '#080d15',
+};
+
+function fallbackStyle(theme) {
+  return {
+    ...BASEMAP_FALLBACK,
+    layers: [
+      {
+        id: 'bm-background',
+        type: 'background',
+        paint: { 'background-color': FALLBACK_BG[theme] || FALLBACK_BG.atlas },
+      },
+    ],
+  };
+}
+
+/* Ask for the style before handing the URL to MapLibre. MapLibre's own failure
+   arrives as an `error` event with a stack, which is not something a learner can
+   act on; a plain fetch tells us `ok` or not, and lets us pick the fallback
+   before the first paint instead of after a blank canvas. */
+async function probeStyle(url) {
+  if (typeof url !== 'string') return true; /* BharatMap may hand back an object */
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 9000);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal, cache: 'force-cache' });
+    return res.ok;
+  } catch (err) {
+    console.warn('basemap style probe failed:', url, err);
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /* --------------------------------------------------------------- the map */
 /* The boundary data is started before the map is created, so the two fetches
    overlap instead of queueing. Nothing waits on it: the basemap paints, the
@@ -67,15 +152,47 @@ function loadAtlasData() {
   ]);
 }
 
+/* one-time wiring, so a retry can rebuild the map without binding every
+   listener a second time */
+let wired = false;
+let booting = false;
+
 async function boot() {
+  if (booting) return;
+  booting = true;
+  try {
+    await bootOnce();
+  } finally {
+    booting = false;
+  }
+}
+
+async function bootOnce() {
+  /* tell the guard in index.html that the code arrived: from here on, "nothing
+     happened" means the map, not the download */
+  if (typeof window.__bmAlive === 'function') window.__bmAlive();
   setStatus('Drawing the basemap…');
+
+  /* a hidden tab or a zero-height container is a real, nameable failure */
+  const host = document.getElementById('map');
+  if (host && (!host.clientWidth || !host.clientHeight)) {
+    await new Promise((r) => requestAnimationFrame(r));
+    if (!host.clientWidth || !host.clientHeight) {
+      bootFail('container');
+      return;
+    }
+  }
+
   const dataPromise = loadAtlasData();
 
   if (window.BharatMap && window.BharatMap.install) {
     try { window.BharatMap.install(maplibregl); } catch (err) { console.warn(err); }
   }
 
-  const style = await fixedStyle(app.theme);
+  const wanted = await fixedStyle(app.theme);
+  const reachable = await probeStyle(wanted);
+  const style = reachable ? wanted : fallbackStyle(app.theme);
+  app.basemapDegraded = !reachable;
 
   app.map = new maplibregl.Map({
     container: 'map',
@@ -93,7 +210,6 @@ async function boot() {
 
   const map = app.map;
 
-
   /* the zoom, pan and reset buttons are ours (bottom right), so no
      NavigationControl here — only the attribution stays built in */
 
@@ -101,8 +217,23 @@ async function boot() {
   map.on('move', updateScalebar);
   map.on('load', updateScalebar);
 
+  /* name the failure instead of swallowing it: MapLibre reports a dead tile
+     host, a bad style and a missing glyph range all as `error` */
+  map.on('error', (e) => {
+    const err = (e && e.error) || {};
+    const text = String(err.message || err.statusText || '');
+    console.warn('maplibre error:', text || err, e && e.sourceId);
+    if (app.mapLoaded) return;
+    if (/style|json|parse|fetch|load/i.test(text)) app.basemapError = text;
+  });
+
   map.on('load', async () => {
     app.mapLoaded = true;
+    if (app.basemapDegraded) {
+      /* the map works; say what is missing rather than pretending it is fine */
+      setStatus('Basemap unavailable — showing the atlas on a plain background.');
+      setTimeout(() => setStatus(''), 6000);
+    }
     try {
       /* the chrome is usable from here; only the boundaries are still coming */
       setStatus('Drawing boundaries…');
@@ -128,9 +259,13 @@ async function boot() {
       /* the search index is 70 KB gzipped: fetch it once the atlas is idle so
          the first keystroke never waits on the network */
       idlePreloadSearch();
+      syncLayerSummary();
+      /* the overlay rows are built from the register on every successful boot:
+         a retry after a failed register fetch has to bring them back */
+      loadUpscLayers();
     } catch (err) {
       console.error(err);
-      fatal('Could not load the boundary data: ' + err.message);
+      bootFail('data', err && err.message ? err.message : '');
     }
   });
 
@@ -142,20 +277,34 @@ async function boot() {
     if (app.blank) applyBlankLabels(true);
   });
 
-  /* nothing on the page works if the basemap never finishes: say so. A slow
-     connection can take a while, so this only speaks up once it is clearly stuck. */
-  setTimeout(() => {
-    if (!app.mapLoaded) fatal('The basemap is taking too long to load. Check your connection, then retry.');
-  }, 20000);
-
-  wireUI();
-  world.bindPanel();
-  wireGuide();
-  initTools();
-  updateScalebar();
-  await initSearch();
+  if (!wired) {
+    wired = true;
+    wireUI();
+    world.bindPanel();
+    wireGuide();
+    initTools();
+    updateScalebar();
+    await initSearch();
+  }
   map.on('moveend', queueHash);
 }
+
+/* A retry that keeps what already loaded: the map instance is removed first so
+   there is never a second canvas, a second set of listeners or a duplicate
+   source behind the first one. */
+window.__bmRetry = async function () {
+  if (booting) return;
+  if (app.map) {
+    try { app.map.remove(); } catch (err) { console.warn('map remove', err); }
+    app.map = null;
+  }
+  app.mapLoaded = false;
+  app.ready = false;
+  app.basemapDegraded = false;
+  app.basemapError = '';
+  setStatus('');
+  await boot();
+};
 
 /* ------------------------------------------------------- scale / context bar */
 const CONTEXT = [
@@ -258,8 +407,14 @@ function collapseDrawer(which, collapsed) {
   el.classList.toggle('is-collapsed', collapsed);
   const t = document.getElementById(which + '-toggle');
   if (t) {
-    t.textContent = collapsed ? '+' : '–';
+    /* the control is an icon now: it rotates, and its name follows the state */
+    t.classList.toggle('is-collapsed', collapsed);
     t.setAttribute('aria-expanded', String(!collapsed));
+    const name = which === 'world' ? 'world' : 'layers';
+    const action = (collapsed ? 'Expand' : 'Collapse') + ' the ' + name + ' panel';
+    t.title = action;
+    const label = t.querySelector('.sr-only');
+    if (label) label.textContent = action;
   }
 }
 
@@ -278,9 +433,30 @@ async function setMode(mode, opts = {}) {
   app.mode = mode;
   document.documentElement.dataset.mode = mode;
 
-  document.querySelectorAll('.mode').forEach((b) => {
-    b.classList.toggle('is-active', b.dataset.mode === mode);
+  /* three collections sit under the Thematic Atlas button, so the sub-mode is
+     marked inside its menu and named on the button itself */
+  const THEMATIC = ['mapsplus', 'economy', 'history'];
+  document.querySelectorAll('[data-mode]').forEach((b) => {
+    const on = b.dataset.mode === mode;
+    b.classList.toggle('is-active', on);
+    if (b.getAttribute('role') === 'menuitemradio') b.setAttribute('aria-checked', String(on));
+    if (b.classList.contains('mode')) {
+      if (on) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    }
   });
+  const parent = document.getElementById('mode-thematic');
+  const parentLabel = document.getElementById('mode-thematic-label');
+  const inThematic = THEMATIC.includes(mode);
+  if (parent) {
+    parent.classList.toggle('is-active', inThematic);
+    parent.setAttribute('aria-pressed', String(inThematic));
+  }
+  if (parentLabel) {
+    parentLabel.textContent = inThematic
+      ? { mapsplus: 'Maps+', economy: 'Economy', history: 'History & Art' }[mode]
+      : 'Thematic Atlas';
+  }
 
   const layersEl = document.getElementById('layers');
   const worldEl = document.getElementById('world');
@@ -364,6 +540,7 @@ async function setMode(mode, opts = {}) {
   progress.markSeen(mode, BUILD.date);
   syncFreshDots();
   setTitle(null);
+  syncModeMarker(mode);
   /* the fit is animated, so describe the view once it has landed */
   if (!opts.silent) setTimeout(() => writeHash({ push: true }), 950);
 }
@@ -439,8 +616,17 @@ async function setTheme(name) {
   document.querySelectorAll('[data-theme-btn]').forEach((b) =>
     b.classList.toggle('is-active', b.dataset.themeBtn === name)
   );
-  const style = await fixedStyle(name);
-  app.map.setStyle(style);
+  /* a theme change is a style swap, so it takes the same path as boot: probe
+     first, and fall back to the plain background rather than to a blank map if
+     the basemap host is down */
+  const wanted = await fixedStyle(name);
+  const reachable = await probeStyle(wanted);
+  app.basemapDegraded = !reachable;
+  app.map.setStyle(reachable ? wanted : fallbackStyle(name));
+  if (!reachable) {
+    setStatus('Basemap unavailable — the atlas is running on a plain background.');
+    setTimeout(() => setStatus(''), 5000);
+  }
 }
 
 function setLabelScale(n) {
@@ -642,7 +828,13 @@ function wireGuide() {
   if (!guide) return;
   const KEY = 'bm-guide-hidden';
 
-  const open = () => { guide.hidden = false; };
+  const welcome = document.getElementById('welcome');
+  const open = (firstRun) => {
+    guide.hidden = false;
+    /* the three-way welcome is for the first visit only; a returning reader
+       opening the guide from Help wants the reference, not the pitch */
+    if (welcome) welcome.hidden = !firstRun;
+  };
   const close = () => { guide.hidden = true; };
 
   document.getElementById('guide-close')?.addEventListener('click', close);
@@ -671,7 +863,18 @@ function wireGuide() {
     });
   });
 
-  app.hooks.openGuide = open;
+  /* the three welcome actions each close the guide and go somewhere real */
+  guide.querySelectorAll('[data-welcome]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      close();
+      const what = btn.dataset.welcome;
+      if (what === 'practice') setMode('practice');
+      else if (what === 'thematic') setMode('mapsplus');
+      else if (app.map) resetView();
+    });
+  });
+
+  app.hooks.openGuide = () => open(false);
 
   /* the tour acts on the map instead of describing it */
   document.getElementById('guide-tour')?.addEventListener('click', () => {
@@ -682,7 +885,7 @@ function wireGuide() {
   /* First visit: explain the controls once, then stay out of the way. */
   if (localStorage.getItem(KEY) !== '1') {
     setTimeout(() => {
-      if (!localStorage.getItem(KEY)) open();
+      if (!localStorage.getItem(KEY)) open(true);
     }, 1200);
   }
 }
@@ -1075,26 +1278,55 @@ async function loadUpscLayers() {
   const worldRows = document.getElementById('upsc-world-rows');
   if (!group || !rows) return;
 
+  /* four different things can go wrong here and each has its own sentence:
+     the register, the module, an individual file, or nothing live to show */
+  const say = (text, retry) => {
+    if (!pending) return;
+    pending.innerHTML =
+      esc(text) +
+      (retry
+        ? ' <button class="linkish" id="upsc-retry">Try again</button>'
+        : '');
+    pending.hidden = false;
+    if (retry) {
+      const b = document.getElementById('upsc-retry');
+      if (b) b.addEventListener('click', () => {
+        pending.hidden = true;
+        loadUpscLayers();
+      });
+    }
+  };
+
   let prov = null;
   try {
     prov = await getJSON(DATA + '/meta/provenance.json');
   } catch (err) {
-    return; /* no registry, no rows: the pending note stays */
+    console.error('provenance register', err);
+    say('The provenance register did not load (' + (err && err.message ? err.message : 'request failed') +
+        '), so the high-yield overlays cannot be listed yet.', true);
+    return;
   }
 
   const layers = (prov && prov.layers) || {};
   const live = UPSC_KEYS.filter((k) => layers[k] && layers[k].status === 'live');
-  if (!live.length) return;
+  if (!live.length) {
+    say('The provenance register loaded, but it lists no overlay with a live status, so there is nothing to draw.', false);
+    return;
+  }
 
   let mod = null;
   try {
     mod = await import('./upsc-layers.js');
   } catch (err) {
-    console.warn('upsc-layers.js is recorded in provenance but did not load', err);
-    if (note) note.textContent = 'These layers are recorded but their module did not load.';
+    console.error('upsc-layers.js', err);
+    say('The overlays are recorded as live, but their module (assets/js/upsc-layers.js) did not load. ' +
+        'A reload usually fixes this.', true);
     return;
   }
-  if (!mod || typeof mod.initUpscLayers !== 'function') return;
+  if (!mod || typeof mod.initUpscLayers !== 'function') {
+    say('The overlay module loaded but does not export initUpscLayers, so the rows cannot be drawn.', false);
+    return;
+  }
 
   const manifest = mod.UPSC_LAYERS || {};
   const rowFor = (key) => {
@@ -1104,9 +1336,12 @@ async function loadUpscLayers() {
     const count = rec.count === null || rec.count === undefined ? null : Number(rec.count);
     const tag = count === null ? entry.kind || '' : count.toLocaleString('en-IN');
     return (
-      '<label class="row"><input type="checkbox" data-upsc-layer="' + esc(key) + '" /> ' +
-      esc(label) +
-      (tag ? ' <span class="tag">' + esc(tag) + '</span>' : '') +
+      '<label class="row upsc-row" data-upsc-row="' + esc(key) + '">' +
+      '<input type="checkbox" data-upsc-layer="' + esc(key) + '" />' +
+      '<i class="sw sw-upsc" aria-hidden="true"></i>' +
+      '<span class="row-name">' + esc(label) + '</span>' +
+      (tag ? '<span class="tag">' + esc(tag) + '</span>' : '') +
+      '<span class="row-state" hidden></span>' +
       '</label>'
     );
   };
@@ -1117,10 +1352,15 @@ async function loadUpscLayers() {
   if (india.length) {
     rows.innerHTML = india.map(rowFor).join('');
     const count = group.querySelector('.count');
-    if (count) count.textContent = String(india.length);
+    if (count) {
+      count.textContent = String(india.length);
+      count.dataset.n = String(india.length);
+    }
     if (note) note.textContent = 'Each layer loads only when ticked. Hover a pin for its exam note; the source is on every feature.';
     group.hidden = false;
     if (pending) pending.hidden = true;
+  } else {
+    say('The register lists overlays, but none of them belong to the India atlas.', false);
   }
   if (worldKeys.length && worldRows && worldGroup) {
     worldRows.innerHTML = worldKeys.map(rowFor).join('');
@@ -1132,7 +1372,7 @@ async function loadUpscLayers() {
     mod.initUpscLayers(app.map, app);
   } catch (err) {
     console.error('upsc-layers: init failed', err);
-    if (note) note.textContent = 'The UPSC layer module could not start.';
+    if (note) note.textContent = 'The overlay module started but could not attach to the map. Reload to try again.';
     return;
   }
 
@@ -1150,6 +1390,8 @@ async function loadUpscLayers() {
       });
     });
   });
+
+  syncLayerSummary();
 }
 
 /* ------------------------------------------------------------ page title */
@@ -1242,6 +1484,151 @@ function wireFeedback() {
 }
 
 /* ------------------------------------------------------------------ wiring */
+/* ------------------------------------------------------- the mode marker */
+/* Four destinations, and the reader should always be able to say which one
+   they are in without looking for a highlighted tab. */
+const MODE_MARK = {
+  explore: ['National atlas', 'States, districts and every layer'],
+  mapsplus: ['Maps+', 'Physical and thematic maps of India'],
+  economy: ['Economy', 'Crops, minerals, power and people'],
+  history: ['History & Art', 'Sites, eras and heritage collections'],
+  practice: ['Practice', 'Map drills, name-it items and blind recall'],
+  world: ['World atlas', '242 countries, twelve blocs'],
+};
+
+function syncModeMarker(mode) {
+  const el = document.getElementById('mode-marker');
+  if (!el) return;
+  const t = MODE_MARK[mode];
+  if (!t) {
+    el.hidden = true;
+    return;
+  }
+  el.innerHTML = '<b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span>';
+  el.hidden = false;
+}
+
+/* --------------------------------------------------- the Thematic Atlas menu */
+function closeThematicMenu() {
+  const menu = document.getElementById('thematic-menu');
+  const btn = document.getElementById('mode-thematic');
+  if (menu) menu.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function wireThematicMenu() {
+  const btn = document.getElementById('mode-thematic');
+  const menu = document.getElementById('thematic-menu');
+  if (!btn || !menu) return;
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) menu.querySelector('.menu-item')?.focus();
+  });
+  document.addEventListener('click', (e) => {
+    if (menu.hidden) return;
+    if (e.target.closest('#thematic-menu') || e.target.closest('#mode-thematic')) return;
+    closeThematicMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      closeThematicMenu();
+      btn.focus();
+    }
+  });
+}
+
+/* --------------------------------------------------- what is on right now */
+/* The drawer can carry twenty checkboxes across eight groups. A compact
+   "On now" strip means a learner can see the current setup without scrolling,
+   and turn one thing off without hunting for its row. */
+function rowLabelFor(box) {
+  const row = box.closest('.row');
+  if (!row) return box.dataset.layer || '';
+  const name = row.querySelector('.row-name');
+  return (name ? name.textContent : row.textContent).trim().replace(/\s+/g, ' ');
+}
+
+function syncLayerSummary() {
+  const on = [];
+  document.querySelectorAll('#layers [data-layer]').forEach((box) => {
+    if (box.checked) on.push({ key: 'layer:' + box.dataset.layer, name: rowLabelFor(box), box });
+  });
+  document.querySelectorAll('[data-upsc-layer]').forEach((box) => {
+    if (box.checked) on.push({ key: 'upsc:' + box.dataset.upscLayer, name: rowLabelFor(box), box });
+  });
+
+  const count = document.getElementById('active-count');
+  if (count) {
+    count.textContent = on.length + ' on';
+    count.hidden = false;
+  }
+
+  const strip = document.getElementById('active-layers');
+  const chips = document.getElementById('active-chips');
+  if (!strip || !chips) return;
+
+  /* the three that are always on are the atlas itself: naming them every time
+     is noise, so the strip speaks up only when there is a real choice on top */
+  const extra = on.filter((o) => !['layer:states', 'layer:state-labels', 'layer:districts'].includes(o.key));
+  if (!extra.length) {
+    strip.hidden = true;
+    chips.innerHTML = '';
+    return;
+  }
+  strip.hidden = false;
+  const shown = extra.slice(0, 6);
+  chips.innerHTML =
+    shown
+      .map(
+        (o) =>
+          '<button class="active-chip" data-off="' +
+          esc(o.key) +
+          '" title="Turn this off">' +
+          esc(o.name) +
+          '<svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>'
+      )
+      .join('') +
+    (extra.length > shown.length
+      ? '<span class="active-more">+' + (extra.length - shown.length) + ' more</span>'
+      : '');
+
+  chips.querySelectorAll('[data-off]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const key = b.dataset.off;
+      if (key.startsWith('layer:')) {
+        const name = key.slice(6);
+        const box = document.querySelector('[data-layer="' + name + '"]');
+        if (box) {
+          box.checked = false;
+          box.dispatchEvent(new Event('change'));
+        }
+      } else {
+        const name = key.slice(5);
+        const box = document.querySelector('[data-upsc-layer="' + name + '"]');
+        if (box) {
+          box.checked = false;
+          box.dispatchEvent(new Event('change'));
+        }
+      }
+      syncLayerSummary();
+    });
+  });
+}
+
+/* the UPSC preset and Clear all both walk the same rows: they are generated
+   from the provenance register, so they are not in the static PRESETS table */
+async function toggleEveryUpscRow(on) {
+  const boxes = [...document.querySelectorAll('[data-upsc-layer]')];
+  for (const box of boxes) {
+    if (box.checked === on) continue;
+    box.checked = on;
+    box.dispatchEvent(new Event('change'));
+  }
+}
+
 function wireUI() {
   /* theme */
   document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
@@ -1255,10 +1642,15 @@ function wireUI() {
     btn.addEventListener('click', () => { setLabelScale(Number(btn.dataset.label)); });
   });
 
-  /* modes */
-  document.querySelectorAll('.mode').forEach((btn) => {
-    btn.addEventListener('click', () => setMode(btn.dataset.mode));
+  /* modes — the header buttons and the three items inside the Thematic Atlas
+     menu share one wiring, because they all carry data-mode */
+  document.querySelectorAll('[data-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      closeThematicMenu();
+      setMode(btn.dataset.mode);
+    });
   });
+  wireThematicMenu();
 
   /* layer checkboxes */
   document.querySelectorAll('[data-layer]').forEach((box) => {
@@ -1266,6 +1658,10 @@ function wireUI() {
       const key = box.dataset.layer;
       if (box.checked) await ensureFor({ [key]: true });
       layers.setVisibility(key, box.checked);
+      /* the legend describes every symbol that is on, so it follows the
+         checkboxes, not only the shading */
+      layers.renderLegend();
+      syncLayerSummary();
     });
   });
 
@@ -1279,9 +1675,24 @@ function wireUI() {
   };
 
   document.querySelectorAll('[data-preset]').forEach((btn) => {
+    const key = btn.dataset.preset;
+    const desc = btn.dataset.desc || '';
+    const note = document.getElementById('preset-desc');
+    const say = () => { if (note && desc) note.textContent = desc; };
+    btn.addEventListener('mouseenter', say);
+    btn.addEventListener('focus', say);
     btn.addEventListener('click', async () => {
-      const preset = PRESETS[btn.dataset.preset];
+      say();
+      /* the UPSC preset is the one that is not a fixed set of checkboxes: it
+         is whatever the provenance register published as live */
+      if (key === 'upsc') {
+        await toggleEveryUpscRow(true);
+        syncLayerSummary();
+        return;
+      }
+      const preset = PRESETS[key];
       if (!preset) return;
+      if (key === 'clear') await toggleEveryUpscRow(false);
       await ensureFor(preset);
       if (preset.tropic || preset.ist || preset.graticule) layers.ensureGrid();
       Object.entries(preset).forEach(([k, v]) => {
@@ -1290,14 +1701,18 @@ function wireUI() {
         if (box) box.checked = v;
       });
       layers.applyVisibility();
+      layers.renderLegend();
+      syncLayerSummary();
     });
   });
 
-  /* layer filter */
+  /* layer filter, with a clear control that only appears once it has text */
   const filter = document.getElementById('layer-filter');
+  const filterClear = document.getElementById('layer-filter-clear');
   if (filter) {
-    filter.addEventListener('input', () => {
+    const applyFilter = () => {
       const q = filter.value.trim().toLowerCase();
+      if (filterClear) filterClear.hidden = !q;
       document.querySelectorAll('#layers .group').forEach((group) => {
         let shown = 0;
         group.querySelectorAll('.row').forEach((row) => {
@@ -1309,7 +1724,15 @@ function wireUI() {
         const count = group.querySelector('.count');
         if (count) count.textContent = q ? '' : count.dataset.n || '';
       });
-    });
+    };
+    filter.addEventListener('input', applyFilter);
+    if (filterClear) {
+      filterClear.addEventListener('click', () => {
+        filter.value = '';
+        applyFilter();
+        filter.focus();
+      });
+    }
   }
 
   /* data shading */
@@ -1329,10 +1752,29 @@ function wireUI() {
   on('btn-shot', screenshot);
   on('blank-toggle', () => setBlankMap(!app.blank));
   on('btn-share', shareLink);
-  on('btn-full', () => {
+  const toggleFullscreen = () => {
+    const btn = document.getElementById('btn-full');
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
     else document.exitFullscreen?.();
-  });
+    /* the icon follows the state, so the control never lies about what it does */
+    setTimeout(() => {
+      const on2 = !!document.fullscreenElement;
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(on2));
+        btn.setAttribute('aria-label', on2 ? 'Leave fullscreen' : 'Fullscreen');
+        btn.title = on2 ? 'Leave fullscreen' : 'Fullscreen';
+        const use = btn.querySelector('use');
+        if (use) use.setAttribute('href', on2 ? '#i-collapse' : '#i-expand');
+      }
+      const opt = document.getElementById('opt-full');
+      if (opt) opt.textContent = on2 ? 'Leave fullscreen' : 'Fullscreen';
+    }, 60);
+  };
+  on('btn-full', toggleFullscreen);
+  /* the same three utilities, in the options menu, for medium widths */
+  on('opt-share', shareLink);
+  on('opt-shot', screenshot);
+  on('opt-full', toggleFullscreen);
   on('layers-toggle', () => collapseLayers(!document.getElementById('layers').classList.contains('is-collapsed')));
   on('study-close', () => { study.close(); app.lastDossier = null; });
 
@@ -1401,6 +1843,8 @@ function wireUI() {
   syncFreshDots();
   legend.initLegend();
   setTitle(null);
+  syncLayerSummary();
+  syncModeMarker(app.mode);
 
   /* geographical relief */
   const relief = document.getElementById('relief-toggle');
@@ -1461,6 +1905,21 @@ function wireUI() {
     renderCrumbs('district', { state: props.st_nm, district: props.district });
     writeHash({ push: true });
   };
+  /* the study panel asks for the layers that explain the dossier it is showing */
+  app.hooks.showLayers = async (keys) => {
+    const wanted = keys.filter((k) => k in app.layers);
+    await ensureFor(Object.fromEntries(wanted.map((k) => [k, true])));
+    wanted.forEach((k) => {
+      app.layers[k] = true;
+      const box = document.querySelector('[data-layer="' + k + '"]');
+      if (box) box.checked = true;
+    });
+    layers.applyVisibility();
+    layers.renderLegend();
+    syncLayerSummary();
+    setStatus('Showing ' + wanted.join(', ') + '.');
+    setTimeout(() => setStatus(''), 2600);
+  };
   app.hooks.screenshot = screenshot;
   app.hooks.studyRefresh = () => {
     const d = app.lastDossier;
@@ -1516,23 +1975,51 @@ function syncBuildStamp() {
   if (el) el.textContent = BUILD.label + ' · build ' + BUILD.version + ' · ' + BUILD.stats;
 }
 
-/* per-row loading state for the UPSC overlays: a 289 KB parks file must not
-   load with zero feedback (upsc-layers.js dispatches bm:upsc-state) */
+/* Per-row state for the UPSC overlays: a 289 KB parks file must never load with
+   zero feedback, and a failed file must offer its own retry instead of a generic
+   toast that has already gone by the time the reader looks up. The state is
+   spelled out in words, not carried by colour alone. */
 function wireUpscRowState() {
   document.addEventListener('bm:upsc-state', (e) => {
     const d = (e && e.detail) || {};
-    const row = document.querySelector('[data-upsc-layer="' + d.key + '"]');
-    const box = row ? row.closest('.row') : null;
-    if (!box) return;
-    let state = box.querySelector('.row-state');
+    const row = document.querySelector('[data-upsc-row="' + d.key + '"]');
+    if (!row) return;
+    let state = row.querySelector('.row-state');
     if (!state) {
       state = document.createElement('span');
       state.className = 'row-state';
-      box.appendChild(state);
+      row.appendChild(state);
     }
-    if (d.state === 'loading') state.textContent = 'loading…';
-    else if (d.state === 'error') state.textContent = 'failed — retry';
-    else state.textContent = d.count ? 'loaded · ' + d.count : 'loaded';
+    state.className = 'row-state';
+    state.hidden = false;
+
+    if (d.state === 'loading') {
+      state.classList.add('is-loading');
+      state.innerHTML = '<span class="spinner" aria-hidden="true"></span>Loading…';
+    } else if (d.state === 'error') {
+      state.classList.add('is-error');
+      state.innerHTML =
+        '<svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>' +
+        '<button class="row-retry" type="button">Retry</button>';
+      const retry = state.querySelector('.row-retry');
+      if (retry) {
+        retry.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const box = row.querySelector('[data-upsc-layer]');
+          if (!box) return;
+          box.checked = true;
+          box.dispatchEvent(new Event('change'));
+        });
+      }
+    } else if (d.state === 'hidden') {
+      state.hidden = true;
+    } else {
+      state.classList.add('is-on');
+      state.innerHTML =
+        '<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>On' +
+        (d.count ? ' · ' + Number(d.count).toLocaleString('en-IN') : '');
+    }
   });
 }
 

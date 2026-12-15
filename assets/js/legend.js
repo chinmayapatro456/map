@@ -7,13 +7,18 @@
  *
  * Every caller now describes what it is showing and this module draws it:
  *
- *   setLegend({ title, ramp, ticks, classes, note, source, kind })
+ *   setLegend({ title, ramp, ticks, classes, note, source, kind,
+ *               unit, vintage, groups })
  *   clearLegend()          // nothing to show: hide the card
  *   refreshLegend()        // theme or label size changed
  *
  * A closed legend stays a chip (its header row) so it is one tap to bring
  * back, and `pin` keeps it open across mode changes. On a phone it starts
  * collapsed, because the map is what the reader came for.
+ *
+ * When more than one series is on, pass `groups` instead of the flat fields:
+ * each group is a collapsible row, so a reader with rivers, parks and a
+ * choropleth all running can still tell which key belongs to which layer.
  */
 
 const KEY_HIDDEN = 'bm-legend-collapsed';
@@ -108,20 +113,8 @@ export function refreshLegend() {
   if (spec) render();
 }
 
-function render() {
-  const card = el();
-  const box = body();
-  if (!card || !box) return;
-
-  if (!spec) {
-    card.hidden = true;
-    box.innerHTML = '';
-    return;
-  }
-
-  const title = document.getElementById('legend-title');
-  if (title) title.textContent = spec.title || 'Legend';
-
+/* one series: a ramp, a class list, or both, plus its own note */
+function seriesHtml(spec) {
   let html = '';
 
   if (spec.classes && spec.classes.length) {
@@ -157,6 +150,50 @@ function render() {
 
   if (spec.note) html += '<p class="legend-note">' + esc(spec.note) + '</p>';
   if (spec.source) html += '<p class="legend-source">' + esc(spec.source) + '</p>';
+  return html;
+}
+
+function render() {
+  const card = el();
+  const box = body();
+  if (!card || !box) return;
+
+  if (!spec) {
+    card.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+
+  const title = document.getElementById('legend-title');
+  if (title) title.textContent = spec.title || 'Legend';
+
+  let html = '';
+
+  /* the unit belongs to the heading, not buried in a note: "Mapped area" is
+     not interpretable until you know it is km² */
+  if (spec.unit) html += '<p class="legend-unit">' + esc(spec.unit) + '</p>';
+
+  if (spec.groups && spec.groups.length) {
+    html += spec.groups
+      .map((g, i) => {
+        const open = g.open === false ? '' : ' open';
+        return (
+          '<details class="legend-group"' +
+          open +
+          '><summary>' +
+          esc(g.title || 'Layer ' + (i + 1)) +
+          '</summary>' +
+          seriesHtml(g) +
+          '</details>'
+        );
+      })
+      .join('');
+  } else {
+    html += seriesHtml(spec);
+  }
+
+  /* the vintage is what makes a number safe to quote in an answer */
+  if (spec.vintage) html += '<p class="legend-vintage">' + esc(spec.vintage) + '</p>';
 
   box.innerHTML = html;
   card.hidden = false;

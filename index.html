@@ -23,9 +23,47 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
 <link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet" />
-<link href="./assets/css/style.css?v=6" rel="stylesheet" />
+<link href="./assets/css/style.css?v=7" rel="stylesheet" />
 </head>
 <body>
+
+<!-- one icon family: 24 x 24 viewBox, 1.75 stroke, round caps and joins.
+     Every control references a symbol here, so one action always looks the same
+     wherever it appears (header, dock, drawer, menus). -->
+<svg id="icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.75 6.2v13.55L9 17.55l6 2.4 5.25-2.2V4.15L15 6.4 9 4Z"/><path d="M9 4v13.55M15 6.4v13.55"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8.6 4.3L12 11.6 3.4 7.3 12 3Z"/><path d="m3.4 12 8.6 4.3 8.6-4.3"/><path d="m3.4 16.7 8.6 4.3 8.6-4.3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><path d="M7 20.5V10M12 20.5V4M17 20.5v-6.5"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18"/><path d="M5 20.5V10M9.7 20.5V10M14.3 20.5V10M19 20.5V10"/><path d="M2.4 10 12 4.2 21.6 10H2.4Z"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6v3H9z"/><path d="M9 6H7.4A1.4 1.4 0 0 0 6 7.4v12.2A1.4 1.4 0 0 0 7.4 21h9.2a1.4 1.4 0 0 0 1.4-1.4V7.4A1.4 1.4 0 0 0 16.6 6H15"/><path d="m9.4 13.2 2 2 3.6-3.6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.5 12h17"/><path d="M12 3.4c2.6 2.4 4 5.4 4 8.6s-1.4 6.2-4 8.6c-2.6-2.4-4-5.4-4-8.6s1.4-6.2 4-8.6Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.6 15.6 4.9 4.9"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10.2 4.9 8 4.4 4.4 4.4v13.2c3.6 0 5.8.5 7.6 2.2 1.8-1.7 4-2.2 7.6-2.2V4.4c-3.6 0-5.8.5-7.6 2.2Z"/><path d="M12 6.6v13.2"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.1 14.9 14.9 4.1a1.4 1.4 0 0 1 2 0l3 3a1.4 1.4 0 0 1 0 2L9.1 19.9a1.4 1.4 0 0 1-2 0l-3-3a1.4 1.4 0 0 1 0-2Z"/><path d="m8.4 8.4 1.6 1.6M11.4 5.4 13 7M5.4 11.4 7 13"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4.2-1L20 7.2a1.6 1.6 0 0 0 0-2.3l-1-1a1.6 1.6 0 0 0-2.3 0L5 15.8 4 20Z"/><path d="m14.6 6 3.4 3.4"/></symbol>
+  <symbol id="i-ellipsis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.4a2.5 2.5 0 1 1 4 2c-.9.7-1.6 1.2-1.6 2.4"/><circle cx="12" cy="16.9" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9.6 13.6 4.8-3.2M9.6 10.4l4.8 3.2"/><circle cx="17.6" cy="6.6" r="2.4"/><circle cx="6.6" cy="12" r="2.4"/><circle cx="17.6" cy="17.4" r="2.4"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 20v-5h5M15 4v5h5M9 20v-5H4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11.5"/><path d="m7.6 11 4.4 4.4 4.4-4.4"/><path d="M4.5 20.5h15"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h7M16 7h4M4 17h4M13 17h7"/><circle cx="13.5" cy="7" r="2.2"/><circle cx="10.5" cy="17" r="2.2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V12"/><path d="M15 11a1.5 1.5 0 0 1 3 0v5a5 5 0 0 1-5 5h-2.2a5 5 0 0 1-3.6-1.6L5 15.5a1.6 1.6 0 0 1 2.3-2.2L9 15"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 14 5"/><path d="M4 5v5h5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4.8 12.6 4.7 4.7 9.7-9.7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8 21 19.6H3L12 3.8Z"/><path d="M12 9.6v4.2"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16.5v4.5"/><path d="M8.2 4h7.6l-1.2 5.2 2.4 2.4v1.4H7v-1.4l2.4-2.4L8.2 4Z"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 19.4 9 8.2l3.6 5.4 2.6-3.6 6 9.4H2.8Z"/></symbol>
+  <symbol id="i-blank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="2.6"/><path d="m7.4 15.6 2.6-4.2 2 2.6 1.6-2.2 2.4 3.8"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5h17M3.5 15.5h17" stroke-dasharray="3 2.4"/></symbol>
+  <symbol id="i-shapes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="9" height="9" rx="1.6"/><circle cx="16.2" cy="16.2" r="4.2"/></symbol>
+</svg>
 
 <a class="skip-link" href="#map">Skip to the map</a>
 
@@ -37,37 +75,69 @@
     </span>
     <span class="brand-text">
       <strong>Bharat Map</strong>
-      <small>Educational Atlas</small>
+      <small>UPSC Study Atlas</small>
     </span>
   </a>
 
-  <!-- the one mode control: this nav. There is no second switcher. -->
+  <!-- primary navigation: what am I studying? Four destinations; Thematic Atlas
+       opens the three collections as sub-modes. Each keeps its own data-mode
+       value, so existing deep links and route stubs keep working. -->
   <nav id="modes" aria-label="Atlas modes">
-    <button class="mode is-active" data-mode="explore">Explore<span class="fresh" data-fresh="explore" hidden></span></button>
-    <button class="mode" data-mode="mapsplus">Maps+<span class="fresh" data-fresh="mapsplus" hidden></span></button>
-    <button class="mode" data-mode="economy">Economy<span class="fresh" data-fresh="economy" hidden></span></button>
-    <button class="mode" data-mode="history">History &amp; Art<span class="fresh" data-fresh="history" hidden></span></button>
-    <button class="mode" data-mode="practice">Practice<span class="fresh" data-fresh="practice" hidden></span></button>
-    <button class="mode" data-mode="world">World<span class="fresh" data-fresh="world" hidden></span></button>
+    <button class="mode is-active" data-mode="explore" aria-current="page">
+      <svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span>Explore</span><span class="fresh" data-fresh="explore" hidden></span>
+    </button>
+
+    <div class="mode-wrap">
+      <button class="mode" id="mode-thematic" aria-haspopup="true" aria-expanded="false" aria-controls="thematic-menu">
+        <svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span id="mode-thematic-label">Thematic Atlas</span>
+        <svg class="ico caret" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+      <div id="thematic-menu" class="menu panel" hidden role="menu" aria-labelledby="mode-thematic">
+        <button class="menu-item" data-mode="mapsplus" role="menuitemradio" aria-checked="false">
+          <svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg>
+          <span>Maps+<small>18 generated topic maps</small></span>
+        </button>
+        <button class="menu-item" data-mode="economy" role="menuitemradio" aria-checked="false">
+          <svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>
+          <span>Economy<small>Crops, minerals, power and people</small></span>
+        </button>
+        <button class="menu-item" data-mode="history" role="menuitemradio" aria-checked="false">
+          <svg class="ico" aria-hidden="true"><use href="#i-landmark"/></svg>
+          <span>History &amp; Art<small>126 heritage pins, six collections</small></span>
+        </button>
+      </div>
+    </div>
+
+    <button class="mode" data-mode="practice">
+      <svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Practice</span><span class="fresh" data-fresh="practice" hidden></span>
+    </button>
+    <button class="mode" data-mode="world">
+      <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span>World</span><span class="fresh" data-fresh="world" hidden></span>
+    </button>
   </nav>
 
   <div class="topbar-tools">
-    <button id="btn-help" class="icon-btn" title="Guide &amp; tour (?)" aria-label="Open the guide and tour">
-      <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.6 9.3a2.5 2.5 0 114 2c-.9.7-1.6 1.2-1.6 2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.8" r=".95" fill="currentColor"/></svg>
-    </button>
-    <button id="btn-share" class="icon-btn" title="Share this view" aria-label="Share this view">
-      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M9.5 13.5l5-3M9.5 10.5l5 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17.5" cy="6.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6.5" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="17.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-    </button>
-    <button id="btn-full" class="icon-btn" title="Fullscreen" aria-label="Fullscreen">
-      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-    <button id="btn-shot" class="icon-btn" title="Save map as PNG" aria-label="Save map as PNG">
-      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-    </button>
+    <!-- utility actions: quieter than navigation, one geometry for all of them -->
+    <div class="util-group" role="group" aria-label="Utilities">
+      <button id="btn-help" class="icon-btn" title="Guide &amp; tour (?)" aria-label="Open the guide and tour">
+        <svg class="ico" aria-hidden="true"><use href="#i-help"/></svg>
+      </button>
+      <button id="btn-share" class="icon-btn" title="Share this view" aria-label="Share this view">
+        <svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>
+      </button>
+      <button id="btn-full" class="icon-btn" title="Fullscreen" aria-label="Fullscreen" aria-pressed="false">
+        <svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>
+      </button>
+      <button id="btn-shot" class="icon-btn" title="Save map as PNG" aria-label="Save map as PNG">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+      </button>
+    </div>
+
+    <span class="util-div" aria-hidden="true"></span>
 
     <div class="menu-wrap">
       <button id="btn-menu" class="icon-btn" title="Options" aria-label="Options" aria-haspopup="true" aria-expanded="false" aria-controls="options-menu">
-        <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/></svg>
+        <svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg>
       </button>
       <div id="options-menu" class="menu panel" hidden role="menu" aria-labelledby="btn-menu">
         <div class="menu-row">
@@ -90,6 +160,11 @@
         <button class="menu-item" id="opt-relief" role="menuitem">Geographical relief</button>
         <button class="menu-item" id="opt-blank" role="menuitem">Blank map (blind recall)</button>
         <hr />
+        <!-- the same three utilities, for medium widths where the header sheds them -->
+        <button class="menu-item util-overflow" id="opt-share" role="menuitem">Share this view</button>
+        <button class="menu-item util-overflow" id="opt-shot" role="menuitem">Save map as PNG</button>
+        <button class="menu-item util-overflow" id="opt-full" role="menuitem">Fullscreen</button>
+        <hr class="util-overflow" />
         <button class="menu-item" id="opt-guide" role="menuitem">User guide &amp; shortcuts</button>
         <button class="menu-item" id="opt-link" role="menuitem">Copy link to this view</button>
         <button class="menu-item" id="opt-feedback" role="menuitem">Report a mistake</button>
@@ -120,6 +195,8 @@
 <div id="crumbs" class="pill">
   <button data-crumb="india" class="crumb is-current">India</button>
 </div>
+<!-- which mode am I in? a quiet marker, filled by setMode in app.js -->
+<div id="mode-marker" class="pill mode-marker" hidden></div>
 <div id="world-pills" class="pills" hidden aria-label="Latitude and longitude reference lines"></div>
 
 <!-- ─────────────────────  layer drawer (right)  ───────────────────── -->
@@ -130,76 +207,103 @@
       <h2 id="drawer-title">Layers</h2>
       <p id="drawer-blurb" class="drawer-blurb">States, districts, rivers and grids.</p>
     </div>
-    <button id="layers-toggle" class="ghost" aria-expanded="true" title="Collapse">–</button>
+    <div class="drawer-head-actions">
+      <span id="active-count" class="active-count" hidden>0 on</span>
+      <button id="layers-toggle" class="ghost icon-only" aria-expanded="true" aria-controls="layers-body" title="Collapse the layers panel">
+        <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
+        <span class="sr-only">Collapse the layers panel</span>
+      </button>
+    </div>
   </header>
 
-  <div class="drawer-body">
+  <div class="drawer-body" id="layers-body">
     <div id="active-map" class="active-map" hidden></div>
     <div id="map-info" class="map-info" hidden></div>
 
     <div class="mode-panel" data-mode-panel="explore">
-    <input id="layer-filter" type="search" placeholder="Filter layers…" aria-label="Filter layers" autocomplete="off" />
-
-    <div class="presets" role="group" aria-label="Layer presets">
-      <button class="chip" data-preset="political">Political</button>
-      <button class="chip" data-preset="physical">Physical</button>
-      <button class="chip" data-preset="ecology">Ecology</button>
-      <button class="chip" data-preset="grids">Grids</button>
-      <button class="chip" data-preset="clear">Clear</button>
+    <div class="filter-wrap">
+      <input id="layer-filter" type="search" placeholder="Filter layers…" aria-label="Filter layers" autocomplete="off" />
+      <button id="layer-filter-clear" class="filter-clear" hidden title="Clear the filter" aria-label="Clear the layer filter">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
     </div>
 
-    <section class="group" data-group="admin">
-      <h3><span class="dot"></span>States, Cities &amp; Roads <span class="count"></span></h3>
-      <label class="row"><input type="checkbox" data-layer="states" checked /> State &amp; UT boundaries</label>
-      <label class="row"><input type="checkbox" data-layer="state-labels" checked /> State names</label>
-      <label class="row"><input type="checkbox" data-layer="districts" checked /> Districts (on click)</label>
-      <label class="row"><input type="checkbox" data-layer="capitals" /> Capitals <span class="tag">36 states</span></label>
-      <label class="row"><input type="checkbox" data-layer="highways" /> National Highways <span class="tag">MoRTH</span></label>
-      <p class="layer-note"><span class="swatch highway"></span> 8,105 mapped road segments from the MoRTH layer — not a count of numbered highways. India has several hundred numbered NHs.</p>
+    <!-- a preset is a study route, not just four checkboxes: each one says
+         what it helps you revise -->
+    <div class="presets" role="group" aria-label="Layer presets">
+      <button class="chip" data-preset="political" data-desc="States, union territories, districts and capitals — the administrative frame.">Political</button>
+      <button class="chip" data-preset="physical" data-desc="Ranges, plateaus, glaciers and the Tropic of Cancer — physiography and relief.">Physical</button>
+      <button class="chip" data-preset="ecology" data-desc="Rivers, national parks and Ramsar wetlands together — environment and biodiversity.">Ecology</button>
+      <button class="chip" data-preset="upsc" data-desc="Passes, dams, tiger reserves, biosphere reserves, UNESCO sites, ports and places in news.">UPSC high-yield</button>
+      <button class="chip" data-preset="grids" data-desc="Tropic of Cancer, the IST meridian and the graticule — latitude and longitude practice.">Grids</button>
+      <button class="chip quiet" data-preset="clear" data-desc="Everything off except boundaries, state names and districts.">Clear all</button>
+    </div>
+    <p class="preset-desc" id="preset-desc" aria-live="polite">Hover or pick a preset to see what it helps you study.</p>
+
+    <!-- what is on right now, so a learner never loses track of the setup -->
+    <div id="active-layers" class="active-layers" hidden>
+      <span class="active-label">On now</span>
+      <div class="active-chips" id="active-chips"></div>
+    </div>
+
+    <section class="group" data-group="political">
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>Political geography <span class="count"></span></h3>
+      <label class="row"><input type="checkbox" data-layer="states" checked /><i class="sw sw-area" aria-hidden="true"></i><span class="row-name">State &amp; UT boundaries</span></label>
+      <label class="row"><input type="checkbox" data-layer="state-labels" checked /><i class="sw sw-label" aria-hidden="true"></i><span class="row-name">State names</span></label>
+      <label class="row"><input type="checkbox" data-layer="districts" checked /><i class="sw sw-line" aria-hidden="true"></i><span class="row-name">Districts (on click)</span></label>
+      <label class="row"><input type="checkbox" data-layer="capitals" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Capitals</span><span class="tag">42</span></label>
+      <p class="layer-note">Second and winter capitals included. Hover a point for the state it belongs to.</p>
+    </section>
+
+    <section class="group" data-group="physical">
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-mountain"/></svg>Physical geography <span class="count"></span></h3>
+      <label class="row"><input type="checkbox" data-layer="ranges" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Ranges &amp; plateaus</span><span class="tag">17</span></label>
+      <label class="row"><input type="checkbox" data-layer="glaciers" /><i class="sw sw-glacier" aria-hidden="true"></i><span class="row-name">Glaciers &amp; icefields</span><span class="tag">131</span></label>
+      <p class="layer-note">Named ranges, plateaus and glaciated areas from Natural Earth. For elevation shading use <strong>Geographical</strong> at the bottom left.</p>
     </section>
 
     <section class="group" data-group="water">
-      <h3><span class="dot"></span>Rivers, Lakes &amp; Wetlands <span class="count"></span></h3>
-      <label class="row"><input type="checkbox" data-layer="rivers" /> Rivers &amp; lake centrelines <span class="tag">1:10m</span></label>
-      <label class="row"><input type="checkbox" data-layer="ramsar" /> Ramsar wetlands <span class="tag">99</span></label>
-      <p class="layer-note"><span class="swatch river"></span> Major rivers from Natural Earth 1:10m; wetlands of international importance from Bharatmaps. Hover one for its name.</p>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg>Drainage &amp; water bodies <span class="count"></span></h3>
+      <label class="row"><input type="checkbox" data-layer="rivers" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Rivers &amp; lake centrelines</span><span class="tag">40</span></label>
+      <label class="row"><input type="checkbox" data-layer="ramsar" /><i class="sw sw-wet" aria-hidden="true"></i><span class="row-name">Ramsar wetlands</span><span class="tag">99</span></label>
+      <p class="layer-note">Major rivers from Natural Earth 1:10m; wetlands of international importance from Bharatmaps. Hover one for its name and district.</p>
       <p class="layer-note"><b>99 mapped of 103 designated.</b> India had 103 sites on 15 Oct 2026 (PIB); this layer is a snapshot at 99 and is four designations behind.</p>
     </section>
 
-    <section class="group" data-group="relief">
-      <h3><span class="dot"></span>Mountains &amp; Glaciers <span class="count"></span></h3>
-      <label class="row"><input type="checkbox" data-layer="ranges" /> Ranges &amp; plateaus <span class="tag">17</span></label>
-      <label class="row"><input type="checkbox" data-layer="glaciers" /> Glaciers &amp; icefields <span class="tag">1:10m</span></label>
-      <p class="layer-note"><span class="swatch range"></span> Named ranges and plateaus, and glaciated areas, from Natural Earth. For elevation shading use <strong>Geographical</strong> at the bottom left.</p>
-    </section>
-
     <section class="group" data-group="parks">
-      <h3><span class="dot"></span>Parks &amp; Sanctuaries <span class="count"></span></h3>
-      <label class="row"><input type="checkbox" data-layer="parks" /> National parks &amp; sanctuaries <span class="tag">615</span></label>
-      <p class="layer-note"><span class="swatch park"></span> MoEFCC boundaries via PM GatiShakti. Hover a park for its area and the year it was notified.</p>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg>Environment &amp; biodiversity <span class="count"></span></h3>
+      <label class="row"><input type="checkbox" data-layer="parks" /><i class="sw sw-park" aria-hidden="true"></i><span class="row-name">National parks &amp; sanctuaries</span><span class="tag">615</span></label>
+      <p class="layer-note">MoEFCC boundaries via PM GatiShakti. Hover a park for its area and the year it was notified.</p>
       <p class="layer-note"><b>615 mapped</b> of the 683 national parks and sanctuaries in the ministry's 2024-25 count — a subset of the published layer, excluding conservation, community, biosphere and tiger reserves.</p>
     </section>
 
-    <section class="group" data-group="grid">
-      <h3><span class="dot"></span>Borders &amp; Grids <span class="count"></span></h3>
-      <label class="row"><input type="checkbox" data-layer="tropic" /> Tropic of Cancer 23.5°N</label>
-      <label class="row"><input type="checkbox" data-layer="ist" /> IST meridian 82.5°E</label>
-      <label class="row"><input type="checkbox" data-layer="graticule" /> Lat / lon graticule</label>
-    </section>
-
-    <section class="group">
-      <h3><span class="dot"></span>Data shading</h3>
-      <label class="row radio"><input type="radio" name="shade" value="none" checked /> No shading</label>
-      <label class="row radio"><input type="radio" name="shade" value="districts" /> Districts per state</label>
-      <label class="row radio"><input type="radio" name="shade" value="area_km2" /> Mapped area (km²)</label>
+    <section class="group" data-group="infra">
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg>Infrastructure &amp; trade <span class="count"></span></h3>
+      <label class="row"><input type="checkbox" data-layer="highways" /><i class="sw sw-road" aria-hidden="true"></i><span class="row-name">National Highways</span><span class="tag">MoRTH</span></label>
+      <p class="layer-note"><b>8,105 mapped road segments</b> from the MoRTH layer — not a count of numbered highways. India has several hundred numbered NHs, so treat this as a network map, not an NH count.</p>
     </section>
 
     <section class="group" data-group="upsc" id="upsc-group" hidden>
-      <h3><span class="dot"></span>UPSC overlays <span class="count"></span></h3>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>UPSC high-yield overlays <span class="count"></span></h3>
       <div id="upsc-rows"></div>
       <p class="foot-note" id="upsc-note"></p>
     </section>
-    <p class="foot-note" id="upsc-pending">The high-yield overlays — passes, dams, tiger reserves, UNESCO sites, ports and waterways, biosphere reserves, places in news — could not be listed from the provenance register. Check your connection and reload.</p>
+    <p class="foot-note" id="upsc-pending">High-yield overlays — passes, dams, tiger reserves, biosphere reserves, UNESCO sites, ports and waterways, places in news — load from the provenance register as the atlas starts.</p>
+
+    <section class="group" data-group="grid">
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg>Reference lines &amp; grids <span class="count"></span></h3>
+      <label class="row"><input type="checkbox" data-layer="tropic" /><i class="sw sw-special" aria-hidden="true"></i><span class="row-name">Tropic of Cancer 23.5° N</span></label>
+      <label class="row"><input type="checkbox" data-layer="ist" /><i class="sw sw-special" aria-hidden="true"></i><span class="row-name">IST meridian 82.5° E</span></label>
+      <label class="row"><input type="checkbox" data-layer="graticule" /><i class="sw sw-grid" aria-hidden="true"></i><span class="row-name">Lat / lon graticule</span></label>
+    </section>
+
+    <section class="group" data-group="shading">
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg>Data shading <span class="count"></span></h3>
+      <label class="row radio"><input type="radio" name="shade" value="none" checked /><i class="sw sw-none" aria-hidden="true"></i><span class="row-name">No shading</span></label>
+      <label class="row radio"><input type="radio" name="shade" value="districts" /><i class="sw sw-ramp" aria-hidden="true"></i><span class="row-name">Districts per state</span></label>
+      <label class="row radio"><input type="radio" name="shade" value="area_km2" /><i class="sw sw-ramp" aria-hidden="true"></i><span class="row-name">Mapped area (km²)</span></label>
+      <p class="layer-note">Shaded from this atlas's own boundary file. The legend under the map shows the breaks and the unit.</p>
+    </section>
     </div><!-- /explore -->
 
     <!-- Maps+ and Economy: filled by thematic.js -->
@@ -235,10 +339,13 @@
       <h2>Countries &amp; blocs</h2>
       <nav class="crumbs-mini" id="world-crumbs" aria-label="World breadcrumb"></nav>
     </div>
-    <button id="world-toggle" class="ghost" aria-expanded="true" title="Collapse">–</button>
+    <button id="world-toggle" class="ghost icon-only" aria-expanded="true" aria-controls="world-body" title="Collapse the world panel">
+      <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
+      <span class="sr-only">Collapse the world panel</span>
+    </button>
   </header>
 
-  <div class="drawer-body">
+  <div class="drawer-body" id="world-body">
     <section class="group">
       <h3><span class="dot"></span>Global shading</h3>
       <label class="row radio"><input type="radio" name="wmetric" value="none" checked /> No shading</label>
@@ -287,7 +394,10 @@
       <p class="eyebrow" id="study-eyebrow">State / UT</p>
       <h2 id="study-title">India</h2>
     </div>
-    <button id="study-close" class="ghost" title="Close">×</button>
+    <button id="study-close" class="ghost icon-only" title="Close the study notes">
+      <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      <span class="sr-only">Close the study notes</span>
+    </button>
   </header>
   <div class="drawer-body" id="study-body"></div>
 </aside>
@@ -295,11 +405,11 @@
 <!-- ─────────────────────  bottom HUD  ───────────────────── -->
 <div id="hud-bl">
   <button id="relief-toggle" class="pill-btn" aria-pressed="false">
-    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 19l6-11 4 6 3-4 5 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="ico" aria-hidden="true"><use href="#i-mountain"/></svg>
     Geographical
   </button>
   <button id="blank-toggle" class="pill-btn" aria-pressed="false" title="Blank map — hide every label (B)">
-    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 15l2.5-4 2 2.5 1.5-2 2 3.5z" fill="currentColor"/></svg>
+    <svg class="ico" aria-hidden="true"><use href="#i-blank"/></svg>
     Blank
   </button>
   <div id="scalebar" class="pill mono">1.0× · 250 km · National overview</div>
@@ -310,8 +420,12 @@
   <header class="legend-head">
     <strong id="legend-title">Legend</strong>
     <span class="legend-actions">
-      <button id="legend-pin" class="ghost" title="Keep the legend open" aria-pressed="false" aria-label="Pin the legend open">⌖</button>
-      <button id="legend-close" class="ghost" title="Hide the legend" aria-label="Hide the legend">×</button>
+      <button id="legend-pin" class="ghost icon-only" title="Keep the legend open" aria-pressed="false" aria-label="Pin the legend open">
+        <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+      </button>
+      <button id="legend-close" class="ghost icon-only" title="Hide the legend" aria-label="Hide the legend">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
     </span>
   </header>
   <div id="legend-body"></div>
@@ -320,39 +434,43 @@
 <!-- the tool dock: one bar for every panel and drawing tool -->
 <nav id="dock" aria-label="Map tools">
   <button class="dock-btn" data-dock="search" aria-label="Search">
-    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.8 15.8L21 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
     <span>Search</span>
   </button>
   <button class="dock-btn" data-dock="layers" aria-label="Layers" aria-expanded="true">
-    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 4l8 4.2-8 4.2-8-4.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12.6l8 4.2 8-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>
     <span>Layers</span>
   </button>
   <button class="dock-btn" data-dock="study" aria-label="Study notes">
-    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6 4h9l4 4v12H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 11h7M9 15h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
     <span>Study</span>
   </button>
   <button class="dock-btn" data-dock="measure" aria-label="Measure distance" aria-pressed="false">
-    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 17l7-14 4 8 3-3 4 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="ico" aria-hidden="true"><use href="#i-ruler"/></svg>
     <span>Measure</span>
   </button>
   <button class="dock-btn" data-dock="notes" aria-label="Draw notes" aria-pressed="false">
-    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg>
     <span>Notes</span>
   </button>
   <button class="dock-btn" data-dock="more" aria-label="More tools" aria-haspopup="true" aria-expanded="false">
-    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></svg>
+    <svg class="ico" aria-hidden="true"><use href="#i-ellipsis"/></svg>
     <span>More</span>
   </button>
 </nav>
 
 <div id="hud-br" class="ctrl-stack" role="group" aria-label="Map controls">
-  <button data-ctrl="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
-  <button data-ctrl="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+  <button data-ctrl="zoom-in" title="Zoom in" aria-label="Zoom in">
+    <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>
+  </button>
+  <button data-ctrl="zoom-out" title="Zoom out" aria-label="Zoom out">
+    <svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg>
+  </button>
   <button data-ctrl="pan" title="Pan the map" aria-label="Pan the map" aria-pressed="false">
-    <svg viewBox="0 0 24 24" width="15" height="15"><path d="M9 11V5.5a1.5 1.5 0 013 0V11m0-1.5a1.5 1.5 0 013 0V12m0-1a1.5 1.5 0 013 0v5a5 5 0 01-5 5h-2.2a5 5 0 01-3.6-1.6L5 15.5a1.6 1.6 0 012.3-2.2L9 15z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg>
   </button>
   <button data-ctrl="reset" title="Reset to India" aria-label="Reset to India">
-    <svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 10a8 8 0 1114 5M4 5v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>
   </button>
 </div>
 
@@ -361,10 +479,17 @@
 <!-- first-run hint chip on the map (world mode and district clicks) -->
 <button id="hint-chip" class="pill hint-chip" hidden></button>
 
-<!-- boot failure banner: shown by the guard in <head> if the map never starts -->
-<div id="boot-error" class="boot-error panel" hidden role="alert">
-  <strong>The map did not start.</strong>
-  <p id="boot-error-msg">The map library or the basemap could not be loaded.</p>
+<!-- boot status banner. The copy below is deliberately neutral: this markup is
+     also what a crawler or a text extractor reads before any script runs, so it
+     must not read as a failure. The guard below rewrites it with a specific
+     cause the moment it knows one. -->
+<div id="boot-error" class="boot-error panel" hidden role="alert" aria-labelledby="boot-error-title">
+  <div class="boot-head">
+    <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+    <strong id="boot-error-title">Starting the atlas</strong>
+  </div>
+  <p id="boot-error-msg">The map appears as soon as the basemap and the boundary files arrive.</p>
+  <p id="boot-error-detail" class="boot-detail" hidden></p>
   <div class="boot-actions">
     <button id="boot-retry" class="chip primary">Retry</button>
     <button id="boot-dismiss" class="chip">Dismiss</button>
@@ -379,8 +504,30 @@
         <p class="eyebrow">User guide</p>
         <h2 id="guide-title">How to use the atlas</h2>
       </div>
-      <button id="guide-close" class="ghost" title="Close">×</button>
+      <button id="guide-close" class="ghost icon-only" title="Close the guide">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+        <span class="sr-only">Close the guide</span>
+      </button>
     </header>
+
+    <!-- first run only: three ways in, instead of a wall of instructions -->
+    <div class="welcome" id="welcome" hidden>
+      <p class="welcome-lede">Three ways in. Every control stays where it is, so nothing here is a one-way door.</p>
+      <div class="welcome-actions">
+        <button class="welcome-btn" data-welcome="explore">
+          <svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>
+          <span>Explore the map<small>Pick a state, read its notes</small></span>
+        </button>
+        <button class="welcome-btn" data-welcome="practice">
+          <svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg>
+          <span>Practise locations<small>337 map drills, scored</small></span>
+        </button>
+        <button class="welcome-btn" data-welcome="thematic">
+          <svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>
+          <span>Browse thematic maps<small>18 topic maps</small></span>
+        </button>
+      </div>
+    </div>
 
     <div class="guide-tabs" role="tablist" aria-label="Guide sections">
       <button class="guide-tab is-active" data-guide-tab="controls" role="tab" aria-selected="true">Controls &amp; icons</button>
@@ -475,7 +622,10 @@
         <p class="eyebrow">Provenance</p>
         <h2 id="sources-title">Data &amp; sources</h2>
       </div>
-      <button id="sources-close" class="ghost" title="Close">×</button>
+      <button id="sources-close" class="ghost icon-only" title="Close the data and sources dialog">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+        <span class="sr-only">Close the data and sources dialog</span>
+      </button>
     </header>
     <div id="sources-body" class="prov-body"></div>
   </div>
@@ -506,36 +656,123 @@
 </footer>
 
 <script>
-/* Boot guard: the module graph below is fetched from a CDN, so if it never
-   arrives the page must say so instead of sitting on a blank canvas. */
+/* Boot guard.
+   The module graph below is fetched from a CDN, so three different things can
+   go wrong and each one deserves its own sentence:
+     1. the code never ran      -> window.__bmAlive is still false
+     2. the code ran, the map is slow or stuck -> __bmBooted is still false
+     3. something threw         -> app.js calls __bmFatal with the real reason
+   The banner therefore starts neutral and only becomes a failure when the guard
+   can name the failure. A slow basemap is not an error. */
 (function () {
-  var done = false;
-  var banner = null;
-  function show(msg) {
-    if (done) return;
-    var el = document.getElementById('boot-error');
-    if (!el) return;
-    document.getElementById('boot-error-msg').textContent = msg;
-    el.hidden = false;
-    banner = el;
+  var alive = false;   /* app.js executed at least once */
+  var booted = false;  /* the map and its atlas data are up */
+  var timer = null;
+
+  function els() {
+    return {
+      box: document.getElementById('boot-error'),
+      title: document.getElementById('boot-error-title'),
+      msg: document.getElementById('boot-error-msg'),
+      detail: document.getElementById('boot-error-detail')
+    };
   }
-  window.__bmBooted = function () { done = true; var el = document.getElementById('boot-error'); if (el) el.hidden = true; };
-  window.__bmFatal = show;
+
+  function show(title, msg, detail) {
+    if (booted) return;
+    var e = els();
+    if (!e.box) return;
+    if (e.title) e.title.textContent = title;
+    if (e.msg) e.msg.textContent = msg;
+    if (e.detail) {
+      e.detail.textContent = detail || '';
+      e.detail.hidden = !detail;
+    }
+    e.box.hidden = false;
+    e.box.dataset.kind = alive ? 'slow' : 'dead';
+  }
+
+  function hide() {
+    var e = els();
+    if (e.box) e.box.hidden = true;
+  }
+
+  /* app.js sets this on its first line: from here on, "nothing happened" means
+     the map, not the download */
+  window.__bmAlive = function () {
+    alive = true;
+    if (timer) clearTimeout(timer);
+    /* give a working but slow connection room to finish */
+    timer = setTimeout(function () {
+      if (!booted) {
+        show(
+          'Still drawing the map',
+          'The basemap has not arrived yet. On a slow connection this can take a while.',
+          'If it stays like this, retry — the atlas keeps the boundary files it already has.'
+        );
+      }
+    }, 22000);
+  };
+
+  window.__bmBooted = function () { booted = true; hide(); };
+
+  window.__bmFatal = function (msg, detail) {
+    show('The map could not start', msg || 'Something the atlas needs did not load.', detail);
+  };
+
+  /* a script element that fails to load is a real, nameable failure */
   window.addEventListener('error', function (e) {
-    if (e && e.target && e.target.tagName === 'SCRIPT') show('A script failed to load. Check your connection, then retry.');
+    if (booted) return;
+    if (e && e.target && e.target.tagName === 'SCRIPT') {
+      show(
+        'A script did not load',
+        'The map library is fetched from a CDN and it did not arrive. Check your connection, then retry.',
+        e.target.src || ''
+      );
+    }
   }, true);
+
+  window.addEventListener('unhandledrejection', function (e) {
+    if (booted) return;
+    var why = e && e.reason ? (e.reason.message || String(e.reason)) : '';
+    if (why) show('The map could not start', why, '');
+  });
+
+  /* nothing ran at all: the module graph never arrived */
   setTimeout(function () {
-    show('The map library or the basemap did not load in time. Check your connection, then retry.');
-  }, 10000);
+    if (!alive) {
+      show(
+        'The map code did not load',
+        'The page loaded but its JavaScript modules did not. This is usually a blocked CDN or an offline connection.',
+        'Retry once the connection is back. The atlas needs unpkg.com and the basemap host.'
+      );
+    }
+  }, 9000);
+
   document.addEventListener('DOMContentLoaded', function () {
     var retry = document.getElementById('boot-retry');
     var dismiss = document.getElementById('boot-dismiss');
-    if (retry) retry.addEventListener('click', function () { location.reload(); });
-    if (dismiss) dismiss.addEventListener('click', function () { if (banner) banner.hidden = true; });
+    if (retry) retry.addEventListener('click', function () {
+      /* app.js exposes a retry that re-runs only the failed part; a full
+         reload is the fallback when it never got that far */
+      if (typeof window.__bmRetry === 'function') {
+        retry.disabled = true;
+        retry.textContent = 'Retrying…';
+        Promise.resolve(window.__bmRetry()).catch(function () {
+          location.reload();
+        }).then(function () {
+          retry.disabled = false;
+          retry.textContent = 'Retry';
+        });
+      } else {
+        location.reload();
+      }
+    });
+    if (dismiss) dismiss.addEventListener('click', hide);
   });
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bharatmap@0.2.0/dist/bharatmap.iife.js"></script>
-<script type="module" src="./assets/js/app.js?v=6"></script>
+<script type="module" src="./assets/js/app.js?v=7"></script>
 </body>
 </html>

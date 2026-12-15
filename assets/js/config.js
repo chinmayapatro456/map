@@ -105,7 +105,7 @@ export const LABEL_FONT_BOLD = ['Noto Sans Bold'];
    BUILD.date on every real change: the "New" dot on a mode tab compares this
    date with the date this reader last opened that mode. */
 export const BUILD = {
-  version: 6,
+  version: 7,
   date: '2026-12-15',
   label: 'Updated 15 Dec 2026',
   stats: '787 districts · 337 questions',
