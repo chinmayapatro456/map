@@ -273,6 +273,7 @@
         <label class="row"><input type="checkbox" data-layer="districts" checked /><i class="sw sw-line" aria-hidden="true"></i><span class="row-name">Districts (on click)</span></label>
         <label class="row"><input type="checkbox" data-layer="capitals" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Capitals</span><span class="tag">42</span></label>
         <label class="row"><input type="checkbox" data-layer="cities" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Major cities</span><span class="tag">100</span></label>
+        <label class="row"><input type="checkbox" data-layer="urban-areas" /><i class="sw sw-park" aria-hidden="true"></i><span class="row-name">Urban areas (built-up)</span><span class="tag">671</span></label>
         <p class="layer-note">Capitals include second and winter capitals. Major cities are the 100 largest urban places in Natural Earth 1:10m — an agglomeration estimate, not a Census count.</p>      </div>
     </section>
 
@@ -395,7 +396,10 @@
       </div>
       <div class="group-rows" id="grp-infra">
         <label class="row"><input type="checkbox" data-layer="highways" /><i class="sw sw-road" aria-hidden="true"></i><span class="row-name">National Highways</span><span class="tag">MoRTH</span></label>
-        <p class="layer-note"><b>8,105 mapped road segments</b> from the MoRTH layer — not a count of numbered highways. India has several hundred numbered NHs, so treat this as a network map, not an NH count.</p>      </div>
+        <label class="row"><input type="checkbox" data-layer="railways" /><i class="sw sw-line" aria-hidden="true"></i><span class="row-name">Rail network</span><span class="tag">461</span></label>
+        <label class="row"><input type="checkbox" data-layer="airports" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Airports</span><span class="tag">51</span></label>
+        <p class="layer-note"><b>8,105 mapped road segments</b> from the MoRTH layer — not a count of numbered highways. India has several hundred numbered NHs, so treat this as a network map, not an NH count.</p>
+        <p class="layer-note">The rail layer is a network of mapped segments from Natural Earth, which records whether a segment is electrified but no line names. Airports carry their IATA or GPS code, which is also what the search box matches.</p>      </div>
     </section>
 
 
@@ -476,7 +480,7 @@
     <p class="foot-note">Shading numbers are computed from the boundary file itself.</p>
     <p class="foot-note" id="vintage-badge">Districts: <b>787</b> mapped · Local Government Directory listed 790 on 13 Dec 2026 · boundaries 2026 vintage, OSM-derived. <button class="linkish" data-open-sources>Data &amp; sources</button></p>
     <footer class="drawer-foot">
-      <span id="build-stamp">Updated 15 Dec 2026 · build 8</span>
+      <span id="build-stamp">Updated 15 Dec 2026 · build 9</span>
       <button class="linkish" id="drawer-feedback">Report a mistake</button>
     </footer>
   </div>

@@ -36,6 +36,10 @@ LAYERS = {
     "physiography": ("data/themes/physiography-zones.geojson", "features"),
     "maritime": ("data/themes/maritime-zones.geojson", "features"),
     "intl-borders": ("data/themes/international-borders.geojson", "features"),
+    # Build 9
+    "railways": ("data/themes/railways.geojson", "features"),
+    "airports": ("data/themes/airports.geojson", "features"),
+    "urban-areas": ("data/themes/urban-areas.geojson", "features"),
 }
 
 fails, passes = [], []

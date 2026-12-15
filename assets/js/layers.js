@@ -487,6 +487,11 @@ export function applyVisibility() {
   set('maritime-label', app.layers.maritime);
   set('intl-border-line', app.layers['intl-borders']);
   set('coast-line', app.layers.coastline);
+  set('rail-line', app.layers.railways);
+  set('airport-dot', app.layers.airports);
+  set('airport-label', app.layers.airports);
+  set('urban-fill', app.layers['urban-areas']);
+  set('urban-line', app.layers['urban-areas']);
   parksFilter();
 }
 
@@ -787,6 +792,31 @@ function overlayGroups() {
       title: 'Seas, gulfs & straits',
       classes: [{ color: P.river, label: 'Named marine area around India' }],
       source: 'Natural Earth 1:10m marine polygons',
+    });
+  }
+  if (on('railways')) {
+    g.push({
+      title: 'Rail network',
+      classes: [
+        { color: P.highway, label: 'Electrified line (as the source records it)' },
+        { color: P.grid, label: 'Line not flagged electrified' },
+      ],
+      source: 'Natural Earth 1:10m railroads',
+      note: 'A network of mapped segments, not a count of railway lines.',
+    });
+  }
+  if (on('airports')) {
+    g.push({
+      title: 'Airports',
+      classes: [{ color: P.accent, label: 'Airport with a published code' }],
+      source: 'Natural Earth 1:10m airports',
+    });
+  }
+  if (on('urban-areas')) {
+    g.push({
+      title: 'Urban areas',
+      classes: [{ color: P.special, label: 'Built-up area polygon' }],
+      source: 'Natural Earth 1:10m urban areas',
     });
   }
   if (on('intl-borders')) {
@@ -1474,6 +1504,103 @@ export async function ensureCoastline() {
   applyVisibility();
 }
 
+
+/* the rail network, Natural Earth 1:10m. The source records an `electric` and a
+   `mult_track` flag per segment and no line names, so the layer is drawn as a
+   network and the popup reports the flags rather than a name it does not have. */
+export async function ensureRailways() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('railways', '/themes/railways.geojson');
+  const P = pal();
+  newOverlay(m, 'railways', data);
+  const before = m.getLayer('states-label') ? 'states-label' : undefined;
+  if (!m.getLayer('rail-line')) {
+    m.addLayer({
+      id: 'rail-line', type: 'line', source: 'railways',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': ['case', ['==', ['get', 'electric'], 1], P.highway, P.grid],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.6, 6, 1.2, 9, 2.2],
+        'line-opacity': 0.85,
+        'line-dasharray': [4, 1.6],
+      },
+    }, before);
+  }
+  bindHover(m, 'rail-line', (p) =>
+    '<strong>Railway segment</strong><br><span style="opacity:.7">' +
+    (p.electric ? 'Flagged electrified' : 'Not flagged electrified') +
+    (p.mult_track ? ' · multiple track' : '') + '</span>');
+  applyVisibility();
+}
+
+/* airports with an IATA or GPS code, Natural Earth 1:10m. */
+export async function ensureAirports() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('airports', '/themes/airports.geojson');
+  const P = pal();
+  newOverlay(m, 'airports', data);
+  const before = m.getLayer('states-label') ? 'states-label' : undefined;
+  if (!m.getLayer('airport-dot')) {
+    m.addLayer({
+      id: 'airport-dot', type: 'circle', source: 'airports',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 2.4, 6, 3.8, 9, 5.6],
+        'circle-color': P.accent,
+        'circle-stroke-color': P.halo,
+        'circle-stroke-width': 1.2,
+      },
+    }, before);
+  }
+  if (!m.getLayer('airport-label')) {
+    m.addLayer({
+      id: 'airport-label', type: 'symbol', source: 'airports',
+      minzoom: 5.4,
+      layout: {
+        'text-field': ['coalesce', ['get', 'iata'], ['get', 'icao']],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 5.4, 9 * app.labelScale, 9, 11 * app.labelScale],
+        'text-font': LABEL_FONT,
+        'text-offset': [0, 0.8],
+        'text-anchor': 'top',
+        'text-allow-overlap': false,
+        'symbol-sort-key': 3,
+      },
+      paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 1.3 },
+    }, before);
+  }
+  bindHover(m, 'airport-dot', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' +
+    [esc(p.iata || p.icao || ''), esc(p.type || '')].filter(Boolean).join(' · ') + '</span>');
+  applyVisibility();
+}
+
+/* built-up areas, Natural Earth 1:10m, with the area the source publishes. */
+export async function ensureUrbanAreas() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('urbanAreas', '/themes/urban-areas.geojson');
+  const P = pal();
+  newOverlay(m, 'urban-areas', data);
+  const before = m.getLayer('cities-dot') ? 'cities-dot' : beforeFirstSymbol(m);
+  if (!m.getLayer('urban-fill')) {
+    m.addLayer({
+      id: 'urban-fill', type: 'fill', source: 'urban-areas',
+      paint: { 'fill-color': P.special, 'fill-opacity': 0.22 },
+    }, before);
+  }
+  if (!m.getLayer('urban-line')) {
+    m.addLayer({
+      id: 'urban-line', type: 'line', source: 'urban-areas',
+      paint: { 'line-color': P.special, 'line-width': 0.6, 'line-opacity': 0.5 },
+    }, before);
+  }
+  bindHover(m, 'urban-fill', (p) =>
+    '<strong>Built-up area</strong><br><span style="opacity:.7">' +
+    (p.area_km2 ? Number(p.area_km2).toLocaleString('en-IN') + ' km² in the source' : '') + '</span>');
+  applyVisibility();
+}
+
 /* --------------------------------------------------- geographical relief */
 /* AWS Terrain Tiles (terrarium PNGs, no key) feed a hillshade plus real 3D
    terrain. Rivers come on with it: hypsometry alone is hard to read. */
@@ -1538,7 +1665,7 @@ export async function setRelief(on) {
 export function clearModeLayers() {
   const keys = ['capitals', 'rivers', 'highways', 'ranges', 'glaciers', 'parks', 'ramsar',
     'national-parks', 'sanctuaries', 'cities', 'peaks', 'physiography', 'maritime',
-    'intl-borders', 'coastline', 'tropic', 'ist', 'graticule'];
+    'intl-borders', 'coastline', 'railways', 'airports', 'urban-areas', 'tropic', 'ist', 'graticule'];
   keys.forEach((k) => {
     app.layers[k] = false;
     const box = document.querySelector('[data-layer="' + k + '"]');
@@ -1572,6 +1699,9 @@ export function rebuild() {
   if (app.maritime) ensureMaritime().catch(() => {});
   if (app.intlBorders) ensureIntlBorders().catch(() => {});
   if (app.coastline) ensureCoastline().catch(() => {});
+  if (app.railways) ensureRailways().catch(() => {});
+  if (app.airports) ensureAirports().catch(() => {});
+  if (app.urbanAreas) ensureUrbanAreas().catch(() => {});
   if (app.relief) setRelief(true).catch(() => {});
   if (app.gridGeo) ensureGrid();
   if (app.selectedId !== null) {

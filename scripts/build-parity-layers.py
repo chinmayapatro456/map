@@ -16,10 +16,16 @@ Writes, into data/themes/:
                                   mapped length in km (derived here)
     coastline.geojson             India's coastline (Natural Earth 1:10m coastline,
                                   cut to this atlas's own outline)
+    railways.geojson              the rail network (Natural Earth 1:10m railroads)
+    airports.geojson              airports with an IATA or GPS code (Natural Earth 1:10m)
+    urban-areas.geojson           built-up areas (Natural Earth 1:10m urban areas)
 
 Sources and licences
 --------------------
 Natural Earth 1:10m, public domain (CC0): https://www.naturalearthdata.com/
+    railroads, airports and urban areas come from the same 1:10m series and are
+    built by the same script, so the whole Explore drawer follows one rule: a
+    file on disk, a source, and a provenance record.
     Mirror used: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/
 Summit heights and coordinates: Wikipedia, "List of mountains in India"
     (table of the highest major summits, read 15 Dec 2026), which sources them to
@@ -359,6 +365,103 @@ def build_maritime(src, land):
     write('maritime-zones.geojson', feats)
 
 
+
+# --------------------------------------------------------------- railways
+def build_railways(src, land):
+    """Natural Earth 1:10m railroads, clipped to the atlas outline.
+
+    The source carries no line names, so the layer is a network, not a list of
+    trains: `electric` and `mult_track` are the two flags worth keeping, and the
+    popup says what they mean rather than inventing a line name."""
+    geo = load(os.path.join(src, 'ne_10m_railroads.geojson'))
+    feats = []
+    for f in geo['features']:
+        if not f.get('geometry'):
+            continue
+        p = f['properties'] or {}
+        try:
+            geom = shape(f['geometry'])
+        except Exception:
+            continue
+        if not geom.intersects(land):
+            continue
+        clipped = keep_geom(geom, land, 0.01)
+        if not clipped:
+            continue
+        feats.append({
+            'type': 'Feature',
+            'properties': {
+                'electric': int(p.get('electric') or 0),
+                'mult_track': int(p.get('mult_track') or 0),
+                'rank': p.get('scalerank') or 8,
+                'source': 'Natural Earth 1:10m railroads',
+            },
+            'geometry': clipped,
+        })
+    write('railways.geojson', feats)
+
+
+# --------------------------------------------------------------- airports
+def build_airports(src, land):
+    """Airports, with the codes that make them findable in the search box."""
+    geo = load(os.path.join(src, 'ne_10m_airports.geojson'))
+    feats = []
+    for f in geo['features']:
+        if not f.get('geometry'):
+            continue
+        p = f['properties'] or {}
+        name = (p.get('name') or '').strip()
+        if not name:
+            continue
+        pt = shape(f['geometry'])
+        if not land.contains(pt):
+            continue
+        lon, lat = f['geometry']['coordinates'][:2]
+        feats.append({
+            'type': 'Feature',
+            'properties': {
+                'name': name,
+                'iata': (p.get('iata_code') or '').strip(),
+                'icao': (p.get('gps_code') or '').strip(),
+                'type': p.get('type') or '',
+                'source': 'Natural Earth 1:10m airports',
+            },
+            'geometry': {'type': 'Point', 'coordinates': [round(lon, 4), round(lat, 4)]},
+        })
+    feats.sort(key=lambda f: f['properties']['name'])
+    write('airports.geojson', feats)
+
+
+# ------------------------------------------------------------ urban areas
+def build_urban_areas(src, land):
+    """Built-up area polygons, with the area the source publishes for each."""
+    geo = load(os.path.join(src, 'ne_10m_urban_areas.geojson'))
+    feats = []
+    for f in geo['features']:
+        if not f.get('geometry'):
+            continue
+        p = f['properties'] or {}
+        try:
+            geom = shape(f['geometry'])
+        except Exception:
+            continue
+        if not geom.intersects(land):
+            continue
+        clipped = keep_geom(geom, land, 0.004)
+        if not clipped:
+            continue
+        feats.append({
+            'type': 'Feature',
+            'properties': {
+                'area_km2': round(float(p.get('area_sqkm') or 0), 1),
+                'source': 'Natural Earth 1:10m urban areas',
+            },
+            'geometry': clipped,
+        })
+    feats.sort(key=lambda f: -(f['properties']['area_km2'] or 0))
+    write('urban-areas.geojson', feats)
+
+
 # -------------------------------------------------- international borders
 def build_borders(land):
     """India's land border with each neighbour, cut from this atlas's own outline."""
@@ -462,6 +565,9 @@ def main():
         ('maritime', lambda: build_maritime(args.src, land)),
         ('borders', lambda: build_borders(land)),
         ('coastline', lambda: build_coastline(args.src, land)),
+        ('railways', lambda: build_railways(args.src, land)),
+        ('airports', lambda: build_airports(args.src, land)),
+        ('urban', lambda: build_urban_areas(args.src, land)),
     ]
     for name, fn in steps:
         if want and name not in want:

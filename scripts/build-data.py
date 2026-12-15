@@ -313,6 +313,25 @@ def search_index(root):
             }
         )
 
+    # airports, findable by name or by the code on the tail of an aircraft
+    airports = load_json("data/themes/airports.geojson") or {"features": []}
+    for f in airports["features"]:
+        p = f["properties"] or {}
+        name = (p.get("name") or "").strip()
+        if not name or not f.get("geometry"):
+            continue
+        lon, lat = f["geometry"]["coordinates"][:2]
+        entries.append(
+            {
+                "name": name,
+                "type": "layer-feature",
+                "group": "airport",
+                "sub": " · ".join([x for x in ("Airport", p.get("iata"), p.get("icao")) if x]),
+                "layer": "airports",
+                "center": [round(lon, 4), round(lat, 4)],
+            }
+        )
+
     # --- the Sprint-2 Explore layers --------------------------------------
     for key, group, label, file in [
         ("cities", "city", "Major city", "major-cities"),
@@ -425,7 +444,7 @@ def write_search_index(root):
     for e in entries:
         counts[e["group"]] = counts.get(e["group"], 0) + 1
     order = ["state", "district", "river", "range", "park", "ramsar", "history", "world",
-             "city", "peak", "zone", "sea", "pass", "dam", "port", "news"]
+             "city", "peak", "zone", "sea", "pass", "dam", "port", "news", "airport"]
     print("search-index.json:", len(entries), "entries —",
           ", ".join(f"{counts.get(k, 0)} {k}" for k in order))
     print("  size:", round(os.path.getsize("data/meta/search-index.json") / 1024), "KB")

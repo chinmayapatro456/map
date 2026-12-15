@@ -924,6 +924,9 @@ const ENSURERS = {
   maritime: () => layers.ensureMaritime(),
   'intl-borders': () => layers.ensureIntlBorders(),
   coastline: () => layers.ensureCoastline(),
+  railways: () => layers.ensureRailways(),
+  airports: () => layers.ensureAirports(),
+  'urban-areas': () => layers.ensureUrbanAreas(),
 };
 
 async function ensureFor(keys) {
@@ -1794,16 +1797,17 @@ function wireUI() {
     capitals: false, cities: false, highways: false, rivers: false, ranges: false,
     glaciers: false, peaks: false, physiography: false, maritime: false,
     parks: false, 'national-parks': false, sanctuaries: false, ramsar: false,
-    'intl-borders': false, coastline: false,
+    'intl-borders': false, coastline: false, railways: false, airports: false,
+    'urban-areas': false,
     tropic: false, ist: false, graticule: false,
   };
   const BASE = { states: true, 'state-labels': true, districts: true };
   const PRESETS = {
-    political: { ...BASE, ...OFF, capitals: true, cities: true },
+    political: { ...BASE, ...OFF, capitals: true, cities: true, 'urban-areas': true },
     physical: { ...BASE, ...OFF, ranges: true, glaciers: true, peaks: true, physiography: true, rivers: true, tropic: true },
     ecology: { ...BASE, ...OFF, rivers: true, parks: true, 'national-parks': true, sanctuaries: true, ramsar: true },
     wetlands: { ...BASE, ...OFF, ramsar: true },
-    borders: { ...BASE, ...OFF, highways: true, 'intl-borders': true, coastline: true },
+    borders: { ...BASE, ...OFF, highways: true, railways: true, airports: true, 'intl-borders': true, coastline: true },
     grids: { ...BASE, ...OFF, tropic: true, ist: true, graticule: true },
     clear: { ...BASE, ...OFF, 'state-labels': false },
   };

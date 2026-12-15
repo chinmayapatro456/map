@@ -820,6 +820,73 @@
    ],
    "retrieved": "2026-12-15",
    "status": "live"
+  },
+  "railways": {
+   "name": "Rail network",
+   "files": [
+    "data/themes/railways.geojson"
+   ],
+   "kind": "line",
+   "count": 461,
+   "count_basis": "Railway segments of Natural Earth 1:10m that fall inside this atlas’s outline",
+   "source": "Natural Earth 1:10m railroads, clipped by scripts/build-parity-layers.py",
+   "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+   "licence": "Public domain (CC0)",
+   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "vintage": "Natural Earth 1:10m, 5.x series (the electrification flags are as old as that series)",
+   "as_of": "2026",
+   "limitations": [
+    "A network of mapped segments, not a count of lines, routes or trains: one railway line can be several features.",
+    "The source carries no line names and no station list, so the popup reports the electrified and multiple-track flags rather than a name it does not have.",
+    "Electrification has moved on since this snapshot: treat a segment marked not electrified as \"not flagged\", not as \"not electrified today\".",
+    "Metro and suburban systems are not separately identified."
+   ],
+   "retrieved": "2026-12-15",
+   "status": "live"
+  },
+  "airports": {
+   "name": "Airports",
+   "files": [
+    "data/themes/airports.geojson"
+   ],
+   "kind": "point",
+   "count": 51,
+   "count_basis": "Airport features inside this atlas’s outline that carry an IATA or GPS code",
+   "source": "Natural Earth 1:10m airports, filtered to India by scripts/build-parity-layers.py",
+   "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+   "licence": "Public domain (CC0)",
+   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "vintage": "Natural Earth 1:10m, 5.x series",
+   "as_of": "2026",
+   "limitations": [
+    "A subset of India’s airports: the source lists the ones it considers mappable at 1:10m, and a small airstrip is not in it.",
+    "No passenger, runway or operator data is carried; a new airport may be missing and a closed one may still be listed.",
+    "The point marks the airport, not the terminal building or the boundary of the airfield."
+   ],
+   "retrieved": "2026-12-15",
+   "status": "live"
+  },
+  "urban-areas": {
+   "name": "Urban areas (built-up)",
+   "files": [
+    "data/themes/urban-areas.geojson"
+   ],
+   "kind": "polygon",
+   "count": 671,
+   "count_basis": "Built-up polygons of Natural Earth 1:10m urban areas that intersect this atlas’s outline",
+   "source": "Natural Earth 1:10m urban areas, clipped by scripts/build-parity-layers.py",
+   "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+   "licence": "Public domain (CC0)",
+   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "vintage": "Natural Earth 1:10m, 5.x series",
+   "as_of": "2026",
+   "limitations": [
+    "A physical built-up footprint, not a municipal boundary and not a Census urban agglomeration: the polygon and the city’s administrative area are different objects.",
+    "The area printed in the popup is the source’s own figure for the whole polygon, before this atlas clipped it to the national outline.",
+    "No names: the polygons are unnamed in the source, so the Major cities layer is what names a place."
+   ],
+   "retrieved": "2026-12-15",
+   "status": "live"
   }
  }
 }

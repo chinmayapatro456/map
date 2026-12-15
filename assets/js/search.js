@@ -31,6 +31,7 @@ const CHIPS = [
   { key: 'river', label: 'Rivers' },
   { key: 'peak', label: 'Peaks' },
   { key: 'city', label: 'Cities' },
+  { key: 'airport', label: 'Airports' },
   { key: 'park', label: 'Parks' },
   { key: 'ramsar', label: 'Ramsar' },
   { key: 'history', label: 'History' },
@@ -56,6 +57,9 @@ const ENSURERS = {
   peaks: () => layers.ensurePeaks(),
   physiography: () => layers.ensurePhysiography(),
   maritime: () => layers.ensureMaritime(),
+  railways: () => layers.ensureRailways(),
+  airports: () => layers.ensureAirports(),
+  'urban-areas': () => layers.ensureUrbanAreas(),
   'intl-borders': () => layers.ensureIntlBorders(),
   coastline: () => layers.ensureCoastline(),
 };
@@ -201,6 +205,7 @@ function labelOf(h) {
     const byGroup = {
       city: 'City', peak: 'Peak', zone: 'Physiographic zone', sea: 'Sea, gulf or strait',
       pass: 'Mountain pass', dam: 'Dam or hydel project', port: 'Port or waterway',
+      airport: 'Airport',
       news: 'Place in the news',
     };
     return byGroup[h.group] || 'Layer feature';
@@ -248,6 +253,7 @@ function idleHint(pool) {
     ['pass', 'mountain passes'],
     ['dam', 'dams'],
     ['port', 'ports and waterways'],
+    ['airport', 'airports'],
     ['park', 'parks & sanctuaries'],
     ['ramsar', 'Ramsar sites'],
     ['history', 'heritage pins'],
