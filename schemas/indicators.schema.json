@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chinmayapatro456.github.io/map/schemas/indicators.schema.json",
+  "title": "data/meta/indicators.json",
+  "description": "Per-state shading indicators keyed by Census st_code. Values are computed from the boundary file, not typed by hand.",
+  "type": "object",
+  "propertyNames": { "pattern": "^(_meta|[0-9]{2})$" },
+  "patternProperties": {
+    "^_meta$": { "type": "object", "additionalProperties": true },
+    "^[0-9]{2}$": {
+      "type": "object",
+      "required": ["area_km2", "districts"],
+      "properties": {
+        "area_km2": { "type": "number", "exclusiveMinimum": 0 },
+        "districts": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

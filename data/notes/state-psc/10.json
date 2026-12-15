@@ -1,0 +1,70 @@
+{
+ "_meta": {
+  "schema": "st_code, name, exam[], sections[{title, items[]}], sources[] — see docs/CONTENT-STYLE.md",
+  "generated": "2026-12-15",
+  "note": "State-PSC deep-dive pack. Items are qualitative study pointers; every factual claim is attributed in `sources`."
+ },
+ "st_code": "10",
+ "name": "Bihar",
+ "exam": [
+  "bpsc",
+  "upsc"
+ ],
+ "sections": [
+  {
+   "title": "Rivers and floods",
+   "items": [
+    "The Ganga runs west to east across the middle of the state; Patna sits on its south bank.",
+    "The Kosi is called the 'Sorrow of Bihar': it shifts course across a huge alluvial fan and has moved westwards by over a hundred kilometres in two centuries.",
+    "The Gandak, Bagmati, Burhi Gandak, Kamla, Mahananda and Punpun drain the north; the Son, Falgu, Karmanasa and Kiul drain the south.",
+    "North Bihar is India's most flood-prone region, a consequence of rivers entering the plain from Nepal with steep gradients and heavy silt loads."
+   ]
+  },
+  {
+   "title": "Barrages and irrigation",
+   "items": [
+    "Kosi barrage at Bhimnagar near the Nepal border, Gandak barrage at Valmiki Nagar and the Indrapuri barrage on the Son are the state's principal headworks.",
+    "The Son canal system and the Gandak canal command are the main irrigation networks."
+   ]
+  },
+  {
+   "title": "Minerals and economy",
+   "items": [
+    "Limestone in Kaimur and Rohtas, pyrites at Amjhor, and small deposits of mica and bauxite are the state's minerals.",
+    "Agriculture dominates: rice, wheat, maize and pulses, with litchi from Muzaffarpur and makhana from the Mithila ponds as the signature products.",
+    "The state has no major port or coastline; its industrial base is small and agro-processing led."
+   ]
+  },
+  {
+   "title": "Buddhist and Jain circuit",
+   "items": [
+    "Bodh Gaya in Gaya district is where the Buddha attained enlightenment; the Mahabodhi Temple is a UNESCO site (2002).",
+    "Nalanda Mahavihara ruins are a UNESCO site (2016); Rajgir was the first capital of Magadha and the site of the first Buddhist council.",
+    "Vaishali is associated with the second Buddhist council and with Mahavira's birth; Kesariya in East Champaran has one of the tallest Buddhist stupas.",
+    "Pawapuri in Nalanda district is the Jain Mahaparinirvana site."
+   ]
+  },
+  {
+   "title": "Wildlife",
+   "items": [
+    "Valmiki Tiger Reserve in West Champaran is the state's only tiger reserve, in the terai along the Nepal border.",
+    "Vikramshila Gangetic Dolphin Sanctuary near Bhagalpur protects the Ganges river dolphin.",
+    "Kanwar Jheel in Begusarai is a Ramsar site in the Gangetic floodplain."
+   ]
+  },
+  {
+   "title": "Festivals and GI products",
+   "items": [
+    "Chhath is the state's defining festival; the Sonepur cattle fair in Saran is among Asia's largest livestock fairs; Pitrapaksha Mela is held at Gaya.",
+    "Mithila makhana, Shahi litchi, Jardalu mango, Katarni rice, Madhubani painting and Bhagalpuri silk carry Geographical Indications."
+   ]
+  }
+ ],
+ "sources": [
+  "NCERT, India Physical Environment",
+  "Central Water Commission, National Register of Large Dams",
+  "Geographical Indications Registry, Chennai (ipindia.gov.in)",
+  "UNESCO World Heritage List",
+  "Bihar state portal (state.bihar.gov.in)"
+ ]
+}

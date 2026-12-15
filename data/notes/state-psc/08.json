@@ -1,0 +1,72 @@
+{
+ "_meta": {
+  "schema": "st_code, name, exam[], sections[{title, items[]}], sources[] — see docs/CONTENT-STYLE.md",
+  "generated": "2026-12-15",
+  "note": "State-PSC deep-dive pack. Items are qualitative study pointers; every factual claim is attributed in `sources`."
+ },
+ "st_code": "08",
+ "name": "Rajasthan",
+ "exam": [
+  "rpsc",
+  "upsc"
+ ],
+ "sections": [
+  {
+   "title": "Physiography",
+   "items": [
+    "The Aravalli range runs south-west to north-east across the state and separates the Thar desert in the west from the semi-arid plateau in the east.",
+    "Guru Shikhar on Mount Abu in Sirohi district is the highest point of the Aravallis.",
+    "The Thar is a sand sea with longitudinal dunes; the state's west is arid while the south-east (Hadoti) is semi-arid.",
+    "The state is India's largest by area."
+   ]
+  },
+  {
+   "title": "Rivers and drainage",
+   "items": [
+    "The Chambal is the only perennial river, rising in Madhya Pradesh and forming part of the boundary with MP and UP.",
+    "The Banas rises in the Aravallis and drains into the Chambal; the Luni is the only river of the arid west and disappears into the Rann of Kutch.",
+    "The Ghaggar ends in the sand near Hanumangarh, and the Mahi and Sabarmati drain the south."
+   ]
+  },
+  {
+   "title": "Canals and dams",
+   "items": [
+    "The Indira Gandhi Canal, taken off the Harike barrage on the Sutlej-Punjab, is India's longest canal and irrigates the Thar in the north-west.",
+    "Rana Pratap Sagar and Jawahar Sagar are Chambal projects; Mahi Bajaj Sagar in Banswara is on the Mahi; Bisalpur supplies Jaipur and Ajmer.",
+    "The state is a leader in solar and wind capacity, led by the Jaisalmer and Barmer districts."
+   ]
+  },
+  {
+   "title": "Minerals",
+   "items": [
+    "Zinc and lead from Zawar and the Rampura Agucha mine in Bhilwara, one of the world's largest zinc mines.",
+    "Copper from Khetri in Jhunjhunu, marble from Makrana, sandstone from Jodhpur, and rock phosphate from Jhamarkotra near Udaipur.",
+    "Sambhar lake in Jaipur/Nagaur is India's largest inland salt lake and a Ramsar site."
+   ]
+  },
+  {
+   "title": "Heritage and wildlife",
+   "items": [
+    "The Hill Forts of Rajasthan — Chittorgarh, Kumbhalgarh, Ranthambore, Amber, Jaisalmer and Gagron — are a UNESCO site (2013).",
+    "Jantar Mantar (2010) and the walled city of Jaipur (2019) are also UNESCO sites.",
+    "Keoladeo National Park at Bharatpur is a UNESCO site and a Ramsar site.",
+    "Ranthambore, Sariska, Mukundra Hills, Ramgarh Vishdhari and Dholpur-Karauli are the tiger reserves."
+   ]
+  },
+  {
+   "title": "People and GI products",
+   "items": [
+    "Bhil, Mina, Garasia and Saharia are the main tribal groups, with the Saharia a Particularly Vulnerable Tribal Group.",
+    "Kota doria, Bikaneri bhujia, Jaipur blue pottery, Sanganeri and Bagru block printing, Molela clay work, Kathputli and Thewa art carry Geographical Indications.",
+    "The Pushkar fair and the Desert Festival at Jaisalmer are the best-known cultural events."
+   ]
+  }
+ ],
+ "sources": [
+  "NCERT, India Physical Environment",
+  "Central Water Commission, National Register of Large Dams",
+  "Geographical Indications Registry, Chennai (ipindia.gov.in)",
+  "UNESCO World Heritage List",
+  "Rajasthan state portal (rajasthan.gov.in)"
+ ]
+}

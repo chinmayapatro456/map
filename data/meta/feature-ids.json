@@ -1,0 +1,3942 @@
+{
+ "cap:agartala": {
+  "layer": "capitals",
+  "name": "Agartala",
+  "state": "Tripura",
+  "st_code": "16"
+ },
+ "cap:aizawl": {
+  "layer": "capitals",
+  "name": "Aizawl",
+  "state": "Mizoram",
+  "st_code": "15"
+ },
+ "cap:amaravati": {
+  "layer": "capitals",
+  "name": "Amaravati",
+  "state": "Andhra Pradesh",
+  "st_code": "37"
+ },
+ "cap:bengaluru": {
+  "layer": "capitals",
+  "name": "Bengaluru",
+  "state": "Karnataka",
+  "st_code": "29"
+ },
+ "cap:bhopal": {
+  "layer": "capitals",
+  "name": "Bhopal",
+  "state": "Madhya Pradesh",
+  "st_code": "23"
+ },
+ "cap:bhubaneswar": {
+  "layer": "capitals",
+  "name": "Bhubaneswar",
+  "state": "Odisha",
+  "st_code": "21"
+ },
+ "cap:chandigarh": {
+  "layer": "capitals",
+  "name": "Chandigarh",
+  "state": "Chandigarh",
+  "st_code": "04"
+ },
+ "cap:chennai": {
+  "layer": "capitals",
+  "name": "Chennai",
+  "state": "Tamil Nadu",
+  "st_code": "33"
+ },
+ "cap:daman": {
+  "layer": "capitals",
+  "name": "Daman",
+  "state": "Dadra and Nagar Haveli and Daman and Diu",
+  "st_code": "26"
+ },
+ "cap:dehradun": {
+  "layer": "capitals",
+  "name": "Dehradun",
+  "state": "Uttarakhand",
+  "st_code": "05"
+ },
+ "cap:dharamshala-winter": {
+  "layer": "capitals",
+  "name": "Dharamshala (winter)",
+  "state": "Himachal Pradesh",
+  "st_code": "02"
+ },
+ "cap:dispur": {
+  "layer": "capitals",
+  "name": "Dispur",
+  "state": "Assam",
+  "st_code": "18"
+ },
+ "cap:gairsain-summer": {
+  "layer": "capitals",
+  "name": "Gairsain (summer)",
+  "state": "Uttarakhand",
+  "st_code": "05"
+ },
+ "cap:gandhinagar": {
+  "layer": "capitals",
+  "name": "Gandhinagar",
+  "state": "Gujarat",
+  "st_code": "24"
+ },
+ "cap:gangtok": {
+  "layer": "capitals",
+  "name": "Gangtok",
+  "state": "Sikkim",
+  "st_code": "11"
+ },
+ "cap:hyderabad": {
+  "layer": "capitals",
+  "name": "Hyderabad",
+  "state": "Telangana",
+  "st_code": "36"
+ },
+ "cap:imphal": {
+  "layer": "capitals",
+  "name": "Imphal",
+  "state": "Manipur",
+  "st_code": "14"
+ },
+ "cap:itanagar": {
+  "layer": "capitals",
+  "name": "Itanagar",
+  "state": "Arunachal Pradesh",
+  "st_code": "12"
+ },
+ "cap:jaipur": {
+  "layer": "capitals",
+  "name": "Jaipur",
+  "state": "Rajasthan",
+  "st_code": "08"
+ },
+ "cap:jammu-winter": {
+  "layer": "capitals",
+  "name": "Jammu (winter)",
+  "state": "Jammu and Kashmir",
+  "st_code": "01"
+ },
+ "cap:kargil": {
+  "layer": "capitals",
+  "name": "Kargil",
+  "state": "Ladakh",
+  "st_code": "38"
+ },
+ "cap:kavaratti": {
+  "layer": "capitals",
+  "name": "Kavaratti",
+  "state": "Lakshadweep",
+  "st_code": "31"
+ },
+ "cap:kohima": {
+  "layer": "capitals",
+  "name": "Kohima",
+  "state": "Nagaland",
+  "st_code": "13"
+ },
+ "cap:kolkata": {
+  "layer": "capitals",
+  "name": "Kolkata",
+  "state": "West Bengal",
+  "st_code": "19"
+ },
+ "cap:leh": {
+  "layer": "capitals",
+  "name": "Leh",
+  "state": "Ladakh",
+  "st_code": "38"
+ },
+ "cap:lucknow": {
+  "layer": "capitals",
+  "name": "Lucknow",
+  "state": "Uttar Pradesh",
+  "st_code": "09"
+ },
+ "cap:mumbai": {
+  "layer": "capitals",
+  "name": "Mumbai",
+  "state": "Maharashtra",
+  "st_code": "27"
+ },
+ "cap:nagpur-winter": {
+  "layer": "capitals",
+  "name": "Nagpur (winter)",
+  "state": "Maharashtra",
+  "st_code": "27"
+ },
+ "cap:new-delhi": {
+  "layer": "capitals",
+  "name": "New Delhi",
+  "state": "Delhi",
+  "st_code": "07"
+ },
+ "cap:panaji": {
+  "layer": "capitals",
+  "name": "Panaji",
+  "state": "Goa",
+  "st_code": "30"
+ },
+ "cap:patna": {
+  "layer": "capitals",
+  "name": "Patna",
+  "state": "Bihar",
+  "st_code": "10"
+ },
+ "cap:port-blair": {
+  "layer": "capitals",
+  "name": "Port Blair",
+  "state": "Andaman and Nicobar Islands",
+  "st_code": "35"
+ },
+ "cap:puducherry": {
+  "layer": "capitals",
+  "name": "Puducherry",
+  "state": "Puducherry",
+  "st_code": "34"
+ },
+ "cap:raipur": {
+  "layer": "capitals",
+  "name": "Raipur",
+  "state": "Chhattisgarh",
+  "st_code": "22"
+ },
+ "cap:ranchi": {
+  "layer": "capitals",
+  "name": "Ranchi",
+  "state": "Jharkhand",
+  "st_code": "20"
+ },
+ "cap:shillong": {
+  "layer": "capitals",
+  "name": "Shillong",
+  "state": "Meghalaya",
+  "st_code": "17"
+ },
+ "cap:shimla": {
+  "layer": "capitals",
+  "name": "Shimla",
+  "state": "Himachal Pradesh",
+  "st_code": "02"
+ },
+ "cap:silvassa": {
+  "layer": "capitals",
+  "name": "Silvassa",
+  "state": "Dadra and Nagar Haveli and Daman and Diu",
+  "st_code": "26"
+ },
+ "cap:srinagar-summer": {
+  "layer": "capitals",
+  "name": "Srinagar (summer)",
+  "state": "Jammu and Kashmir",
+  "st_code": "01"
+ },
+ "cap:thiruvananthapuram": {
+  "layer": "capitals",
+  "name": "Thiruvananthapuram",
+  "state": "Kerala",
+  "st_code": "32"
+ },
+ "park:abohar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Abohar Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:adichunchunagiri-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Adichunchunagiri Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:ambabarwa-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Ambabarwa Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:amchang-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Amchang Wildlife Santuary",
+  "state": "Assam"
+ },
+ "park:anamudi-shola-national-park": {
+  "layer": "parks",
+  "name": "Anamudi Shola National Park",
+  "state": "Kerala"
+ },
+ "park:andhari-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Andhari Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:aner-dam-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Aner Dam Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:anshi-national-park": {
+  "layer": "parks",
+  "name": "Anshi National Park",
+  "state": "Karnataka"
+ },
+ "park:arabithittu-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Arabithittu Wildlife Santuary",
+  "state": "Karnataka"
+ },
+ "park:aralam-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Aralam Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:ariel": {
+  "layer": "parks",
+  "name": "Ariel",
+  "state": "Andaman & Nicobar"
+ },
+ "park:askot-musk-deer-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Askot Musk Deer Wildlife Sanctuary",
+  "state": "Uttarakhand"
+ },
+ "park:asola-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Asola Wildlife Sanctuary",
+  "state": "Delhi"
+ },
+ "park:attiveri-bird-sanctury": {
+  "layer": "parks",
+  "name": "Attiveri Bird Sanctury",
+  "state": "Karnataka"
+ },
+ "park:badalkhol-sanctuary": {
+  "layer": "parks",
+  "name": "Badalkhol Sanctuary",
+  "state": "Chhattisgarh"
+ },
+ "park:badarma-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Badarma Wildlife Santuary",
+  "state": "Odisha"
+ },
+ "park:bagdara-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bagdara Wildlife Sanctuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:baghmara-pitcher-plant-sanctuary": {
+  "layer": "parks",
+  "name": "Baghmara Pitcher Plant Sanctuary",
+  "state": "Meghalaya"
+ },
+ "park:baisipalli-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Baisipalli Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:bakhira-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bakhira Wildlife Sanctuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:balaram-ambaji-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Balaram Ambaji Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:ballavpur-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Ballavpur Wildlife Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:balphakram-national-park": {
+  "layer": "parks",
+  "name": "Balphakram National Park",
+  "state": "Meghalaya"
+ },
+ "park:balukhanda-konark-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Balukhanda Konark Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:bamboo": {
+  "layer": "parks",
+  "name": "Bamboo",
+  "state": "Andaman & Nicobar"
+ },
+ "park:bandh-baretha-sanctuary": {
+  "layer": "parks",
+  "name": "Bandh Baretha Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:bandhavgarh-national-park": {
+  "layer": "parks",
+  "name": "Bandhavgarh National Park",
+  "state": "Madhya Pradesh"
+ },
+ "park:bandipur-national-park": {
+  "layer": "parks",
+  "name": "Bandipur National Park",
+  "state": "Karnataka"
+ },
+ "park:bandli-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bandli Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:bankapur-peacock-sanctuary": {
+  "layer": "parks",
+  "name": "Bankapur Peacock Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:bannerghatta-national-park": {
+  "layer": "parks",
+  "name": "Bannerghatta National Park",
+  "state": "Karnataka"
+ },
+ "park:barail-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Barail Wildlife Santuary",
+  "state": "Assam"
+ },
+ "park:baraila-jheel-salim-ali-jubba-sahni-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Baraila Jheel Salim Ali Jubba Sahni Bird Sanctuary",
+  "state": "Bihar"
+ },
+ "park:barda-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Barda Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:barnawapara-sanctuary": {
+  "layer": "parks",
+  "name": "Barnawapara Sanctuary",
+  "state": "Chhattisgarh"
+ },
+ "park:barsey-rhododendron-sanctuary": {
+  "layer": "parks",
+  "name": "Barsey Rhododendron Sanctuary",
+  "state": "Sikkim"
+ },
+ "park:bassi-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bassi Wildlife Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:belle": {
+  "layer": "parks",
+  "name": "Belle",
+  "state": "Andaman & Nicobar"
+ },
+ "park:bennet": {
+  "layer": "parks",
+  "name": "Bennet",
+  "state": "Andaman & Nicobar"
+ },
+ "park:bethuadahari-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bethuadahari Wildlife Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:betla-national-park": {
+  "layer": "parks",
+  "name": "Betla National Park",
+  "state": "Jharkhand"
+ },
+ "park:bhadra-tiger-reserve": {
+  "layer": "parks",
+  "name": "Bhadra Tiger Reserve",
+  "state": "Karnataka"
+ },
+ "park:bhagwan-mahavir-national-park": {
+  "layer": "parks",
+  "name": "Bhagwan Mahavir National Park",
+  "state": "Goa"
+ },
+ "park:bhagwan-mahavir-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bhagwan Mahavir Wildlife Sanctuary",
+  "state": "Goa"
+ },
+ "park:bhairamgarh-sanctuary": {
+  "layer": "parks",
+  "name": "Bhairamgarh Sanctuary",
+  "state": "Chhattisgarh"
+ },
+ "park:bhamragarh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bhamragarh Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:bhensrodgarh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bhensrodgarh Wildlife Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:bherjan-borajan-padumoni-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Bherjan Borajan Padumoni Wildlife Santuary",
+  "state": "Assam"
+ },
+ "park:bhimashankar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bhimashankar Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:bhimbandh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bhimbandh Wildlife Sanctuary",
+  "state": "Bihar"
+ },
+ "park:bhimgad-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bhimgad Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:bhindawas-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bhindawas Wildlife Sanctuary",
+  "state": "Haryana"
+ },
+ "park:bhitarkanika-national-park": {
+  "layer": "parks",
+  "name": "Bhitarkanika National Park",
+  "state": "Odisha"
+ },
+ "park:bhitarkanika-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bhitarkanika Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:bhoramdeo-sanctuary": {
+  "layer": "parks",
+  "name": "Bhoramdeo Sanctuary",
+  "state": "Chhattisgarh"
+ },
+ "park:bibhuti-bhusan-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bibhuti Bhusan Wildlife Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:biligiri-rangantha-swamy-temple-tiger-reserve": {
+  "layer": "parks",
+  "name": "Biligiri Rangantha Swamy Temple Tiger Reserve",
+  "state": "Karnataka"
+ },
+ "park:binog-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Binog Wildlife Sanctuary",
+  "state": "Uttarakhand"
+ },
+ "park:binsar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Binsar Wildlife Sanctuary",
+  "state": "Uttarakhand"
+ },
+ "park:bir-aishvan-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bir Aishvan Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:bir-bhadson-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bir Bhadson Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:bir-bhunerheri-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bir Bhunerheri Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:bir-dosanjh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bir Dosanjh Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:bir-gurdialpura-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bir Gurdialpura Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:bir-mehas-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bir Mehas Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:bir-motibagh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bir Motibagh Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:bir-shikargarh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bir Shikargarh Wildlife Sanctuary",
+  "state": "Haryana"
+ },
+ "park:bison-national-park": {
+  "layer": "parks",
+  "name": "Bison National Park",
+  "state": "Tripura"
+ },
+ "park:black-buck-velavadar-national-park": {
+  "layer": "parks",
+  "name": "Black Buck Velavadar National Park",
+  "state": "Gujarat"
+ },
+ "park:blackbuck-rehekuri-and-rgib-wls": {
+  "layer": "parks",
+  "name": "Blackbuck Rehekuri and RGIB WLS",
+  "state": "Maharashtra"
+ },
+ "park:blister": {
+  "layer": "parks",
+  "name": "Blister",
+  "state": "Andaman & Nicobar"
+ },
+ "park:bondla-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bondla Wildlife Sanctuary",
+  "state": "Goa"
+ },
+ "park:bor-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bor Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:bori-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bori Wildlife Sanctuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:bornadi-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bornadi Wildlife Sanctuary",
+  "state": "Assam"
+ },
+ "park:brahmagiri-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Brahmagiri Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:brush": {
+  "layer": "parks",
+  "name": "Brush",
+  "state": "Andaman & Nicobar"
+ },
+ "park:buchanan": {
+  "layer": "parks",
+  "name": "Buchanan",
+  "state": "Andaman & Nicobar"
+ },
+ "park:buhvum-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Buhvum Wildlife Sanctuary",
+  "state": "Mizoram"
+ },
+ "park:bukkapatna-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bukkapatna Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:bunning-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Bunning Wildlife Sanctuary",
+  "state": "Manipur"
+ },
+ "park:burahchapori-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Burahchapori Wildlife Sanctuary",
+  "state": "Assam"
+ },
+ "park:buxa-tiger-reserve": {
+  "layer": "parks",
+  "name": "Buxa Tiger Reserve",
+  "state": "West Bangal"
+ },
+ "park:campbell-bay-national-park": {
+  "layer": "parks",
+  "name": "Campbell Bay National Park",
+  "state": "Andaman & Nicobar"
+ },
+ "park:cauvery-north-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Cauvery North Wildlife Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:cauvery-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Cauvery Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:chail-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Chail Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:chakrashila-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Chakrashila Wildlife Santuary",
+  "state": "Assam"
+ },
+ "park:chambal-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Chambal Wildlife Sanctuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:chandaka-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Chandaka Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:chandartal-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Chandartal Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:chandoli-national-park": {
+  "layer": "parks",
+  "name": "Chandoli National Park",
+  "state": "Maharashtra"
+ },
+ "park:chandraprabha-wildlife-sanctury": {
+  "layer": "parks",
+  "name": "Chandraprabha Wildlife Sanctury",
+  "state": "Uttar Pradesh"
+ },
+ "park:changthang-cold-desert-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Changthang Cold Desert Wildlife Sanctuary",
+  "state": "Ladakh UT"
+ },
+ "park:chaprala-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Chaprala Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:chapramari-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Chapramari Wildlife Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:chhilchhila-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Chhilchhila Wildlife Sanctuary",
+  "state": "Haryana"
+ },
+ "park:chilika-nalaban-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Chilika-Nalaban Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:chimmony-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Chimmony Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:chincholi-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Chincholi Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:chinnar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Chinnar Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:chintamani-kar-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Chintamani Kar Bird Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:chitrangudi-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Chitrangudi Bird Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:choolannur-peafowl-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Choolannur Peafowl Bird Sanctuary",
+  "state": "Kerala"
+ },
+ "park:churdhar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Churdhar Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:clouded-leopard-national-park": {
+  "layer": "parks",
+  "name": "Clouded Leopard National Park",
+  "state": "Tripura"
+ },
+ "park:clyde": {
+  "layer": "parks",
+  "name": "Clyde",
+  "state": "Andaman & Nicobar"
+ },
+ "park:cone": {
+  "layer": "parks",
+  "name": "Cone",
+  "state": "Andaman & Nicobar"
+ },
+ "park:corbett-national-park": {
+  "layer": "parks",
+  "name": "Corbett National Park",
+  "state": "Uttarakhand"
+ },
+ "park:coringa-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Coringa Wildlife Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:cotigaon-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Cotigaon Wildlife Sanctuary",
+  "state": "Goa"
+ },
+ "park:curlew": {
+  "layer": "parks",
+  "name": "Curlew",
+  "state": "Andaman & Nicobar"
+ },
+ "park:curlew-bp": {
+  "layer": "parks",
+  "name": "Curlew BP",
+  "state": "Andaman & Nicobar"
+ },
+ "park:cuthbert-bay": {
+  "layer": "parks",
+  "name": "Cuthbert Bay",
+  "state": "Andaman & Nicobar"
+ },
+ "park:dachigam-national-park": {
+  "layer": "parks",
+  "name": "Dachigam National Park",
+  "state": "Jammu & Kashamir"
+ },
+ "park:dainasour-national-park": {
+  "layer": "parks",
+  "name": "Dainasour National Park",
+  "state": "Madhya Pradesh"
+ },
+ "park:dalma-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Dalma Wildlife Sanctuary",
+  "state": "Jharkhand"
+ },
+ "park:dampa-tiger-reserve-sanctuary": {
+  "layer": "parks",
+  "name": "Dampa Tiger Reserve Sanctuary",
+  "state": "Mizoram"
+ },
+ "park:dandeli-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Dandeli Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:daroji-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Daroji Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:darrah-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Darrah Wildlife Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:daying-ering-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Daying Ering Wildlife Sanctuary",
+  "state": "Arunachal Pradesh"
+ },
+ "park:debrigarh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Debrigarh Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:deepor-beel-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Deepor Beel Wildlife Sanctuary",
+  "state": "Assam"
+ },
+ "park:defence": {
+  "layer": "parks",
+  "name": "Defence",
+  "state": "Andaman & Nicobar"
+ },
+ "park:desert-national-park": {
+  "layer": "parks",
+  "name": "Desert National Park",
+  "state": "Rajasthan"
+ },
+ "park:dharanghati-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Dharanghati Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:dhauladhar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Dhauladhar Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:dibang-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Dibang  Wildlife Sanctuary",
+  "state": "Arunachal Pradesh"
+ },
+ "park:dihing-patkai-national-park": {
+  "layer": "parks",
+  "name": "Dihing Patkai National Park",
+  "state": "Assam"
+ },
+ "park:dirbu-saikhowa-national-park": {
+  "layer": "parks",
+  "name": "Dirbu Saikhowa National Park",
+  "state": "Assam"
+ },
+ "park:dnyanganga-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Dnyanganga Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:dot": {
+  "layer": "parks",
+  "name": "Dot",
+  "state": "Andaman & Nicobar"
+ },
+ "park:dottrel": {
+  "layer": "parks",
+  "name": "Dottrel",
+  "state": "Andaman & Nicobar"
+ },
+ "park:dr-bhimrao-ambedkar-bird-santuary": {
+  "layer": "parks",
+  "name": "Dr.Bhimrao Ambedkar Bird Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:dr-salim-ali-bird-chorao-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Dr.Salim Ali Bird-Chorao Wildlife Sanctuary",
+  "state": "Goa"
+ },
+ "park:duncan": {
+  "layer": "parks",
+  "name": "Duncan",
+  "state": "Andaman & Nicobar"
+ },
+ "park:eagle-nest-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Eagle Nest Wildlife Sanctuary",
+  "state": "Arunachal Pradesh"
+ },
+ "park:east-karbi-anglong-wildlife-sanctury": {
+  "layer": "parks",
+  "name": "East Karbi Anglong Wildlife Sanctury",
+  "state": "Assam"
+ },
+ "park:entrance": {
+  "layer": "parks",
+  "name": "Entrance",
+  "state": "Andaman & Nicobar"
+ },
+ "park:eravikulam-national-park": {
+  "layer": "parks",
+  "name": "Eravikulam National Park",
+  "state": "Kerala"
+ },
+ "park:eturnagaram-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Eturnagaram Wildlife Sanctuary",
+  "state": "Telangana"
+ },
+ "park:extended-new-bor-sanctuary": {
+  "layer": "parks",
+  "name": "Extended New Bor Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:fakim-national-park": {
+  "layer": "parks",
+  "name": "Fakim National Park",
+  "state": "Nagaland"
+ },
+ "park:fakim-wild-life-sanctuary": {
+  "layer": "parks",
+  "name": "Fakim Wild Life Sanctuary",
+  "state": "Nagaland"
+ },
+ "park:fambonglho-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Fambonglho Wildlife Sanctuary",
+  "state": "Sikkim"
+ },
+ "park:fossil-national-park": {
+  "layer": "parks",
+  "name": "Fossil National Park",
+  "state": "Madhya Pradesh"
+ },
+ "park:gaga-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Gaga Bird Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:gahiramatha-marine-sanctuary": {
+  "layer": "parks",
+  "name": "Gahiramatha Marine Sanctuary",
+  "state": "Odisha"
+ },
+ "park:galathea-national-park": {
+  "layer": "parks",
+  "name": "Galathea National Park",
+  "state": "Andaman & Nicobar"
+ },
+ "park:gamgul-siyabehi-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Gamgul Siyabehi Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:gander": {
+  "layer": "parks",
+  "name": "Gander",
+  "state": "Andaman & Nicobar"
+ },
+ "park:gandhi-sagar-sanctuary": {
+  "layer": "parks",
+  "name": "Gandhi Sagar Sanctuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:gangaikondam-spotted-dear-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Gangaikondam Spotted Dear Wildlife Santuary",
+  "state": "Tamil Nadu"
+ },
+ "park:gangau-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Gangau Wildlife Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:gangotari-national-park": {
+  "layer": "parks",
+  "name": "Gangotari National Park",
+  "state": "Uttarakhand"
+ },
+ "park:garampani-wildlife-sanctury": {
+  "layer": "parks",
+  "name": "Garampani Wildlife Sanctury",
+  "state": "Assam"
+ },
+ "park:gautam-buddha-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Gautam Buddha Wildlife Sanctuary",
+  "state": "Bihar"
+ },
+ "park:ghataprabha-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Ghataprabha Bird Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:ghatigaon-santuary": {
+  "layer": "parks",
+  "name": "Ghatigaon Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:ghodazari-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Ghodazari Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:gib-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "GIB Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:gir-national-park": {
+  "layer": "parks",
+  "name": "Gir National Park",
+  "state": "Gujarat"
+ },
+ "park:gir-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Gir Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:girnar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Girnar Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:gomarda-sanctuary": {
+  "layer": "parks",
+  "name": "Gomarda Sanctuary",
+  "state": "Chhattisgarh"
+ },
+ "park:goose": {
+  "layer": "parks",
+  "name": "Goose",
+  "state": "Andaman & Nicobar"
+ },
+ "park:gorumara-national-park": {
+  "layer": "parks",
+  "name": "Gorumara National Park",
+  "state": "West Bangal"
+ },
+ "park:goutala-autramghat-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Goutala Autramghat Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:goutam-buddha-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Goutam Buddha Wildlife Sanctuary",
+  "state": "Jharkhand"
+ },
+ "park:govind-national-park": {
+  "layer": "parks",
+  "name": "Govind National Park",
+  "state": "Uttarakhand"
+ },
+ "park:govind-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Govind Wildlife Sanctuary",
+  "state": "Uttarakhand"
+ },
+ "park:great-himalayan-national-park": {
+  "layer": "parks",
+  "name": "Great Himalayan National Park",
+  "state": "Himachal Pradesh"
+ },
+ "park:great-indian-bustard-rollapadu-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Great Indian Bustard-Rollapadu Wildlife Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:grizzled-squirrel-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Grizzled Squirrel Wildlife Santuary",
+  "state": "Tamil Nadu"
+ },
+ "park:gudavi-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Gudavi Bird Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:gudekote-sloth-bear-sanctuary": {
+  "layer": "parks",
+  "name": "Gudekote Sloth Bear Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:gugamal-national-park": {
+  "layer": "parks",
+  "name": "Gugamal National Park",
+  "state": "Maharashtra"
+ },
+ "park:guindy-national-park": {
+  "layer": "parks",
+  "name": "Guindy National Park",
+  "state": "Tamil Nadu"
+ },
+ "park:gulf-of-mannar-marine-national-park": {
+  "layer": "parks",
+  "name": "Gulf of Mannar Marine National Park",
+  "state": "Tamil Nadu"
+ },
+ "park:gulmarg-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Gulmarg Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:gumti-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Gumti Wildlife Sanctuary",
+  "state": "Tripura"
+ },
+ "park:gundla-brahmeswaram-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Gundla Brahmeswaram Wildlife Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:guru-ghasidas-national-park": {
+  "layer": "parks",
+  "name": "Guru Ghasidas National Park",
+  "state": "Chhattisgarh"
+ },
+ "park:hadgarh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Hadgarh Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:harike-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Harike Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:hastinapur-wildlife-sanctury": {
+  "layer": "parks",
+  "name": "Hastinapur Wildlife Sanctury",
+  "state": "Uttar Pradesh"
+ },
+ "park:hazaribagh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Hazaribagh Wildlife Sanctuary",
+  "state": "Jharkhand"
+ },
+ "park:hemis-national-park": {
+  "layer": "parks",
+  "name": "Hemis National Park",
+  "state": "Ladakh UT"
+ },
+ "park:hingolgadh-sanctuary": {
+  "layer": "parks",
+  "name": "Hingolgadh Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:hirpora-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Hirpora Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:hokersar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Hokersar Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:hoollongapar-gibbon-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Hoollongapar Gibbon Wildlife Santuary",
+  "state": "Assam"
+ },
+ "park:idukki-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Idukki Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:inderkila-national-park": {
+  "layer": "parks",
+  "name": "Inderkila National Park",
+  "state": "Himachal Pradesh"
+ },
+ "park:indira-gandhi-annamalai-tiger-reserve": {
+  "layer": "parks",
+  "name": "Indira Gandhi-Annamalai Tiger Reserve",
+  "state": "Tamil Nadu"
+ },
+ "park:intangki-national-park": {
+  "layer": "parks",
+  "name": "Intangki National Park",
+  "state": "Nagaland"
+ },
+ "park:isapur-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Isapur Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:itanagar-wls": {
+  "layer": "parks",
+  "name": "Itanagar WLS",
+  "state": "Arunachal Pradesh"
+ },
+ "park:jai-prakash-narayan-surhatal-bird-santuary": {
+  "layer": "parks",
+  "name": "Jai Prakash Narayan-Surhatal Bird Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:jaikwadi-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Jaikwadi Bird Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:jaisamand-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Jaisamand Wildlife Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:jaldapara-national-park": {
+  "layer": "parks",
+  "name": "Jaldapara National Park",
+  "state": "West Bangal"
+ },
+ "park:jambughoda-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Jambughoda Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:james": {
+  "layer": "parks",
+  "name": "James",
+  "state": "Andaman & Nicobar"
+ },
+ "park:jamwa-ramgarh-sanctuary": {
+  "layer": "parks",
+  "name": "Jamwa Ramgarh Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:jasrota-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Jasrota Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:jawahar-sagar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Jawahar Sagar Wildlife Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:jessor-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Jessor Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:jhajjar-bacholi-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Jhajjar Bacholi Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:jiri-makru-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Jiri Makru Wildlife Sanctuary",
+  "state": "Manipur"
+ },
+ "park:jogimatti-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Jogimatti Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:jorepokhri-salamander-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Jorepokhri Salamander Wildlife Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:jungle": {
+  "layer": "parks",
+  "name": "Jungle",
+  "state": "Andaman & Nicobar"
+ },
+ "park:kachchh-bustard-sanctuary": {
+  "layer": "parks",
+  "name": "Kachchh Bustard Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:kachchh-desert-sanctuary": {
+  "layer": "parks",
+  "name": "Kachchh Desert Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:kailam-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Kailam Wildlife Santuary",
+  "state": "Manipur"
+ },
+ "park:kaimur-sanctuary": {
+  "layer": "parks",
+  "name": "Kaimur Sanctuary",
+  "state": "Bihar"
+ },
+ "park:kaimur-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Kaimur Wildlife Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:kais-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Kais Wildlife Santuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:kalasubai-harishchandragad-wls": {
+  "layer": "parks",
+  "name": "Kalasubai Harishchandragad WLS",
+  "state": "Maharashtra"
+ },
+ "park:kalatop-khajjiar-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Kalatop Khajjiar Wildlife Santuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:kalesar-national-park": {
+  "layer": "parks",
+  "name": "Kalesar National Park",
+  "state": "Haryana"
+ },
+ "park:kalesar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kalesar Wildlife Sanctuary",
+  "state": "Haryana"
+ },
+ "park:kambalakonda-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kambalakonda Wildlife Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:kamlang-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kamlang Wildlife Sanctuary",
+  "state": "Arunachal Pradesh"
+ },
+ "park:kamsandra-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kamsandra Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:kanawar-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Kanawar Wildlife Santuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:kane-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kane Wildlife Sanctuary",
+  "state": "Arunachal Pradesh"
+ },
+ "park:kangerghati-national-park": {
+  "layer": "parks",
+  "name": "Kangerghati National Park",
+  "state": "Chhattisgarh"
+ },
+ "park:kanha-national-park": {
+  "layer": "parks",
+  "name": "Kanha National Park",
+  "state": "Madhya Pradesh"
+ },
+ "park:kanhargaon-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kanhargaon Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:kanjirankulam-birds-sanctuary": {
+  "layer": "parks",
+  "name": "Kanjirankulam Birds Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:kanwar-lake-sanctuary": {
+  "layer": "parks",
+  "name": "Kanwar Lake Sanctuary",
+  "state": "Bihar"
+ },
+ "park:kanyakumari-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Kanyakumari Wildlife Santuary",
+  "state": "Tamil Nadu"
+ },
+ "park:kapilash-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kapilash Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:kappathgudda-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kappathgudda Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:karaivetty-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Karaivetty Bird Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:karakoram-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Karakoram Wildlife Sanctuary",
+  "state": "Ladakh UT"
+ },
+ "park:karanja-sohal-sanctuary": {
+  "layer": "parks",
+  "name": "Karanja Sohal Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:karera-santuary": {
+  "layer": "parks",
+  "name": "Karera Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:karikili-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Karikili Bird Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:karimpuzha-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Karimpuzha Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:karlapat-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Karlapat Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:karnala-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Karnala Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:kasu-brhamanand-reddy-national-park": {
+  "layer": "parks",
+  "name": "Kasu Brhamanand Reddy National Park",
+  "state": "Telangana"
+ },
+ "park:katepurna-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Katepurna Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:kathlaur-kushlian-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kathlaur-Kushlian Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:kawal-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kawal Wildlife Sanctuary",
+  "state": "Telangana"
+ },
+ "park:kazinag-national-park": {
+  "layer": "parks",
+  "name": "Kazinag National Park",
+  "state": "Jammu & Kashamir"
+ },
+ "park:kaziranga-national-park-core": {
+  "layer": "parks",
+  "name": "Kaziranga National Park Core",
+  "state": "Assam"
+ },
+ "park:kedarnath-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kedarnath Wildlife Sanctuary",
+  "state": "Uttarakhand"
+ },
+ "park:keibul-lamjao-national-park": {
+  "layer": "parks",
+  "name": "Keibul Lamjao National Park",
+  "state": "Manipur"
+ },
+ "park:keladevi-sanctuary": {
+  "layer": "parks",
+  "name": "Keladevi Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:ken-ghariyal-sanctuary": {
+  "layer": "parks",
+  "name": "Ken Ghariyal Sanctuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:keoladeo-national-park": {
+  "layer": "parks",
+  "name": "Keoladeo National Park",
+  "state": "Rajasthan"
+ },
+ "park:kesarbagh-sanctuary": {
+  "layer": "parks",
+  "name": "Kesarbagh Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:khalasuni-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Khalasuni Wildlife Santuary",
+  "state": "Odisha"
+ },
+ "park:khangchendzonga-national-park": {
+  "layer": "parks",
+  "name": "Khangchendzonga National Park",
+  "state": "Sikkim"
+ },
+ "park:khaparwas-wildlife-sanctuary-lake": {
+  "layer": "parks",
+  "name": "Khaparwas Wildlife Sanctuary Lake",
+  "state": "Haryana"
+ },
+ "park:khawnglung-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Khawnglung Wildlife Sanctuary",
+  "state": "Mizoram"
+ },
+ "park:kheoni-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Kheoni Wildlife Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:khijadiya-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Khijadiya Bird Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:khir-ganga-national-park": {
+  "layer": "parks",
+  "name": "Khir Ganga National Park",
+  "state": "Himachal Pradesh"
+ },
+ "park:khokhanwl-sanctuary": {
+  "layer": "parks",
+  "name": "Khokhanwl Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:khol-hi-raitan-morni-hills-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Khol Hi-Raitan-Morni Hills-Wildlife Sanctuary",
+  "state": "Haryana"
+ },
+ "park:khongjaingamba-ching-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Khongjaingamba Ching Wildlife Sanctuary",
+  "state": "Manipur"
+ },
+ "park:kibber-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kibber Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:kinnerasani-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kinnerasani Wildlife Sanctuary",
+  "state": "Telangana"
+ },
+ "park:kishan-ganga-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kishan Ganga Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:kishtwar-national-park": {
+  "layer": "parks",
+  "name": "Kishtwar National Park",
+  "state": "Jammu & Kashamir"
+ },
+ "park:kitam-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Kitam Bird Sanctuary",
+  "state": "Sikkim"
+ },
+ "park:kodaikanal-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Kodaikanal Wildlife Santuary",
+  "state": "Tamil Nadu"
+ },
+ "park:koderma-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Koderma Wildlife Sanctuary",
+  "state": "Jharkhand"
+ },
+ "park:koka-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Koka Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:kolleru-3-contour-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Kolleru +3 Contour Bird Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:kolleru-5-contour-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Kolleru +5 Contour Bird Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:kolleru-old-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Kolleru Old Bird Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:kondakarla-bird-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kondakarla Bird Wildlife Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:kotagarh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kotagarh Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:kottiyur-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kottiyur Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:koundinya-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Koundinya Wildlife Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:koyana-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Koyana Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:krishna-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Krishna Wildlife Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:kudremukh-national-park": {
+  "layer": "parks",
+  "name": "Kudremukh National Park",
+  "state": "Karnataka"
+ },
+ "park:kugti-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kugti Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:kuldiha-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kuldiha Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:kumbhalgarh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kumbhalgarh Wildlife Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:kundankulam-kadankulam-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Kundankulam Kadankulam Bird Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:kuno-palpur-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Kuno Palpur Wildlife Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:kurinjimala-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Kurinjimala Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:kusheshwar-sthan-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Kusheshwar Sthan Bird Sanctuary",
+  "state": "Bihar"
+ },
+ "park:kyd": {
+  "layer": "parks",
+  "name": "KYD",
+  "state": "Andaman & Nicobar"
+ },
+ "park:kyongnosla-alpine-sanctuary": {
+  "layer": "parks",
+  "name": "Kyongnosla Alpine Sanctuary",
+  "state": "Sikkim"
+ },
+ "park:lachipora-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Lachipora Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:lakh-bahosi-bird-santuary": {
+  "layer": "parks",
+  "name": "Lakh Bahosi Bird Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:lakheri-valley-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Lakheri Valley Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:laokhowa-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Laokhowa Wildlife Sanctuary",
+  "state": "Assam"
+ },
+ "park:lawalong-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Lawalong Wildlife Sanctuary",
+  "state": "Jharkhand"
+ },
+ "park:lengteng-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Lengteng Wildlife Sanctuary",
+  "state": "Mizoram"
+ },
+ "park:limber-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Limber Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:lippa-asrang-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Lippa Asrang Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:loha-barrak-crocodile-sanctuary": {
+  "layer": "parks",
+  "name": "Loha Barrak Crocodile Sanctuary",
+  "state": "Andaman & Nicobar"
+ },
+ "park:lonar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Lonar Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:lothian-island-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Lothian Island Wildlife Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:madei-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Madei Wildlife Sanctuary",
+  "state": "Goa"
+ },
+ "park:madhav-national-park": {
+  "layer": "parks",
+  "name": "Madhav National Park",
+  "state": "Madhya Pradesh"
+ },
+ "park:maenam-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Maenam Wildlife Sanctuary",
+  "state": "Sikkim"
+ },
+ "park:mahananda-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Mahananda Wildlife Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:mahao-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Mahao Wildlife Sanctuary",
+  "state": "Arunachal Pradesh"
+ },
+ "park:mahatma-gandhi-marine-national-park": {
+  "layer": "parks",
+  "name": "Mahatma Gandhi Marine National Park",
+  "state": "Andaman & Nicobar"
+ },
+ "park:mahauadanr-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Mahauadanr Wildlife Sanctuary",
+  "state": "Jharkhand"
+ },
+ "park:mahavir-harina-vanasthali-national-park": {
+  "layer": "parks",
+  "name": "Mahavir Harina Vanasthali National Park",
+  "state": "Telangana"
+ },
+ "park:mahavir-swami-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Mahavir Swami Wildlife Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:majathal-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Majathal Wildlife Santuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:malabar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Malabar Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:malai-mahadeshwara-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Malai Mahadeshwara Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:malvan-marine-wls": {
+  "layer": "parks",
+  "name": "Malvan Marine WLS",
+  "state": "Maharashtra"
+ },
+ "park:manali-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Manali Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:mangalavanam-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Mangalavanam Bird Sanctuary",
+  "state": "Kerala"
+ },
+ "park:mangrove": {
+  "layer": "parks",
+  "name": "Mangrove",
+  "state": "Andaman & Nicobar"
+ },
+ "park:manjira-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Manjira Wildlife Sanctuary",
+  "state": "Telangana"
+ },
+ "park:mans-national-park": {
+  "layer": "parks",
+  "name": "Mans National Park",
+  "state": "Assam"
+ },
+ "park:mansingdeo-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Mansingdeo Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:marat-longri-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Marat Longri Wildlife Sanctuary",
+  "state": "Assam"
+ },
+ "park:marine-national-park": {
+  "layer": "parks",
+  "name": "Marine National Park",
+  "state": "Gujarat"
+ },
+ "park:marine-sanctuary": {
+  "layer": "parks",
+  "name": "Marine Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:mask-island": {
+  "layer": "parks",
+  "name": "Mask Island",
+  "state": "Andaman & Nicobar"
+ },
+ "park:mathikettan-shola-national-park": {
+  "layer": "parks",
+  "name": "Mathikettan Shola National Park",
+  "state": "Kerala"
+ },
+ "park:mayo": {
+  "layer": "parks",
+  "name": "Mayo",
+  "state": "Andaman & Nicobar"
+ },
+ "park:mayureshwar-supe-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Mayureshwar Supe Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:megamalai-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Megamalai Wildlife Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:mel-selvanur-kil-selvan-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Mel Selvanur & Kil Selvan Bird Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:melghat-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Melghat Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:melukote-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Melukote Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:mitiyala-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Mitiyala Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:mogli-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Mogli Wildlife Sanctuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:mookambika-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Mookambika Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:mouling-national-park": {
+  "layer": "parks",
+  "name": "Mouling National Park",
+  "state": "Arunachal Pradesh"
+ },
+ "park:mount-abu-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Mount Abu Wildlife Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:mount-harriet-national-park": {
+  "layer": "parks",
+  "name": "Mount Harriet National Park",
+  "state": "Andaman & Nicobar"
+ },
+ "park:mrugavani-national-park": {
+  "layer": "parks",
+  "name": "Mrugavani National Park",
+  "state": "Telangana"
+ },
+ "park:mudumalai-tiger-resrve": {
+  "layer": "parks",
+  "name": "Mudumalai Tiger Resrve",
+  "state": "Tamil Nadu"
+ },
+ "park:mukundara-hills-national-park": {
+  "layer": "parks",
+  "name": "Mukundara Hills National Park",
+  "state": "Rajasthan"
+ },
+ "park:mukurthi-national-park": {
+  "layer": "parks",
+  "name": "Mukurthi National Park",
+  "state": "Tamil Nadu"
+ },
+ "park:murlen-national-park": {
+  "layer": "parks",
+  "name": "Murlen National Park",
+  "state": "Mizoram"
+ },
+ "park:nagarahole-national-park": {
+  "layer": "parks",
+  "name": "Nagarahole National Park",
+  "state": "Karnataka"
+ },
+ "park:nagarjuna-sagar-srisailam-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nagarjuna Sagar-Srisailam Wildlife Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:nagarjunsagar-srisailam-tiger-reserve": {
+  "layer": "parks",
+  "name": "Nagarjunsagar-Srisailam Tiger Reserve",
+  "state": "Telangana"
+ },
+ "park:nagi-dam-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Nagi Dam Bird Sanctuary",
+  "state": "Bihar"
+ },
+ "park:nagli-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nagli Wildlife Sanctuary",
+  "state": "Haryana"
+ },
+ "park:nagzira-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nagzira Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:nahar-ii-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nahar II Wildlife Sanctuary",
+  "state": "Haryana"
+ },
+ "park:nahargarh-sanctuary": {
+  "layer": "parks",
+  "name": "Nahargarh Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:naigaon-mayur-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Naigaon Mayur Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:nakti-dam-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Nakti Dam Bird Sanctuary",
+  "state": "Bihar"
+ },
+ "park:nalsarovar-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Nalsarovar Bird Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:nambar-doigurung-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nambar Doigurung Wildlife Sanctuary",
+  "state": "Assam"
+ },
+ "park:nambar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nambar Wildlife Sanctuary",
+  "state": "Assam"
+ },
+ "park:nameri-national-park": {
+  "layer": "parks",
+  "name": "Nameri National Park",
+  "state": "Assam"
+ },
+ "park:nanda-devi-national-park": {
+  "layer": "parks",
+  "name": "Nanda Devi National Park",
+  "state": "Uttarakhand"
+ },
+ "park:nandankanan-zoological-park-zoo": {
+  "layer": "parks",
+  "name": "Nandankanan Zoological Park Zoo",
+  "state": "Odisha"
+ },
+ "park:nandhaur-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nandhaur Wildlife Sanctuary",
+  "state": "Uttarakhand"
+ },
+ "park:nandni-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nandni Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:nandur-madhyameshwar-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Nandur Madhyameshwar Bird Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:nangal-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nangal Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:narayan-sarovar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Narayan Sarovar Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:nargu-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nargu Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:narnala-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Narnala Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:narpuh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Narpuh Wildlife Sanctuary",
+  "state": "Meghalaya"
+ },
+ "park:narsingh-garh-wl-sanctuary": {
+  "layer": "parks",
+  "name": "Narsingh Garh WL Sanctuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:national-chambal-sanctuary": {
+  "layer": "parks",
+  "name": "National Chambal Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:national-chambal-wildlife-santuary": {
+  "layer": "parks",
+  "name": "National Chambal Wildlife Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:nawabganj-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Nawabganj Wildlife Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:nawegaon-national-park": {
+  "layer": "parks",
+  "name": "Nawegaon National Park",
+  "state": "Maharashtra"
+ },
+ "park:nawegaon-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nawegaon Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:nellai-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Nellai Wildlife Santuary",
+  "state": "Tamil Nadu"
+ },
+ "park:nellapattu-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Nellapattu Bird Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:neora-valley-national-park": {
+  "layer": "parks",
+  "name": "Neora Valley National Park",
+  "state": "West Bangal"
+ },
+ "park:netravali-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Netravali Wildlife Sanctuary",
+  "state": "Goa"
+ },
+ "park:new-bor-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "New Bor Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:new-gib-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "New GIB Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:new-nagzira-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "New Nagzira Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:neyyar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Neyyar Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:ngengpui-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Ngengpui Wildlife Sanctuary",
+  "state": "Mizoram"
+ },
+ "park:nokrek-ridge-national-park": {
+  "layer": "parks",
+  "name": "Nokrek Ridge National Park",
+  "state": "Meghalaya"
+ },
+ "park:nongkhyllem-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nongkhyllem Wildlife Sanctuary",
+  "state": "Meghalaya"
+ },
+ "park:noradehi-wl-sanctuary": {
+  "layer": "parks",
+  "name": "Noradehi WL Sanctuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:north": {
+  "layer": "parks",
+  "name": "North",
+  "state": "Andaman & Nicobar"
+ },
+ "park:north-block-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "North Block Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:north-karbi-anglong-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "North Karbi Anglong Wildlife Sanctuary",
+  "state": "Assam"
+ },
+ "park:nugu-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Nugu Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:okhala-bird-santuary": {
+  "layer": "parks",
+  "name": "Okhala Bird Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:orang-national-park": {
+  "layer": "parks",
+  "name": "Orang National Park",
+  "state": "Assam"
+ },
+ "park:orchha-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Orchha Wildlife Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:oussudu-lake-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Oussudu Lake Bird Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:oussudu-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Oussudu Wildlife Sanctuary",
+  "state": "Puducherry"
+ },
+ "park:overa-aru-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Overa Aru Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:ox": {
+  "layer": "parks",
+  "name": "Ox",
+  "state": "Andaman & Nicobar"
+ },
+ "park:oyster": {
+  "layer": "parks",
+  "name": "Oyster",
+  "state": "Andaman & Nicobar"
+ },
+ "park:pachmadhi-wl-sanctuary": {
+  "layer": "parks",
+  "name": "Pachmadhi WL Sanctuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:paget": {
+  "layer": "parks",
+  "name": "Paget",
+  "state": "Andaman & Nicobar"
+ },
+ "park:painganga-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Painganga Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:pakhal-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Pakhal Wildlife Sanctuary",
+  "state": "Telangana"
+ },
+ "park:pakhibitan-sanctuary": {
+  "layer": "parks",
+  "name": "Pakhibitan Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:pakhul-pakke-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Pakhul Pakke  Wildlife Sanctuary",
+  "state": "Arunachal Pradesh"
+ },
+ "park:palamau-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Palamau Wildlife Sanctuary",
+  "state": "Jharkhand"
+ },
+ "park:palkot-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Palkot Wildlife Sanctuary",
+  "state": "Jharkhand"
+ },
+ "park:pambadam-shola-national-park": {
+  "layer": "parks",
+  "name": "Pambadam Shola National Park",
+  "state": "Kerala"
+ },
+ "park:pamed-sanctuary": {
+  "layer": "parks",
+  "name": "Pamed Sanctuary",
+  "state": "Chhattisgarh"
+ },
+ "park:pangolakha-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Pangolakha Wildlife Sanctuary",
+  "state": "Sikkim"
+ },
+ "park:pani-dihing-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Pani Dihing Bird Sanctuary",
+  "state": "Assam"
+ },
+ "park:paniya-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Paniya Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:panna-national-park": {
+  "layer": "parks",
+  "name": "Panna National Park",
+  "state": "Madhya Pradesh"
+ },
+ "park:panpatha-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Panpatha Wildlife Sanctuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:papikonda-national-park": {
+  "layer": "parks",
+  "name": "Papikonda National Park",
+  "state": "Andhra Pradesh"
+ },
+ "park:parambikulam-wildlife-sanctuary-tiger-reserve": {
+  "layer": "parks",
+  "name": "Parambikulam Wildlife Sanctuary Tiger Reserve",
+  "state": "Kerala"
+ },
+ "park:parasnath-topchanchi-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Parasnath Topchanchi Wildlife Sanctuary",
+  "state": "Jharkhand"
+ },
+ "park:parkinson": {
+  "layer": "parks",
+  "name": "Parkinson",
+  "state": "Andaman & Nicobar"
+ },
+ "park:parvati-aranga-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Parvati Aranga Bird Sanctuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:patna-bird-sanctury": {
+  "layer": "parks",
+  "name": "Patna Bird Sanctury",
+  "state": "Uttar Pradesh"
+ },
+ "park:peechi-vazhani-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Peechi-Vazhani Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:pench-national-park": {
+  "layer": "parks",
+  "name": "Pench National Park",
+  "state": "Madhya Pradesh"
+ },
+ "park:peppara-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Peppara Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:periyar-wildlife-sanctuary-tiger-reserve": {
+  "layer": "parks",
+  "name": "Periyar Wildlife Sanctuary Tiger Reserve",
+  "state": "Kerala"
+ },
+ "park:phansad-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Phansad Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:phawngpui-national-park": {
+  "layer": "parks",
+  "name": "Phawngpui National Park",
+  "state": "Mizoram"
+ },
+ "park:phen-wl-sanctuary": {
+  "layer": "parks",
+  "name": "Phen WL Sanctuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:phulwari-ki-nal-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Phulwari Ki Nal Wildlife Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:pilibhit-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Pilibhit Wildlife Santuary",
+  "state": "Uttarakhand"
+ },
+ "park:pin-valley-national-park": {
+  "layer": "parks",
+  "name": "Pin Valley National Park",
+  "state": "Himachal Pradesh"
+ },
+ "park:pitman": {
+  "layer": "parks",
+  "name": "Pitman",
+  "state": "Andaman & Nicobar"
+ },
+ "park:pocharam-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Pocharam Wildlife Sanctuary",
+  "state": "Telangana"
+ },
+ "park:point-calimere-wildlife-sanctuary-a-block": {
+  "layer": "parks",
+  "name": "Point Calimere Wildlife Sanctuary A-Block",
+  "state": "Tamil Nadu"
+ },
+ "park:point-calimere-wildlife-sanctuary-b-block": {
+  "layer": "parks",
+  "name": "Point Calimere Wildlife Sanctuary B-Block",
+  "state": "Tamil Nadu"
+ },
+ "park:pong-dam-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Pong Dam Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:porbandar-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Porbandar Bird Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:porbitora-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Porbitora Wildlife Santuary",
+  "state": "Assam"
+ },
+ "park:potanma": {
+  "layer": "parks",
+  "name": "Potanma",
+  "state": "Andaman & Nicobar"
+ },
+ "park:pranahita-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Pranahita Wildlife Sanctuary",
+  "state": "Telangana"
+ },
+ "park:pranhita-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Pranhita Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:pualreng-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Pualreng Wildlife Sanctuary",
+  "state": "Mizoram"
+ },
+ "park:pulicat-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Pulicat Bird Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:pulicat-lake-bird-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Pulicat Lake Bird Wildlife Santuary",
+  "state": "Tamil Nadu"
+ },
+ "park:puliebadze-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Puliebadze Wildlife Sanctuary",
+  "state": "Nagaland"
+ },
+ "park:purna-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Purna Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:pushpagiri-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Pushpagiri Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:radhanagari-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Radhanagari Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:raiganj-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Raiganj Wildlife Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:rajaji-national-park": {
+  "layer": "parks",
+  "name": "Rajaji National Park",
+  "state": "Uttarakhand"
+ },
+ "park:rajauli-nawada-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Rajauli (Nawada) Wildlife Sanctuary",
+  "state": "Bihar"
+ },
+ "park:rajgir-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Rajgir Wildlife Sanctuary",
+  "state": "Bihar"
+ },
+ "park:rajiv-gandhi-national-park": {
+  "layer": "parks",
+  "name": "Rajiv Gandhi National Park",
+  "state": "Andhra Pradesh"
+ },
+ "park:rakchham-chitkul-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Rakchham Chitkul Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:ralamandal-wl-sanctuary": {
+  "layer": "parks",
+  "name": "Ralamandal WL Sanctuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:ramdevarabetta-vulture-sanctuary": {
+  "layer": "parks",
+  "name": "Ramdevarabetta Vulture Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:ramgarh-vishdhari-sanctuary": {
+  "layer": "parks",
+  "name": "Ramgarh Vishdhari Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:ramnabagan-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Ramnabagan Wildlife Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:ramnagar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Ramnagar Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:rampara-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Rampara Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:ramsagar-sanctuary": {
+  "layer": "parks",
+  "name": "Ramsagar Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:ranganathittu-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Ranganathittu Bird Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:rangapahar-nagaland-zoological-park": {
+  "layer": "parks",
+  "name": "Rangapahar Nagaland Zoological Park",
+  "state": "Nagaland"
+ },
+ "park:rangayyanadurga-four-horned-antelope-wls": {
+  "layer": "parks",
+  "name": "Rangayyanadurga Four Horned Antelope WLS",
+  "state": "Karnataka"
+ },
+ "park:ranger": {
+  "layer": "parks",
+  "name": "Ranger",
+  "state": "Andaman & Nicobar"
+ },
+ "park:ranibennur-black-buck-sanctuary": {
+  "layer": "parks",
+  "name": "Ranibennur Black Buck Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:ranthambore-national-park": {
+  "layer": "parks",
+  "name": "Ranthambore National Park",
+  "state": "Rajasthan"
+ },
+ "park:ratanmahal-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Ratanmahal Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:ratapani-wl-sanctuary": {
+  "layer": "parks",
+  "name": "Ratapani WL Sanctuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:rayala-elephant-reserve": {
+  "layer": "parks",
+  "name": "Rayala Elephant Reserve",
+  "state": "Andhra Pradesh"
+ },
+ "park:razparian-daksum-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Razparian Daksum Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:renuka-ji-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Renuka Ji Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:ringba-roba-wls": {
+  "layer": "parks",
+  "name": "Ringba Roba WLS",
+  "state": "Arunachal Pradesh"
+ },
+ "park:roper": {
+  "layer": "parks",
+  "name": "Roper",
+  "state": "Andaman & Nicobar"
+ },
+ "park:ross": {
+  "layer": "parks",
+  "name": "Ross",
+  "state": "Andaman & Nicobar"
+ },
+ "park:rowa-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Rowa Wildlife Sanctuary",
+  "state": "Tripura"
+ },
+ "park:rowe": {
+  "layer": "parks",
+  "name": "Rowe",
+  "state": "Andaman & Nicobar"
+ },
+ "park:rupi-bhava-sanctuary": {
+  "layer": "parks",
+  "name": "Rupi Bhava Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:saddle-peak-national-park": {
+  "layer": "parks",
+  "name": "Saddle Peak National Park",
+  "state": "Andaman & Nicobar"
+ },
+ "park:sailana-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Sailana Wildlife Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:sajjangarh-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sajjangarh Wildlife Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:sajnakhali-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sajnakhali Wildlife Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:sakkarakottai-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Sakkarakottai Bird Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:salim-ali-city-forest-national-park": {
+  "layer": "parks",
+  "name": "Salim Ali City Forest National Park",
+  "state": "Jammu & Kashamir"
+ },
+ "park:saman-bird-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Saman Bird Wildlife Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:samaspur-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Samaspur Wildlife Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:sandi-bird-sanctury": {
+  "layer": "parks",
+  "name": "Sandi Bird Sanctury",
+  "state": "Uttar Pradesh"
+ },
+ "park:sandy": {
+  "layer": "parks",
+  "name": "Sandy",
+  "state": "Andaman & Nicobar"
+ },
+ "park:sanjay-dubri-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Sanjay Dubri Wildlife Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:sanjay-gandhi-national-park": {
+  "layer": "parks",
+  "name": "Sanjay Gandhi National Park",
+  "state": "Maharashtra"
+ },
+ "park:sanjay-national-park": {
+  "layer": "parks",
+  "name": "Sanjay National Park",
+  "state": "Madhya Pradesh"
+ },
+ "park:saraswati-sanctuary": {
+  "layer": "parks",
+  "name": "Saraswati Sanctuary",
+  "state": "Haryana"
+ },
+ "park:sardarpur-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Sardarpur Wildlife Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:sariska-santuary": {
+  "layer": "parks",
+  "name": "Sariska Santuary",
+  "state": "Rajasthan"
+ },
+ "park:satkosia-gorge-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Satkosia Gorge Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:satpura-national-park": {
+  "layer": "parks",
+  "name": "Satpura National Park",
+  "state": "Madhya Pradesh"
+ },
+ "park:sawai-mansingh-sanctuary": {
+  "layer": "parks",
+  "name": "Sawai Mansingh Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:sawaimadhopur-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sawaimadhopur Wildlife Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:sechu-tuan-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sechu Tuan Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:semarsot-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Semarsot Wildlife Sanctuary",
+  "state": "Chhattisgarh"
+ },
+ "park:senchal-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Senchal Wildlife Sanctuary",
+  "state": "West Bangal"
+ },
+ "park:sepahijala-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sepahijala Wildlife Sanctuary",
+  "state": "Tripura"
+ },
+ "park:sessa-orchid-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sessa Orchid  Wildlife Sanctuary",
+  "state": "Arunachal Pradesh"
+ },
+ "park:sharavathy-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sharavathy Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:shekha-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Shekha Bird Sanctuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:shenduruney-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Shenduruney Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:shergarh-sanctuary": {
+  "layer": "parks",
+  "name": "Shergarh Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:sherme": {
+  "layer": "parks",
+  "name": "Sherme",
+  "state": "Andaman & Nicobar"
+ },
+ "park:shettihalli-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Shettihalli Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:shikari-devi-sanctury": {
+  "layer": "parks",
+  "name": "Shikari Devi Sanctury",
+  "state": "Himachal Pradesh"
+ },
+ "park:shimla-water-catchment-sanctuary": {
+  "layer": "parks",
+  "name": "Shimla Water Catchment Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:shivaram-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Shivaram Wildlife Sanctuary",
+  "state": "Telangana"
+ },
+ "park:shoolpaneshwar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Shoolpaneshwar Wildlife Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:shravathy-valley-ltm-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Shravathy Valley LTM Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:siju-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Siju Wildlife Sanctuary",
+  "state": "Meghalaya"
+ },
+ "park:silent-valley-national-park": {
+  "layer": "parks",
+  "name": "Silent Valley National Park",
+  "state": "Kerala"
+ },
+ "park:simbalbara-national-park": {
+  "layer": "parks",
+  "name": "Simbalbara National Park",
+  "state": "Himachal Pradesh"
+ },
+ "park:simlipal-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Simlipal  Wildlife Sanctuary",
+  "state": "Odisha"
+ },
+ "park:singalila-national-park": {
+  "layer": "parks",
+  "name": "Singalila National Park",
+  "state": "West Bangal"
+ },
+ "park:singba-rhododendron-sanctuary": {
+  "layer": "parks",
+  "name": "Singba Rhododendron Sanctuary",
+  "state": "Sikkim"
+ },
+ "park:singhori-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Singhori Wildlife Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:singphan-national-park": {
+  "layer": "parks",
+  "name": "Singphan National Park",
+  "state": "Nagaland"
+ },
+ "park:siroy-national-park": {
+  "layer": "parks",
+  "name": "Siroy National Park",
+  "state": "Manipur"
+ },
+ "park:sitamata-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sitamata Wildlife Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:snake": {
+  "layer": "parks",
+  "name": "Snake",
+  "state": "Andaman & Nicobar"
+ },
+ "park:sohagibarwa-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Sohagibarwa Wildlife Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:sohelwa-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Sohelwa Wildlife Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:someshwara-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Someshwara Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:son-ghadiyal-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Son Ghadiyal Wildlife Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:sonai-rupai-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Sonai Rupai  Wildlife Santuary",
+  "state": "Assam"
+ },
+ "park:sonanadi-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sonanadi Wildlife Sanctuary",
+  "state": "Uttarakhand"
+ },
+ "park:speke": {
+  "layer": "parks",
+  "name": "Speke",
+  "state": "Andaman & Nicobar"
+ },
+ "park:spike": {
+  "layer": "parks",
+  "name": "Spike",
+  "state": "Andaman & Nicobar"
+ },
+ "park:sri-lankamalleswara-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sri Lankamalleswara Wildlife Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:sri-penusila-narasimha-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sri Penusila Narasimha Wildlife Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:sri-venkateswara-national-park": {
+  "layer": "parks",
+  "name": "Sri Venkateswara National Park",
+  "state": "Andhra Pradesh"
+ },
+ "park:sri-venkateswara-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sri Venkateswara Wildlife Sanctuary",
+  "state": "Andhra Pradesh"
+ },
+ "park:stoat": {
+  "layer": "parks",
+  "name": "Stoat",
+  "state": "Andaman & Nicobar"
+ },
+ "park:sudhagad-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sudhagad Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:sukhna-lake-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Sukhna Lake Wildlife Sanctuary",
+  "state": "Chandigarh"
+ },
+ "park:sultanpur-national-park": {
+  "layer": "parks",
+  "name": "Sultanpur National Park",
+  "state": "Haryana"
+ },
+ "park:sunabeda-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Sunabeda Wildlife Santuary",
+  "state": "Odisha"
+ },
+ "park:sunderban-national-park": {
+  "layer": "parks",
+  "name": "Sunderban National Park",
+  "state": "West Bangal"
+ },
+ "park:sur-sarovar-bird-sanctury": {
+  "layer": "parks",
+  "name": "Sur Sarovar Bird Sanctury",
+  "state": "Uttar Pradesh"
+ },
+ "park:surinsar-mansar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Surinsar Mansar Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:swamp": {
+  "layer": "parks",
+  "name": "Swamp",
+  "state": "Andaman & Nicobar"
+ },
+ "park:tadgarh-raoli-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Tadgarh Raoli Wildlife Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:tadoba-national-park": {
+  "layer": "parks",
+  "name": "Tadoba National Park",
+  "state": "Maharashtra"
+ },
+ "park:takhni-rehampur-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Takhni-Rehampur Wildlife Sanctuary",
+  "state": "Punjab"
+ },
+ "park:talacuavery-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Talacuavery Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:talakaicha": {
+  "layer": "parks",
+  "name": "Talakaicha",
+  "state": "Andaman & Nicobar"
+ },
+ "park:talchhapar-sanctuary": {
+  "layer": "parks",
+  "name": "Talchhapar Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:tale-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Tale Wildlife Sanctuary",
+  "state": "Arunachal Pradesh"
+ },
+ "park:tamhini-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Tamhini Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:tamorpingla-sanctuary": {
+  "layer": "parks",
+  "name": "Tamorpingla Sanctuary",
+  "state": "Chhattisgarh"
+ },
+ "park:tansa-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Tansa Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:tarla-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Tarla Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:tata-kuti-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Tata Kuti Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:tawi-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Tawi Wildlife Sanctuary",
+  "state": "Mizoram"
+ },
+ "park:thajawas-baltal-wildlife-sanctury": {
+  "layer": "parks",
+  "name": "Thajawas Baltal Wildlife Sanctury",
+  "state": "Jammu & Kashamir"
+ },
+ "park:thane-creek-flemingo-sanctuary": {
+  "layer": "parks",
+  "name": "Thane Creek Flemingo Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:thattekkad-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Thattekkad Bird Sanctuary",
+  "state": "Kerala"
+ },
+ "park:theerthangal-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Theerthangal Bird Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:thimmalapura-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Thimmalapura Wildlife Sanctuary",
+  "state": "Karnataka"
+ },
+ "park:thol-bird-sasnctuary": {
+  "layer": "parks",
+  "name": "Thol Bird Sasnctuary",
+  "state": "Gujarat"
+ },
+ "park:thorang-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Thorang Wildlife Sanctuary",
+  "state": "Mizoram"
+ },
+ "park:tipeshwar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Tipeshwar Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:tokalo-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Tokalo Wildlife Sanctuary",
+  "state": "Mizoram"
+ },
+ "park:tral-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Tral Wildlife Sanctuary",
+  "state": "Jammu & Kashamir"
+ },
+ "park:trishna-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Trishna Wildlife Sanctuary",
+  "state": "Tripura"
+ },
+ "park:tundah-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Tundah Wildlife Sanctuary",
+  "state": "Himachal Pradesh"
+ },
+ "park:tungareshwar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Tungareshwar Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:turtle-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Turtle Wildlife Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:udaipur-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Udaipur Wildlife Sanctuary",
+  "state": "Bihar"
+ },
+ "park:udayamarthandapuram-birds-sanctuary": {
+  "layer": "parks",
+  "name": "Udayamarthandapuram Birds Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:udhwa-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Udhwa Bird Sanctuary",
+  "state": "Jharkhand"
+ },
+ "park:umred-kharandala-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Umred Kharandala Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:vaduvoor-birds-sanctuary": {
+  "layer": "parks",
+  "name": "Vaduvoor Birds Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:valley-of-flowers-national-park": {
+  "layer": "parks",
+  "name": "Valley of Flowers National Park",
+  "state": "Uttarakhand"
+ },
+ "park:valmiki-wildlife-sanctuary-national-park": {
+  "layer": "parks",
+  "name": "Valmiki Wildlife Sanctuary & National Park",
+  "state": "Bihar"
+ },
+ "park:van-vihar-national-park": {
+  "layer": "parks",
+  "name": "Van Vihar National Park",
+  "state": "Madhya Pradesh"
+ },
+ "park:van-vihar-sanctuary": {
+  "layer": "parks",
+  "name": "Van Vihar Sanctuary",
+  "state": "Rajasthan"
+ },
+ "park:vansda-national-park": {
+  "layer": "parks",
+  "name": "Vansda National Park",
+  "state": "Gujarat"
+ },
+ "park:vedanthangal-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Vedanthangal Bird Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:veerangana-durgavati-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Veerangana Durgavati Wildlife Santuary",
+  "state": "Madhya Pradesh"
+ },
+ "park:vellanadu-blackbuck-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Vellanadu Blackbuck Wildlife Santuary",
+  "state": "Tamil Nadu"
+ },
+ "park:vellode-bird-sanctuary": {
+  "layer": "parks",
+  "name": "Vellode Bird Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "park:vettangudi-bird-santuary": {
+  "layer": "parks",
+  "name": "Vettangudi Bird Santuary",
+  "state": "Tamil Nadu"
+ },
+ "park:vijai-sagar-wildlife-santuary": {
+  "layer": "parks",
+  "name": "Vijai Sagar Wildlife Santuary",
+  "state": "Uttar Pradesh"
+ },
+ "park:vikramshila-gangetic-dolphin-sanctuary": {
+  "layer": "parks",
+  "name": "Vikramshila Gangetic Dolphin Sanctuary",
+  "state": "Bihar"
+ },
+ "park:wan-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Wan Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:wayanad-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Wayanad Wildlife Sanctuary",
+  "state": "Kerala"
+ },
+ "park:wharf": {
+  "layer": "parks",
+  "name": "Wharf",
+  "state": "Andaman & Nicobar"
+ },
+ "park:wild-ass-sanctuary": {
+  "layer": "parks",
+  "name": "Wild Ass Sanctuary",
+  "state": "Gujarat"
+ },
+ "park:wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Wildlife Sanctuary",
+  "state": "Dadra & Nagar Haveli"
+ },
+ "park:yadahalli-chinkara-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Yadahalli Chinkara Wildlife sanctuary",
+  "state": "Karnataka"
+ },
+ "park:yangoupokpi-lokchao-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Yangoupokpi Lokchao Wildlife Sanctuary",
+  "state": "Manipur"
+ },
+ "park:yashwantrao-chavan-sagareshwar-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Yashwantrao Chavan Sagareshwar Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:yawal-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Yawal Wildlife Sanctuary",
+  "state": "Maharashtra"
+ },
+ "park:yedshi-ramling-ghat-wls": {
+  "layer": "parks",
+  "name": "Yedshi Ramling Ghat WLS",
+  "state": "Maharashtra"
+ },
+ "park:yordi-rabe-supse-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Yordi-Rabe Supse Wildlife Sanctuary",
+  "state": "Arunachal Pradesh"
+ },
+ "park:zeilad-wildlife-sanctuary": {
+  "layer": "parks",
+  "name": "Zeilad Wildlife Sanctuary",
+  "state": "Manipur"
+ },
+ "ram:aghanashini": {
+  "layer": "ramsar",
+  "name": "Aghanashini",
+  "state": "Karnataka"
+ },
+ "ram:ankasamudra": {
+  "layer": "ramsar",
+  "name": "Ankasamudra",
+  "state": "Karnataka"
+ },
+ "ram:ansupa": {
+  "layer": "ramsar",
+  "name": "Ansupa",
+  "state": "Odisha"
+ },
+ "ram:asan-conservation-reserve": {
+  "layer": "ramsar",
+  "name": "Asan Conservation Reserve",
+  "state": "Uttarakhand"
+ },
+ "ram:ashtamudi-wetland": {
+  "layer": "ramsar",
+  "name": "Ashtamudi Wetland",
+  "state": "Kerala"
+ },
+ "ram:bakhira": {
+  "layer": "ramsar",
+  "name": "Bakhira",
+  "state": "Uttar Pradesh"
+ },
+ "ram:beas": {
+  "layer": "ramsar",
+  "name": "Beas",
+  "state": "Punjab"
+ },
+ "ram:bhindawas": {
+  "layer": "ramsar",
+  "name": "Bhindawas",
+  "state": "Haryana"
+ },
+ "ram:bhitarkanika-mangroves": {
+  "layer": "ramsar",
+  "name": "Bhitarkanika Mangroves",
+  "state": "Odisha"
+ },
+ "ram:bhoj-wetland": {
+  "layer": "ramsar",
+  "name": "Bhoj Wetland",
+  "state": "Madhya Pradesh"
+ },
+ "ram:chandertal-wetland": {
+  "layer": "ramsar",
+  "name": "Chandertal Wetland",
+  "state": "Himachal Pradesh"
+ },
+ "ram:chilika-lake": {
+  "layer": "ramsar",
+  "name": "Chilika Lake",
+  "state": "Odisha"
+ },
+ "ram:chitrangudi": {
+  "layer": "ramsar",
+  "name": "Chitrangudi",
+  "state": "Tamil Nadu"
+ },
+ "ram:deepor-beel": {
+  "layer": "ramsar",
+  "name": "Deepor Beel",
+  "state": "Assam"
+ },
+ "ram:east-kolkata-wetlands": {
+  "layer": "ramsar",
+  "name": "East Kolkata Wetlands",
+  "state": "West Bengal"
+ },
+ "ram:gulf-of-mannar": {
+  "layer": "ramsar",
+  "name": "Gulf of Mannar",
+  "state": "Tamil Nadu"
+ },
+ "ram:haiderpur": {
+  "layer": "ramsar",
+  "name": "Haiderpur",
+  "state": "Uttar Pradesh"
+ },
+ "ram:harike-lake": {
+  "layer": "ramsar",
+  "name": "Harike Lake",
+  "state": "Punjab"
+ },
+ "ram:hirakud": {
+  "layer": "ramsar",
+  "name": "Hirakud",
+  "state": "Odisha"
+ },
+ "ram:hokera-wetland": {
+  "layer": "ramsar",
+  "name": "Hokera Wetland",
+  "state": "Jammu & Kashmir UT"
+ },
+ "ram:hygam": {
+  "layer": "ramsar",
+  "name": "Hygam",
+  "state": "Jammu & Kashmir"
+ },
+ "ram:kabartal": {
+  "layer": "ramsar",
+  "name": "Kabartal",
+  "state": "Bihar"
+ },
+ "ram:kanjirankulam": {
+  "layer": "ramsar",
+  "name": "Kanjirankulam",
+  "state": "Tamil Nadu"
+ },
+ "ram:kanjli": {
+  "layer": "ramsar",
+  "name": "Kanjli",
+  "state": "Punjab"
+ },
+ "ram:karaivetti": {
+  "layer": "ramsar",
+  "name": "Karaivetti",
+  "state": "Tamil Nadu"
+ },
+ "ram:karikili": {
+  "layer": "ramsar",
+  "name": "Karikili",
+  "state": "Tamil Nadu"
+ },
+ "ram:keoladeo-national-park": {
+  "layer": "ramsar",
+  "name": "Keoladeo National Park",
+  "state": "Rajasthan"
+ },
+ "ram:keshopur-miani": {
+  "layer": "ramsar",
+  "name": "Keshopur-Miani",
+  "state": "Punjab"
+ },
+ "ram:khijadiya": {
+  "layer": "ramsar",
+  "name": "Khijadiya",
+  "state": "Gujarat"
+ },
+ "ram:kolleru-lake": {
+  "layer": "ramsar",
+  "name": "Kolleru Lake",
+  "state": "Andhra Pradesh"
+ },
+ "ram:koonthankulam": {
+  "layer": "ramsar",
+  "name": "Koonthankulam",
+  "state": "Tamil Nadu"
+ },
+ "ram:loktak-lake": {
+  "layer": "ramsar",
+  "name": "Loktak Lake",
+  "state": "Manipur"
+ },
+ "ram:lonar": {
+  "layer": "ramsar",
+  "name": "Lonar",
+  "state": "Maharashtra"
+ },
+ "ram:longwood-shola": {
+  "layer": "ramsar",
+  "name": "Longwood Shola",
+  "state": "Tamil Nadu"
+ },
+ "ram:magadi-kere": {
+  "layer": "ramsar",
+  "name": "Magadi Kere",
+  "state": "Karnataka"
+ },
+ "ram:mansar-surinsar-mansar-lake": {
+  "layer": "ramsar",
+  "name": "Mansar (Surinsar-Mansar Lake)",
+  "state": "Jammu & Kashmir UT"
+ },
+ "ram:nalsarovar": {
+  "layer": "ramsar",
+  "name": "Nalsarovar",
+  "state": "Gujarat"
+ },
+ "ram:nanda": {
+  "layer": "ramsar",
+  "name": "Nanda",
+  "state": "Goa"
+ },
+ "ram:nandur-madhameshwar": {
+  "layer": "ramsar",
+  "name": "Nandur Madhameshwar",
+  "state": "Maharashtra"
+ },
+ "ram:nangal": {
+  "layer": "ramsar",
+  "name": "Nangal",
+  "state": "Punjab"
+ },
+ "ram:nawabganj": {
+  "layer": "ramsar",
+  "name": "Nawabganj",
+  "state": "Uttar Pradesh"
+ },
+ "ram:pala": {
+  "layer": "ramsar",
+  "name": "Pala",
+  "state": "Mizoram"
+ },
+ "ram:pallikaranai": {
+  "layer": "ramsar",
+  "name": "Pallikaranai",
+  "state": "Tamil Nadu"
+ },
+ "ram:parvati-arga": {
+  "layer": "ramsar",
+  "name": "Parvati Arga",
+  "state": "Uttar Pradesh"
+ },
+ "ram:pichavaram": {
+  "layer": "ramsar",
+  "name": "Pichavaram",
+  "state": "Tamil Nadu"
+ },
+ "ram:point-calimere-wildlife-and-bird-sanctuary": {
+  "layer": "ramsar",
+  "name": "Point Calimere Wildlife and Bird Sanctuary",
+  "state": "Tamil Nadu"
+ },
+ "ram:pong-dam-lake": {
+  "layer": "ramsar",
+  "name": "Pong Dam Lake",
+  "state": "Himachal Pradesh"
+ },
+ "ram:ranganathittu": {
+  "layer": "ramsar",
+  "name": "Ranganathittu",
+  "state": "Karnataka"
+ },
+ "ram:renuka-wetland": {
+  "layer": "ramsar",
+  "name": "Renuka Wetland",
+  "state": "Himachal Pradesh"
+ },
+ "ram:ropar-lake": {
+  "layer": "ramsar",
+  "name": "Ropar Lake",
+  "state": "Punjab"
+ },
+ "ram:rudrasagar-lake": {
+  "layer": "ramsar",
+  "name": "Rudrasagar Lake",
+  "state": "Tripura"
+ },
+ "ram:sakhya-sagar": {
+  "layer": "ramsar",
+  "name": "Sakhya Sagar",
+  "state": "Madhya Pradesh"
+ },
+ "ram:saman": {
+  "layer": "ramsar",
+  "name": "Saman",
+  "state": "Uttar Pradesh"
+ },
+ "ram:samaspur": {
+  "layer": "ramsar",
+  "name": "Samaspur",
+  "state": "Uttar Pradesh"
+ },
+ "ram:sambhar-lake": {
+  "layer": "ramsar",
+  "name": "Sambhar Lake",
+  "state": "Rajasthan"
+ },
+ "ram:sandi": {
+  "layer": "ramsar",
+  "name": "Sandi",
+  "state": "Uttar Pradesh"
+ },
+ "ram:sarsai-nawar": {
+  "layer": "ramsar",
+  "name": "Sarsai Nawar",
+  "state": "Uttar Pradesh"
+ },
+ "ram:sasthamkotta-lake": {
+  "layer": "ramsar",
+  "name": "Sasthamkotta Lake",
+  "state": "Kerala"
+ },
+ "ram:satkosia": {
+  "layer": "ramsar",
+  "name": "Satkosia",
+  "state": "Odisha"
+ },
+ "ram:shallbugh": {
+  "layer": "ramsar",
+  "name": "Shallbugh",
+  "state": "Jammu & Kashmir"
+ },
+ "ram:sirpur": {
+  "layer": "ramsar",
+  "name": "Sirpur",
+  "state": "Madhya Pradesh"
+ },
+ "ram:suchindram-theroor": {
+  "layer": "ramsar",
+  "name": "Suchindram Theroor",
+  "state": "Tamil Nadu"
+ },
+ "ram:sultanpur": {
+  "layer": "ramsar",
+  "name": "Sultanpur",
+  "state": "Haryana"
+ },
+ "ram:sundarban": {
+  "layer": "ramsar",
+  "name": "Sundarban",
+  "state": "West Bengal"
+ },
+ "ram:sur-sarovar": {
+  "layer": "ramsar",
+  "name": "Sur Sarovar",
+  "state": "Uttar Pradesh"
+ },
+ "ram:surinsar-surinsar-mansar-lake": {
+  "layer": "ramsar",
+  "name": "Surinsar (Surinsar-Mansar Lake)",
+  "state": "Jammu & Kashmir UT"
+ },
+ "ram:tampara": {
+  "layer": "ramsar",
+  "name": "Tampara",
+  "state": "Odisha"
+ },
+ "ram:thane-creek": {
+  "layer": "ramsar",
+  "name": "Thane Creek",
+  "state": "Maharashtra"
+ },
+ "ram:thol": {
+  "layer": "ramsar",
+  "name": "Thol",
+  "state": "Gujarat"
+ },
+ "ram:tso-kar": {
+  "layer": "ramsar",
+  "name": "Tso Kar",
+  "state": "Ladakh"
+ },
+ "ram:tsomoriri": {
+  "layer": "ramsar",
+  "name": "Tsomoriri",
+  "state": "Ladakh UT"
+ },
+ "ram:udhayamarthandapuram": {
+  "layer": "ramsar",
+  "name": "Udhayamarthandapuram",
+  "state": "Tamil Nadu"
+ },
+ "ram:upper-ganga-river": {
+  "layer": "ramsar",
+  "name": "Upper Ganga River",
+  "state": "Uttar Pradesh"
+ },
+ "ram:vaduvur": {
+  "layer": "ramsar",
+  "name": "Vaduvur",
+  "state": "Tamil Nadu"
+ },
+ "ram:vedanthangal": {
+  "layer": "ramsar",
+  "name": "Vedanthangal",
+  "state": "Tamil Nadu"
+ },
+ "ram:vellode": {
+  "layer": "ramsar",
+  "name": "Vellode",
+  "state": "Tamil Nadu"
+ },
+ "ram:vembanad-kol-wetland": {
+  "layer": "ramsar",
+  "name": "Vembanad-Kol Wetland",
+  "state": "Kerala"
+ },
+ "ram:vembannur": {
+  "layer": "ramsar",
+  "name": "Vembannur",
+  "state": "Tamil Nadu"
+ },
+ "ram:wadhwana": {
+  "layer": "ramsar",
+  "name": "Wadhwana",
+  "state": "Gujarat"
+ },
+ "ram:wular-lake": {
+  "layer": "ramsar",
+  "name": "Wular Lake",
+  "state": "Jammu & Kashmir UT"
+ },
+ "ram:yashwant-sagar": {
+  "layer": "ramsar",
+  "name": "Yashwant Sagar",
+  "state": "Madhya Pradesh"
+ },
+ "riv:balak": {
+  "layer": "rivers",
+  "name": "Balak",
+  "state": null
+ },
+ "riv:banas": {
+  "layer": "rivers",
+  "name": "Banas",
+  "state": null
+ },
+ "riv:beas": {
+  "layer": "rivers",
+  "name": "Beas",
+  "state": null
+ },
+ "riv:betwa": {
+  "layer": "rivers",
+  "name": "Betwa",
+  "state": null
+ },
+ "riv:bhima": {
+  "layer": "rivers",
+  "name": "Bhima",
+  "state": null
+ },
+ "riv:brahmani": {
+  "layer": "rivers",
+  "name": "Brahmani",
+  "state": null
+ },
+ "riv:brahmaputra": {
+  "layer": "rivers",
+  "name": "Brahmaputra",
+  "state": null
+ },
+ "riv:cauvery": {
+  "layer": "rivers",
+  "name": "Cauvery",
+  "state": null
+ },
+ "riv:chambal": {
+  "layer": "rivers",
+  "name": "Chambal",
+  "state": null
+ },
+ "riv:chenab": {
+  "layer": "rivers",
+  "name": "Chenab",
+  "state": null
+ },
+ "riv:dihang": {
+  "layer": "rivers",
+  "name": "Dihang",
+  "state": null
+ },
+ "riv:gandak": {
+  "layer": "rivers",
+  "name": "Gandak",
+  "state": null
+ },
+ "riv:ganga": {
+  "layer": "rivers",
+  "name": "Ganga",
+  "state": null
+ },
+ "riv:ghaghara": {
+  "layer": "rivers",
+  "name": "Ghaghara",
+  "state": null
+ },
+ "riv:godavari": {
+  "layer": "rivers",
+  "name": "Godavari",
+  "state": null
+ },
+ "riv:indravati": {
+  "layer": "rivers",
+  "name": "Indravati",
+  "state": null
+ },
+ "riv:indus": {
+  "layer": "rivers",
+  "name": "Indus",
+  "state": null
+ },
+ "riv:jhelum": {
+  "layer": "rivers",
+  "name": "Jhelum",
+  "state": null
+ },
+ "riv:kaladan": {
+  "layer": "rivers",
+  "name": "Kaladan",
+  "state": null
+ },
+ "riv:kolidam": {
+  "layer": "rivers",
+  "name": "Kolidam",
+  "state": null
+ },
+ "riv:krishna": {
+  "layer": "rivers",
+  "name": "Krishna",
+  "state": null
+ },
+ "riv:luhit": {
+  "layer": "rivers",
+  "name": "Luhit",
+  "state": null
+ },
+ "riv:mahana-nadi": {
+  "layer": "rivers",
+  "name": "Mahana Nadi",
+  "state": null
+ },
+ "riv:mahi": {
+  "layer": "rivers",
+  "name": "Mahi",
+  "state": null
+ },
+ "riv:mamas": {
+  "layer": "rivers",
+  "name": "Mamas",
+  "state": null
+ },
+ "riv:narmada": {
+  "layer": "rivers",
+  "name": "Narmada",
+  "state": null
+ },
+ "riv:palar": {
+  "layer": "rivers",
+  "name": "Palar",
+  "state": null
+ },
+ "riv:parbati": {
+  "layer": "rivers",
+  "name": "Parbati",
+  "state": null
+ },
+ "riv:penner": {
+  "layer": "rivers",
+  "name": "Penner",
+  "state": null
+ },
+ "riv:ravi": {
+  "layer": "rivers",
+  "name": "Ravi",
+  "state": null
+ },
+ "riv:sankh": {
+  "layer": "rivers",
+  "name": "Sankh",
+  "state": null
+ },
+ "riv:sapt": {
+  "layer": "rivers",
+  "name": "Sapt",
+  "state": null
+ },
+ "riv:son": {
+  "layer": "rivers",
+  "name": "Son",
+  "state": null
+ },
+ "riv:sutlej": {
+  "layer": "rivers",
+  "name": "Sutlej",
+  "state": null
+ },
+ "riv:tapi": {
+  "layer": "rivers",
+  "name": "Tapi",
+  "state": null
+ },
+ "riv:tel": {
+  "layer": "rivers",
+  "name": "Tel",
+  "state": null
+ },
+ "riv:tista": {
+  "layer": "rivers",
+  "name": "Tista",
+  "state": null
+ },
+ "riv:tungabhadra": {
+  "layer": "rivers",
+  "name": "Tungabhadra",
+  "state": null
+ },
+ "riv:wainganga": {
+  "layer": "rivers",
+  "name": "Wainganga",
+  "state": null
+ },
+ "riv:yamuna": {
+  "layer": "rivers",
+  "name": "Yamuna",
+  "state": null
+ },
+ "rng:arvalli-ra": {
+  "layer": "ranges",
+  "name": "Arvalli Ra.",
+  "state": null
+ },
+ "rng:chin-hills": {
+  "layer": "ranges",
+  "name": "Chin Hills",
+  "state": null
+ },
+ "rng:chota-n-gpur-plateau": {
+  "layer": "ranges",
+  "name": "Chota Nägpur Plateau",
+  "state": null
+ },
+ "rng:deccan-plateau": {
+  "layer": "ranges",
+  "name": "DECCAN PLATEAU",
+  "state": null
+ },
+ "rng:eastern-ghats": {
+  "layer": "ranges",
+  "name": "EASTERN GHATS",
+  "state": null
+ },
+ "rng:himalayas": {
+  "layer": "ranges",
+  "name": "HIMALAYAS",
+  "state": null
+ },
+ "rng:hindu-kush": {
+  "layer": "ranges",
+  "name": "HINDU KUSH",
+  "state": null
+ },
+ "rng:karakoram-ra": {
+  "layer": "ranges",
+  "name": "KARAKORAM RA.",
+  "state": null
+ },
+ "rng:khasi-hills": {
+  "layer": "ranges",
+  "name": "Khasi Hills",
+  "state": null
+ },
+ "rng:naga-hills": {
+  "layer": "ranges",
+  "name": "Naga Hills",
+  "state": null
+ },
+ "rng:plateau-of-tibet": {
+  "layer": "ranges",
+  "name": "PLATEAU OF TIBET",
+  "state": null
+ },
+ "rng:salt-ra": {
+  "layer": "ranges",
+  "name": "Salt Ra.",
+  "state": null
+ },
+ "rng:satpura-range": {
+  "layer": "ranges",
+  "name": "Satpura Range",
+  "state": null
+ },
+ "rng:siwalik-hills": {
+  "layer": "ranges",
+  "name": "Siwalik Hills",
+  "state": null
+ },
+ "rng:southern-ghats": {
+  "layer": "ranges",
+  "name": "Southern Ghats",
+  "state": null
+ },
+ "rng:vindhya-range": {
+  "layer": "ranges",
+  "name": "Vindhya Range",
+  "state": null
+ },
+ "rng:western-ghats": {
+  "layer": "ranges",
+  "name": "WESTERN GHATS",
+  "state": null
+ }
+}

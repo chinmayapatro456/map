@@ -1,0 +1,1061 @@
+{
+ "note": "Heritage and historical site collections drawn as pins in History & Art mode.",
+ "collections": {
+  "ivc": {
+   "title": "Indus Valley Civilisation cities and major sites",
+   "era": "c. 3300–1300 BCE (mature phase c. 2600–1900 BCE)",
+   "source_name": "Wikipedia (English) — article coordinates via the MediaWiki coordinates API",
+   "source_url": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Harappa|Mohenjo-daro|Dholavira|Lothal|Kalibangan&format=json",
+   "sites": [
+    {
+     "name": "Harappa",
+     "lat": 30.6289,
+     "lon": 72.8639,
+     "state": "Punjab, Pakistan",
+     "note": "Type-site of the Indus Valley Civilisation, first excavated by Daya Ram Sahni.",
+     "in_india": false
+    },
+    {
+     "name": "Mohenjo-daro",
+     "lat": 27.3292,
+     "lon": 68.1389,
+     "state": "Sindh, Pakistan",
+     "note": "Largest known Indus city, famous for the Great Bath and its grid street plan.",
+     "in_india": false
+    },
+    {
+     "name": "Dholavira",
+     "lat": 23.8886,
+     "lon": 70.2136,
+     "state": "Gujarat",
+     "note": "Walled city on Khadir island in Kutch, noted for its water reservoirs and three-part layout.",
+     "in_india": true
+    },
+    {
+     "name": "Lothal",
+     "lat": 22.5214,
+     "lon": 72.2494,
+     "state": "Gujarat",
+     "note": "Dockyard town in the Bhal region, a bead-making and maritime trade centre.",
+     "in_india": true
+    },
+    {
+     "name": "Kalibangan",
+     "lat": 29.4742,
+     "lon": 74.1303,
+     "state": "Rajasthan",
+     "note": "Ghaggar-bank town known for its ploughed field and rows of fire altars.",
+     "in_india": true
+    },
+    {
+     "name": "Rakhigarhi",
+     "lat": 29.2931,
+     "lon": 76.1142,
+     "state": "Haryana",
+     "note": "Largest Indus site in India, spread over several mounds in Hisar district.",
+     "in_india": true
+    },
+    {
+     "name": "Ganweriwala",
+     "lat": 28.5989,
+     "lon": 71.15,
+     "state": "Punjab, Pakistan",
+     "note": "Desert city on the Hakra in Cholistan, counted among the largest Indus cities.",
+     "in_india": false
+    },
+    {
+     "name": "Ropar (Rupnagar)",
+     "lat": 30.9667,
+     "lon": 76.5236,
+     "state": "Punjab",
+     "note": "Indus site on the Sutlej at modern Rupnagar, with a later Harappan–PGW sequence.",
+     "in_india": true
+    },
+    {
+     "name": "Alamgirpur",
+     "lat": 29.0031,
+     "lon": 77.4847,
+     "state": "Uttar Pradesh",
+     "note": "Easternmost Harappan site, in the Ganga–Yamuna doab of Meerut district.",
+     "in_india": true
+    },
+    {
+     "name": "Surkotada",
+     "lat": 23.6304,
+     "lon": 70.8407,
+     "state": "Gujarat",
+     "note": "Fortified settlement in Kutch, noted for burials with horse remains.",
+     "in_india": true
+    },
+    {
+     "name": "Daimabad",
+     "lat": 19.5103,
+     "lon": 74.7008,
+     "state": "Maharashtra",
+     "note": "Largest site of the Godavari valley, known for its bronze chariot and animal hoard.",
+     "in_india": true
+    },
+    {
+     "name": "Banawali",
+     "lat": 29.5983,
+     "lon": 75.3919,
+     "state": "Haryana",
+     "note": "Fatehabad site with a citadel and lower town and radial street layout.",
+     "in_india": true
+    },
+    {
+     "name": "Bhirrana",
+     "lat": 29.5542,
+     "lon": 75.5486,
+     "state": "Haryana",
+     "note": "Hakra-ware settlement in Fatehabad district, among the earliest excavated Indus-related sites.",
+     "in_india": true
+    },
+    {
+     "name": "Rehman Dheri",
+     "lat": 31.9459,
+     "lon": 70.8851,
+     "state": "Khyber Pakhtunkhwa, Pakistan",
+     "note": "Pre-Harappan walled settlement near Dera Ismail Khan.",
+     "in_india": false
+    },
+    {
+     "name": "Sutkagan Dor",
+     "lat": 25.4999,
+     "lon": 61.9509,
+     "state": "Balochistan, Pakistan",
+     "note": "Westernmost Indus site, a coastal outpost on the Makran coast.",
+     "in_india": false
+    },
+    {
+     "name": "Amri",
+     "lat": 25.9097,
+     "lon": 67.9236,
+     "state": "Sindh, Pakistan",
+     "note": "Pre-Harappan settlement in Dadu district with an early mud-brick sequence.",
+     "in_india": false
+    },
+    {
+     "name": "Kot Diji",
+     "lat": 27.3456,
+     "lon": 68.7067,
+     "state": "Sindh, Pakistan",
+     "note": "Type-site of the Kot Dijian phase, at the foot of the Rohri hills.",
+     "in_india": false
+    },
+    {
+     "name": "Mehrgarh",
+     "lat": 29.3833,
+     "lon": 67.6167,
+     "state": "Balochistan, Pakistan",
+     "note": "Neolithic village site on the Bolan plain with early farming and herding evidence.",
+     "in_india": false
+    },
+    {
+     "name": "Rangpur",
+     "lat": 22.4333,
+     "lon": 71.9167,
+     "state": "Gujarat",
+     "note": "Late Harappan site in Saurashtra, type-site of the Rangpur culture.",
+     "in_india": true
+    },
+    {
+     "name": "Kuntasi",
+     "lat": 22.8917,
+     "lon": 70.5994,
+     "state": "Gujarat",
+     "note": "Small port and craft-working site on the Gulf of Kutch.",
+     "in_india": true
+    },
+    {
+     "name": "Mitathal",
+     "lat": 28.8919,
+     "lon": 76.1697,
+     "state": "Haryana",
+     "note": "Bhiwani district site spanning Harappan and late Harappan occupation.",
+     "in_india": true
+    },
+    {
+     "name": "Farmana",
+     "lat": 29.0667,
+     "lon": 76.5667,
+     "state": "Haryana",
+     "note": "Rohtak district site with a large cemetery of Harappan burials.",
+     "in_india": true
+    },
+    {
+     "name": "Baror",
+     "lat": 29.169,
+     "lon": 73.3136,
+     "state": "Rajasthan",
+     "note": "Ganganagar district site with early Harappan occupation inside a walled enclosure.",
+     "in_india": true
+    },
+    {
+     "name": "Sanauli",
+     "lat": 29.2461,
+     "lon": 77.3508,
+     "state": "Uttar Pradesh",
+     "note": "Baghpat district burial site with chariots and coffins of the late Harappan/OCP horizon.",
+     "in_india": true
+    },
+    {
+     "name": "Kunal",
+     "lat": 29.6217,
+     "lon": 75.6583,
+     "state": "Haryana",
+     "note": "Fatehabad site with Hakra ware and a silver artefact hoard.",
+     "in_india": true
+    }
+   ]
+  },
+  "ashokan": {
+   "title": "Ashokan edict, pillar and rock-inscription sites",
+   "era": "c. 268–232 BCE (Mauryan)",
+   "source_name": "Wikipedia (English) — 'Minor Rock Edicts' and 'Major Rock Edicts' site tables, plus article coordinates",
+   "source_url": "https://en.wikipedia.org/w/index.php?title=Minor_Rock_Edicts&action=raw",
+   "sites": [
+    {
+     "name": "Sarnath",
+     "lat": 25.378,
+     "lon": 83.0251,
+     "state": "Uttar Pradesh",
+     "note": "Pillar Edict site; the Ashokan lion capital from here is India's state emblem.",
+     "in_india": true
+    },
+    {
+     "name": "Sanchi",
+     "lat": 23.4792,
+     "lon": 77.7397,
+     "state": "Madhya Pradesh",
+     "note": "Pillar Edict and Schism Edict at the Great Stupa complex.",
+     "in_india": true
+    },
+    {
+     "name": "Lumbini",
+     "lat": 27.4814,
+     "lon": 83.2758,
+     "state": "Lumbini Province, Nepal",
+     "note": "Minor Pillar Edict identifying the Buddha's birthplace.",
+     "in_india": false
+    },
+    {
+     "name": "Rampurva",
+     "lat": 27.2699,
+     "lon": 84.4995,
+     "state": "Bihar",
+     "note": "Twin pillars with bull and lion capitals, both carrying edicts.",
+     "in_india": true
+    },
+    {
+     "name": "Lauriya Nandangarh",
+     "lat": 26.9952,
+     "lon": 84.4058,
+     "state": "Bihar",
+     "note": "Intact polished pillar with a Major Pillar Edict, beside a large stupa mound.",
+     "in_india": true
+    },
+    {
+     "name": "Lauriya Araraj",
+     "lat": 26.5502,
+     "lon": 84.6476,
+     "state": "Bihar",
+     "note": "Pillar bearing a Major Pillar Edict, in West Champaran.",
+     "in_india": true
+    },
+    {
+     "name": "Topra",
+     "lat": 30.1252,
+     "lon": 77.1623,
+     "state": "Haryana",
+     "note": "Pillar Edict site in Yamunanagar district; the pillar was later moved to Delhi.",
+     "in_india": true
+    },
+    {
+     "name": "Meerut",
+     "lat": 28.98,
+     "lon": 77.71,
+     "state": "Uttar Pradesh",
+     "note": "Pillar Edict site; the pillar was moved to Delhi and damaged in an explosion.",
+     "in_india": true
+    },
+    {
+     "name": "Kalsi",
+     "lat": 30.518,
+     "lon": 77.8482,
+     "state": "Uttarakhand",
+     "note": "Major Rock Edicts carved on a rock at the Yamuna–Tons confluence in Dehradun district.",
+     "in_india": true
+    },
+    {
+     "name": "Girnar",
+     "lat": 21.5251,
+     "lon": 70.4795,
+     "state": "Gujarat",
+     "note": "Major Rock Edicts on the Girnar hill above Junagadh.",
+     "in_india": true
+    },
+    {
+     "name": "Sopara",
+     "lat": 19.4142,
+     "lon": 72.7951,
+     "state": "Maharashtra",
+     "note": "Rock Edict fragment from the ancient port of Shurparaka, near Nala Sopara.",
+     "in_india": true
+    },
+    {
+     "name": "Dhauli",
+     "lat": 20.1892,
+     "lon": 85.8426,
+     "state": "Odisha",
+     "note": "Major Rock Edicts with an elephant capital, in Khordha district.",
+     "in_india": true
+    },
+    {
+     "name": "Jaugada",
+     "lat": 19.5226,
+     "lon": 84.8309,
+     "state": "Odisha",
+     "note": "Major Rock Edicts including the separate Kalinga edicts, in Ganjam district.",
+     "in_india": true
+    },
+    {
+     "name": "Sannati",
+     "lat": 16.835,
+     "lon": 76.9329,
+     "state": "Karnataka",
+     "note": "Major Rock Edicts in the Bhima valley, Gulbarga district.",
+     "in_india": true
+    },
+    {
+     "name": "Maski",
+     "lat": 15.9572,
+     "lon": 76.6412,
+     "state": "Karnataka",
+     "note": "Minor Rock Edict that names the king as Devanampriya Asoka.",
+     "in_india": true
+    },
+    {
+     "name": "Brahmagiri",
+     "lat": 14.8136,
+     "lon": 76.8061,
+     "state": "Karnataka",
+     "note": "Minor Rock Edicts beside the Brahmagiri megalithic and Neolithic site.",
+     "in_india": true
+    },
+    {
+     "name": "Siddapura",
+     "lat": 14.8136,
+     "lon": 76.7994,
+     "state": "Karnataka",
+     "note": "Minor Rock Edicts on a hill near Brahmagiri in Chitradurga district.",
+     "in_india": true
+    },
+    {
+     "name": "Yerragudi",
+     "lat": 15.2099,
+     "lon": 77.5769,
+     "state": "Andhra Pradesh",
+     "note": "Major and Minor Rock Edicts on a granite hill near Gooty, Anantapur district.",
+     "in_india": true
+    },
+    {
+     "name": "Rajula-Mandagiri",
+     "lat": 15.435,
+     "lon": 77.4717,
+     "state": "Andhra Pradesh",
+     "note": "Minor Rock Edict on a hill near Pattikonda, Kurnool district.",
+     "in_india": true
+    },
+    {
+     "name": "Gavimath",
+     "lat": 15.3373,
+     "lon": 76.1621,
+     "state": "Karnataka",
+     "note": "Minor Rock Edict on a rock beside the Gavimath shrine near Koppal.",
+     "in_india": true
+    },
+    {
+     "name": "Palkigundu",
+     "lat": 15.3442,
+     "lon": 76.1369,
+     "state": "Karnataka",
+     "note": "Minor Rock Edict on a rocky hill near Koppal.",
+     "in_india": true
+    },
+    {
+     "name": "Nittur",
+     "lat": 15.5472,
+     "lon": 76.8327,
+     "state": "Karnataka",
+     "note": "Minor Rock Edicts 1 and 2 in Bellary district.",
+     "in_india": true
+    },
+    {
+     "name": "Jatinga-Rameshwara",
+     "lat": 14.8497,
+     "lon": 76.7908,
+     "state": "Karnataka",
+     "note": "Minor Rock Edicts on a hill near Brahmagiri.",
+     "in_india": true
+    },
+    {
+     "name": "Bairat",
+     "lat": 27.4519,
+     "lon": 76.185,
+     "state": "Rajasthan",
+     "note": "Minor Rock Edict on a hill north of Bairat, near the Bairat temple.",
+     "in_india": true
+    },
+    {
+     "name": "Rupnath",
+     "lat": 23.6408,
+     "lon": 80.0319,
+     "state": "Madhya Pradesh",
+     "note": "Minor Rock Edict on the Kaimur hills near Jabalpur.",
+     "in_india": true
+    },
+    {
+     "name": "Panguraria",
+     "lat": 22.7299,
+     "lon": 77.5199,
+     "state": "Madhya Pradesh",
+     "note": "Minor Rock Edict at the Saru Maru monastic site in Sehore district.",
+     "in_india": true
+    },
+    {
+     "name": "Gujarra",
+     "lat": 25.577,
+     "lon": 78.5459,
+     "state": "Madhya Pradesh",
+     "note": "Minor Rock Edict that names Asoka, in Datia district.",
+     "in_india": true
+    },
+    {
+     "name": "Sohgaura",
+     "lat": 26.57,
+     "lon": 83.48,
+     "state": "Uttar Pradesh",
+     "note": "Mauryan copper-plate inscription from Sohgaura in Gorakhpur district.",
+     "in_india": true
+    },
+    {
+     "name": "Mahasthan",
+     "lat": 24.9611,
+     "lon": 89.3428,
+     "state": "Rajshahi, Bangladesh",
+     "note": "Mauryan Brahmi inscription at Mahasthangarh, the ancient Pundranagara.",
+     "in_india": false
+    },
+    {
+     "name": "Mansehra",
+     "lat": 34.3378,
+     "lon": 73.1934,
+     "state": "Khyber Pakhtunkhwa, Pakistan",
+     "note": "Major Rock Edicts in Kharoshthi on rocks near Mansehra.",
+     "in_india": false
+    },
+    {
+     "name": "Shahbazgarhi",
+     "lat": 34.2237,
+     "lon": 72.1655,
+     "state": "Khyber Pakhtunkhwa, Pakistan",
+     "note": "Major Rock Edicts in Kharoshthi near Mardan.",
+     "in_india": false
+    }
+   ]
+  },
+  "buddhist": {
+   "title": "Major Buddhist sacred sites",
+   "era": "c. 5th century BCE onwards",
+   "source_name": "Wikipedia (English) — article coordinates via the MediaWiki coordinates API (Nalanda from the article infobox wikitext)",
+   "source_url": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Bodh+Gaya|Sarnath|Kushinagar|Nalanda+mahavihara|Sanchi&format=json",
+   "sites": [
+    {
+     "name": "Bodh Gaya",
+     "lat": 24.695,
+     "lon": 84.9925,
+     "state": "Bihar",
+     "note": "Mahabodhi Temple marks the place of the Buddha's enlightenment.",
+     "in_india": true
+    },
+    {
+     "name": "Sarnath",
+     "lat": 25.378,
+     "lon": 83.0251,
+     "state": "Uttar Pradesh",
+     "note": "Dhamek stupa marks the Buddha's first sermon at the Deer Park.",
+     "in_india": true
+    },
+    {
+     "name": "Kushinagar",
+     "lat": 26.741,
+     "lon": 83.888,
+     "state": "Uttar Pradesh",
+     "note": "Site of the Buddha's parinirvana, with the Ramabhar stupa and reclining image.",
+     "in_india": true
+    },
+    {
+     "name": "Lumbini",
+     "lat": 27.4814,
+     "lon": 83.2758,
+     "state": "Lumbini Province, Nepal",
+     "note": "Birthplace of the Buddha, marked by the Ashokan pillar and the Maya Devi temple.",
+     "in_india": false
+    },
+    {
+     "name": "Rajgir",
+     "lat": 25.03,
+     "lon": 85.42,
+     "state": "Bihar",
+     "note": "Ancient Rajagriha, first Magadhan capital, with Griddhakuta hill and Vulture Peak.",
+     "in_india": true
+    },
+    {
+     "name": "Nalanda",
+     "lat": 25.1366,
+     "lon": 85.4426,
+     "state": "Bihar",
+     "note": "Great mahavihara and monastic university of Magadha, now a UNESCO site.",
+     "in_india": true
+    },
+    {
+     "name": "Sanchi",
+     "lat": 23.4792,
+     "lon": 77.7397,
+     "state": "Madhya Pradesh",
+     "note": "Great Stupa complex begun under Ashoka, a UNESCO World Heritage Site.",
+     "in_india": true
+    },
+    {
+     "name": "Amaravati",
+     "lat": 16.5753,
+     "lon": 80.358,
+     "state": "Andhra Pradesh",
+     "note": "Great stupa site on the Krishna, a centre of Satavahana Buddhist sculpture.",
+     "in_india": true
+    },
+    {
+     "name": "Nagarjunakonda",
+     "lat": 16.5219,
+     "lon": 79.2429,
+     "state": "Andhra Pradesh",
+     "note": "Ikshvaku-period monastic complex on the Krishna, now an island in Nagarjuna Sagar.",
+     "in_india": true
+    },
+    {
+     "name": "Ajanta",
+     "lat": 20.5533,
+     "lon": 75.7003,
+     "state": "Maharashtra",
+     "note": "Rock-cut chaitya halls and viharas with Buddhist mural painting.",
+     "in_india": true
+    },
+    {
+     "name": "Ellora",
+     "lat": 20.0268,
+     "lon": 75.1771,
+     "state": "Maharashtra",
+     "note": "Rock-cut caves of Buddhist, Hindu and Jain faiths, a UNESCO site.",
+     "in_india": true
+    },
+    {
+     "name": "Bhaja",
+     "lat": 18.7278,
+     "lon": 73.4819,
+     "state": "Maharashtra",
+     "note": "Early rock-cut chaitya hall in the Western Ghats near Lonavala.",
+     "in_india": true
+    },
+    {
+     "name": "Karla",
+     "lat": 18.7833,
+     "lon": 73.4706,
+     "state": "Maharashtra",
+     "note": "Rock-cut chaitya hall with a grand screen facade near Lonavala.",
+     "in_india": true
+    },
+    {
+     "name": "Kanheri",
+     "lat": 19.2083,
+     "lon": 72.9064,
+     "state": "Maharashtra",
+     "note": "Large Buddhist cave complex in the hills of Sanjay Gandhi National Park.",
+     "in_india": true
+    },
+    {
+     "name": "Sravasti",
+     "lat": 27.5171,
+     "lon": 82.0506,
+     "state": "Uttar Pradesh",
+     "note": "Capital of Kosala where the Buddha spent many rains retreats.",
+     "in_india": true
+    },
+    {
+     "name": "Sankassa",
+     "lat": 27.3339,
+     "lon": 79.2711,
+     "state": "Uttar Pradesh",
+     "note": "Traditional site of the Buddha's descent from the Trayastrimsa heaven.",
+     "in_india": true
+    },
+    {
+     "name": "Vaishali",
+     "lat": 26.0137,
+     "lon": 85.109,
+     "state": "Bihar",
+     "note": "Licchavi capital where the Buddha preached his last sermon.",
+     "in_india": true
+    },
+    {
+     "name": "Kesariya",
+     "lat": 26.3341,
+     "lon": 84.8548,
+     "state": "Bihar",
+     "note": "Tall stupa mound in East Champaran linked to the Buddha's last journey.",
+     "in_india": true
+    },
+    {
+     "name": "Lalitgiri",
+     "lat": 20.5894,
+     "lon": 86.2506,
+     "state": "Odisha",
+     "note": "Buddhist monastic hill site in the Ratnagiri triangle of Jajpur district.",
+     "in_india": true
+    },
+    {
+     "name": "Ratnagiri",
+     "lat": 20.6412,
+     "lon": 86.3353,
+     "state": "Odisha",
+     "note": "Major Buddhist monastery with a large stupa in Jajpur district.",
+     "in_india": true
+    },
+    {
+     "name": "Udayagiri",
+     "lat": 20.6416,
+     "lon": 86.2692,
+     "state": "Odisha",
+     "note": "Buddhist monastery site beside Ratnagiri in Jajpur district.",
+     "in_india": true
+    },
+    {
+     "name": "Tabo",
+     "lat": 32.0937,
+     "lon": 78.3829,
+     "state": "Himachal Pradesh",
+     "note": "Ancient monastery in the Spiti valley, famed for its clay sculpture and murals.",
+     "in_india": true
+    },
+    {
+     "name": "Rumtek",
+     "lat": 27.2886,
+     "lon": 88.5614,
+     "state": "Sikkim",
+     "note": "Karma Kagyu monastery near Gangtok, seat of the Karmapa in Sikkim.",
+     "in_india": true
+    },
+    {
+     "name": "Tawang",
+     "lat": 27.5864,
+     "lon": 91.8575,
+     "state": "Arunachal Pradesh",
+     "note": "Large Gelug monastery in the Tawang valley near the Bhutan–Tibet frontier.",
+     "in_india": true
+    },
+    {
+     "name": "Dharamshala",
+     "lat": 32.2153,
+     "lon": 76.3186,
+     "state": "Himachal Pradesh",
+     "note": "Home of the Dalai Lama and the Tibetan government-in-exile at McLeod Ganj.",
+     "in_india": true
+    }
+   ]
+  },
+  "jain": {
+   "title": "Jain tirthas, temples and council sites",
+   "era": "c. 5th century BCE onwards",
+   "source_name": "Wikipedia (English) — article coordinates via the MediaWiki coordinates API",
+   "source_url": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Palitana+temples|Shikharji|Girnar|Ranakpur+Jain+temple|Dilwara+Temples&format=json",
+   "sites": [
+    {
+     "name": "Palitana",
+     "lat": 21.483,
+     "lon": 71.794,
+     "state": "Gujarat",
+     "note": "Cluster of marble temples on Shatrunjaya hill, one of the chief Jain tirthas.",
+     "in_india": true
+    },
+    {
+     "name": "Shikharji",
+     "lat": 23.9611,
+     "lon": 86.1371,
+     "state": "Jharkhand",
+     "note": "Parasnath hill, the principal Jain pilgrimage site, in Giridih district.",
+     "in_india": true
+    },
+    {
+     "name": "Girnar",
+     "lat": 21.4947,
+     "lon": 70.5056,
+     "state": "Gujarat",
+     "note": "Hill tirtha above Junagadh reached by a long stair of temples.",
+     "in_india": true
+    },
+    {
+     "name": "Ranakpur",
+     "lat": 25.1157,
+     "lon": 73.4728,
+     "state": "Rajasthan",
+     "note": "Marble Chaumukha (four-faced) temple known for its carved pillars.",
+     "in_india": true
+    },
+    {
+     "name": "Dilwara",
+     "lat": 24.6093,
+     "lon": 72.7231,
+     "state": "Rajasthan",
+     "note": "Five marble temples on Mount Abu, famed for their ceiling carving.",
+     "in_india": true
+    },
+    {
+     "name": "Shravanabelagola",
+     "lat": 12.859,
+     "lon": 76.489,
+     "state": "Karnataka",
+     "note": "Home of the monolithic Gommateshwara statue on Vindhyagiri.",
+     "in_india": true
+    },
+    {
+     "name": "Khandagiri-Udayagiri",
+     "lat": 20.2628,
+     "lon": 85.786,
+     "state": "Odisha",
+     "note": "Rock-cut Jain cave complexes near Bhubaneswar, including the Rani Gumpha.",
+     "in_india": true
+    },
+    {
+     "name": "Champapuri",
+     "lat": 25.2374,
+     "lon": 86.9417,
+     "state": "Bihar",
+     "note": "Ancient Anga capital, a Jain tirtha at Bhagalpur.",
+     "in_india": true
+    },
+    {
+     "name": "Kundalpur",
+     "lat": 25.1473,
+     "lon": 85.448,
+     "state": "Bihar",
+     "note": "Digambara tirtha near Nalanda held to be Mahavira's birthplace.",
+     "in_india": true
+    },
+    {
+     "name": "Hastinapur",
+     "lat": 29.17,
+     "lon": 78.02,
+     "state": "Uttar Pradesh",
+     "note": "Kuru capital on the Ganga, now a Jain tirtha with many temples.",
+     "in_india": true
+    },
+    {
+     "name": "Sittanavasal",
+     "lat": 10.466,
+     "lon": 78.734,
+     "state": "Tamil Nadu",
+     "note": "Rock-cut Jain cave with paintings, in Pudukkottai district.",
+     "in_india": true
+    },
+    {
+     "name": "Ellora",
+     "lat": 20.0268,
+     "lon": 75.1771,
+     "state": "Maharashtra",
+     "note": "Jain caves 30–34 form the northern end of the Ellora rock-cut complex.",
+     "in_india": true
+    },
+    {
+     "name": "Patan",
+     "lat": 23.85,
+     "lon": 72.125,
+     "state": "Gujarat",
+     "note": "Old Chalukya capital with the Panchasara Parshvanatha temple and Rani ki Vav.",
+     "in_india": true
+    },
+    {
+     "name": "Moodabidri",
+     "lat": 12.9101,
+     "lon": 75.003,
+     "state": "Karnataka",
+     "note": "Jain centre in coastal Karnataka known for the Thousand Pillar temple.",
+     "in_india": true
+    },
+    {
+     "name": "Vallabhipur",
+     "lat": 21.8878,
+     "lon": 71.8795,
+     "state": "Gujarat",
+     "note": "Ancient Valabhi, seat of a major Jain council and monastic centre.",
+     "in_india": true
+    }
+   ]
+  },
+  "bhakti": {
+   "title": "Bhakti, Sufi and Advaita centres",
+   "era": "c. 6th–17th centuries CE",
+   "source_name": "Wikipedia (English) — article coordinates via the MediaWiki coordinates API",
+   "source_url": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Varanasi|Kanchipuram|Sringeri|Puri+(city)|Dwarka&format=json",
+   "sites": [
+    {
+     "name": "Varanasi",
+     "lat": 25.3189,
+     "lon": 83.0128,
+     "state": "Uttar Pradesh",
+     "note": "Kashi, the Shiva city on the Ganga and a long-standing Bhakti and Sufi centre.",
+     "in_india": true
+    },
+    {
+     "name": "Kanchipuram",
+     "lat": 12.832,
+     "lon": 79.7037,
+     "state": "Tamil Nadu",
+     "note": "Pallava temple city and seat of the Kanchi matha of the Advaita tradition.",
+     "in_india": true
+    },
+    {
+     "name": "Sringeri",
+     "lat": 13.42,
+     "lon": 75.25,
+     "state": "Karnataka",
+     "note": "Sharada Peetha founded by Adi Shankara on the Tunga river.",
+     "in_india": true
+    },
+    {
+     "name": "Puri",
+     "lat": 19.8106,
+     "lon": 85.8314,
+     "state": "Odisha",
+     "note": "Jagannath temple town and one of the four Char Dham.",
+     "in_india": true
+    },
+    {
+     "name": "Dwaraka",
+     "lat": 22.2464,
+     "lon": 68.9667,
+     "state": "Gujarat",
+     "note": "Krishna's legendary capital and one of the four Char Dham.",
+     "in_india": true
+    },
+    {
+     "name": "Badrinath",
+     "lat": 30.744,
+     "lon": 79.493,
+     "state": "Uttarakhand",
+     "note": "Vishnu temple in Garhwal and one of the four Char Dham.",
+     "in_india": true
+    },
+    {
+     "name": "Joshimath",
+     "lat": 30.555,
+     "lon": 79.565,
+     "state": "Uttarakhand",
+     "note": "Site of the Jyotirmatha peetha, the northern Advaita seat.",
+     "in_india": true
+    },
+    {
+     "name": "Rameswaram",
+     "lat": 9.288,
+     "lon": 79.313,
+     "state": "Tamil Nadu",
+     "note": "Ramanathaswamy temple town and one of the four Char Dham.",
+     "in_india": true
+    },
+    {
+     "name": "Tirupati",
+     "lat": 13.6355,
+     "lon": 79.4236,
+     "state": "Andhra Pradesh",
+     "note": "Venkateswara temple on Tirumala hill, a major Vaishnava pilgrimage centre.",
+     "in_india": true
+    },
+    {
+     "name": "Madurai",
+     "lat": 9.9252,
+     "lon": 78.1198,
+     "state": "Tamil Nadu",
+     "note": "Meenakshi temple city and a historic Tamil Shaiva centre.",
+     "in_india": true
+    },
+    {
+     "name": "Pandharpur",
+     "lat": 17.6778,
+     "lon": 75.3278,
+     "state": "Maharashtra",
+     "note": "Vithoba temple, focus of the Varkari Bhakti tradition on the Bhima.",
+     "in_india": true
+    },
+    {
+     "name": "Vrindavan",
+     "lat": 27.58,
+     "lon": 77.7,
+     "state": "Uttar Pradesh",
+     "note": "Braj town of Krishna's childhood, with a dense cluster of temples.",
+     "in_india": true
+    },
+    {
+     "name": "Mathura",
+     "lat": 27.4925,
+     "lon": 77.6736,
+     "state": "Uttar Pradesh",
+     "note": "Birthplace of Krishna and a major Braj pilgrimage centre.",
+     "in_india": true
+    },
+    {
+     "name": "Ayodhya",
+     "lat": 26.7992,
+     "lon": 82.2044,
+     "state": "Uttar Pradesh",
+     "note": "Rama's birthplace on the Sarayu, a major Vaishnava centre.",
+     "in_india": true
+    },
+    {
+     "name": "Chidambaram",
+     "lat": 11.407,
+     "lon": 79.6912,
+     "state": "Tamil Nadu",
+     "note": "Nataraja temple, a celebrated Shaiva shrine of the Chola country.",
+     "in_india": true
+    },
+    {
+     "name": "Shirdi",
+     "lat": 19.77,
+     "lon": 74.48,
+     "state": "Maharashtra",
+     "note": "Village of the saint Sai Baba, a major modern pilgrimage centre.",
+     "in_india": true
+    },
+    {
+     "name": "Ajmer",
+     "lat": 26.4499,
+     "lon": 74.6399,
+     "state": "Rajasthan",
+     "note": "Dargah of Khwaja Moinuddin Chishti, the leading South Asian Sufi shrine.",
+     "in_india": true
+    },
+    {
+     "name": "Delhi (Nizamuddin)",
+     "lat": 28.5914,
+     "lon": 77.242,
+     "state": "Delhi",
+     "note": "Dargah of Nizamuddin Auliya, a chief centre of the Chishti order in Delhi.",
+     "in_india": true
+    },
+    {
+     "name": "Fatehpur Sikri",
+     "lat": 27.091,
+     "lon": 77.661,
+     "state": "Uttar Pradesh",
+     "note": "Akbar's capital, with the dargah of Salim Chishti.",
+     "in_india": true
+    },
+    {
+     "name": "Bijapur",
+     "lat": 16.83,
+     "lon": 75.71,
+     "state": "Karnataka",
+     "note": "Adil Shahi capital with the Gol Gumbaz and a cluster of Sufi shrines.",
+     "in_india": true
+    },
+    {
+     "name": "Srinagar (Hazratbal)",
+     "lat": 34.1292,
+     "lon": 74.8422,
+     "state": "Jammu and Kashmir",
+     "note": "Shrine on Dal Lake held to house a relic of the Prophet.",
+     "in_india": true
+    }
+   ]
+  },
+  "sikh": {
+   "title": "Five Sikh Takhts and other major gurdwaras",
+   "era": "c. 15th century CE onwards",
+   "source_name": "Wikipedia (English) — article coordinates via the MediaWiki coordinates API",
+   "source_url": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Akal+Takht|Takht+Sri+Keshgarh+Sahib|Takht+Sri+Damdama+Sahib|Hazur+Sahib+Nanded|Takht+Sri+Patna+Sahib&format=json",
+   "sites": [
+    {
+     "name": "Akal Takht, Amritsar",
+     "lat": 31.6206,
+     "lon": 74.8753,
+     "state": "Punjab",
+     "note": "Oldest of the five Takhts, facing the Golden Temple in Amritsar.",
+     "in_india": true
+    },
+    {
+     "name": "Keshgarh Sahib, Anandpur",
+     "lat": 31.235,
+     "lon": 76.4989,
+     "state": "Punjab",
+     "note": "Takht at Anandpur Sahib where the Khalsa was instituted.",
+     "in_india": true
+    },
+    {
+     "name": "Damdama Sahib, Talwandi Sabo",
+     "lat": 29.9869,
+     "lon": 75.0786,
+     "state": "Punjab",
+     "note": "Takht at Talwandi Sabo associated with Guru Gobind Singh's long stay.",
+     "in_india": true
+    },
+    {
+     "name": "Hazur Sahib, Nanded",
+     "lat": 19.1528,
+     "lon": 77.3186,
+     "state": "Maharashtra",
+     "note": "Takht at Nanded where Guru Gobind Singh spent his final days.",
+     "in_india": true
+    },
+    {
+     "name": "Patna Sahib",
+     "lat": 25.596,
+     "lon": 85.23,
+     "state": "Bihar",
+     "note": "Takht in Patna marking the birthplace of Guru Gobind Singh.",
+     "in_india": true
+    },
+    {
+     "name": "Nankana Sahib",
+     "lat": 31.45,
+     "lon": 73.7067,
+     "state": "Punjab, Pakistan",
+     "note": "Birthplace of Guru Nanak, in Punjab, Pakistan.",
+     "in_india": false
+    },
+    {
+     "name": "Hemkund Sahib",
+     "lat": 30.7002,
+     "lon": 79.616,
+     "state": "Uttarakhand",
+     "note": "High-altitude gurdwara beside a glacial lake in Chamoli district.",
+     "in_india": true
+    },
+    {
+     "name": "Paonta Sahib",
+     "lat": 30.438,
+     "lon": 77.624,
+     "state": "Himachal Pradesh",
+     "note": "Gurdwara on the Yamuna in Sirmaur district associated with Guru Gobind Singh.",
+     "in_india": true
+    },
+    {
+     "name": "Sultanpur Lodhi",
+     "lat": 31.2132,
+     "lon": 75.1985,
+     "state": "Punjab",
+     "note": "Kapurthala district town where Guru Nanak is said to have received his calling.",
+     "in_india": true
+    }
+   ]
+  }
+ }
+}

@@ -22,7 +22,13 @@ export const app = {
   statesGeo: null,
   index: [],
   notes: {},
+  /* PHASE-2: district study notes, keyed by dt_code (data/notes/districts-notes.json) */
+  districtNotes: {},
+  /* the state/UT and country border register (data/meta/borders.json) */
+  borders: null,
   indicators: {},
+  categories: {},
+  catalog: { maps: [] },
   capitals: null,
   districtGeo: null,
   districtState: null,
@@ -33,7 +39,14 @@ export const app = {
   theme: 'atlas',
   labelScale: 1,
   mode: 'explore',
+  /* the thematic map painted on the state polygons, or null */
+  activeMap: null,
+  sitesActive: [],
+  lastDossier: null,
   shade: 'none',
+  shadeKind: 'none',
+  categoryKey: null,
+  categoryClasses: null,
   layers: {
     states: true,
     'state-labels': true,
@@ -119,4 +132,47 @@ export function haversine(a, b) {
     Math.sin(dLat / 2) ** 2 +
     Math.cos(toRad(a[1])) * Math.cos(toRad(b[1])) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/* ---------------------------------------------------- thematic map helpers */
+/* the Explore drawer's own two series, used when nothing else is painted */
+const FALLBACK_MAP = { kind: 'numeric', key: 'area_km2', title: 'Mapped area', unit: 'km²' };
+const currentMap = () => app.activeMap || FALLBACK_MAP;
+/* what the drawer should call the series it is showing */
+export const effectiveMap = currentMap;
+
+/* which value does a state carry for the map currently painted? */
+export function valueOf(stCode) {
+  const m = currentMap();
+  if (!m) return null;
+  if (m.kind === 'numeric') {
+    const rec = app.indicators[stCode] || {};
+    return typeof rec[m.key] === 'number' ? rec[m.key] : null;
+  }
+  if (m.kind === 'category') {
+    const rec = app.categories[stCode] || {};
+    return typeof rec[m.key] === 'string' ? rec[m.key] : null;
+  }
+  return null;
+}
+
+export function labelOf(stCode) {
+  const m = currentMap();
+  const v = valueOf(stCode);
+  if (v === null) return '—';
+  if (!m || m.kind === 'category') return String(v);
+  return Number(v).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+}
+
+/* every state/UT that has a value for the active map, best first */
+export function ranking() {
+  const rows = app.index
+    .map((e) => ({ code: e.st_code, name: e.name, value: valueOf(e.st_code) }))
+    .filter((r) => r.value !== null && r.value !== undefined);
+  if (currentMap().kind === 'category') {
+    rows.sort((a, b) => String(a.value).localeCompare(String(b.value)) || a.name.localeCompare(b.name));
+  } else {
+    rows.sort((a, b) => b.value - a.value);
+  }
+  return rows;
 }

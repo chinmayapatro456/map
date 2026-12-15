@@ -1,0 +1,78 @@
+{
+ "_meta": {
+  "schema": "st_code, name, exam[], sections[{title, items[]}], sources[] — see docs/CONTENT-STYLE.md",
+  "generated": "2026-12-15",
+  "note": "State-PSC deep-dive pack. Items are qualitative study pointers; every factual claim is attributed in `sources`."
+ },
+ "st_code": "21",
+ "name": "Odisha",
+ "exam": [
+  "opsc",
+  "upsc"
+ ],
+ "sections": [
+  {
+   "title": "Rivers and drainage",
+   "items": [
+    "Mahanadi is the state's principal river; it enters Odisha from Chhattisgarh at Hirakud and splits into the Kathajodi and Birupa distributaries before the delta.",
+    "The Brahmani is formed by the union of the South Koel and the Sankh near Rourkela; the Baitarani, Subarnarekha and Rushikulya are the other main east-flowing rivers.",
+    "The Indravati and the Kolab rise in the Koraput uplands and belong to the Godavari system, not the Mahanadi's.",
+    "Chilika is India's largest brackish-water lagoon and was India's first Ramsar site, designated in 1981."
+   ]
+  },
+  {
+   "title": "Dams and irrigation",
+   "items": [
+    "Hirakud dam on the Mahanadi at Sambalpur, completed 1957, is one of the longest dams in the world by length of its main dyke.",
+    "Rengali on the Brahmani, Balimela on the Sileru, Upper Kolab on the Kolab and the Indravati dam at Mukhiguda are the other major projects.",
+    "The Mahanadi delta is the state's rice bowl and its most flood-prone region."
+   ]
+  },
+  {
+   "title": "Minerals and industry",
+   "items": [
+    "Sukinda in Jajpur district holds the bulk of India's chromite; the state accounts for almost all of the country's output.",
+    "Iron ore comes from Keonjhar and Sundargarh, bauxite from Kalahandi and Rayagada (Panchpatmali), and coal from the Talcher and Ib valley fields.",
+    "Paradip is a major port; Dhamra and Gopalpur are the other port locations.",
+    "Rourkela is the steel town; Angul and Jharsuguda hold aluminium smelters."
+   ]
+  },
+  {
+   "title": "Forests, wildlife and protected areas",
+   "items": [
+    "Similipal in Mayurbhanj is a biosphere reserve and tiger reserve, and the only home of the melanistic tiger population.",
+    "Bhitarkanika is India's second-largest mangrove area and a Ramsar site, with a large saltwater crocodile population.",
+    "Gahirmatha in Kendrapara is the world's largest known olive ridley turtle arribada beach.",
+    "Niyamgiri hills in Rayagada and Kalahandi are the Dongria Kondh homeland and the site of the bauxite mining dispute."
+   ]
+  },
+  {
+   "title": "People, tribes and festivals",
+   "items": [
+    "Odisha has 13 Particularly Vulnerable Tribal Groups, among them the Bonda, Juang, Dongria Kondh, Kutia Kondh and Paudi Bhuyan.",
+    "Nuakhai is the harvest festival of western Odisha; Bali Jatra at Cuttack marks the ancient maritime trade to Bali and Java.",
+    "The Rath Yatra at Puri and the Konark Dance Festival are the state's best-known cultural events."
+   ]
+  },
+  {
+   "title": "GI-tagged products",
+   "items": [
+    "Odisha Rasagola, Khandua and Bomkai sarees, Sambalpuri bandha, Pipili appliqué work, Ganjam kewda and Dhalapathar patta chitra carry Geographical Indications."
+   ]
+  },
+  {
+   "title": "Polity and formation",
+   "items": [
+    "Odisha was separated from Bihar and Orissa Province on 1 April 1936, the first Indian province created on a linguistic basis; the day is observed as Utkal Divas.",
+    "The state was renamed Odisha from Orissa in 2011."
+   ]
+  }
+ ],
+ "sources": [
+  "NCERT, India Physical Environment",
+  "Central Water Commission, National Register of Large Dams",
+  "Geographical Indications Registry, Chennai (ipindia.gov.in)",
+  "UNESCO World Heritage List",
+  "Odisha state portal (odisha.gov.in)"
+ ]
+}

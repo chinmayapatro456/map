@@ -3,6 +3,13 @@
 Short recipes for the things you will actually want to change. Every one of them is a
 data edit, not a code rewrite.
 
+Before you commit, run `npm run validate`. It checks every data file against its schema in
+`schemas/`, and catches the mistakes this document's recipes can cause: an `st_code` present
+in one file and missing in another, a checkbox in `index.html` that `DEFAULT_LAYERS` does not
+know about, a GeoJSON over 2 MB or outside WGS 84, a question answered with a name instead of
+a code. `npm test` then loads the page and clicks through it. Both run in CI on every pull
+request — see `CONTRIBUTING.md`.
+
 ## 1. Edit a state's study notes
 
 Open `data/notes/states-notes.json`. Entries are keyed by Census `st_code` (the same key
@@ -123,17 +130,25 @@ by `assets/js/router.js`. To make a new piece of state shareable:
 2. read it back in `applyHash()` and apply it through the module that owns it;
 3. call `app.hooks.hashChanged()` when the user changes it outside the URL.
 
-`router.write()` uses `history.replaceState`, so panning does not fill the back button,
-and `MapLibre`'s own `hash: true` stays off — two owners of one fragment fight.
+`router.write()` takes a `push` flag: discrete view changes (a mode, a thematic map, a
+selected state, a country dossier) call `writeHash({ push: true })` so the back button
+undoes them, while camera moves replace the current entry so panning does not fill the
+history. `MapLibre`'s own `hash: true` stays off — two owners of one fragment fight.
 
-## 7. Add a quiz question
+The same view also has a real path: `router.toPath()` builds `/economy/rice-production`,
+`scripts/build-routes.py` writes the stub page that serves it, and `404.html` routes a
+path with no stub back into the atlas. Add a view and you get all three by adding the
+`map`/`s`/`topic` key to `shareParams()`.
 
-The quiz mode is built (Phase 1) — see `docs/QUIZ.md` for the modes, the schema
-and the progress contract. The short version:
+## 7. Add questions to the drill engine
 
-`data/meta/questions.json` is merged with the seed bank in
-`data/meta/questions.seed.json` at load. Drop a file in the same shape and it is
-picked up:
+Practice mode is `assets/js/practice.js` (the session) plus `assets/js/progress.js`
+(scores, accuracy by topic, the 1 / 3 / 7-day ladder). Adding a question is a data
+edit: append it to `data/meta/questions.json` and run `scripts/audit-data.py`, which
+checks the id is unique, the `answer_code` resolves against this build, and no answer
+is keyed on a name.
+
+A question looks like this:
 
 ```json
 { "id": "q001", "type": "map-click",
@@ -143,28 +158,16 @@ picked up:
   "tags": ["polity", "statehood"], "source": "Andhra Pradesh Reorganisation Act, 2014" }
 ```
 
-Key on `answer_code`, never on a name — `st_code`/`dt_code` for administrative
-levels, `iso3` for countries. Theme layers (rivers, ranges, parks, wetlands,
-highways) carry no code in their source data, so their `answer_code` is the
-feature name exactly as the GeoJSON spells it.
+Key on `answer_code`, never on a name. The engine reads the code and scores it:
 
-Optional fields are ignored by everything that does not understand them:
-`pyq: {year, paper, qno}`, `exam: ["upsc"]`, `region: "<st_code>"`,
-`difficulty: 1-3`.
+| `type` | `level` | How it is asked |
+|---|---|---|
+| `map-click` | `state` | click the state on the map |
+| `map-click` | `district` | the state's districts load, then click the district |
+| `map-click` | `country` | asked as a typed answer — the world atlas is a separate screen |
+| `identify-highlighted` | `state` | four state names from `choices` |
+| `name-it` | `capital` / `river` / `range` | typed, matched against `feature-ids.json` |
 
-Then run `node tests/engine.test.mjs` — it fails if an `answer_code` does not
-resolve against the data this repo ships, which is the mistake that actually
-happens.
-
-## 8. Extend the study tools
-
-`assets/js/study.js` owns the drawer, `assets/js/news.js` the pins and
-`assets/js/export.js` the printing. Storage keys, the pin schema and the
-editorial rule for news pins are in `docs/STUDY-TOOLS.md`.
-
-Two rules worth repeating here:
-
-* **Read the progress store, do not write it.** `localStorage['bharatmap.progress.v1']`
-  belongs to `quiz.js`.
-* **A pin needs an official page.** PIB, MEA, MoEFCC, NTCA, UNESCO, Ramsar RSIS.
-  If the fact cannot be read on the page it cites, it does not go in the file.
+`topic` is the first entry of `tags`, which is what the topic filter, the accuracy
+table and the deep link (`#/practice?topic=rivers`) all read. Write 30 questions
+before trusting a new type — if you cannot write 30, the feature is not ready.

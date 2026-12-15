@@ -1,658 +1,695 @@
 {
-  "_meta": {
-    "note": "Study notes keyed by Census st_code, the same key carried by every boundary feature. Geometry lives in data/india-states.geojson and data/districts/*.geojson; these facts are edited without touching them.",
-    "sources": "Capitals and statehood facts: Government of India. Physiographic zones and drainage: NCERT Class XI, India Physical Environment. Protected areas: Wildlife Institute of India / MoEFCC. Heritage: UNESCO World Heritage List. Areas shown in the panel are computed from the boundary data, not from Census tables."
-  },
-  "35": {
-    "name": "Andaman and Nicobar Islands",
-    "capital": "Port Blair",
-    "zone": "Island arc — Bay of Bengal",
-    "drainage": "No major rivers; short hill streams. Andaman Sea to the east, Bay of Bengal to the west.",
-    "forest": "Tropical evergreen and semi-evergreen; about 85% of the territory is forest.",
-    "exam_notes": [
-      "Barren Island is India's only active volcano; Narcondam is dormant.",
-      "Indira Point on Great Nicobar is the southernmost point of India.",
-      "Ten Degree Channel separates the Andaman group from the Nicobar group; Duncan Passage separates South Andaman from Little Andaman."
-    ],
-    "heritage_sites": [
-      "Cellular Jail, Port Blair",
-      "Barren Island",
-      "Indira Point"
-    ]
-  },
-  "37": {
-    "name": "Andhra Pradesh",
-    "capital": "Amaravati",
-    "zone": "Coastal plains of Andhra and the Eastern Ghats, with the Rayalaseema plateau inland",
-    "drainage": "Godavari and Krishna deltas; Penna and Tungabhadra. Coastline about 975 km.",
-    "forest": "Tropical dry deciduous in the Eastern Ghats; Nallamala and Papikonda hill ranges.",
-    "exam_notes": [
-      "The Godavari and Krishna deltas form the rice granary known as the Northern Circars.",
-      "Sriharikota, India's spaceport (SHAR), sits on Pulicat Lake, a brackish lagoon shared with Tamil Nadu.",
-      "Kolleru Lake between the two deltas is a Ramsar site; the state was reorganised on 2 June 2014 when Telangana was carved out."
-    ],
-    "heritage_sites": [
-      "Tirumala Venkateswara Temple",
-      "Lepakshi",
-      "Amaravati Stupa",
-      "Undavalli Caves"
-    ]
-  },
-  "12": {
-    "name": "Arunachal Pradesh",
-    "capital": "Itanagar",
-    "zone": "Eastern Himalaya, from the Siwalik foothills to the Great Himalaya",
-    "drainage": "Siang (the Tsangpo entering India), Subansiri, Kameng, Lohit and Tirap, all tributaries of the Brahmaputra.",
-    "forest": "Dense tropical evergreen to alpine; the state has the largest forest cover in the Northeast.",
-    "exam_notes": [
-      "Namdapha National Park is the only park in India with four big cats — tiger, leopard, snow leopard and clouded leopard.",
-      "The Siang is the name of the Brahmaputra in Arunachal Pradesh; it becomes the Dihang after the Siang and Lohit meet.",
-      "Ziro valley, home of the Apatani, is on India's UNESCO tentative list for its wet-rice cultivation system."
-    ],
-    "heritage_sites": [
-      "Tawang Monastery",
-      "Ziro valley (tentative list)",
-      "Malinithan",
-      "Bhismaknagar"
-    ]
-  },
-  "18": {
-    "name": "Assam",
-    "capital": "Dispur",
-    "zone": "Brahmaputra valley, Barak valley and the Karbi Anglong–North Cachar hills",
-    "drainage": "Brahmaputra with Subansiri, Manas, Dhansiri; Barak river in the south.",
-    "forest": "Tropical wet evergreen, semi-evergreen and extensive grassland floodplains.",
-    "exam_notes": [
-      "Kaziranga National Park holds about two-thirds of the world's one-horned rhinoceros population.",
-      "Majuli, in the Brahmaputra, is the largest river island in the world.",
-      "The Moidams of the Ahom dynasty at Charaideo were inscribed as a UNESCO World Heritage Site in 2024."
-    ],
-    "heritage_sites": [
-      "Kaziranga National Park",
-      "Manas Wildlife Sanctuary",
-      "Moidams of Charaideo",
-      "Kamakhya Temple"
-    ]
-  },
-  "10": {
-    "name": "Bihar",
-    "capital": "Patna",
-    "zone": "Middle Ganga plain",
-    "drainage": "Ganga, with Ghaghara, Gandak, Kosi and Son. The Kosi is called the 'sorrow of Bihar' for shifting its course.",
-    "forest": "Among the least forested states; dry deciduous patches in the Chhotanagpur fringe and Valmiki reserve.",
-    "exam_notes": [
-      "Nalanda Mahavihara, a monastic university from the 5th century CE, became a UNESCO site in 2016.",
-      "Bodh Gaya's Mahabodhi Temple complex marks the place of the Buddha's enlightenment.",
-      "Kanwar Lake in Begusarai is a Ramsar site; the state is India's largest producer of litchi and makhana."
-    ],
-    "heritage_sites": [
-      "Mahabodhi Temple, Bodh Gaya",
-      "Nalanda Mahavihara",
-      "Vikramshila ruins",
-      "Barabar Caves"
-    ]
-  },
-  "04": {
-    "name": "Chandigarh",
-    "capital": "Chandigarh",
-    "zone": "Indo-Gangetic plain at the foot of the Siwaliks",
-    "drainage": "No river; Sukhna Lake is a man-made lake fed by the Sukhna choe.",
-    "forest": "City parks and the Sukhna wildlife sanctuary; reserved forest on the Siwalik slope.",
-    "exam_notes": [
-      "Planned by Le Corbusier with Pierre Jeanneret, Maxwell Fry and Jane Drew in the 1950s.",
-      "The Capitol Complex was inscribed as a UNESCO World Heritage Site in 2016 under Le Corbusier's architectural work.",
-      "A Union Territory and the joint capital of Punjab and Haryana, created in 1966 on linguistic reorganisation."
-    ],
-    "heritage_sites": [
-      "The Capitol Complex (UNESCO)",
-      "Sukhna Lake",
-      "Rock Garden"
-    ]
-  },
-  "22": {
-    "name": "Chhattisgarh",
-    "capital": "Raipur",
-    "zone": "Chhattisgarh basin and the Bastar plateau, with the Maikal hills in the north",
-    "drainage": "Mahanadi and its tributaries (Seonath, Hasdeo, Indravati); part of the Godavari basin in Bastar.",
-    "forest": "Sal-dominated tropical dry and moist deciduous; one of the more forested states by proportion.",
-    "exam_notes": [
-      "Chitrakote Falls on the Indravati is called the 'Niagara of India'.",
-      "Bailadila in Dantewada is a major iron-ore deposit; Korba is a thermal power hub.",
-      "Achanakmar-Amarkantak is a biosphere reserve spanning the Maikal range."
-    ],
-    "heritage_sites": [
-      "Chitrakote Falls",
-      "Kutumsar Caves",
-      "Sirpur",
-      "Bhoramdeo Temple"
-    ]
-  },
-  "26": {
-    "name": "Dadra and Nagar Haveli and Daman and Diu",
-    "capital": "Daman",
-    "zone": "Konkan coast and the western Deccan fringe",
-    "drainage": "Daman Ganga and Kolak rivers; Arabian Sea coast.",
-    "forest": "Moist deciduous patches on the Sahyadri slope; mangroves along the Daman coast.",
-    "exam_notes": [
-      "Formed on 26 January 2020 by merging Dadra and Nagar Haveli with Daman and Diu.",
-      "Silvassa is the administrative centre of the Dadra and Nagar Haveli part; Daman is the capital of the merged territory.",
-      "The territory is made of four disconnected parcels, three on the coast and one inland."
-    ],
-    "heritage_sites": [
-      "Diu Fort",
-      "St Paul's Church, Diu",
-      "Bom Jesus Church, Daman",
-      "Vanganga Lake"
-    ]
-  },
-  "07": {
-    "name": "Delhi",
-    "capital": "New Delhi",
-    "zone": "Indo-Gangetic plain, with the Aravalli ridge and the Yamuna floodplain",
-    "drainage": "Yamuna, with the Najafgarh drain and the Agra and Gurgaon canals.",
-    "forest": "Ridge scrub forest and the Asola Bhatti wildlife sanctuary; sparse tree cover in built-up areas.",
-    "exam_notes": [
-      "Three UNESCO World Heritage Sites: Red Fort, Qutb Minar and Humayun's Tomb.",
-      "The Aravalli ridge inside Delhi is the northernmost outcrop of the Aravalli system.",
-      "New Delhi was inaugurated as the capital in 1931; Delhi became the National Capital Territory in 1991."
-    ],
-    "heritage_sites": [
-      "Red Fort",
-      "Qutb Minar",
-      "Humayun's Tomb",
-      "Lodhi Gardens"
-    ]
-  },
-  "30": {
-    "name": "Goa",
-    "capital": "Panaji",
-    "zone": "Konkan coast backed by the Western Ghats",
-    "drainage": "Mandovi and Zuari estuaries; Terekhol and Chapora in the north.",
-    "forest": "Tropical evergreen and semi-evergreen on the Ghat slope; mangroves in the estuaries.",
-    "exam_notes": [
-      "The Western Ghats, a UNESCO natural site, run along Goa's eastern edge.",
-      "Dudhsagar Falls on the Mandovi is one of India's tallest waterfalls.",
-      "Goa was a Portuguese territory until 1961 and a state only from 1987, after the Konkani language agitation."
-    ],
-    "heritage_sites": [
-      "Churches and Convents of Goa, Old Goa (UNESCO)",
-      "Basilica of Bom Jesus",
-      "Dudhsagar Falls"
-    ]
-  },
-  "24": {
-    "name": "Gujarat",
-    "capital": "Gandhinagar",
-    "zone": "Kachchh, the Kathiawar peninsula, and the Gujarat alluvial plain",
-    "drainage": "Narmada, Tapi, Mahi and Sabarmati; the Narmada canal serves Saurashtra and Kachchh.",
-    "forest": "Dry deciduous and thorn forest; Gir and the Banni grassland; mangroves in the Gulf of Kachchh.",
-    "exam_notes": [
-      "Gujarat has the longest coastline of any state, about 1,600 km.",
-      "Gir National Park is the last wild home of the Asiatic lion.",
-      "Dholavira, an Indus Valley city on Khadir island in Kachchh, became a UNESCO site in 2021; Lothal, the dockyard town, is on the tentative list."
-    ],
-    "heritage_sites": [
-      "Rani ki Vav, Patan (UNESCO)",
-      "Champaner-Pavagadh (UNESCO)",
-      "Dholavira (UNESCO)",
-      "Lothal",
-      "Gir National Park"
-    ]
-  },
-  "06": {
-    "name": "Haryana",
-    "capital": "Chandigarh",
-    "zone": "Indo-Gangetic plain with the Aravalli outlier in the south",
-    "drainage": "Yamuna on the eastern border; Ghaggar and the Western Yamuna canal.",
-    "forest": "Sparse thorn and dry deciduous; Aravalli scrub in the south, Kalesar and Sultanpur reserves.",
-    "exam_notes": [
-      "Sultanpur National Park is a bird sanctuary on the Central Asian flyway.",
-      "Rakhigarhi in Hisar district is one of the largest Indus Valley Civilisation sites.",
-      "Kurukshetra, the Mahabharata battlefield, is also the site of Jyotisar and the Brahma Sarovar."
-    ],
-    "heritage_sites": [
-      "Kurukshetra",
-      "Surajkund",
-      "Rakhigarhi",
-      "Sultanpur National Park"
-    ]
-  },
-  "02": {
-    "name": "Himachal Pradesh",
-    "capital": "Shimla",
-    "zone": "Western Himalaya — Punjab Himalaya, from the Siwaliks to the Great Himalaya",
-    "drainage": "Sutlej, Beas, Ravi and Chenab (Chandra-Bhaga); the Sutlej enters from Tibet at Shipki La.",
-    "forest": "Himalayan moist temperate and sub-alpine; deodar, blue pine, oak, rhododendron.",
-    "exam_notes": [
-      "Great Himalayan National Park became a UNESCO natural site in 2014 for Himalayan biodiversity.",
-      "Chandratal in Spiti is a Ramsar site; the Atal Tunnel (2020) connects Manali to Lahaul under the Rohtang Pass.",
-      "The Kalka-Shimla Railway is a UNESCO mountain railway, opened in 1903."
-    ],
-    "heritage_sites": [
-      "Great Himalayan National Park (UNESCO)",
-      "Kalka-Shimla Railway (UNESCO)",
-      "Tabo Monastery",
-      "Key Monastery"
-    ]
-  },
-  "01": {
-    "name": "Jammu and Kashmir",
-    "capital": "Srinagar (summer), Jammu (winter)",
-    "zone": "Western Himalaya — Pir Panjal, Zanskar and the Kashmir valley",
-    "drainage": "Jhelum and its tributaries (Lidder, Sind); Chenab and Tawi in Jammu.",
-    "forest": "Temperate conifer and alpine; chinar, deodar and blue pine; Dachigam reserve.",
-    "exam_notes": [
-      "Wular Lake is India's largest freshwater lake; Dal and Wular are both Ramsar sites.",
-      "Dachigam National Park protects the Hangul (Kashmir stag).",
-      "The Kashmir valley is a tectonic basin drained by the Jhelum, and saffron is grown on the Karewa terraces of Pampore."
-    ],
-    "heritage_sites": [
-      "Shalimar Bagh",
-      "Martand Sun Temple",
-      "Vaishno Devi",
-      "Dachigam National Park"
-    ]
-  },
-  "20": {
-    "name": "Jharkhand",
-    "capital": "Ranchi",
-    "zone": "Chota Nagpur plateau",
-    "drainage": "Damodar, Subarnarekha, North Koel and Mayurakshi; the Damodar Valley Corporation was India's first multipurpose project.",
-    "forest": "Sal-dominated tropical dry and moist deciduous; Betla and Palamu reserves.",
-    "exam_notes": [
-      "Betla was among the first nine tiger reserves declared in 1973-74 under Project Tiger.",
-      "The Chota Nagpur plateau holds coal (Jharia), iron, copper (Ghatsila) and uranium (Jaduguda).",
-      "The state was carved out of Bihar on 15 November 2000."
-    ],
-    "heritage_sites": [
-      "Betla National Park",
-      "Parasnath",
-      "Maluti Temples",
-      "Hundru Falls"
-    ]
-  },
-  "29": {
-    "name": "Karnataka",
-    "capital": "Bengaluru",
-    "zone": "Deccan plateau, with the Malnad hill country and the Kanara coastal strip",
-    "drainage": "Krishna, Kaveri, Tungabhadra, Sharavathi and Netravati; the Kaveri dispute with Tamil Nadu.",
-    "forest": "Moist deciduous and evergreen in the Western Ghats; Bandipur and Nagarhole are tiger reserves.",
-    "exam_notes": [
-      "Jog Falls on the Sharavathi is among India's highest plunge waterfalls.",
-      "Hampi, the Vijayanagara capital, and Pattadakal are UNESCO sites; Belur and Halebidu are on the tentative list.",
-      "Karnataka is India's largest coffee-producing state, with Kodagu, Chikkamagaluru and Hassan the main growing districts."
-    ],
-    "heritage_sites": [
-      "Hampi (UNESCO)",
-      "Pattadakal (UNESCO)",
-      "Western Ghats (UNESCO)",
-      "Belur and Halebidu",
-      "Badami Caves"
-    ]
-  },
-  "32": {
-    "name": "Kerala",
-    "capital": "Thiruvananthapuram",
-    "zone": "Coastal plains, midland and the Western Ghats",
-    "drainage": "44 west-flowing rivers, of which Periyar and Bharathapuzha are the longest; Vembanad and Ashtamudi lakes.",
-    "forest": "Tropical evergreen and semi-evergreen; Silent Valley and Periyar reserves.",
-    "exam_notes": [
-      "Vembanad is India's longest lake and a Ramsar site; Kuttanad farming is practised below sea level.",
-      "Silent Valley National Park is part of the Nilgiri biosphere and the Western Ghats UNESCO site.",
-      "Kerala has the highest literacy rate and the highest sex ratio among the states in Census 2011."
-    ],
-    "heritage_sites": [
-      "Western Ghats (UNESCO)",
-      "Silent Valley National Park",
-      "Padmanabhaswamy Temple",
-      "Bekal Fort"
-    ]
-  },
-  "38": {
-    "name": "Ladakh",
-    "capital": "Leh and Kargil",
-    "zone": "Trans-Himalaya — Ladakh range, Karakoram and the Changthang plateau",
-    "drainage": "Indus, Zanskar, Shyok and Nubra; Pangong Tso drains internally, with no outlet to the sea.",
-    "forest": "Almost treeless cold desert; juniper and willow in sheltered valleys.",
-    "exam_notes": [
-      "Pangong Tso and Tso Moriri are Ramsar sites; Tso Kar is a third.",
-      "Hemis National Park is a snow-leopard reserve and the largest national park in South Asia by area.",
-      "Ladakh became a Union Territory on 31 October 2019, separated from Jammu and Kashmir."
-    ],
-    "heritage_sites": [
-      "Hemis Monastery",
-      "Leh Palace",
-      "Alchi Monastery",
-      "Tso Moriri"
-    ]
-  },
-  "31": {
-    "name": "Lakshadweep",
-    "capital": "Kavaratti",
-    "zone": "Coral archipelago on the Laccadive-Chagos ridge, Arabian Sea",
-    "drainage": "No rivers; freshwater lenses in the coral sand.",
-    "forest": "No forest; coconut palm and sea-grass beds; coral reefs.",
-    "exam_notes": [
-      "India's only coral atolls; 36 islands, of which 10 are inhabited.",
-      "Nine Degree Channel separates Kavaratti from Minicoy; Eight Degree Channel separates Minicoy from the Maldives.",
-      "Pitti Bird Sanctuary is a nesting site for terns; Minicoy is the southernmost island."
-    ],
-    "heritage_sites": [
-      "Kavaratti Island",
-      "Minicoy Lighthouse",
-      "Pitti Bird Sanctuary"
-    ]
-  },
-  "23": {
-    "name": "Madhya Pradesh",
-    "capital": "Bhopal",
-    "zone": "Central Highlands — Malwa plateau, Vindhya and Satpura ranges, Bundelkhand",
-    "drainage": "Narmada and Tapi flow west; Son, Betwa, Chambal and Wainganga drain north and south.",
-    "forest": "Largest forest cover by area of any state; sal, teak and mixed deciduous.",
-    "exam_notes": [
-      "Kuno National Park hosts Project Cheetah, the 2022 reintroduction of cheetahs from Namibia and South Africa.",
-      "The Ken-Betwa link in Bundelkhand is India's first river-interlinking project under implementation.",
-      "Pachmarhi is a biosphere reserve on the Satpura; Sanchi, Bhimbetka and Khajuraho are UNESCO sites."
-    ],
-    "heritage_sites": [
-      "Khajuraho (UNESCO)",
-      "Sanchi Stupa (UNESCO)",
-      "Bhimbetka rock shelters (UNESCO)",
-      "Pachmarhi",
-      "Gwalior Fort"
-    ]
-  },
-  "27": {
-    "name": "Maharashtra",
-    "capital": "Mumbai (Nagpur hosts the winter session)",
-    "zone": "Deccan lava plateau, Konkan coast and the Western Ghats",
-    "drainage": "Godavari, Krishna, Bhima and Tapi; the Ghats form the water divide.",
-    "forest": "Tropical dry deciduous; Melghat, Tadoba-Andhari and Pench tiger reserves; mangroves along the coast.",
-    "exam_notes": [
-      "The Deccan Traps, one of the world's largest flood-basalt provinces, were erupted around 66 million years ago.",
-      "Lonar, a meteorite-impact crater lake in Buldhana, is a Ramsar site.",
-      "Ajanta, Ellora, Elephanta, Chhatrapati Shivaji Terminus and the Western Ghats are all UNESCO sites in the state."
-    ],
-    "heritage_sites": [
-      "Ajanta Caves (UNESCO)",
-      "Ellora Caves (UNESCO)",
-      "Elephanta Caves (UNESCO)",
-      "Chhatrapati Shivaji Terminus (UNESCO)",
-      "Western Ghats (UNESCO)"
-    ]
-  },
-  "14": {
-    "name": "Manipur",
-    "capital": "Imphal",
-    "zone": "Imphal valley ringed by the Manipur hills",
-    "drainage": "Imphal river drains into Loktak Lake; the Barak rises in the southern hills.",
-    "forest": "Tropical evergreen and semi-evergreen; bamboo brakes and oak-pine.",
-    "exam_notes": [
-      "Loktak is a floating lake with phumdis; Keibul Lamjao on it is the world's only floating national park.",
-      "The Sangai (brow-antlered deer) is found only in Keibul Lamjao.",
-      "Manipur was a princely state that acceded in 1949 and became a Union Territory in 1956, then a state in 1972."
-    ],
-    "heritage_sites": [
-      "Keibul Lamjao National Park",
-      "Loktak Lake",
-      "Kangla Fort",
-      "Ima Keithel"
-    ]
-  },
-  "17": {
-    "name": "Meghalaya",
-    "capital": "Shillong",
-    "zone": "Khasi, Jaintia and Garo hills — a northeastern extension of the peninsular block",
-    "drainage": "Umiam, Myntdu and Simsang; the plateau edge gives some of India's highest rainfall.",
-    "forest": "Subtropical broadleaf, sacred groves and bamboo; Nokrek and Balpakram reserves.",
-    "exam_notes": [
-      "Mawsynram and Cherrapunji record the highest rainfall in the world; the rain is orographic, from the Khasi hills blocking the Bay of Bengal monsoon.",
-      "Nokrek is a biosphere reserve and holds the wild citrus gene pool, including Citrus indica.",
-      "Living root bridges are trained from Ficus elastica by the Khasi and Jaintia."
-    ],
-    "heritage_sites": [
-      "Living Root Bridges",
-      "Nokrek Biosphere Reserve",
-      "Mawlynnong",
-      "Elephant Falls"
-    ]
-  },
-  "15": {
-    "name": "Mizoram",
-    "capital": "Aizawl",
-    "zone": "Mizo (Lushai) hills, north-south folded ranges",
-    "drainage": "Tlawng, Chhimtuipui (Kolodyne) and Khawthlangtuipui; the Kolodyne drains to Myanmar.",
-    "forest": "Tropical evergreen and bamboo forest; jhum cultivation is traditional.",
-    "exam_notes": [
-      "Mizoram had the highest literacy rate among the states in Census 2011.",
-      "Phawngpui (Blue Mountain) is the highest peak; Dampa is a tiger reserve.",
-      "Mautam is the bamboo flowering cycle that brings a rat population surge and famine, roughly every 48 years."
-    ],
-    "heritage_sites": [
-      "Phawngpui National Park",
-      "Reiek Tlang",
-      "Vantawng Falls",
-      "Dampa Tiger Reserve"
-    ]
-  },
-  "13": {
-    "name": "Nagaland",
-    "capital": "Kohima",
-    "zone": "Naga hills along the Assam-Myanmar border",
-    "drainage": "Doyang and Dhansiri (Brahmaputra basin); Tizu drains to the Chindwin.",
-    "forest": "Tropical evergreen and sub-tropical broadleaf; Intanki (Ntangki) and Puliebadze reserves.",
-    "exam_notes": [
-      "The Hornbill Festival, held every December at Kisama near Kohima, is the state's cultural showcase.",
-      "Mount Saramati on the Myanmar border is the highest peak in Nagaland.",
-      "Nagaland became a state in 1963, the first to be created on a linguistic-cultural basis in the Northeast."
-    ],
-    "heritage_sites": [
-      "Kohima War Cemetery",
-      "Dzükou Valley",
-      "Kisama Heritage Village",
-      "Intanki National Park"
-    ]
-  },
-  "21": {
-    "name": "Odisha",
-    "capital": "Bhubaneswar",
-    "zone": "Eastern Ghats and the coastal plains of the Mahanadi delta",
-    "drainage": "Mahanadi, Brahmani, Baitarani, Subarnarekha and Rushikulya; Hirakud is one of the longest dams.",
-    "forest": "Tropical moist deciduous; Simlipal and Satkosia; mangroves in Bhitarkanika.",
-    "exam_notes": [
-      "Chilika is India's largest brackish-water lagoon and a Ramsar site; it is famous for Irrawaddy dolphins.",
-      "Bhitarkanika has India's second largest mangrove cover and a large saltwater crocodile population.",
-      "The Konark Sun Temple is a UNESCO site; the Chandrabhaga fair and the Rath Yatra at Puri are linked to it."
-    ],
-    "heritage_sites": [
-      "Konark Sun Temple (UNESCO)",
-      "Jagannath Temple, Puri",
-      "Lingaraj Temple",
-      "Chilika Lake"
-    ]
-  },
-  "34": {
-    "name": "Puducherry",
-    "capital": "Puducherry",
-    "zone": "Four coastal enclaves on the Coromandel coast and in Kerala and Andhra Pradesh",
-    "drainage": "Short coastal streams; the Gingee river at Puducherry, the Arasalar at Karaikal.",
-    "forest": "No significant forest; casuarina plantations and mangrove patches at Karaikal.",
-    "exam_notes": [
-      "Four unconnected enclaves: Puducherry and Karaikal in Tamil Nadu, Mahe in Kerala and Yanam in Andhra Pradesh.",
-      "A former French colony, de facto transferred in 1954 and a Union Territory since 1963.",
-      "Auroville, an international township founded in 1968, is 10 km from Puducherry."
-    ],
-    "heritage_sites": [
-      "Auroville",
-      "French Quarter, Puducherry",
-      "Basilica of the Sacred Heart",
-      "Mahe"
-    ]
-  },
-  "03": {
-    "name": "Punjab",
-    "capital": "Chandigarh",
-    "zone": "Indo-Gangetic plain — the Bist Doab and Malwa plain",
-    "drainage": "Sutlej, Beas and Ravi; the Indira Gandhi canal takes off from Harike.",
-    "forest": "Least forested state by proportion; shisham, kikar and eucalyptus plantations.",
-    "exam_notes": [
-      "Harike wetland, at the Sutlej-Beas confluence, is a Ramsar site and a bird sanctuary.",
-      "The Beas Conservation Reserve is a Ramsar site, declared for the Indus river dolphin and mahseer.",
-      "Punjab led the Green Revolution in India from the mid-1960s with wheat and rice."
-    ],
-    "heritage_sites": [
-      "Golden Temple, Amritsar",
-      "Jallianwala Bagh",
-      "Harike Wetland",
-      "Ropar"
-    ]
-  },
-  "08": {
-    "name": "Rajasthan",
-    "capital": "Jaipur",
-    "zone": "Thar desert, the Aravalli range and the eastern plains",
-    "drainage": "Chambal, Banas and Luni; the Luni is the only river of the Thar that reaches the sea (Rann of Kachchh).",
-    "forest": "Thorn forest and dry deciduous; Ranthambore, Sariska and Mukundra tiger reserves.",
-    "exam_notes": [
-      "Rajasthan is the largest state by area; the Aravalli is among the oldest fold mountain systems in the world.",
-      "Keoladeo National Park at Bharatpur is a UNESCO site and a Ramsar wetland; Sambhar Lake is also Ramsar.",
-      "The Indira Gandhi canal, from Harike in Punjab, irrigates the Thar; the Hill Forts of Rajasthan are a UNESCO site."
-    ],
-    "heritage_sites": [
-      "Keoladeo National Park (UNESCO)",
-      "Hill Forts of Rajasthan (UNESCO)",
-      "Jantar Mantar, Jaipur (UNESCO)",
-      "Ranthambore",
-      "Sambhar Lake"
-    ]
-  },
-  "11": {
-    "name": "Sikkim",
-    "capital": "Gangtok",
-    "zone": "Eastern Himalaya below Khangchendzonga",
-    "drainage": "Teesta and its tributaries (Lachung, Lachen); the Teesta rises at Tso Lhamo.",
-    "forest": "Himalayan temperate to alpine; orchids and rhododendron; Khangchendzonga and Fambong Lho.",
-    "exam_notes": [
-      "Khangchendzonga National Park is a UNESCO mixed (natural and cultural) site, inscribed in 2016.",
-      "Sikkim became India's first fully organic state in 2016.",
-      "The state became the 22nd state in 1975; Nathu La on the China border is a trade pass at 4,310 m."
-    ],
-    "heritage_sites": [
-      "Khangchendzonga National Park (UNESCO)",
-      "Rumtek Monastery",
-      "Nathu La",
-      "Yumthang Valley"
-    ]
-  },
-  "33": {
-    "name": "Tamil Nadu",
-    "capital": "Chennai",
-    "zone": "Coromandel coast and the Deccan plateau, with the Nilgiri and Cardamom hills",
-    "drainage": "Kaveri, Vaigai, Palar and Thamirabarani; the Kaveri delta is the state's rice belt.",
-    "forest": "Tropical dry deciduous and thorn; Western Ghats evergreen in the Nilgiris and Anamalai.",
-    "exam_notes": [
-      "The Gulf of Mannar is a biosphere reserve with coral reefs and 21 islands; Point Calimere is a Ramsar site.",
-      "Dhanushkodi and Rameswaram lie on the Pamban channel facing Sri Lanka.",
-      "The Brihadisvara temples at Thanjavur and Gangaikonda Cholapuram, Airavatesvara at Darasuram, Mahabalipuram and the Nilgiri Mountain Railway are UNESCO sites."
-    ],
-    "heritage_sites": [
-      "Mahabalipuram (UNESCO)",
-      "Brihadisvara Temple, Thanjavur (UNESCO)",
-      "Airavatesvara Temple (UNESCO)",
-      "Nilgiri Mountain Railway (UNESCO)",
-      "Gulf of Mannar"
-    ]
-  },
-  "36": {
-    "name": "Telangana",
-    "capital": "Hyderabad",
-    "zone": "Telangana plateau on the Deccan, drained by the Godavari and Krishna",
-    "drainage": "Godavari, Krishna, Musi and Manjira; the Kaleshwaram project lifts Godavari water to the plateau.",
-    "forest": "Tropical dry deciduous; Kawal and Amrabad tiger reserves; Nallamala and Eturnagaram.",
-    "exam_notes": [
-      "Telangana was formed on 2 June 2014 as the 29th state, carved out of Andhra Pradesh.",
-      "The Ramappa (Rudreshwara) temple at Palampet became a UNESCO site in 2021, the only Kakatiya temple on the list.",
-      "Hyderabad's Charminar (1591) and Golconda Fort are the state's best-known monuments; the city grew around the Musi river."
-    ],
-    "heritage_sites": [
-      "Ramappa Temple (UNESCO)",
-      "Charminar",
-      "Golconda Fort",
-      "Warangal Fort"
-    ]
-  },
-  "16": {
-    "name": "Tripura",
-    "capital": "Agartala",
-    "zone": "Tripura hills and the alluvial plains of the Haora and Gomti",
-    "drainage": "Gomti, Haora, Manu and Feni; most rivers rise in the hills and flow west into Bangladesh.",
-    "forest": "Tropical evergreen and semi-evergreen; bamboo and cane; Sepahijala and Trishna reserves.",
-    "exam_notes": [
-      "Rudrasagar Lake, with Neermahal palace on an island, is a Ramsar site.",
-      "Tripura is almost entirely surrounded by Bangladesh, with a border of about 856 km.",
-      "Unakoti in Unakoti district has rock-cut Shaiva carvings dated to the 8th-9th century."
-    ],
-    "heritage_sites": [
-      "Neermahal and Rudrasagar Lake",
-      "Ujjayanta Palace",
-      "Unakoti",
-      "Chabimura"
-    ]
-  },
-  "09": {
-    "name": "Uttar Pradesh",
-    "capital": "Lucknow",
-    "zone": "Upper and middle Ganga plain, with Bundelkhand in the south",
-    "drainage": "Ganga, Yamuna, Ghaghara, Gomti, Ramganga and Betwa; the Ganga-Yamuna confluence is at Prayagraj.",
-    "forest": "Tropical dry deciduous; Dudhwa tiger reserve and the terai grasslands along the Nepal border.",
-    "exam_notes": [
-      "Uttar Pradesh is India's most populous state and the largest producer of sugarcane and wheat.",
-      "The Taj Mahal, Agra Fort and Fatehpur Sikri are UNESCO sites; Sarnath near Varanasi is on the tentative list.",
-      "The Ganga enters the plains at Haridwar in Uttarakhand and the Yamuna joins it at Triveni Sangam, Prayagraj."
-    ],
-    "heritage_sites": [
-      "Taj Mahal (UNESCO)",
-      "Agra Fort (UNESCO)",
-      "Fatehpur Sikri (UNESCO)",
-      "Sarnath",
-      "Dudhwa National Park"
-    ]
-  },
-  "05": {
-    "name": "Uttarakhand",
-    "capital": "Dehradun (Gairsain is the summer capital)",
-    "zone": "Western Himalaya — Garhwal and Kumaon, from the Siwaliks to the Great Himalaya",
-    "drainage": "Ganga (Bhagirathi and Alaknanda), Yamuna (Tons), Kali and Ramganga.",
-    "forest": "Himalayan temperate and alpine; oak, deodar, chir pine; Nanda Devi and Valley of Flowers.",
-    "exam_notes": [
-      "Jim Corbett, established in 1936 as Hailey National Park, is India's oldest national park.",
-      "Nanda Devi Biosphere Reserve and the Valley of Flowers are UNESCO sites; the Valley of Flowers is also a Ramsar-linked alpine meadow.",
-      "The state was carved out of Uttar Pradesh on 9 November 2000 and became the 27th state."
-    ],
-    "heritage_sites": [
-      "Nanda Devi National Park (UNESCO)",
-      "Valley of Flowers (UNESCO)",
-      "Kedarnath",
-      "Badrinath",
-      "Jim Corbett National Park"
-    ]
-  },
-  "19": {
-    "name": "West Bengal",
-    "capital": "Kolkata",
-    "zone": "Ganga-Brahmaputra delta and the Darjeeling Himalaya in the north",
-    "drainage": "Hooghly (a Ganga distributary), Damodar, Teesta and Mahananda; the Farakka barrage diverts Ganga water to the Hooghly.",
-    "forest": "Sundarbans mangroves, terai sal forest and Himalayan temperate forest around Darjeeling.",
-    "exam_notes": [
-      "The Sundarbans is a UNESCO site and the world's largest mangrove forest, shared with Bangladesh.",
-      "The Darjeeling Himalayan Railway, opened in 1881, is a UNESCO mountain railway.",
-      "Shantiniketan, Rabindranath Tagore's university town, became a UNESCO site in 2023."
-    ],
-    "heritage_sites": [
-      "Sundarbans National Park (UNESCO)",
-      "Darjeeling Himalayan Railway (UNESCO)",
-      "Shantiniketan (UNESCO)",
-      "Victoria Memorial"
-    ]
-  }
+ "_meta": {
+  "note": "Study notes keyed by Census st_code, the same key carried by every boundary feature. Geometry lives in data/india-states.geojson and data/districts/*.geojson; these facts are edited without touching them.",
+  "sources": "Capitals and statehood facts: Government of India. Physiographic zones and drainage: NCERT Class XI, India Physical Environment. Protected areas: Wildlife Institute of India / MoEFCC. Heritage: UNESCO World Heritage List. Areas shown in the panel are computed from the boundary data, not from Census tables.",
+  "history_note": "The `history` field is a two-sentence historical orientation per state: the formation date of the present unit and one or two named polities or events. It is written for this atlas from the standard political history taught in NCERT Class XI-XII and from the statutes that created each state (States Reorganisation Act 1956, Punjab Reorganisation Act 1966, Bihar/Jharkhand and Madhya Pradesh/Chhattisgarh Acts 2000, Andhra Pradesh Reorganisation Act 2014, Jammu and Kashmir Reorganisation Act 2019). It carries no figure that the atlas cannot show elsewhere."
+ },
+ "35": {
+  "name": "Andaman and Nicobar Islands",
+  "capital": "Port Blair",
+  "zone": "Island arc — Bay of Bengal",
+  "drainage": "No major rivers; short hill streams. Andaman Sea to the east, Bay of Bengal to the west.",
+  "forest": "Tropical evergreen and semi-evergreen; about 85% of the territory is forest.",
+  "exam_notes": [
+   "Barren Island is India's only active volcano; Narcondam is dormant.",
+   "Indira Point on Great Nicobar is the southernmost point of India.",
+   "Ten Degree Channel separates the Andaman group from the Nicobar group; Duncan Passage separates South Andaman from Little Andaman."
+  ],
+  "heritage_sites": [
+   "Cellular Jail, Port Blair",
+   "Barren Island",
+   "Indira Point"
+  ],
+  "history": "A penal settlement from 1858, when the Cellular Jail at Port Blair was begun; occupied by Japan between 1942 and 1945, and the base of Subhas Chandra Bose's Azad Hind administration in 1943-45."
+ },
+ "37": {
+  "name": "Andhra Pradesh",
+  "capital": "Amaravati",
+  "zone": "Coastal plains of Andhra and the Eastern Ghats, with the Rayalaseema plateau inland",
+  "drainage": "Godavari and Krishna deltas; Penna and Tungabhadra. Coastline about 975 km.",
+  "forest": "Tropical dry deciduous in the Eastern Ghats; Nallamala and Papikonda hill ranges.",
+  "exam_notes": [
+   "The Godavari and Krishna deltas form the rice granary known as the Northern Circars.",
+   "Sriharikota, India's spaceport (SHAR), sits on Pulicat Lake, a brackish lagoon shared with Tamil Nadu.",
+   "Kolleru Lake between the two deltas is a Ramsar site; the state was reorganised on 2 June 2014 when Telangana was carved out."
+  ],
+  "heritage_sites": [
+   "Tirumala Venkateswara Temple",
+   "Lepakshi",
+   "Amaravati Stupa",
+   "Undavalli Caves"
+  ],
+  "history": "The first state formed on a language basis, on 1 October 1953, from the Telugu districts of Madras; enlarged in 1956 with Hyderabad State and bifurcated on 2 June 2014. The Satavahana and Ikshvaku capitals and the Vijayanagara site at Lepakshi are here."
+ },
+ "12": {
+  "name": "Arunachal Pradesh",
+  "capital": "Itanagar",
+  "zone": "Eastern Himalaya, from the Siwalik foothills to the Great Himalaya",
+  "drainage": "Siang (the Tsangpo entering India), Subansiri, Kameng, Lohit and Tirap, all tributaries of the Brahmaputra.",
+  "forest": "Dense tropical evergreen to alpine; the state has the largest forest cover in the Northeast.",
+  "exam_notes": [
+   "Namdapha National Park is the only park in India with four big cats — tiger, leopard, snow leopard and clouded leopard.",
+   "The Siang is the name of the Brahmaputra in Arunachal Pradesh; it becomes the Dihang after the Siang and Lohit meet.",
+   "Ziro valley, home of the Apatani, is on India's UNESCO tentative list for its wet-rice cultivation system."
+  ],
+  "heritage_sites": [
+   "Tawang Monastery",
+   "Ziro valley (tentative list)",
+   "Malinithan",
+   "Bhismaknagar"
+  ],
+  "history": "Administered as the North East Frontier Agency after 1914, when the McMahon Line was drawn at the Simla Convention; a union territory in 1972 and the twenty-fourth state on 20 February 1987."
+ },
+ "18": {
+  "name": "Assam",
+  "capital": "Dispur",
+  "zone": "Brahmaputra valley, Barak valley and the Karbi Anglong–North Cachar hills",
+  "drainage": "Brahmaputra with Subansiri, Manas, Dhansiri; Barak river in the south.",
+  "forest": "Tropical wet evergreen, semi-evergreen and extensive grassland floodplains.",
+  "exam_notes": [
+   "Kaziranga National Park holds about two-thirds of the world's one-horned rhinoceros population.",
+   "Majuli, in the Brahmaputra, is the largest river island in the world.",
+   "The Moidams of the Ahom dynasty at Charaideo were inscribed as a UNESCO World Heritage Site in 2024."
+  ],
+  "heritage_sites": [
+   "Kaziranga National Park",
+   "Manas Wildlife Sanctuary",
+   "Moidams of Charaideo",
+   "Kamakhya Temple"
+  ],
+  "history": "The Ahom kingdom held the Brahmaputra valley from 1228 until the Treaty of Yandabo in 1826; Assam became a separate province in 1912 and a state in 1950."
+ },
+ "10": {
+  "name": "Bihar",
+  "capital": "Patna",
+  "zone": "Middle Ganga plain",
+  "drainage": "Ganga, with Ghaghara, Gandak, Kosi and Son. The Kosi is called the 'sorrow of Bihar' for shifting its course.",
+  "forest": "Among the least forested states; dry deciduous patches in the Chhotanagpur fringe and Valmiki reserve.",
+  "exam_notes": [
+   "Nalanda Mahavihara, a monastic university from the 5th century CE, became a UNESCO site in 2016.",
+   "Bodh Gaya's Mahabodhi Temple complex marks the place of the Buddha's enlightenment.",
+   "Kanwar Lake in Begusarai is a Ramsar site; the state is India's largest producer of litchi and makhana."
+  ],
+  "heritage_sites": [
+   "Mahabodhi Temple, Bodh Gaya",
+   "Nalanda Mahavihara",
+   "Vikramshila ruins",
+   "Barabar Caves"
+  ],
+  "history": "Ancient Magadha, the seat of the Maurya and Gupta empires, with Pataliputra as their capital; separated from Bengal in 1912 and, with Orissa, made a province. The 1857 rising at Jagdishpur is associated with Kunwar Singh."
+ },
+ "04": {
+  "name": "Chandigarh",
+  "capital": "Chandigarh",
+  "zone": "Indo-Gangetic plain at the foot of the Siwaliks",
+  "drainage": "No river; Sukhna Lake is a man-made lake fed by the Sukhna choe.",
+  "forest": "City parks and the Sukhna wildlife sanctuary; reserved forest on the Siwalik slope.",
+  "exam_notes": [
+   "Planned by Le Corbusier with Pierre Jeanneret, Maxwell Fry and Jane Drew in the 1950s.",
+   "The Capitol Complex was inscribed as a UNESCO World Heritage Site in 2016 under Le Corbusier's architectural work.",
+   "A Union Territory and the joint capital of Punjab and Haryana, created in 1966 on linguistic reorganisation."
+  ],
+  "heritage_sites": [
+   "The Capitol Complex (UNESCO)",
+   "Sukhna Lake",
+   "Rock Garden"
+  ],
+  "history": "Built after Partition as the joint capital of Punjab and Haryana to Le Corbusier's plan, on land transferred from Punjab; a union territory from 1 November 1966."
+ },
+ "22": {
+  "name": "Chhattisgarh",
+  "capital": "Raipur",
+  "zone": "Chhattisgarh basin and the Bastar plateau, with the Maikal hills in the north",
+  "drainage": "Mahanadi and its tributaries (Seonath, Hasdeo, Indravati); part of the Godavari basin in Bastar.",
+  "forest": "Sal-dominated tropical dry and moist deciduous; one of the more forested states by proportion.",
+  "exam_notes": [
+   "Chitrakote Falls on the Indravati is called the 'Niagara of India'.",
+   "Bailadila in Dantewada is a major iron-ore deposit; Korba is a thermal power hub.",
+   "Achanakmar-Amarkantak is a biosphere reserve spanning the Maikal range."
+  ],
+  "heritage_sites": [
+   "Chitrakote Falls",
+   "Kutumsar Caves",
+   "Sirpur",
+   "Bhoramdeo Temple"
+  ],
+  "history": "Created on 1 November 2000 from eastern Madhya Pradesh. Ancient Dakshina Kosala, the Kalachuri kingdom of Ratanpur and the Bastar princely state belong to its history."
+ },
+ "26": {
+  "name": "Dadra and Nagar Haveli and Daman and Diu",
+  "capital": "Daman",
+  "zone": "Konkan coast and the western Deccan fringe",
+  "drainage": "Daman Ganga and Kolak rivers; Arabian Sea coast.",
+  "forest": "Moist deciduous patches on the Sahyadri slope; mangroves along the Daman coast.",
+  "exam_notes": [
+   "Formed on 26 January 2020 by merging Dadra and Nagar Haveli with Daman and Diu.",
+   "Silvassa is the administrative centre of the Dadra and Nagar Haveli part; Daman is the capital of the merged territory.",
+   "The territory is made of four disconnected parcels, three on the coast and one inland."
+  ],
+  "heritage_sites": [
+   "Diu Fort",
+   "St Paul's Church, Diu",
+   "Bom Jesus Church, Daman",
+   "Vanganga Lake"
+  ],
+  "history": "Portuguese territory from the sixteenth century. Dadra and Nagar Haveli was liberated in 1954 and merged in 1961, Daman and Diu was taken in December 1961, and the two were merged into one union territory on 26 January 2020."
+ },
+ "07": {
+  "name": "Delhi",
+  "capital": "New Delhi",
+  "zone": "Indo-Gangetic plain, with the Aravalli ridge and the Yamuna floodplain",
+  "drainage": "Yamuna, with the Najafgarh drain and the Agra and Gurgaon canals.",
+  "forest": "Ridge scrub forest and the Asola Bhatti wildlife sanctuary; sparse tree cover in built-up areas.",
+  "exam_notes": [
+   "Three UNESCO World Heritage Sites: Red Fort, Qutb Minar and Humayun's Tomb.",
+   "The Aravalli ridge inside Delhi is the northernmost outcrop of the Aravalli system.",
+   "New Delhi was inaugurated as the capital in 1931; Delhi became the National Capital Territory in 1991."
+  ],
+  "heritage_sites": [
+   "Red Fort",
+   "Qutb Minar",
+   "Humayun's Tomb",
+   "Lodhi Gardens"
+  ],
+  "history": "Seven cities rose and fell here — Qila Rai Pithora, Siri, Tughlaqabad, Jahanpanah, Firozabad, Dinpanah and Shahjahanabad — and Delhi was the capital of the Delhi Sultanate and the Mughal empire. It became the capital of British India in 1911 and of the Republic in 1950."
+ },
+ "30": {
+  "name": "Goa",
+  "capital": "Panaji",
+  "zone": "Konkan coast backed by the Western Ghats",
+  "drainage": "Mandovi and Zuari estuaries; Terekhol and Chapora in the north.",
+  "forest": "Tropical evergreen and semi-evergreen on the Ghat slope; mangroves in the estuaries.",
+  "exam_notes": [
+   "The Western Ghats, a UNESCO natural site, run along Goa's eastern edge.",
+   "Dudhsagar Falls on the Mandovi is one of India's tallest waterfalls.",
+   "Goa was a Portuguese territory until 1961 and a state only from 1987, after the Konkani language agitation."
+  ],
+  "heritage_sites": [
+   "Churches and Convents of Goa, Old Goa (UNESCO)",
+   "Basilica of Bom Jesus",
+   "Dudhsagar Falls"
+  ],
+  "history": "Portuguese from 1510, when Afonso de Albuquerque took Goa, until Operation Vijay in December 1961. Goa was a union territory with Daman and Diu, and became a state on 30 May 1987."
+ },
+ "24": {
+  "name": "Gujarat",
+  "capital": "Gandhinagar",
+  "zone": "Kachchh, the Kathiawar peninsula, and the Gujarat alluvial plain",
+  "drainage": "Narmada, Tapi, Mahi and Sabarmati; the Narmada canal serves Saurashtra and Kachchh.",
+  "forest": "Dry deciduous and thorn forest; Gir and the Banni grassland; mangroves in the Gulf of Kachchh.",
+  "exam_notes": [
+   "Gujarat has the longest coastline of any state, about 1,600 km.",
+   "Gir National Park is the last wild home of the Asiatic lion.",
+   "Dholavira, an Indus Valley city on Khadir island in Kachchh, became a UNESCO site in 2021; Lothal, the dockyard town, is on the tentative list."
+  ],
+  "heritage_sites": [
+   "Rani ki Vav, Patan (UNESCO)",
+   "Champaner-Pavagadh (UNESCO)",
+   "Dholavira (UNESCO)",
+   "Lothal",
+   "Gir National Park"
+  ],
+  "history": "Bombay State was divided on 1 May 1960 and Gujarat formed from its Gujarati-speaking districts. Anarta, the Chaulukya capital at Patan, the Solanki and Vaghela period, and the 1930 Dandi march at Navsari district's Dandi belong here."
+ },
+ "06": {
+  "name": "Haryana",
+  "capital": "Chandigarh",
+  "zone": "Indo-Gangetic plain with the Aravalli outlier in the south",
+  "drainage": "Yamuna on the eastern border; Ghaggar and the Western Yamuna canal.",
+  "forest": "Sparse thorn and dry deciduous; Aravalli scrub in the south, Kalesar and Sultanpur reserves.",
+  "exam_notes": [
+   "Sultanpur National Park is a bird sanctuary on the Central Asian flyway.",
+   "Rakhigarhi in Hisar district is one of the largest Indus Valley Civilisation sites.",
+   "Kurukshetra, the Mahabharata battlefield, is also the site of Jyotisar and the Brahma Sarovar."
+  ],
+  "heritage_sites": [
+   "Kurukshetra",
+   "Surajkund",
+   "Rakhigarhi",
+   "Sultanpur National Park"
+  ],
+  "history": "Created on 1 November 1966 by the Punjab Reorganisation Act. The battlefield of Kurukshetra, Thanesar and the 1857 centres at Rewari and Rohtak sit in the state."
+ },
+ "02": {
+  "name": "Himachal Pradesh",
+  "capital": "Shimla",
+  "zone": "Western Himalaya — Punjab Himalaya, from the Siwaliks to the Great Himalaya",
+  "drainage": "Sutlej, Beas, Ravi and Chenab (Chandra-Bhaga); the Sutlej enters from Tibet at Shipki La.",
+  "forest": "Himalayan moist temperate and sub-alpine; deodar, blue pine, oak, rhododendron.",
+  "exam_notes": [
+   "Great Himalayan National Park became a UNESCO natural site in 2014 for Himalayan biodiversity.",
+   "Chandratal in Spiti is a Ramsar site; the Atal Tunnel (2020) connects Manali to Lahaul under the Rohtang Pass.",
+   "The Kalka-Shimla Railway is a UNESCO mountain railway, opened in 1903."
+  ],
+  "heritage_sites": [
+   "Great Himalayan National Park (UNESCO)",
+   "Kalka-Shimla Railway (UNESCO)",
+   "Tabo Monastery",
+   "Key Monastery"
+  ],
+  "history": "Formed in 1948 by merging about thirty Punjab hill princely states, including Mandi, Suket and Chamba; a Part C state, then a union territory in 1956, and the eighteenth state on 25 January 1971."
+ },
+ "01": {
+  "name": "Jammu and Kashmir",
+  "capital": "Srinagar (summer), Jammu (winter)",
+  "zone": "Western Himalaya — Pir Panjal, Zanskar and the Kashmir valley",
+  "drainage": "Jhelum and its tributaries (Lidder, Sind); Chenab and Tawi in Jammu.",
+  "forest": "Temperate conifer and alpine; chinar, deodar and blue pine; Dachigam reserve.",
+  "exam_notes": [
+   "Wular Lake is India's largest freshwater lake; Dal and Wular are both Ramsar sites.",
+   "Dachigam National Park protects the Hangul (Kashmir stag).",
+   "The Kashmir valley is a tectonic basin drained by the Jhelum, and saffron is grown on the Karewa terraces of Pampore."
+  ],
+  "heritage_sites": [
+   "Shalimar Bagh",
+   "Martand Sun Temple",
+   "Vaishno Devi",
+   "Dachigam National Park"
+  ],
+  "history": "Dogra rule from 1846, when Jammu and Kashmir was created by the Treaty of Amritsar; Maharaja Hari Singh signed the Instrument of Accession in October 1947. The Jammu and Kashmir Reorganisation Act, 2019 replaced the state with two union territories on 31 October 2019."
+ },
+ "20": {
+  "name": "Jharkhand",
+  "capital": "Ranchi",
+  "zone": "Chota Nagpur plateau",
+  "drainage": "Damodar, Subarnarekha, North Koel and Mayurakshi; the Damodar Valley Corporation was India's first multipurpose project.",
+  "forest": "Sal-dominated tropical dry and moist deciduous; Betla and Palamu reserves.",
+  "exam_notes": [
+   "Betla was among the first nine tiger reserves declared in 1973-74 under Project Tiger.",
+   "The Chota Nagpur plateau holds coal (Jharia), iron, copper (Ghatsila) and uranium (Jaduguda).",
+   "The state was carved out of Bihar on 15 November 2000."
+  ],
+  "heritage_sites": [
+   "Betla National Park",
+   "Parasnath",
+   "Maluti Temples",
+   "Hundru Falls"
+  ],
+  "history": "Created on 15 November 2000 from the southern districts of Bihar, the twenty-eighth state. The Chhotanagpur plateau carries the Munda and Oraon agrarian movements and the 1855 Santhal Hul."
+ },
+ "29": {
+  "name": "Karnataka",
+  "capital": "Bengaluru",
+  "zone": "Deccan plateau, with the Malnad hill country and the Kanara coastal strip",
+  "drainage": "Krishna, Kaveri, Tungabhadra, Sharavathi and Netravati; the Kaveri dispute with Tamil Nadu.",
+  "forest": "Moist deciduous and evergreen in the Western Ghats; Bandipur and Nagarhole are tiger reserves.",
+  "exam_notes": [
+   "Jog Falls on the Sharavathi is among India's highest plunge waterfalls.",
+   "Hampi, the Vijayanagara capital, and Pattadakal are UNESCO sites; Belur and Halebidu are on the tentative list.",
+   "Karnataka is India's largest coffee-producing state, with Kodagu, Chikkamagaluru and Hassan the main growing districts."
+  ],
+  "heritage_sites": [
+   "Hampi (UNESCO)",
+   "Pattadakal (UNESCO)",
+   "Western Ghats (UNESCO)",
+   "Belur and Halebidu",
+   "Badami Caves"
+  ],
+  "history": "Mysore State was renamed Karnataka on 1 November 1973. The Vijayanagara empire ruled from Hampi between 1336 and 1646, the Wodeyars from Mysore, and the Bahmani and Bijapur sultanates contested the Deccan here."
+ },
+ "32": {
+  "name": "Kerala",
+  "capital": "Thiruvananthapuram",
+  "zone": "Coastal plains, midland and the Western Ghats",
+  "drainage": "44 west-flowing rivers, of which Periyar and Bharathapuzha are the longest; Vembanad and Ashtamudi lakes.",
+  "forest": "Tropical evergreen and semi-evergreen; Silent Valley and Periyar reserves.",
+  "exam_notes": [
+   "Vembanad is India's longest lake and a Ramsar site; Kuttanad farming is practised below sea level.",
+   "Silent Valley National Park is part of the Nilgiri biosphere and the Western Ghats UNESCO site.",
+   "Kerala has the highest literacy rate and the highest sex ratio among the states in Census 2011."
+  ],
+  "heritage_sites": [
+   "Western Ghats (UNESCO)",
+   "Silent Valley National Park",
+   "Padmanabhaswamy Temple",
+   "Bekal Fort"
+  ],
+  "history": "Formed on 1 November 1956 from Travancore-Cochin, which had merged in 1949, and the Malabar district of Madras. The Chera country, the Zamorin's Calicut and the 1919-22 temple entry movements belong to its history."
+ },
+ "38": {
+  "name": "Ladakh",
+  "capital": "Leh and Kargil",
+  "zone": "Trans-Himalaya — Ladakh range, Karakoram and the Changthang plateau",
+  "drainage": "Indus, Zanskar, Shyok and Nubra; Pangong Tso drains internally, with no outlet to the sea.",
+  "forest": "Almost treeless cold desert; juniper and willow in sheltered valleys.",
+  "exam_notes": [
+   "Pangong Tso and Tso Moriri are Ramsar sites; Tso Kar is a third.",
+   "Hemis National Park is a snow-leopard reserve and the largest national park in South Asia by area.",
+   "Ladakh became a Union Territory on 31 October 2019, separated from Jammu and Kashmir."
+  ],
+  "heritage_sites": [
+   "Hemis Monastery",
+   "Leh Palace",
+   "Alchi Monastery",
+   "Tso Moriri"
+  ],
+  "history": "The Namgyal dynasty ruled Ladakh from the fifteenth century until the Dogra conquest of 1834-41; the region was made a union territory on 31 October 2019. Leh's palace and the Hemis monastery date from the Namgyal period."
+ },
+ "31": {
+  "name": "Lakshadweep",
+  "capital": "Kavaratti",
+  "zone": "Coral archipelago on the Laccadive-Chagos ridge, Arabian Sea",
+  "drainage": "No rivers; freshwater lenses in the coral sand.",
+  "forest": "No forest; coconut palm and sea-grass beds; coral reefs.",
+  "exam_notes": [
+   "India's only coral atolls; 36 islands, of which 10 are inhabited.",
+   "Nine Degree Channel separates Kavaratti from Minicoy; Eight Degree Channel separates Minicoy from the Maldives.",
+   "Pitti Bird Sanctuary is a nesting site for terns; Minicoy is the southernmost island."
+  ],
+  "heritage_sites": [
+   "Kavaratti Island",
+   "Minicoy Lighthouse",
+   "Pitti Bird Sanctuary"
+  ],
+  "history": "Administered as the Laccadive, Minicoy and Amindivi Islands from 1956 and renamed Lakshadweep in 1973; the islands carry an older Moplah and Arab trading record."
+ },
+ "23": {
+  "name": "Madhya Pradesh",
+  "capital": "Bhopal",
+  "zone": "Central Highlands — Malwa plateau, Vindhya and Satpura ranges, Bundelkhand",
+  "drainage": "Narmada and Tapi flow west; Son, Betwa, Chambal and Wainganga drain north and south.",
+  "forest": "Largest forest cover by area of any state; sal, teak and mixed deciduous.",
+  "exam_notes": [
+   "Kuno National Park hosts Project Cheetah, the 2022 reintroduction of cheetahs from Namibia and South Africa.",
+   "The Ken-Betwa link in Bundelkhand is India's first river-interlinking project under implementation.",
+   "Pachmarhi is a biosphere reserve on the Satpura; Sanchi, Bhimbetka and Khajuraho are UNESCO sites."
+  ],
+  "heritage_sites": [
+   "Khajuraho (UNESCO)",
+   "Sanchi Stupa (UNESCO)",
+   "Bhimbetka rock shelters (UNESCO)",
+   "Pachmarhi",
+   "Gwalior Fort"
+  ],
+  "history": "Formed in 1950 from the Central Provinces and Berar and enlarged in 1956 with Madhya Bharat, Vindhya Pradesh and Bhopal; the Parmara capital at Dhar, the Chandela temples at Khajuraho and the Gwalior state are its inheritance."
+ },
+ "27": {
+  "name": "Maharashtra",
+  "capital": "Mumbai (Nagpur hosts the winter session)",
+  "zone": "Deccan lava plateau, Konkan coast and the Western Ghats",
+  "drainage": "Godavari, Krishna, Bhima and Tapi; the Ghats form the water divide.",
+  "forest": "Tropical dry deciduous; Melghat, Tadoba-Andhari and Pench tiger reserves; mangroves along the coast.",
+  "exam_notes": [
+   "The Deccan Traps, one of the world's largest flood-basalt provinces, were erupted around 66 million years ago.",
+   "Lonar, a meteorite-impact crater lake in Buldhana, is a Ramsar site.",
+   "Ajanta, Ellora, Elephanta, Chhatrapati Shivaji Terminus and the Western Ghats are all UNESCO sites in the state."
+  ],
+  "heritage_sites": [
+   "Ajanta Caves (UNESCO)",
+   "Ellora Caves (UNESCO)",
+   "Elephanta Caves (UNESCO)",
+   "Chhatrapati Shivaji Terminus (UNESCO)",
+   "Western Ghats (UNESCO)"
+  ],
+  "history": "Bombay State was divided on 1 May 1960 and Maharashtra formed from its Marathi-speaking districts. Shivaji's coronation at Raigad in 1674, the Peshwa administration at Pune and the Maratha confederacy belong to the state's record."
+ },
+ "14": {
+  "name": "Manipur",
+  "capital": "Imphal",
+  "zone": "Imphal valley ringed by the Manipur hills",
+  "drainage": "Imphal river drains into Loktak Lake; the Barak rises in the southern hills.",
+  "forest": "Tropical evergreen and semi-evergreen; bamboo brakes and oak-pine.",
+  "exam_notes": [
+   "Loktak is a floating lake with phumdis; Keibul Lamjao on it is the world's only floating national park.",
+   "The Sangai (brow-antlered deer) is found only in Keibul Lamjao.",
+   "Manipur was a princely state that acceded in 1949 and became a Union Territory in 1956, then a state in 1972."
+  ],
+  "heritage_sites": [
+   "Keibul Lamjao National Park",
+   "Loktak Lake",
+   "Kangla Fort",
+   "Ima Keithel"
+  ],
+  "history": "A princely state under the Ningthouja dynasty, merged into India in 1949, made a union territory in 1956 and a state on 21 January 1972. The Kangla fort and the Anglo-Manipur War of 1891 belong to its record."
+ },
+ "17": {
+  "name": "Meghalaya",
+  "capital": "Shillong",
+  "zone": "Khasi, Jaintia and Garo hills — a northeastern extension of the peninsular block",
+  "drainage": "Umiam, Myntdu and Simsang; the plateau edge gives some of India's highest rainfall.",
+  "forest": "Subtropical broadleaf, sacred groves and bamboo; Nokrek and Balpakram reserves.",
+  "exam_notes": [
+   "Mawsynram and Cherrapunji record the highest rainfall in the world; the rain is orographic, from the Khasi hills blocking the Bay of Bengal monsoon.",
+   "Nokrek is a biosphere reserve and holds the wild citrus gene pool, including Citrus indica.",
+   "Living root bridges are trained from Ficus elastica by the Khasi and Jaintia."
+  ],
+  "heritage_sites": [
+   "Living Root Bridges",
+   "Nokrek Biosphere Reserve",
+   "Mawlynnong",
+   "Elephant Falls"
+  ],
+  "history": "The Khasi, Jaintia and Garo hills, given limited autonomy in 1952 and made an autonomous state within Assam on 2 April 1970, before becoming a full state on 21 January 1972."
+ },
+ "15": {
+  "name": "Mizoram",
+  "capital": "Aizawl",
+  "zone": "Mizo (Lushai) hills, north-south folded ranges",
+  "drainage": "Tlawng, Chhimtuipui (Kolodyne) and Khawthlangtuipui; the Kolodyne drains to Myanmar.",
+  "forest": "Tropical evergreen and bamboo forest; jhum cultivation is traditional.",
+  "exam_notes": [
+   "Mizoram had the highest literacy rate among the states in Census 2011.",
+   "Phawngpui (Blue Mountain) is the highest peak; Dampa is a tiger reserve.",
+   "Mautam is the bamboo flowering cycle that brings a rat population surge and famine, roughly every 48 years."
+  ],
+  "heritage_sites": [
+   "Phawngpui National Park",
+   "Reiek Tlang",
+   "Vantawng Falls",
+   "Dampa Tiger Reserve"
+  ],
+  "history": "The Lushai Hills district of Assam, made a union territory in 1972 and the twenty-third state on 20 February 1987, after the 1986 Mizo Accord."
+ },
+ "13": {
+  "name": "Nagaland",
+  "capital": "Kohima",
+  "zone": "Naga hills along the Assam-Myanmar border",
+  "drainage": "Doyang and Dhansiri (Brahmaputra basin); Tizu drains to the Chindwin.",
+  "forest": "Tropical evergreen and sub-tropical broadleaf; Intanki (Ntangki) and Puliebadze reserves.",
+  "exam_notes": [
+   "The Hornbill Festival, held every December at Kisama near Kohima, is the state's cultural showcase.",
+   "Mount Saramati on the Myanmar border is the highest peak in Nagaland.",
+   "Nagaland became a state in 1963, the first to be created on a linguistic-cultural basis in the Northeast."
+  ],
+  "heritage_sites": [
+   "Kohima War Cemetery",
+   "Dzükou Valley",
+   "Kisama Heritage Village",
+   "Intanki National Park"
+  ],
+  "history": "Created on 1 December 1963 from the Naga Hills and Tuensang area, the sixteenth state, after the 1960 agreement with the Naga People's Convention."
+ },
+ "21": {
+  "name": "Odisha",
+  "capital": "Bhubaneswar",
+  "zone": "Eastern Ghats and the coastal plains of the Mahanadi delta",
+  "drainage": "Mahanadi, Brahmani, Baitarani, Subarnarekha and Rushikulya; Hirakud is one of the longest dams.",
+  "forest": "Tropical moist deciduous; Simlipal and Satkosia; mangroves in Bhitarkanika.",
+  "exam_notes": [
+   "Chilika is India's largest brackish-water lagoon and a Ramsar site; it is famous for Irrawaddy dolphins.",
+   "Bhitarkanika has India's second largest mangrove cover and a large saltwater crocodile population.",
+   "The Konark Sun Temple is a UNESCO site; the Chandrabhaga fair and the Rath Yatra at Puri are linked to it."
+  ],
+  "heritage_sites": [
+   "Konark Sun Temple (UNESCO)",
+   "Jagannath Temple, Puri",
+   "Lingaraj Temple",
+   "Chilika Lake"
+  ],
+  "history": "Ancient Kalinga and Utkala, where the Kalinga War of 261 BCE was fought; a separate province on 1 April 1936 and the first state reorganised on a language basis in 1950. The name was spelt Orissa until 2011."
+ },
+ "34": {
+  "name": "Puducherry",
+  "capital": "Puducherry",
+  "zone": "Four coastal enclaves on the Coromandel coast and in Kerala and Andhra Pradesh",
+  "drainage": "Short coastal streams; the Gingee river at Puducherry, the Arasalar at Karaikal.",
+  "forest": "No significant forest; casuarina plantations and mangrove patches at Karaikal.",
+  "exam_notes": [
+   "Four unconnected enclaves: Puducherry and Karaikal in Tamil Nadu, Mahe in Kerala and Yanam in Andhra Pradesh.",
+   "A former French colony, de facto transferred in 1954 and a Union Territory since 1963.",
+   "Auroville, an international township founded in 1968, is 10 km from Puducherry."
+  ],
+  "heritage_sites": [
+   "Auroville",
+   "French Quarter, Puducherry",
+   "Basilica of the Sacred Heart",
+   "Mahe"
+  ],
+  "history": "French India from 1674, with Pondicherry as the capital of the French establishments; transferred de facto in 1954 and de jure in 1962, and a union territory since."
+ },
+ "03": {
+  "name": "Punjab",
+  "capital": "Chandigarh",
+  "zone": "Indo-Gangetic plain — the Bist Doab and Malwa plain",
+  "drainage": "Sutlej, Beas and Ravi; the Indira Gandhi canal takes off from Harike.",
+  "forest": "Least forested state by proportion; shisham, kikar and eucalyptus plantations.",
+  "exam_notes": [
+   "Harike wetland, at the Sutlej-Beas confluence, is a Ramsar site and a bird sanctuary.",
+   "The Beas Conservation Reserve is a Ramsar site, declared for the Indus river dolphin and mahseer.",
+   "Punjab led the Green Revolution in India from the mid-1960s with wheat and rice."
+  ],
+  "heritage_sites": [
+   "Golden Temple, Amritsar",
+   "Jallianwala Bagh",
+   "Harike Wetland",
+   "Ropar"
+  ],
+  "history": "Annexed by the East India Company in 1849 after the Second Anglo-Sikh War and administered as part of the Punjab Province; partitioned in 1947, and divided again on 1 November 1966 when the Punjabi Suba created Haryana and transferred the hill areas to Himachal Pradesh."
+ },
+ "08": {
+  "name": "Rajasthan",
+  "capital": "Jaipur",
+  "zone": "Thar desert, the Aravalli range and the eastern plains",
+  "drainage": "Chambal, Banas and Luni; the Luni is the only river of the Thar that reaches the sea (Rann of Kachchh).",
+  "forest": "Thorn forest and dry deciduous; Ranthambore, Sariska and Mukundra tiger reserves.",
+  "exam_notes": [
+   "Rajasthan is the largest state by area; the Aravalli is among the oldest fold mountain systems in the world.",
+   "Keoladeo National Park at Bharatpur is a UNESCO site and a Ramsar wetland; Sambhar Lake is also Ramsar.",
+   "The Indira Gandhi canal, from Harike in Punjab, irrigates the Thar; the Hill Forts of Rajasthan are a UNESCO site."
+  ],
+  "heritage_sites": [
+   "Keoladeo National Park (UNESCO)",
+   "Hill Forts of Rajasthan (UNESCO)",
+   "Jantar Mantar, Jaipur (UNESCO)",
+   "Ranthambore",
+   "Sambhar Lake"
+  ],
+  "history": "Built from the Rajputana princely states, integrated in stages between 1948 and 1956; the name Rajasthan was adopted in 1949. Chittorgarh, Kumbhalgarh and Amber carry the Sisodia, Rathore and Kachhwaha record."
+ },
+ "11": {
+  "name": "Sikkim",
+  "capital": "Gangtok",
+  "zone": "Eastern Himalaya below Khangchendzonga",
+  "drainage": "Teesta and its tributaries (Lachung, Lachen); the Teesta rises at Tso Lhamo.",
+  "forest": "Himalayan temperate to alpine; orchids and rhododendron; Khangchendzonga and Fambong Lho.",
+  "exam_notes": [
+   "Khangchendzonga National Park is a UNESCO mixed (natural and cultural) site, inscribed in 2016.",
+   "Sikkim became India's first fully organic state in 2016.",
+   "The state became the 22nd state in 1975; Nathu La on the China border is a trade pass at 4,310 m."
+  ],
+  "heritage_sites": [
+   "Khangchendzonga National Park (UNESCO)",
+   "Rumtek Monastery",
+   "Nathu La",
+   "Yumthang Valley"
+  ],
+  "history": "The Namgyal monarchy ruled from 1642 under a British protectorate from 1890; Sikkim became the twenty-second state on 16 May 1975, after the 1975 referendum abolished the monarchy."
+ },
+ "33": {
+  "name": "Tamil Nadu",
+  "capital": "Chennai",
+  "zone": "Coromandel coast and the Deccan plateau, with the Nilgiri and Cardamom hills",
+  "drainage": "Kaveri, Vaigai, Palar and Thamirabarani; the Kaveri delta is the state's rice belt.",
+  "forest": "Tropical dry deciduous and thorn; Western Ghats evergreen in the Nilgiris and Anamalai.",
+  "exam_notes": [
+   "The Gulf of Mannar is a biosphere reserve with coral reefs and 21 islands; Point Calimere is a Ramsar site.",
+   "Dhanushkodi and Rameswaram lie on the Pamban channel facing Sri Lanka.",
+   "The Brihadisvara temples at Thanjavur and Gangaikonda Cholapuram, Airavatesvara at Darasuram, Mahabalipuram and the Nilgiri Mountain Railway are UNESCO sites."
+  ],
+  "heritage_sites": [
+   "Mahabalipuram (UNESCO)",
+   "Brihadisvara Temple, Thanjavur (UNESCO)",
+   "Airavatesvara Temple (UNESCO)",
+   "Nilgiri Mountain Railway (UNESCO)",
+   "Gulf of Mannar"
+  ],
+  "history": "The Madras Presidency, renamed Tamil Nadu on 14 January 1969. The Chola, Pandya and Pallava kingdoms, the Sangam corpus, and the Danish and French settlements at Tranquebar and Pondicherry sit on this coast."
+ },
+ "36": {
+  "name": "Telangana",
+  "capital": "Hyderabad",
+  "zone": "Telangana plateau on the Deccan, drained by the Godavari and Krishna",
+  "drainage": "Godavari, Krishna, Musi and Manjira; the Kaleshwaram project lifts Godavari water to the plateau.",
+  "forest": "Tropical dry deciduous; Kawal and Amrabad tiger reserves; Nallamala and Eturnagaram.",
+  "exam_notes": [
+   "Telangana was formed on 2 June 2014 as the 29th state, carved out of Andhra Pradesh.",
+   "The Ramappa (Rudreshwara) temple at Palampet became a UNESCO site in 2021, the only Kakatiya temple on the list.",
+   "Hyderabad's Charminar (1591) and Golconda Fort are the state's best-known monuments; the city grew around the Musi river."
+  ],
+  "heritage_sites": [
+   "Ramappa Temple (UNESCO)",
+   "Charminar",
+   "Golconda Fort",
+   "Warangal Fort"
+  ],
+  "history": "Carved out of Andhra Pradesh on 2 June 2014 as the twenty-ninth state. The Kakatiya capital at Warangal, the Qutb Shahi Golconda and the 1948 integration of Hyderabad State belong to its record."
+ },
+ "16": {
+  "name": "Tripura",
+  "capital": "Agartala",
+  "zone": "Tripura hills and the alluvial plains of the Haora and Gomti",
+  "drainage": "Gomti, Haora, Manu and Feni; most rivers rise in the hills and flow west into Bangladesh.",
+  "forest": "Tropical evergreen and semi-evergreen; bamboo and cane; Sepahijala and Trishna reserves.",
+  "exam_notes": [
+   "Rudrasagar Lake, with Neermahal palace on an island, is a Ramsar site.",
+   "Tripura is almost entirely surrounded by Bangladesh, with a border of about 856 km.",
+   "Unakoti in Unakoti district has rock-cut Shaiva carvings dated to the 8th-9th century."
+  ],
+  "heritage_sites": [
+   "Neermahal and Rudrasagar Lake",
+   "Ujjayanta Palace",
+   "Unakoti",
+   "Chabimura"
+  ],
+  "history": "Ruled by the Manikya dynasty of Tripura, merged into India in 1949, a union territory in 1956 and a state on 21 January 1972."
+ },
+ "09": {
+  "name": "Uttar Pradesh",
+  "capital": "Lucknow",
+  "zone": "Upper and middle Ganga plain, with Bundelkhand in the south",
+  "drainage": "Ganga, Yamuna, Ghaghara, Gomti, Ramganga and Betwa; the Ganga-Yamuna confluence is at Prayagraj.",
+  "forest": "Tropical dry deciduous; Dudhwa tiger reserve and the terai grasslands along the Nepal border.",
+  "exam_notes": [
+   "Uttar Pradesh is India's most populous state and the largest producer of sugarcane and wheat.",
+   "The Taj Mahal, Agra Fort and Fatehpur Sikri are UNESCO sites; Sarnath near Varanasi is on the tentative list.",
+   "The Ganga enters the plains at Haridwar in Uttarakhand and the Yamuna joins it at Triveni Sangam, Prayagraj."
+  ],
+  "heritage_sites": [
+   "Taj Mahal (UNESCO)",
+   "Agra Fort (UNESCO)",
+   "Fatehpur Sikri (UNESCO)",
+   "Sarnath",
+   "Dudhwa National Park"
+  ],
+  "history": "Administered as the North-Western Provinces and then the United Provinces of Agra and Oudh, renamed Uttar Pradesh in 1950. Kanpur, Lucknow and Jhansi were the principal centres of 1857."
+ },
+ "05": {
+  "name": "Uttarakhand",
+  "capital": "Dehradun (Gairsain is the summer capital)",
+  "zone": "Western Himalaya — Garhwal and Kumaon, from the Siwaliks to the Great Himalaya",
+  "drainage": "Ganga (Bhagirathi and Alaknanda), Yamuna (Tons), Kali and Ramganga.",
+  "forest": "Himalayan temperate and alpine; oak, deodar, chir pine; Nanda Devi and Valley of Flowers.",
+  "exam_notes": [
+   "Jim Corbett, established in 1936 as Hailey National Park, is India's oldest national park.",
+   "Nanda Devi Biosphere Reserve and the Valley of Flowers are UNESCO sites; the Valley of Flowers is also a Ramsar-linked alpine meadow.",
+   "The state was carved out of Uttar Pradesh on 9 November 2000 and became the 27th state."
+  ],
+  "heritage_sites": [
+   "Nanda Devi National Park (UNESCO)",
+   "Valley of Flowers (UNESCO)",
+   "Kedarnath",
+   "Badrinath",
+   "Jim Corbett National Park"
+  ],
+  "history": "Carved out of Uttar Pradesh on 9 November 2000 as Uttaranchal, the twenty-seventh state, and renamed Uttarakhand in 2007. The region carries the Garhwal and Kumaon hill kingdoms and the Gorkha expansion of the late eighteenth century."
+ },
+ "19": {
+  "name": "West Bengal",
+  "capital": "Kolkata",
+  "zone": "Ganga-Brahmaputra delta and the Darjeeling Himalaya in the north",
+  "drainage": "Hooghly (a Ganga distributary), Damodar, Teesta and Mahananda; the Farakka barrage diverts Ganga water to the Hooghly.",
+  "forest": "Sundarbans mangroves, terai sal forest and Himalayan temperate forest around Darjeeling.",
+  "exam_notes": [
+   "The Sundarbans is a UNESCO site and the world's largest mangrove forest, shared with Bangladesh.",
+   "The Darjeeling Himalayan Railway, opened in 1881, is a UNESCO mountain railway.",
+   "Shantiniketan, Rabindranath Tagore's university town, became a UNESCO site in 2023."
+  ],
+  "heritage_sites": [
+   "Sundarbans National Park (UNESCO)",
+   "Darjeeling Himalayan Railway (UNESCO)",
+   "Shantiniketan (UNESCO)",
+   "Victoria Memorial"
+  ],
+  "history": "The core of the Bengal Presidency and of the 1947 partition of Bengal; a state of the Union from 1950. Plassey, Chinsurah and Barasat mark the Company's rise, and Calcutta was the capital of British India until 1911."
+ }
 }

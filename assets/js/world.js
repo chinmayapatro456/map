@@ -8,6 +8,8 @@
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
 import { DATA } from './config.js';
 import { app, getJSON, fmt, setStatus } from './state.js';
+import * as legend from './legend.js';
+import * as worldPhysical from './world-physical.js';
 
 export const WORLD_BOUNDS = [[-168, -56], [178, 79]];
 export const WORLD_CENTER = [16, 12];
@@ -44,12 +46,15 @@ const CATEGORIES = {
   continent: {
     label: 'Continent',
     order: ['Asia', 'Africa', 'Europe', 'North America', 'South America', 'Oceania', 'Antarctica', 'Seven seas (open ocean)'],
-    colors: ['#c2410c', '#b45309', '#0f766e', '#1d4ed8', '#7c3aed', '#0891b2', '#94a3b8', '#64748b'],
+    /* Okabe-Ito: eight hues that stay distinct for deuteranopia, protanopia
+       and tritanopia, so a reader can name a continent without a key */
+    colors: ['#0072B2', '#E69F00', '#009E73', '#CC79A7', '#56B4E9', '#D55E00', '#F0E442', '#999999'],
   },
   income: {
     label: 'Income group (World Bank)',
     order: ['High income (OECD)', 'High income (non-OECD)', 'Upper middle income', 'Lower middle income', 'Low income'],
-    colors: ['#0f766e', '#0891b2', '#d97706', '#b45309', '#7f1d1d'],
+    /* an ordered scale, so the hues run cool to warm along the same order */
+    colors: ['#0072B2', '#56B4E9', '#009E73', '#E69F00', '#D55E00'],
   },
 };
 
@@ -320,27 +325,33 @@ function bindEvents() {
 }
 
 /* --------------------------------------------------------------- the panel */
+/* The world choropleth describes itself to the shared legend card, so the
+   atlas has one legend with one close button instead of four components. */
 export function renderLegend() {
-  const el = document.getElementById('world-legend');
-  if (!el) return;
   const kind = app.world.metric;
   const def = METRICS[kind] || METRICS.none;
   const C = colors();
-  if (kind === 'none') { el.hidden = true; el.innerHTML = ''; return; }
-  el.hidden = false;
+  /* the physical layers are on the same card: a reader who ticks rivers and seas
+     still needs their key, and a second legend would fight this one for a corner */
+  const phys = worldPhysical.legendGroups();
+  if (kind === 'none') {
+    if (phys.length) legend.setLegend({ title: 'Map key', groups: phys });
+    else legend.clearLegend();
+    return;
+  }
 
   if (def.categorical) {
     const cat = CATEGORIES[def.categorical];
-    el.innerHTML =
-      '<strong>' + cat.label + '</strong>' +
-      '<div class="key-list">' + cat.order.map((name, i) =>
-        '<span class="key-row"><i style="background:' + cat.colors[i] + '"></i>' + name + '</span>'
-      ).join('') + '</div>';
+    legend.setLegend({
+      title: cat.label,
+      classes: cat.order.map((name, i) => ({ label: name, color: cat.colors[i] })),
+      source: 'Natural Earth 1:50m attributes; World Bank income groups',
+    });
     return;
   }
 
   const b = app.world.breaks;
-  if (!b) { el.hidden = true; return; }
+  if (!b) { legend.clearLegend(); return; }
   const short = (v) => {
     const n = Number(v);
     if (!Number.isFinite(n)) return '—';
@@ -350,11 +361,14 @@ export function renderLegend() {
     if (n >= 1e3) return (n / 1e3).toFixed(1) + ' k';
     return n.toFixed(0);
   };
-  el.innerHTML =
-    '<strong>' + def.label + '</strong>' +
-    '<div class="ramp" style="background:linear-gradient(90deg,' + C.ramp.join(',') + ')"></div>' +
-    '<div class="ticks"><span>' + short(b[1]) + '</span><span>' + short(b[3]) + '</span><span>' + short(b[5]) + '</span></div>' +
-    '<p class="foot-note">Five equal-count steps: each colour holds about a fifth of the world\'s countries.</p>';
+  const spec = {
+    title: def.label,
+    ramp: C.ramp,
+    ticks: [short(b[1]), short(b[3]), short(b[5])],
+    note: 'Five equal-count steps: each colour holds about a fifth of the world\u2019s countries.',
+    source: 'Natural Earth 2019 estimates, 242 countries',
+  };
+  legend.setLegend(phys.length ? { ...spec, groups: [{ ...spec, title: def.label }, ...phys] } : spec);
 }
 
 function renderCountryList() {
@@ -554,8 +568,11 @@ export function bindPanel() {
       const el = document.getElementById('world');
       const collapsed = !el.classList.contains('is-collapsed');
       el.classList.toggle('is-collapsed', collapsed);
-      toggle.textContent = collapsed ? '+' : '–';
+      toggle.classList.toggle('is-collapsed', collapsed);
       toggle.setAttribute('aria-expanded', String(!collapsed));
+      const label = toggle.querySelector('.sr-only');
+      if (label) label.textContent = (collapsed ? 'Expand' : 'Collapse') + ' the world panel';
+      toggle.title = (collapsed ? 'Expand' : 'Collapse') + ' the world panel';
     });
   }
 }

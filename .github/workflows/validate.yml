@@ -1,0 +1,64 @@
+name: Validate data and smoke tests
+
+# Phase 8. Two jobs, both required:
+#   validate   — JSON Schemas plus the data invariants in scripts/validate.mjs.
+#                Runs in seconds and needs no browser, so it is the first gate.
+#   smoke      — Playwright against the real page at 1440 px and at Pixel 7.
+#
+# The site has no build step: GitHub Pages serves the repository root. `npm ci`
+# installs only the test and validation tooling.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Data validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: JSON Schemas and data invariants
+        run: npm run validate:strict
+
+  smoke:
+    name: Smoke tests (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run the smoke tests
+        run: npx playwright test --project=${{ matrix.project }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.project }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
