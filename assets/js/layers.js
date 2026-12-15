@@ -7,6 +7,7 @@ import { DATA, PALETTE, LABEL_FONT, INDIA_BOUNDS } from './config.js';
 import { app, getJSON, bboxOf, setStatus } from './state.js';
 import * as legend from './legend.js';
 import { showDistrictHover } from './study-panel.js';
+import * as featureCard from './feature-card.js';
 
 const pal = () => PALETTE[app.theme] || PALETTE.light;
 let eventsBound = false;
@@ -250,6 +251,16 @@ function bindStateEvents() {
   m.on('click', 'states-fill', (e) => {
     const f = e.features && e.features[0];
     if (!f) return;
+    /* a named overlay drawn on top of the state is the thing that was clicked:
+       its card opens, and the state dossier does not also take the click */
+    const ids = Object.keys(CARDS).filter((id) => m.getLayer(id));
+    if (ids.length) {
+      try {
+        if (m.queryRenderedFeatures(e.point, { layers: ids }).length) return;
+      } catch (err) {
+        /* the query needs a loaded style; fall through to the state click */
+      }
+    }
     if (app.hooks.clickState) app.hooks.clickState(f.properties);
   });
   eventsBound = true;
@@ -342,7 +353,16 @@ function addDistrictLayers() {
     });
     m.on('click', 'districts-fill', (e) => {
       const d = e.features && e.features[0];
-      if (d && app.hooks.clickDistrict) app.hooks.clickDistrict(d.properties);
+      if (!d) return;
+      const ids = Object.keys(CARDS).filter((id) => m.getLayer(id));
+      if (ids.length) {
+        try {
+          if (m.queryRenderedFeatures(e.point, { layers: ids }).length) return;
+        } catch (err) {
+          /* fall through */
+        }
+      }
+      if (app.hooks.clickDistrict) app.hooks.clickDistrict(d.properties);
     });
     m.__districtEvents = true;
   }
@@ -1902,6 +1922,185 @@ export async function ensureCriticalMinerals() {
     '<strong>' + esc(p.name) + ' — ' + esc(p.commodity) + '</strong><br><span style="opacity:.7">' +
     [esc(p.state), esc(p.age), esc(p.hostrock)].filter(Boolean).join(' · ') + '</span>');
   applyVisibility();
+}
+
+
+/* ------------------------------------------------------- the click card */
+/* A hover names a feature; a click should let the reader take it away. Every
+   named layer below opens the same card — the facts the layer already carries,
+   and a Wikipedia lookup plus a web search for the feature's name. The card is
+   built from the feature's own properties, so a layer that gains a field gains a
+   row, and nothing is asserted that the file does not hold. */
+const n0 = (v, unit) => (typeof v === 'number' && isFinite(v) ? v.toLocaleString('en-IN') + (unit ? ' ' + unit : '') : '');
+
+const CARDS = {
+  'rivers-hit': {
+    kicker: 'River',
+    facts: (p) => [['Length drawn in the window', n0(p.length_km, 'km')], ['Natural Earth rank', p.rank]],
+    query: (p) => p.name + ' river',
+  },
+  'ranges-fill': {
+    kicker: 'Range or plateau',
+    facts: (p) => [['Kind', p.kind]],
+    query: (p) => p.name,
+  },
+  'glaciers-fill': {
+    kicker: 'Glaciated area',
+    facts: () => [['Note', 'Natural Earth draws the area, not one named glacier']],
+    query: (p) => p.name + ' glacier',
+  },
+  'parks-fill': {
+    kicker: 'Protected area',
+    facts: (p) => [['Category', p.category], ['State', p.state], ['Area', n0(p.area_km2, 'km²')], ['Notified', p.since]],
+    query: (p) => p.name + ' ' + (p.category || ''),
+  },
+  'ramsar-fill': {
+    kicker: 'Ramsar wetland',
+    facts: (p) => [['District', p.district], ['State', p.state]],
+    query: (p) => p.name + ' wetland',
+  },
+  'lakes-fill': {
+    kicker: 'Lake',
+    facts: (p) => [['State or country', p.state], ['Drawn as', 'Natural Earth polygon']],
+    query: (p) => p.name + ' lake',
+  },
+  'lakes-point': {
+    kicker: 'Lake',
+    facts: (p) => [['State or country', p.state], ['Drawn as', 'point at the lake\u2019s published location']],
+    query: (p) => p.name + ' lake',
+  },
+  'cities-dot': {
+    kicker: 'City',
+    facts: (p) => [['State', p.state], ['Population', n0(p.pop, '(Natural Earth estimate)')]],
+    query: (p) => p.name,
+  },
+  'peaks-dot': {
+    kicker: 'Peak',
+    facts: (p) => [['Elevation', n0(p.elev_m, 'm')], ['Range', p.range], ['State', p.state]],
+    query: (p) => p.name,
+  },
+  'physio-fill': {
+    kicker: 'Physiographic zone',
+    facts: (p) => [['Kind', p.kind]],
+    query: (p) => p.name,
+  },
+  'maritime-fill': {
+    kicker: 'Marine area',
+    facts: (p) => [['Kind', p.kind]],
+    query: (p) => p.name,
+  },
+  'intl-border-line': {
+    kicker: 'International border',
+    facts: (p) => [['Neighbour', p.neighbour], ['Length as mapped here', n0(p.km, 'km')]],
+    query: (p) => 'India ' + (p.neighbour || '') + ' border',
+  },
+  'rail-line': {
+    kicker: 'Railway segment',
+    facts: (p) => [['Electrified', p.electric ? 'flagged electrified' : 'not flagged'], ['Multiple track', p.mult_track ? 'yes' : 'no']],
+    query: () => 'Indian Railways',
+  },
+  'airport-dot': {
+    kicker: 'Airport',
+    facts: (p) => [['IATA', p.iata], ['ICAO', p.icao], ['Type', p.type]],
+    query: (p) => p.name + ' airport',
+  },
+  'urban-fill': {
+    kicker: 'Built-up area',
+    facts: (p) => [['Area in the source', n0(p.area_km2, 'km²')]],
+    query: () => 'urbanisation in India',
+  },
+  'coalfield-fill': {
+    kicker: 'Coalfield',
+    facts: (p) => [['Age group', p.origin], ['Area', n0(p.area_km2, 'km²')]],
+    query: (p) => p.name + ' coalfield',
+  },
+  'coalblock-line': {
+    kicker: 'Coal block',
+    facts: (p) => [
+      ['Coalfield', p.coalfield], ['Category', p.category], ['Status', p.status],
+      ['Area', n0(p.area_km2, 'km²')], ['Resource', n0(p.resources_mt, 'MT')], ['Allotted to', p.company],
+    ],
+    query: (p) => p.name + ' coal block',
+  },
+  'mineral-dot': {
+    kicker: 'Mineral deposit',
+    facts: (p) => [
+      ['Commodity', p.commodity], ['Metallogenic belt', p.belt], ['State', p.state],
+      ['Reserve', p.reserve], ['Grade', p.grade], ['Host rock', p.hostrock],
+    ],
+    query: (p) => p.name + ' ' + (p.commodity || '') + ' deposit',
+  },
+  'hydrocarbon-fill': {
+    kicker: 'Oil or gas block',
+    facts: (p) => [
+      ['Basin', p.basin], ['Onland or offshore', p.where], ['Operator', p.operator],
+      ['Round or licence', p.round], ['Licence type', p.licence], ['State', p.state],
+      ['Area', n0(p.area_km2, 'km²')],
+    ],
+    query: (p) => p.name + ' ' + (p.basin || '') + ' oil field',
+  },
+  'critical-dot': {
+    kicker: 'Critical mineral',
+    facts: (p) => [
+      ['Commodity', p.commodity], ['State', p.state], ['Age', p.age],
+      ['Host rock', p.hostrock], ['Resource', p.resource], ['Grade', p.grade],
+    ],
+    query: (p) => p.name + ' ' + (p.commodity || '') + ' deposit',
+  },
+};
+
+const CARD_SOURCES = {
+  'rivers-hit': 'Natural Earth 1:10m rivers',
+  'ranges-fill': 'Natural Earth 1:10m geography regions',
+  'glaciers-fill': 'Natural Earth 1:10m glaciated areas',
+  'parks-fill': 'MoEFCC via PM GatiShakti, CC0',
+  'ramsar-fill': 'Bharatmaps / Parivesh, CC0',
+  'lakes-fill': 'Natural Earth 1:10m lakes',
+  'lakes-point': 'Published lake locations',
+  'cities-dot': 'Natural Earth 1:10m populated places',
+  'peaks-dot': 'Natural Earth 1:10m; Wikipedia summit table',
+  'physio-fill': 'Natural Earth 1:10m geography regions',
+  'maritime-fill': 'Natural Earth 1:10m marine polygons',
+  'intl-border-line': 'Derived from this atlas\u2019s outline and Natural Earth countries',
+  'rail-line': 'Natural Earth 1:10m railroads',
+  'airport-dot': 'Natural Earth 1:10m airports',
+  'urban-fill': 'Natural Earth 1:10m urban areas',
+  'coalfield-fill': 'NGDR / GSI coalfield areas',
+  'coalblock-line': 'NGDR / GSI coal blocks',
+  'mineral-dot': 'NGDR / GSI mineral deposits',
+  'hydrocarbon-fill': 'NGDR / DGH hydrocarbon blocks',
+  'critical-dot': 'NGDR / GSI critical mineral occurrences',
+};
+
+/* One delegated handler for all of them: the map is asked what is under the
+   click, and only the layers in CARDS are considered, so a state polygon still
+   belongs to the study panel. */
+export function initFeatureCards(m) {
+  if (!m || m.__featureCards) return;
+  m.on('click', (e) => {
+    const ids = Object.keys(CARDS).filter((id) => m.getLayer(id));
+    if (!ids.length) return;
+    let feats = [];
+    try {
+      feats = m.queryRenderedFeatures(e.point, { layers: ids });
+    } catch (err) {
+      return;
+    }
+    if (!feats.length) return;
+    const f = feats[0];
+    const spec = CARDS[f.layer.id];
+    if (!spec) return;
+    const p = f.properties || {};
+    const name = p.name || p.neighbour || 'Unnamed feature';
+    featureCard.show({
+      title: name,
+      kicker: spec.kicker,
+      facts: spec.facts(p),
+      query: spec.query(p) || name,
+      source: CARD_SOURCES[f.layer.id] || '',
+    });
+  });
+  m.__featureCards = true;
 }
 
 /* --------------------------------------------------- geographical relief */

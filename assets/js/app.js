@@ -7,6 +7,7 @@ import * as layers from './layers.js';
 import * as study from './study-panel.js';
 import * as world from './world.js';
 import * as worldPhysical from './world-physical.js';
+import * as featureCard from './feature-card.js';
 import * as thematic from './thematic.js';
 import * as router from './router.js';
 import { initSearch } from './search.js';
@@ -291,8 +292,8 @@ async function bootOnce() {
     world.bindPanel();
     wireGuide();
     initTools();
-    worldPhysical.bindRows();
-    worldPhysical.applyVisibility();
+    layers.initFeatureCards(app.map);
+    worldPhysical.init(app.map);
     updateScalebar();
     await initSearch();
   }

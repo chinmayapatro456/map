@@ -17,6 +17,7 @@ import * as layers from './layers.js';
 import * as thematic from './thematic.js';
 import * as study from './study-panel.js';
 import * as worldPhysical from './world-physical.js';
+import * as featureCard from './feature-card.js';
 
 let index = [];
 let filter = 'all';
@@ -61,6 +62,14 @@ const ENSURERS = {
   railways: () => layers.ensureRailways(),
   airports: () => layers.ensureAirports(),
   'urban-areas': () => layers.ensureUrbanAreas(),
+  /* the NGDR and lake layers were indexed in builds 10 and 11 but missing from
+     this table, so a search turned their flag on without ever fetching the file */
+  lakes: () => layers.ensureLakes(),
+  coalfields: () => layers.ensureCoalfields(),
+  'coal-blocks': () => layers.ensureCoalBlocks(),
+  'mineral-deposits': () => layers.ensureMineralDeposits(),
+  'hydrocarbon-blocks': () => layers.ensureHydrocarbonBlocks(),
+  'critical-minerals': () => layers.ensureCriticalMinerals(),
   'intl-borders': () => layers.ensureIntlBorders(),
   coastline: () => layers.ensureCoastline(),
 };
@@ -158,6 +167,18 @@ export async function initSearch() {
         input.blur();
         try {
           await goTo(hit);
+          /* the result is also a card: the facts the index carries, and the two
+             ways out to read more about the name that was searched */
+          featureCard.show({
+            title: hit.name,
+            kicker: labelOf(hit),
+            facts: [
+              ['Where', hit.state || ''],
+              ['Detail', hit.sub || ''],
+              ['Layer', hit.layer ? hit.layer.replace(/^w-/, '').replace(/-/g, ' ') : ''],
+            ],
+            query: hit.name + (hit.type === 'district' && hit.state ? ' ' + hit.state : ''),
+          });
         } catch (err) {
           console.error('search goTo', err);
           setStatus('That result could not be opened.', true);
@@ -214,6 +235,7 @@ function labelOf(h) {
       pass: 'Mountain pass', dam: 'Dam or hydel project', port: 'Port or waterway',
       airport: 'Airport',
       news: 'Place in the news', lake: 'Lake',
+      coalfield: 'Coalfield', mineral: 'Mineral deposit', critical: 'Critical mineral',
     };
     return byGroup[h.group] || 'Layer feature';
   }

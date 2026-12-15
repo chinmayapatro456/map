@@ -3,6 +3,7 @@
    a heritage site and a country each open the same drawer. */
 
 import { app, fmt, valueOf, labelOf, ranking, effectiveMap } from './state.js';
+import { wikiUrl, googleUrl } from './feature-card.js';
 
 const esc = (s) =>
   String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, (c) =>
@@ -293,6 +294,22 @@ function wirePractise() {
 }
 
 /* --------------------------------------------------------- shared fragments */
+/* Every dossier ends with the same two ways out. A state or a district is a name
+   a reader can look up, and the atlas should not make them copy it into another
+   tab by hand. */
+function readMore(query, what) {
+  return `
+    <div class="study-actions read-more">
+      <a class="chip primary" href="${wikiUrl(query)}" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>Wikipedia
+      </a>
+      <a class="chip" href="${googleUrl(query)}" target="_blank" rel="noopener noreferrer">
+        Web search
+      </a>
+    </div>
+    <p class="foot-note">Opens ${esc(what)} in a new tab: the Wikipedia lookup goes straight to the article when the title matches, and to Wikipedia\u2019s own search results when it does not.</p>`;
+}
+
 function activeMapCard(stCode) {
   const m = app.activeMap;
   if (!m || m.kind === 'sites') return '';
@@ -488,6 +505,8 @@ export function openState(props) {
 
     ${districtGrid(name, chips)}
 
+    ${readMore(name + ' state', name)}
+
     <div class="study-actions">
       <button id="back-india">Back to India</button>
     </div>
@@ -587,6 +606,8 @@ export function openDistrict(props) {
              GI-tagged product. Notes live in <code>data/notes/districts-notes.json</code>, keyed
              by <code>dt_code</code>.</p></div>`
     }
+    ${readMore(name + ' district ' + (state || ''), name)}
+
     <div class="study-actions">
       <button id="back-state">Back to ${esc(state)}</button>
     </div>
@@ -643,6 +664,8 @@ export function openSite(site) {
         ? ''
         : '<p class="tab-note">This site lies outside present-day India, so it is drawn in grey on the map.</p>'
     }
+    ${readMore(name, name)}
+
     <div class="study-actions">
       <button id="copy-link">Copy link</button>
     </div>
@@ -708,6 +731,8 @@ export function openCountry(props) {
       group in the World panel. Blocs overlap — a country can sit in BRICS+, the G20 and
       the SCO at once.</p>
     </div>
+
+    ${readMore(p.name || 'country', p.name || '')}
 
     <div class="study-actions">
       <button id="back-world">Back to the world</button>

@@ -23,6 +23,7 @@
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
 import { DATA, LABEL_FONT } from './config.js';
 import { app, getJSON, setStatus } from './state.js';
+import * as featureCard from './feature-card.js';
 
 const C = {
   light: { ink: '#0f172a', halo: '#ffffff', river: '#2563eb', sea: '#0e7490', peak: '#a16207', volcano: '#b91c1c', deep: '#1e3a8a', lake: '#0891b2' },
@@ -294,6 +295,64 @@ export function legendGroups() {
     }));
 }
 
+/* ------------------------------------------------------------- the click card */
+/* The same card the India layers open: a click on a world feature gives its facts
+   and the two ways out. A volcano's last eruption is the fact most worth printing,
+   and a negative year is read as BCE. */
+const CARD = {
+  'wp-volcano-dot': (p) => ({
+    kicker: 'Volcano',
+    facts: [
+      ['Country', p.country],
+      ['Type', p.type],
+      ['Elevation', typeof p.elev_m === 'number' ? p.elev_m.toLocaleString('en-IN') + ' m' : ''],
+      ['Last eruption', typeof p.last_eruption === 'number'
+        ? (p.last_eruption < 0 ? Math.abs(p.last_eruption).toLocaleString('en-IN') + ' BCE' : String(p.last_eruption))
+        : 'not dated'],
+      ['Volcanic arc', p.arc],
+    ],
+    query: p.name,
+    source: 'Smithsonian Global Volcanism Program',
+  }),
+  'wp-rivers-line': (p) => ({ kicker: 'River', facts: [['Kind', p.kind]], query: p.name + ' river', source: 'Natural Earth 1:50m' }),
+  'wp-lakes-fill': (p) => ({ kicker: 'Lake', facts: [['Rank', p.rank]], query: p.name + ' lake', source: 'Natural Earth 1:10m' }),
+  'wp-peaks-dot': (p) => ({
+    kicker: 'Peak',
+    facts: [['Elevation', typeof p.elev_m === 'number' ? p.elev_m.toLocaleString('en-IN') + ' m' : ''], ['Kind', p.kind]],
+    query: p.name,
+    source: 'Natural Earth 1:10m',
+  }),
+  'wp-seas-fill': (p) => ({ kicker: 'Sea or gulf', facts: [['Kind', p.kind]], query: p.name, source: 'Natural Earth 1:10m' }),
+  'wp-straits-fill': (p) => ({ kicker: 'Strait or channel', facts: [['Kind', p.kind]], query: p.name + ' strait', source: 'Natural Earth 1:10m' }),
+  'wp-deeps-fill': () => ({
+    kicker: 'Ocean deep',
+    facts: [['Depth', 'deeper than 7,000 m'], ['Note', 'the trench zones: Mariana, Tonga, Kermadec, Puerto Rico, Java']],
+    query: 'oceanic trench',
+    source: 'Natural Earth 1:10m bathymetry',
+  }),
+};
+
+function initCards(m) {
+  if (!m || m.__wpCards) return;
+  m.on('click', (e) => {
+    const ids = Object.keys(CARD).filter((id) => m.getLayer(id));
+    if (!ids.length) return;
+    let feats = [];
+    try {
+      feats = m.queryRenderedFeatures(e.point, { layers: ids });
+    } catch (err) {
+      return;
+    }
+    if (!feats.length) return;
+    const f = feats[0];
+    const build = CARD[f.layer.id];
+    if (!build) return;
+    const spec = build(f.properties || {});
+    featureCard.show({ title: (f.properties || {}).name || spec.kicker, ...spec });
+  });
+  m.__wpCards = true;
+}
+
 /* the rows are ours: app.js does not know about data-world-layer */
 export function bindRows() {
   if (bound) return;
@@ -303,4 +362,11 @@ export function bindRows() {
     });
   });
   bound = true;
+}
+
+/* called once, after the map is up */
+export function init(m) {
+  bindRows();
+  initCards(m);
+  applyVisibility();
 }

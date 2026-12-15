@@ -2131,3 +2131,57 @@ body.is-notes-mode #district-hover, body.is-blind-map #district-hover { display:
    missing from this list, so it sat on top of the pen controls. */
 body.is-notes-mode #dock { display: none !important; }
 body.is-notes-mode #district-hover { display: none; }
+
+/* ==========================================================================
+   The feature card — what a click on a mapped feature opens.
+
+   Hover names a feature; this is the panel that carries its numbers and the two
+   ways out (the Wikipedia article for that name, and a web search). It sits above
+   the dock on the left, opposite the district hover card, so the two never fight
+   for the same corner.
+   ========================================================================== */
+#feature-card {
+  position: fixed; left: 16px; bottom: 96px; z-index: 6;
+  width: min(320px, calc(100vw - 32px));
+  max-height: min(58vh, 460px); overflow: auto;
+  padding: 12px 14px 11px;
+  background: var(--surface-float);
+  border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 12px 32px rgb(15 23 42 / .18);
+}
+#feature-card[hidden] { display: none; }
+#feature-card .fc-close {
+  position: absolute; top: 8px; right: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; padding: 0;
+  border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
+}
+#feature-card .fc-close:hover { background: var(--accent-soft); color: var(--ink); }
+#feature-card .fc-close .ico { width: 14px; height: 14px; }
+#feature-card .fc-kicker {
+  margin: 0 22px 1px 0; font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em; color: var(--accent);
+}
+#feature-card .fc-title { margin: 0 22px 8px 0; font-size: 15px; line-height: 1.25; color: var(--ink); }
+#feature-card .fc-facts {
+  display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  gap: 3px 10px; margin: 0 0 10px; font-size: 11.5px;
+}
+#feature-card .fc-facts dt { color: var(--muted); }
+#feature-card .fc-facts dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+#feature-card .fc-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+#feature-card .fc-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 600;
+  text-decoration: none;
+}
+#feature-card .fc-link:hover { filter: brightness(1.06); }
+#feature-card .fc-link.quiet { background: var(--accent-soft); color: var(--accent-ink); }
+#feature-card .fc-link .ico { width: 12px; height: 12px; }
+#feature-card .fc-source { margin: 8px 0 0; font-size: 10.5px; color: var(--muted); }
+
+body.is-notes-mode #feature-card { display: none; }
+@media (max-width: 700px) {
+  #feature-card { left: 8px; right: 8px; width: auto; bottom: 78px; max-height: 46vh; }
+}
