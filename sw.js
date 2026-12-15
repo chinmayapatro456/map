@@ -1,4 +1,4 @@
-/* sw.js — offline support for Bharat Map (v20).
+/* sw.js — offline support for Bharat Map (v21).
  *
  * Strategies:
  *   data/**   cache-first            — boundaries, notes, questions, and district
@@ -11,7 +11,7 @@
  *   { type: 'CACHE_DATA', url }   — proactively cache an enabled thematic layer
  */
 
-const VERSION = 'v20';
+const VERSION = 'v21';
 const SHELL = 'bm-shell-' + VERSION;
 const DATA = 'bm-data-' + VERSION;
 const KEEP = [SHELL, DATA];
