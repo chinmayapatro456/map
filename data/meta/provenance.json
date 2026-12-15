@@ -423,7 +423,7 @@
       ],
       "kind": "derived",
       "count": 36,
-      "count_basis": "One record per state/UT. `districts` and `area_km2` are computed from this atlas's boundary geometry by scripts/build-data.py; every other field (population, literacy, forest cover, power capacity, crop and mineral output, HDI) comes from a dated series whose source is printed in data/meta/catalog.json and shown under the legend.",
+      "count_basis": "One record per state/UT. `districts` and `area_km2` are computed from this atlas's boundary geometry by scripts/build-data.py; every other field (population, literacy, sex ratio, scheduled-caste and scheduled-tribe shares, forest cover, power capacity, crop and mineral output, HDI) comes from a dated series whose source is printed in data/meta/catalog.json and shown under the legend.",
       "source": "Geometry-derived fields computed in this repository; thematic series from the tables in data/raw/indicators-source.json, each with its own source name, URL and year",
       "source_url": "https://github.com/chinmayapatro456/map/blob/main/scripts/build-data.py",
       "licence": "Inherits the boundary licence (ODbL 1.0)",
@@ -1272,6 +1272,31 @@
       "limitations": [
         "Segments are drawn as lines, not as filled plate polygons.",
         "Boundaries are the 2003 model: later revision is not reflected."
+      ],
+      "status": "live"
+    },
+    "census-pca-sc-st": {
+      "name": "Scheduled Caste and Scheduled Tribe share of population (Census 2011)",
+      "files": [
+        "data/meta/indicators.json",
+        "data/raw/sc-st-share-source.json"
+      ],
+      "kind": "indicator",
+      "count": 31,
+      "count_basis": "Two series, `sc_pct_2011` and `st_pct_2011`, one value per state/UT: P_SC / TOT_P and P_ST / TOT_P from the same state-level row of the census table (TRU = Total), rounded to two decimals. 31 of 36 states/UTs, because the 2011 census predates the Andhra Pradesh/Telangana split, the Jammu and Kashmir/Ladakh split and the merger of Dadra and Nagar Haveli with Daman and Diu. Computed by scripts/build-sc-st-share.py from the census workbook (SHA-256 7a8f70d46c43...); the 31 kept units are 91.93% of India's population, and every state row in the workbook sums to its own all-India row, which the script asserts before writing.",
+      "source": "Census of India 2011, Primary Census Abstract (PCA-SD, table DDW_PCA0000_2011_Indiastatedist), Office of the Registrar General & Census Commissioner, India",
+      "source_url": "https://censusindia.gov.in/nada/index.php/catalog/6191",
+      "licence": "Government of India, Census of India 2011 tables, published by ORGI. The table page states no explicit reuse licence, so this atlas republishes derived percentages with the source printed under the legend - the same basis on which it already carries literacy, sex ratio and density. Confirm terms with ORGI before any commercial reuse.",
+      "licence_url": "https://censusindia.gov.in/nada/index.php/catalog/6191",
+      "retrieved": "2026-12-15",
+      "vintage": "Census 2011 (final population totals)",
+      "as_of": "2011",
+      "limitations": [
+        "Five states/UTs carry no value because their 2011 boundary is not today's: Andhra Pradesh and Telangana (one state then), Jammu and Kashmir and Ladakh (one state then), and Dadra and Nagar Haveli and Daman and Diu (two UTs then, merged 2020). The map shades 31 units and says so under the legend.",
+        "A zero is a real zero: Punjab, Haryana, Delhi, Chandigarh and Puducherry return no scheduled-tribe population in 2011, and Arunachal Pradesh, Nagaland, Lakshadweep and the Andaman and Nicobar Islands return no scheduled-caste population. It is not a missing value.",
+        "The shares are of total population, not of the population aged 7+, so they are not comparable with the literacy series' base.",
+        "One census vintage only: there is no 2001 comparison series in this atlas, so the map shows concentration, not change.",
+        "The workbook itself is not committed - the atlas republishes derived percentages, not census tables. data/raw/sc-st-share-source.json records the source URL, the workbook's SHA-256 and the all-India totals, so the derivation can be repeated with python3 scripts/build-sc-st-share.py <workbook>."
       ],
       "status": "live"
     }

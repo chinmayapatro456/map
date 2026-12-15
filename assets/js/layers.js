@@ -41,7 +41,7 @@ function shadeRange() {
     .filter((v) => typeof v === 'number');
   if (!vals.length) return null;
   const { ticks, stops } = quantileStops(vals);
-  return { min: ticks[0], max: ticks[ticks.length - 1], ticks, stops, key };
+  return { min: ticks[0], max: ticks[ticks.length - 1], ticks, stops, key, count: vals.length };
 }
 
 function shadeColor() {
@@ -746,7 +746,12 @@ export function renderLegend() {
     ticks: r.ticks.map(fmtv),
     /* the classes are quantiles, not equal intervals: say so, because an
        equal-interval ramp on skewed data hides the story */
-    note: 'Four quantile classes — each colour holds about a quarter of the ' + (app.index.length || 36) + ' states and UTs.',
+    /* the count is the units this series actually has a value for, not the 36
+       the atlas draws: a census series that omits five units must say 31 */
+    note:
+      'Four quantile classes — each colour holds about a quarter of the ' +
+      (r.count || app.index.length || 36) +
+      (r.count === 1 ? ' state or UT.' : ' states and UTs.'),
     source: sourceText(map) || 'Computed from this atlas\u2019s own boundary and indicator files.',
     vintage: map && map.year ? 'As of ' + map.year : '',
   });

@@ -505,9 +505,58 @@ function checkProvenance() {
     const base = file.split('/').pop().replace('.geojson', '');
     if (!declared.has(file) && !declared.has(base)) errors.push(`${file} has no provenance entry`);
   }
+
+  /* A layer entry is only a licence record if it carries the licence, the
+     source, the vintage and the caveats. An entry with a name and a URL is a
+     placeholder that reads like a record. */
+  const REQUIRED = ['source', 'source_url', 'licence', 'licence_url', 'retrieved', 'vintage'];
+  for (const [key, l] of Object.entries(prov.layers || {})) {
+    for (const field of REQUIRED) {
+      if (!l[field]) errors.push(`${key}: no ${field}`);
+    }
+    if (!Array.isArray(l.limitations) || !l.limitations.length) {
+      errors.push(`${key}: no limitations — say what the layer does not cover`);
+    }
+  }
+
+  /* Sources whose own terms forbid what a public repository does with them.
+     docs/ATTRIBUTION.md states this to readers; this check is what makes it
+     true. GADM forbids redistribution, the WDPA forbids it through
+     downloadable web maps, and Bhuvan/NRSC forbids derivative works. */
+  const RESTRICTED = [
+    [/\bgadm\b/i, 'GADM allows no redistribution — link to it, do not bundle it'],
+    [/\bwdpa\b|protected planet/i, 'WDPA / Protected Planet geometry may not be redistributed'],
+    [/\bbhuvan\b|\bnrsc\b/i, 'Bhuvan / NRSC terms forbid derivative works and republication'],
+  ];
+  for (const [key, l] of Object.entries(prov.layers || {})) {
+    const hay = `${l.source || ''} ${l.licence || ''} ${l.name || ''}`;
+    for (const [re, why] of RESTRICTED) {
+      if (re.test(hay)) errors.push(`${key}: restricted source — ${why}`);
+    }
+  }
+
+  /* The credits page is generated from this register, so a layer that is in
+     the register and not on the page means somebody skipped the generator. */
+  const attribution = (() => {
+    try {
+      return readFileSync(abs('docs/ATTRIBUTION.md'), 'utf8');
+    } catch {
+      return '';
+    }
+  })();
+  if (!attribution) {
+    errors.push('docs/ATTRIBUTION.md is missing — run node scripts/build-attribution.mjs');
+  } else {
+    for (const key of Object.keys(prov.layers || {})) {
+      if (!attribution.includes('`' + key + '`')) {
+        errors.push(`${key}: not on docs/ATTRIBUTION.md — run node scripts/build-attribution.mjs`);
+      }
+    }
+  }
+
   report('provenance · every shipped layer has a source', {
     errors,
-    notes: [`${Object.keys(prov.layers || {}).length} layers documented`],
+    notes: [`${Object.keys(prov.layers || {}).length} layers documented, credits page current`],
   });
 }
 

@@ -27,7 +27,9 @@
     "population_2011": 6864602,
     "rainfall_mm": 1373.9,
     "rice_production": 167.5,
+    "sc_pct_2011": 25.19,
     "sex_ratio_2011": 972,
+    "st_pct_2011": 5.71,
     "wheat_production": 548.9
   },
   "03": {
@@ -42,7 +44,9 @@
     "population_2011": 27743338,
     "rainfall_mm": 635.9,
     "rice_production": 12885.5,
+    "sc_pct_2011": 31.94,
     "sex_ratio_2011": 895,
+    "st_pct_2011": 0.0,
     "wheat_production": 14861.4
   },
   "04": {
@@ -55,7 +59,9 @@
     "installed_power_mw": 235,
     "population_2011": 1055450,
     "rainfall_mm": 1070.6,
-    "sex_ratio_2011": 818
+    "sc_pct_2011": 18.86,
+    "sex_ratio_2011": 818,
+    "st_pct_2011": 0.0
   },
   "05": {
     "area_km2": 53487.6,
@@ -69,7 +75,9 @@
     "population_2011": 10086292,
     "rainfall_mm": 1580.9,
     "rice_production": 716.1,
+    "sc_pct_2011": 18.76,
     "sex_ratio_2011": 963,
+    "st_pct_2011": 2.89,
     "wheat_production": 863.0
   },
   "06": {
@@ -84,7 +92,9 @@
     "population_2011": 25351462,
     "rainfall_mm": 554.7,
     "rice_production": 4618.0,
+    "sc_pct_2011": 20.17,
     "sex_ratio_2011": 879,
+    "st_pct_2011": 0.0,
     "wheat_production": 10447.2
   },
   "07": {
@@ -99,7 +109,9 @@
     "population_2011": 16787941,
     "rainfall_mm": 747.1,
     "rice_production": 19.0,
+    "sc_pct_2011": 16.75,
     "sex_ratio_2011": 868,
+    "st_pct_2011": 0.0,
     "wheat_production": 81.4
   },
   "08": {
@@ -115,7 +127,9 @@
     "population_2011": 68548437,
     "rainfall_mm": 463.8,
     "rice_production": 478.6,
+    "sc_pct_2011": 17.83,
     "sex_ratio_2011": 928,
+    "st_pct_2011": 13.48,
     "wheat_production": 10095.5
   },
   "09": {
@@ -131,7 +145,9 @@
     "population_2011": 199812341,
     "rainfall_mm": 965.3,
     "rice_production": 15271.5,
+    "sc_pct_2011": 20.7,
     "sex_ratio_2011": 912,
+    "st_pct_2011": 0.57,
     "wheat_production": 33949.7
   },
   "10": {
@@ -146,7 +162,9 @@
     "population_2011": 104099452,
     "rainfall_mm": 1205.6,
     "rice_production": 7717.0,
+    "sc_pct_2011": 15.91,
     "sex_ratio_2011": 918,
+    "st_pct_2011": 1.28,
     "wheat_production": 6223.8
   },
   "11": {
@@ -161,7 +179,9 @@
     "population_2011": 610577,
     "rainfall_mm": 2971.6,
     "rice_production": 16.0,
+    "sc_pct_2011": 4.63,
     "sex_ratio_2011": 890,
+    "st_pct_2011": 33.8,
     "wheat_production": 0.1
   },
   "12": {
@@ -177,7 +197,9 @@
     "population_2011": 1383727,
     "rainfall_mm": 2933.7,
     "rice_production": 252.4,
+    "sc_pct_2011": 0.0,
     "sex_ratio_2011": 938,
+    "st_pct_2011": 68.79,
     "wheat_production": 7.9
   },
   "13": {
@@ -192,7 +214,9 @@
     "population_2011": 1978502,
     "rainfall_mm": 1959.8,
     "rice_production": 150.7,
+    "sc_pct_2011": 0.0,
     "sex_ratio_2011": 931,
+    "st_pct_2011": 86.48,
     "wheat_production": 2.4
   },
   "14": {
@@ -206,7 +230,9 @@
     "population_2011": 2855794,
     "rainfall_mm": 2039.8,
     "rice_production": 567.4,
+    "sc_pct_2011": 3.41,
     "sex_ratio_2011": 992,
+    "st_pct_2011": 40.88,
     "wheat_production": 5.7
   },
   "15": {
@@ -221,7 +247,9 @@
     "population_2011": 1097206,
     "rainfall_mm": 2626.8,
     "rice_production": 60.9,
-    "sex_ratio_2011": 976
+    "sc_pct_2011": 0.11,
+    "sex_ratio_2011": 976,
+    "st_pct_2011": 94.43
   },
   "16": {
     "area_km2": 10394.1,
@@ -235,7 +263,9 @@
     "population_2011": 3673917,
     "rainfall_mm": 2475.3,
     "rice_production": 811.0,
+    "sc_pct_2011": 17.83,
     "sex_ratio_2011": 960,
+    "st_pct_2011": 31.76,
     "wheat_production": 0.1
   },
   "17": {
@@ -250,7 +280,9 @@
     "population_2011": 2966889,
     "rainfall_mm": 3837.1,
     "rice_production": 297.3,
+    "sc_pct_2011": 0.58,
     "sex_ratio_2011": 989,
+    "st_pct_2011": 86.15,
     "wheat_production": 0.9
   },
   "18": {
@@ -267,7 +299,9 @@
     "population_2011": 31205576,
     "rainfall_mm": 2296.8,
     "rice_production": 4382.1,
+    "sc_pct_2011": 7.15,
     "sex_ratio_2011": 958,
+    "st_pct_2011": 12.45,
     "wheat_production": 11.4
   },
   "19": {
@@ -284,7 +318,9 @@
     "population_2011": 91276115,
     "rainfall_mm": 1795.8,
     "rice_production": 16728.7,
+    "sc_pct_2011": 23.51,
     "sex_ratio_2011": 950,
+    "st_pct_2011": 5.8,
     "wheat_production": 655.8
   },
   "20": {
@@ -300,7 +336,9 @@
     "population_2011": 32988134,
     "rainfall_mm": 1296.3,
     "rice_production": 2930.5,
+    "sc_pct_2011": 12.08,
     "sex_ratio_2011": 949,
+    "st_pct_2011": 26.21,
     "wheat_production": 519.3
   },
   "21": {
@@ -316,7 +354,9 @@
     "population_2011": 41974218,
     "rainfall_mm": 1460.5,
     "rice_production": 9290.8,
+    "sc_pct_2011": 17.13,
     "sex_ratio_2011": 979,
+    "st_pct_2011": 22.85,
     "wheat_production": 0.3
   },
   "22": {
@@ -332,7 +372,9 @@
     "population_2011": 25545198,
     "rainfall_mm": 1290.7,
     "rice_production": 8021.7,
+    "sc_pct_2011": 12.82,
     "sex_ratio_2011": 991,
+    "st_pct_2011": 30.62,
     "wheat_production": 191.9
   },
   "23": {
@@ -348,7 +390,9 @@
     "population_2011": 72626809,
     "rainfall_mm": 1048.4,
     "rice_production": 4814.9,
+    "sc_pct_2011": 15.62,
     "sex_ratio_2011": 931,
+    "st_pct_2011": 21.09,
     "wheat_production": 22977.5
   },
   "24": {
@@ -364,7 +408,9 @@
     "population_2011": 60439692,
     "rainfall_mm": 694.8,
     "rice_production": 2101.1,
+    "sc_pct_2011": 6.74,
     "sex_ratio_2011": 919,
+    "st_pct_2011": 14.75,
     "wheat_production": 3333.2
   },
   "26": {
@@ -389,7 +435,9 @@
     "population_2011": 112374333,
     "rainfall_mm": 1151.1,
     "rice_production": 3598.1,
+    "sc_pct_2011": 11.81,
     "sex_ratio_2011": 929,
+    "st_pct_2011": 9.35,
     "wheat_production": 2144.5
   },
   "29": {
@@ -404,7 +452,9 @@
     "population_2011": 61095297,
     "rainfall_mm": 1147.2,
     "rice_production": 4318.4,
+    "sc_pct_2011": 17.15,
     "sex_ratio_2011": 973,
+    "st_pct_2011": 6.95,
     "wheat_production": 212.4
   },
   "30": {
@@ -419,7 +469,9 @@
     "population_2011": 1458545,
     "rainfall_mm": 3266.9,
     "rice_production": 90.4,
-    "sex_ratio_2011": 973
+    "sc_pct_2011": 1.74,
+    "sex_ratio_2011": 973,
+    "st_pct_2011": 10.23
   },
   "31": {
     "area_km2": 10.4,
@@ -432,7 +484,9 @@
     "literacy_2011": 91.85,
     "population_2011": 64473,
     "rainfall_mm": 1600.0,
-    "sex_ratio_2011": 947
+    "sc_pct_2011": 0.0,
+    "sex_ratio_2011": 947,
+    "st_pct_2011": 94.8
   },
   "32": {
     "area_km2": 39121.7,
@@ -446,7 +500,9 @@
     "population_2011": 33406061,
     "rainfall_mm": 2924.3,
     "rice_production": 487.0,
-    "sex_ratio_2011": 1084
+    "sc_pct_2011": 9.1,
+    "sex_ratio_2011": 1084,
+    "st_pct_2011": 1.45
   },
   "33": {
     "area_km2": 130722.6,
@@ -461,7 +517,9 @@
     "population_2011": 72147030,
     "rainfall_mm": 912.4,
     "rice_production": 7906.6,
-    "sex_ratio_2011": 996
+    "sc_pct_2011": 20.01,
+    "sex_ratio_2011": 996,
+    "st_pct_2011": 1.1
   },
   "34": {
     "area_km2": 475.7,
@@ -475,7 +533,9 @@
     "population_2011": 1247953,
     "rainfall_mm": 1391.3,
     "rice_production": 57.1,
-    "sex_ratio_2011": 1037
+    "sc_pct_2011": 15.73,
+    "sex_ratio_2011": 1037,
+    "st_pct_2011": 0.0
   },
   "35": {
     "area_km2": 7329.9,
@@ -488,7 +548,9 @@
     "literacy_2011": 86.63,
     "population_2011": 380581,
     "rainfall_mm": 2926.3,
-    "sex_ratio_2011": 876
+    "sc_pct_2011": 0.0,
+    "sex_ratio_2011": 876,
+    "st_pct_2011": 7.5
   },
   "36": {
     "area_km2": 112440.0,

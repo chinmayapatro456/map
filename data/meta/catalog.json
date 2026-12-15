@@ -286,6 +286,40 @@
    "kind": "unavailable",
    "note": "Same reason as 1947: no boundary geometry could be sourced, and an invented outline would be worse than an absent one.",
    "blurb": "India in 1956, the fourteen states and six union territories after the States Reorganisation Act, planned as a History layer. Not bundled yet: the same rule as 1947 — a sourced historical boundary set, not a recoloured modern one."
+  },
+  {
+   "id": "st_pct_2011",
+   "mode": "economy",
+   "group": "Population, Society & HDI",
+   "title": "Scheduled Tribe share of population",
+   "kind": "numeric",
+   "key": "st_pct_2011",
+   "unit": "%",
+   "year": "2011",
+   "source": "Census of India 2011, Primary Census Abstract (PCA-SD, table DDW_PCA0000_2011_Indiastatedist), Office of the Registrar General & Census Commissioner, India — the TOT_P, P_SC and P_ST columns, state level, TRU = Total",
+   "source_url": "https://censusindia.gov.in/nada/index.php/catalog/6191",
+   "coverage": "31 of 36 states/UTs",
+   "note": "31 of 36 states/UTs. All-India 8.63% (104,545,716 of 1,210,854,977). Omitted, because the 2011 census predates the boundary those units have today: Andhra Pradesh and Telangana (one state in 2011), Jammu and Kashmir and Ladakh (one state in 2011), and Dadra and Nagar Haveli and Daman and Diu (two separate UTs in 2011, merged in 2020). Highest: Lakshadweep 94.8, Mizoram 94.43, Nagaland 86.48, Meghalaya 86.15, Arunachal Pradesh 68.79. Lowest: 0.0 in Punjab, Haryana, Delhi, Chandigarh and Puducherry, where the census returns no scheduled-tribe population at all. Share is P_ST / TOT_P from the same row, not from two different tables.",
+   "blurb": "Scheduled Tribe population as a share of every state's and UT's population, Census 2011. The gradient to notice runs from the north-east and the island territories — Lakshadweep 94.8%, Mizoram 94.43%, Nagaland 86.48%, Meghalaya 86.15% — through the central tribal belt of Madhya Pradesh (21.09%), Odisha (22.85%), Chhattisgarh (30.62%) and Jharkhand (26.21%), down to the plains states where the census returns no scheduled-tribe population at all. Exam hook: this map shades share, not count — the states with the most scheduled-tribe people are not the darkest ones here, and the Fifth Schedule areas are drawn around the belt, not around the highest shares.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
+   "practice_topic": "polity"
+  },
+  {
+   "id": "sc_pct_2011",
+   "mode": "economy",
+   "group": "Population, Society & HDI",
+   "title": "Scheduled Caste share of population",
+   "kind": "numeric",
+   "key": "sc_pct_2011",
+   "unit": "%",
+   "year": "2011",
+   "source": "Census of India 2011, Primary Census Abstract (PCA-SD, table DDW_PCA0000_2011_Indiastatedist), Office of the Registrar General & Census Commissioner, India — the TOT_P, P_SC and P_SC columns, state level, TRU = Total",
+   "source_url": "https://censusindia.gov.in/nada/index.php/catalog/6191",
+   "coverage": "31 of 36 states/UTs",
+   "note": "31 of 36 states/UTs, the same five omitted as the scheduled-tribe series and for the same reason. All-India 16.63% (201,378,372 of 1,210,854,977). Highest: Punjab 31.94, Himachal Pradesh 25.19, West Bengal 23.51, Uttar Pradesh 20.70, Haryana 20.17, Tamil Nadu 20.01. Lowest: 0.0 in Arunachal Pradesh, Nagaland, Lakshadweep and the Andaman and Nicobar Islands, where the census returns no scheduled-caste population; Mizoram is 0.11.",
+   "blurb": "Scheduled Caste population as a share of every state's and UT's population, Census 2011; all-India was 16.63%. Punjab (31.94%), Himachal Pradesh (25.19%), West Bengal (23.51%), Uttar Pradesh (20.70%), Haryana (20.17%) and Tamil Nadu (20.01%) are the high band, while the north-east and the island territories return almost none — Arunachal Pradesh, Nagaland, Lakshadweep and the Andaman and Nicobar Islands at 0.0%, Mizoram at 0.11%. Exam hook: the concentration is in the north-west and the Gangetic plain, which is a different map from the scheduled-tribe one; the two are rarely asked together, and the pair is the point.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
+   "practice_topic": "polity"
   }
  ]
 }

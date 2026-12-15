@@ -419,3 +419,16 @@ Ordered by UPSC value per unit of work:
 4. **One email:** written permission from NRSC/ISRO and NBSS&LUP for soils, agro-ecology
    and hazard layers. Everything in the document's top priority depends on that reply.
 5. **Then:** World physical gaps (Phase 2), which need no permissions at all.
+
+---
+
+## 11. Built since this audit
+
+| Item | Where |
+|---|---|
+| Scheduled Caste and Scheduled Tribe share of population, Census 2011 (31 of 36 states/UTs) — the "ST/SC concentration" gap in §2E | `scripts/build-sc-st-share.py`, `data/raw/sc-st-share-source.json`, two new Economy maps |
+| Per-layer licence enforcement: an entry must carry source, licence, licence URL, retrieval date, vintage and limitations, and may not name GADM, the WDPA or Bhuvan/NRSC | `scripts/validate.mjs` |
+| One generated, reader-facing credits page for all 59 layers | `docs/ATTRIBUTION.md`, `scripts/build-attribution.mjs` |
+
+Soils, geology, agro-ecology and the disaster layers remain where §8 puts them: blocked on a
+licence reply from NRSC/ISRO and NBSS&LUP, not on effort.
