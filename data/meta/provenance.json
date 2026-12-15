@@ -1,1174 +1,1279 @@
 {
- "_meta": {
-  "title": "Data provenance for the Bharat Map atlas",
-  "generated": "2026-12-15",
-  "phase": "Phase 3 — Data audit, currency & trust",
-  "note": "One record per layer or data file the site ships. Every record names a source, a licence, a retrieval date and the vintage of the numbers, because a figure without those three is a wrong figure. `count` is what the file actually holds; `count_basis` says what the count means and what the authoritative total is, where the two differ. Anything the atlas cannot source is listed with status 'roadmap' rather than shipped. The seven UPSC overlays (passes, dams, tiger reserves, biosphere reserves, UNESCO, ports & waterways, places in news) and the world physical layer were promoted from 'roadmap' to 'live' on 15 Dec 2026, when their files shipped with these records.",
-  "schema": {
-   "name": "human-readable layer name",
-   "files": "data files the record covers",
-   "kind": "boundary | line | point | polygon | attribute | derived | reference",
-   "count": "number of features/records in the shipped file",
-   "count_basis": "what that number counts, and the authoritative total it should be read against",
-   "source": "publisher of the data",
-   "source_url": "primary or redistributed URL actually used",
-   "licence": "licence identifier",
-   "licence_url": "where the licence text lives",
-   "retrieved": "date this copy was fetched",
-   "vintage": "how old the underlying data is",
-   "as_of": "the date a reader should quote when citing the figure",
-   "limitations": "what this layer must not be used for",
-   "status": "live | roadmap"
+  "_meta": {
+    "title": "Data provenance for the Bharat Map atlas",
+    "generated": "2026-12-15",
+    "phase": "Phase 3 — Data audit, currency & trust",
+    "note": "One record per layer or data file the site ships. Every record names a source, a licence, a retrieval date and the vintage of the numbers, because a figure without those three is a wrong figure. `count` is what the file actually holds; `count_basis` says what the count means and what the authoritative total is, where the two differ. Anything the atlas cannot source is listed with status 'roadmap' rather than shipped. The seven UPSC overlays (passes, dams, tiger reserves, biosphere reserves, UNESCO, ports & waterways, places in news) and the world physical layer were promoted from 'roadmap' to 'live' on 15 Dec 2026, when their files shipped with these records.",
+    "schema": {
+      "name": "human-readable layer name",
+      "files": "data files the record covers",
+      "kind": "boundary | line | point | polygon | attribute | derived | reference",
+      "count": "number of features/records in the shipped file",
+      "count_basis": "what that number counts, and the authoritative total it should be read against",
+      "source": "publisher of the data",
+      "source_url": "primary or redistributed URL actually used",
+      "licence": "licence identifier",
+      "licence_url": "where the licence text lives",
+      "retrieved": "date this copy was fetched",
+      "vintage": "how old the underlying data is",
+      "as_of": "the date a reader should quote when citing the figure",
+      "limitations": "what this layer must not be used for",
+      "status": "live | roadmap"
+    }
+  },
+  "layers": {
+    "boundaries-states": {
+      "name": "State & UT boundaries",
+      "files": [
+        "data/india-states.geojson"
+      ],
+      "kind": "boundary",
+      "count": 36,
+      "count_basis": "28 states + 8 union territories, dissolved from their districts so a click can never reveal a district outside the state outline",
+      "source": "vardhan-maps 0.21.0 (OpenStreetMap-derived, with editorial patches toward the Government of India depiction)",
+      "source_url": "https://registry.npmjs.org/vardhan-maps/-/vardhan-maps-0.21.0.tgz",
+      "licence": "ODbL 1.0 (data); MIT (code)",
+      "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved": "2026-12-15",
+      "vintage": "2026 boundary set",
+      "as_of": "2026",
+      "limitations": [
+        "Derived from OpenStreetMap, not from the Survey of India: this is not an authoritative depiction of India's international boundary.",
+        "Border patches for Jammu & Kashmir, Ladakh and Arunachal Pradesh are a best-effort approximation made by the upstream package, not a survey-grade correction.",
+        "Area figures computed from this geometry differ from Census/SoI figures."
+      ],
+      "status": "live"
+    },
+    "boundaries-districts": {
+      "name": "District boundaries",
+      "files": [
+        "data/districts/*.geojson",
+        "data/districts/_index.json",
+        "data/raw/india-districts.geojson",
+        "data/meta/district-codes.json"
+      ],
+      "kind": "boundary",
+      "count": 787,
+      "count_basis": "Districts mapped in this build. The Local Government Directory (MHA/ORGI) listed 790 districts on 13 Dec 2026; the gap is Haryana (22 mapped vs 23 listed) and Ladakh (6 vs 8: Nubra and Changthang are not yet separate polygons in the source). See docs/DATA-AUDIT.md §2.",
+      "source": "vardhan-maps 0.21.0 district geometry; ids assigned by scripts/rebuild-boundaries.py",
+      "source_url": "https://registry.npmjs.org/vardhan-maps/-/vardhan-maps-0.21.0.tgz",
+      "licence": "ODbL 1.0 (data); MIT (code)",
+      "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved": "2026-12-15",
+      "vintage": "2026 boundary set; replaces the previous Census-2011-era set of 724 districts",
+      "as_of": "2026",
+      "limitations": [
+        "District count is 3 short of the LGD total (Haryana, Ladakh).",
+        "The source carries names only, so dt_code is assigned here: 607 districts inherited the code they already had, 180 were minted from 9000 upwards. data/meta/district-codes.json is the registry.",
+        "District boundaries are OSM-derived and simplified; they are for study and orientation, not for survey, revenue or legal use.",
+        "Puducherry is mapped as 2 districts (Puducherry and Karaikal); LGD also lists Mahe and Yanam, which are Census districts rather than administrative ones."
+      ],
+      "status": "live"
+    },
+    "basemap": {
+      "name": "Basemap (roads, labels, landcover)",
+      "files": [],
+      "kind": "reference",
+      "count": null,
+      "count_basis": "Streamed vector tiles; nothing is stored in this repository",
+      "source": "OpenFreeMap styles on OpenMapTiles schema, data © OpenStreetMap contributors",
+      "source_url": "https://openfreemap.org",
+      "licence": "ODbL 1.0 (OpenStreetMap data)",
+      "licence_url": "https://www.openstreetmap.org/copyright",
+      "retrieved": "2026-12-15",
+      "vintage": "continuously updated by the provider",
+      "as_of": "live",
+      "limitations": [
+        "An OSM-derived basemap draws the LoC, the LAC and the China side of Arunachal Pradesh per OSM conventions, which differ from the Survey of India depiction; bharatmap.fixStyle() patches the lines at render time.",
+        "Tile styling is the provider's, not this atlas's, and may change without notice."
+      ],
+      "status": "live"
+    },
+    "border-correction": {
+      "name": "Border depiction correction",
+      "files": [],
+      "kind": "reference",
+      "count": null,
+      "count_basis": "Applied in the browser to the basemap's own line layers",
+      "source": "bharatmap 0.2.0",
+      "source_url": "https://bharatmap.vkrishna04.me/",
+      "licence": "Apache-2.0 (code); ODbL 1.0 (border data)",
+      "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved": "2026-12-15",
+      "vintage": "0.2.0",
+      "as_of": "2026",
+      "limitations": [
+        "Redraws boundary lines in the basemap's style; it does not replace the Survey of India's authoritative depiction.",
+        "Pinned to 0.2.0 in index.html; a major release would need re-testing."
+      ],
+      "status": "live"
+    },
+    "rivers": {
+      "name": "Rivers & lake centrelines",
+      "files": [
+        "data/themes/rivers.geojson"
+      ],
+      "kind": "line",
+      "count": 89,
+      "count_basis": "Named river centrelines in the subcontinent window, one feature per river after merging the segments Natural Earth splits them into",
+      "source": "Natural Earth 1:10m rivers and lake centrelines, clipped to the subcontinent window (60-99E, 5-40N) by scripts/build-rivers.py",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "vintage": "Natural Earth 1:10m, 5.x series",
+      "as_of": "2026",
+      "limitations": [
+        "Clipped to a window, not to a coastline: the Indus, the Ganga and the Brahmaputra appear from their sources in Tibet and Nepal, and so do the Irrawaddy and Salween inside the eastern edge.",
+        "length_km is the length of the drawn line inside the window, not the length of the whole river.",
+        "Natural Earth carries the major rivers only; a peninsular river below its top rank is not in it."
+      ],
+      "status": "live"
+    },
+    "ranges": {
+      "name": "Ranges & plateaus",
+      "files": [
+        "data/themes/ranges.geojson"
+      ],
+      "kind": "polygon",
+      "count": 29,
+      "count_basis": "Named ranges and plateaus intersecting the subcontinent window",
+      "source": "Natural Earth 1:10m geography regions, clipped to the subcontinent window by scripts/build-extra-layers.py --extent subcontinent",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "vintage": "Natural Earth 1:10m, 5.x series",
+      "as_of": "2026",
+      "limitations": [
+        "A generalised region outline, not a surveyed boundary: the Himalaya polygon is one shape, not the range’s crest.",
+        "Plateaus and ranges are drawn from the same file, so the Tibetan plateau sits beside the Karakoram."
+      ],
+      "status": "live"
+    },
+    "glaciers": {
+      "name": "Glaciers & icefields",
+      "files": [
+        "data/themes/glaciers.geojson"
+      ],
+      "kind": "polygon",
+      "count": 344,
+      "count_basis": "Glaciated polygons intersecting the subcontinent window",
+      "source": "Natural Earth 1:10m glaciated areas, clipped to the subcontinent window by scripts/build-extra-layers.py --extent subcontinent",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "vintage": "Natural Earth 1:10m, 5.x series",
+      "as_of": "2026",
+      "limitations": [
+        "Not a glacier inventory: Siachen, Gangotri and the rest are not individually named in the source.",
+        "Extents are not current — glacier retreat is not reflected.",
+        "The window reaches the Tibetan and Karakoram ice fields, so the count is larger than the India-only build’s 131."
+      ],
+      "status": "live"
+    },
+    "highways": {
+      "name": "National Highways",
+      "files": [
+        "data/themes/highways.geojson"
+      ],
+      "kind": "line",
+      "count": 8105,
+      "count_basis": "Road segments in the published MoRTH layer, not numbered highways: many segments carry one NH number. The earlier UI label '36 National Highways' was wrong and is removed.",
+      "source": "Ministry of Road Transport & Highways, published through PM GatiShakti, redistributed by yashveeeeeeer/india-geodata",
+      "source_url": "https://github.com/yashveeeeeeer/india-geodata",
+      "licence": "CC0-1.0 (as published on the GatiShakti portal)",
+      "licence_url": "https://www.gatishakti.gov.in/",
+      "retrieved": "2026-12-15",
+      "vintage": "GatiShakti MoRTH layer snapshot, 2025-26",
+      "as_of": "2026",
+      "limitations": [
+        "Segments are simplified and clipped to the national outline; do not read them as survey-accurate alignments.",
+        "The layer does not carry NH numbering consistently, so it cannot answer 'how many national highways are there' — India has several hundred numbered NHs.",
+        "No traffic, lane or completion-status attributes."
+      ],
+      "status": "live"
+    },
+    "parks": {
+      "name": "National parks & wildlife sanctuaries",
+      "files": [
+        "data/themes/parks.geojson"
+      ],
+      "kind": "polygon",
+      "count": 615,
+      "count_basis": "615 protected-area polygons in the published MoEFCC/GatiShakti layer. The ministry's Annual Report 2024-25 counts 683 national parks and sanctuaries, and the Wildlife Institute of India listed 106 national parks and 573 wildlife sanctuaries as on 27 Nov 2023 — so this layer is a subset, not the national total.",
+      "source": "Ministry of Environment, Forest & Climate Change, published through PM GatiShakti, redistributed by yashveeeeeeer/india-geodata",
+      "source_url": "https://github.com/yashveeeeeeer/india-geodata",
+      "licence": "CC0-1.0 (as published on the GatiShakti portal)",
+      "licence_url": "https://www.gatishakti.gov.in/",
+      "retrieved": "2026-12-15",
+      "vintage": "GatiShakti MoEFCC layer snapshot; notification years run up to the 2020s",
+      "as_of": "2026 (layer); 2024-25 (MoEFCC total)",
+      "limitations": [
+        "Conservation reserves, community reserves and biosphere/tiger reserves are not in this layer.",
+        "Areas are the notified figures where the source carries them, and are not recomputed from geometry.",
+        "The count is a layer snapshot, not the official national protected-area total.",
+        "Roughly 68 national parks and sanctuaries counted by MoEFCC (683) have no polygon in this layer."
+      ],
+      "status": "live"
+    },
+    "ramsar": {
+      "name": "Ramsar wetlands",
+      "files": [
+        "data/themes/ramsar.geojson"
+      ],
+      "kind": "polygon",
+      "count": 99,
+      "count_basis": "99 mapped sites. India had 103 designated Ramsar sites on 15 Oct 2026 (PIB, 25 Oct 2026), so the layer is four designations behind the current list and must be read as '99 mapped of 103'.",
+      "source": "Bharatmaps / Parivesh (MoEFCC), redistributed by ramSeraph/indian_water_features",
+      "source_url": "https://github.com/ramSeraph/indian_water_features",
+      "licence": "CC0-1.0",
+      "licence_url": "https://www.gatishakti.gov.in/",
+      "retrieved": "2026-12-15",
+      "vintage": "snapshot at 99 sites (the designation list passed 99 in April 2026)",
+      "as_of": "2026-10-15 (authoritative total), 2026-04 (this layer)",
+      "limitations": [
+        "4 designations after the snapshot are missing: Surha Tal (100th, Jun 2026), Glaw Lake (101st, Aug 2026), Sauj Jheel and Sukhna Wetland (102nd-103rd, Oct 2026).",
+        "Polygons are the wetland boundary as mapped by the source, not the official Ramsar site boundary.",
+        "District names are the source's spellings and do not always match this atlas's district names."
+      ],
+      "status": "live"
+    },
+    "passes": {
+      "name": "Mountain passes of India",
+      "files": [
+        "data/themes/passes.geojson"
+      ],
+      "kind": "point",
+      "count": 35,
+      "count_basis": "35 named passes chosen for exam frequency. India has hundreds of named passes; this is a curated set, not a complete inventory.",
+      "source": "Survey of India 1:50k sheet names for pass positions; BRO / NHAI project documents for road and tunnel status; NCERT Class XI Indian Physical Environment",
+      "source_url": "https://onlinemaps.surveyofindia.gov.in/",
+      "licence": "GoI Open Data Licence (India) for Survey of India Open Series Maps; NCERT text for educational use",
+      "licence_url": "https://data.gov.in/goi-open-data-licence",
+      "retrieved": "2026-12-15",
+      "vintage": "Pass positions are physical and stable; road and tunnel status as of 2026",
+      "as_of": "2026",
+      "limitations": [
+        "Point geometry marks the pass saddle, not the road alignment through it.",
+        "Coordinates are rounded to three decimals (about 100 m); good for a map pin, not for a survey.",
+        "The set is curated for Prelims relevance and omits many locally important passes."
+      ],
+      "status": "live"
+    },
+    "dams": {
+      "name": "Dams, barrages and hydel projects",
+      "files": [
+        "data/themes/dams.geojson"
+      ],
+      "kind": "point",
+      "count": 37,
+      "count_basis": "37 major dams, barrages and hydel projects chosen for exam frequency. The National Register of Large Dams lists 5,745 large dams, so this is a curated subset.",
+      "source": "Central Water Commission National Register of Large Dams (2019) for dam identity and river; project operator releases for status and installed capacity",
+      "source_url": "https://cwc.gov.in/",
+      "licence": "GoI Open Data Licence (India)",
+      "licence_url": "https://data.gov.in/goi-open-data-licence",
+      "retrieved": "2026-12-15",
+      "vintage": "NRLD 2019 register; project status updated to 2026",
+      "as_of": "2026",
+      "limitations": [
+        "Point geometry marks the dam axis centre, not the reservoir spread.",
+        "Installed capacity is not shown because it changes with every unit commissioned; the file carries river and purpose instead.",
+        "Dam heights and capacities differ between CWC, state and operator sources and are deliberately not asserted here."
+      ],
+      "status": "live"
+    },
+    "tiger-reserves": {
+      "name": "Tiger reserves (NTCA)",
+      "files": [
+        "data/themes/tiger-reserves.geojson"
+      ],
+      "kind": "point",
+      "count": 58,
+      "count_basis": "All 58 tiger reserves notified under Project Tiger / NTCA as of the NTCA list of 14 December 2026. No 59th reserve had been notified.",
+      "source": "National Tiger Conservation Authority, 'List of Tiger Reserves'; PIB releases for the 56th-58th notifications",
+      "source_url": "https://ntca.gov.in/tiger-reserves/",
+      "licence": "GoI Open Data Licence (India)",
+      "licence_url": "https://data.gov.in/goi-open-data-licence",
+      "retrieved": "2026-12-15",
+      "vintage": "58 reserves, notifications to March 2025 (Madhav, the 58th)",
+      "as_of": "2026-12-14",
+      "limitations": [
+        "Core and buffer areas are NTCA's per-reserve figures. They add up to 84,865.45 sq km, while NTCA's own total row reads 84,487.83 sq km; the 378 sq km gap is in their table and is not corrected here.",
+        "Point geometry marks an approximate reserve centroid. Reserves are areas, so a pin can sit outside the notified boundary.",
+        "Areas are as notified, not as resurveyed; several reserves have pending boundary rationalisation.",
+        "core_pa names the national park or sanctuary that forms the notified core; where a reserve has several, only the main one is named."
+      ],
+      "status": "live"
+    },
+    "biosphere-reserves": {
+      "name": "Biosphere reserves",
+      "files": [
+        "data/themes/biosphere-reserves.geojson"
+      ],
+      "kind": "point",
+      "count": 18,
+      "count_basis": "All 18 biosphere reserves designated by MoEFCC, of which 12 are on the UNESCO MAB World Network. `mab` is true only for those 12.",
+      "source": "MoEFCC National Biosphere Reserve Programme; UNESCO Man and the Biosphere (MAB) Directory",
+      "source_url": "https://www.unesco.org/en/mab",
+      "licence": "GoI Open Data Licence (India); UNESCO MAB directory terms of use",
+      "licence_url": "https://www.unesco.org/en/terms-use",
+      "retrieved": "2026-12-15",
+      "vintage": "18 reserves designated; 12 on the UNESCO World Network (latest addition Panna, 2020)",
+      "as_of": "2026",
+      "limitations": [
+        "Point geometry marks an approximate reserve centroid; several reserves span two or three states.",
+        "The national designation and the UNESCO MAB listing are different things, and the layer keeps them apart on purpose.",
+        "Designation years are the MoEFCC notification years, which do not always match the year a reserve was proposed."
+      ],
+      "status": "live"
+    },
+    "unesco": {
+      "name": "UNESCO World Heritage properties",
+      "files": [
+        "data/themes/unesco.geojson"
+      ],
+      "kind": "point",
+      "count": 45,
+      "count_basis": "45 inscribed properties: 37 cultural, 7 natural, 1 mixed, as UNESCO counts them. Serial nominations such as the Mountain Railways and the Great Living Chola Temples are one property each.",
+      "source": "UNESCO World Heritage Centre, India state party page; PIB releases for the 2024, 2025 and 2026 inscriptions",
+      "source_url": "https://whc.unesco.org/en/statesparties/in/",
+      "licence": "UNESCO World Heritage Centre terms of use (attribution)",
+      "licence_url": "https://whc.unesco.org/en/terms-use/",
+      "retrieved": "2026-12-15",
+      "vintage": "45 properties as of the 48th session, Busan, 25 July 2026 (Sarnath, the 45th)",
+      "as_of": "2026-07-25",
+      "limitations": [
+        "Point geometry marks the main monument or entry point; several properties are serial and span many locations.",
+        "The Maratha Military Landscapes entry is pinned at Raigad, but the property includes 12 forts across Maharashtra and Tamil Nadu.",
+        "Inscription years for serial properties list every extension (for example 1987, 2004 for the Chola temples)."
+      ],
+      "status": "live"
+    },
+    "ports-waterways": {
+      "name": "Major ports and National Waterways",
+      "files": [
+        "data/themes/ports-waterways.geojson"
+      ],
+      "kind": "mixed",
+      "count": 20,
+      "count_basis": "13 port features (the 12 operating major ports plus Vadhavan) and 6 National Waterway lines, plus Haldia shown as a dock complex of Syama Prasad Mookerjee Port rather than a 14th major port.",
+      "source": "Ministry of Ports, Shipping and Waterways annual report and port sites; Inland Waterways Authority of India list of National Waterways",
+      "source_url": "https://shipmin.gov.in/",
+      "licence": "GoI Open Data Licence (India)",
+      "licence_url": "https://data.gov.in/goi-open-data-licence",
+      "retrieved": "2026-12-15",
+      "vintage": "12 operating major ports plus Vadhavan (approved 2024, under development); NW-1 to NW-6 as notified under the National Waterways Act, 2016",
+      "as_of": "2026",
+      "limitations": [
+        "Port points mark the harbour or dock basin centroid, not the berth.",
+        "Waterway lines are generalised courses between the notified terminal points, not surveyed fairway centrelines, and NW-4 in particular is a schematic of a canal network.",
+        "Cargo volumes are deliberately omitted: they change every quarter and would date the layer."
+      ],
+      "status": "live"
+    },
+    "places-in-news": {
+      "name": "Places in the news",
+      "files": [
+        "data/themes/places-in-news.json"
+      ],
+      "kind": "point",
+      "count": 36,
+      "count_basis": "36 curated hotspots, India and world, dated 2024 to 2026. Curated for Prelims likelihood, not exhaustive.",
+      "source": "PIB and MEA releases and wire reporting for each entry; summaries written for this atlas",
+      "source_url": "https://pib.gov.in/",
+      "licence": "Compilation of public government and press material; summaries are original text",
+      "licence_url": "https://pib.gov.in/",
+      "retrieved": "2026-12-15",
+      "vintage": "Entries dated October 2024 to December 2026",
+      "as_of": "2026-12",
+      "limitations": [
+        "The date is the month the location entered the news cycle, not the date of a specific event.",
+        "Summaries are one or two sentences and are a pointer to the syllabus reading, not a substitute for it.",
+        "News moves: a hotspot that matters in December 2026 may be cold by the next Prelims."
+      ],
+      "status": "live"
+    },
+    "capitals": {
+      "name": "State & UT capitals",
+      "files": [
+        "data/meta/capitals.json"
+      ],
+      "kind": "point",
+      "count": 42,
+      "count_basis": "42 capital city records for 36 states/UTs: six entities have two (Jammu & Kashmir, Himachal Pradesh, Uttarakhand, Maharashtra, DNH & Daman-Diu, Ladakh)",
+      "source": "Government of India state profiles; coordinates are approximate city centres (WGS 84)",
+      "source_url": "https://www.india.gov.in/state-and-ut",
+      "licence": "Government of India public information; coordinates hand-checked",
+      "licence_url": "https://www.india.gov.in/",
+      "retrieved": "2026-12-15",
+      "vintage": "current as of 2026 (post-2020 DNH & Daman-Diu merger, post-2019 J&K/Ladakh reorganisation)",
+      "as_of": "2026",
+      "limitations": [
+        "Coordinates are approximate city centres, not secretariat buildings.",
+        "Winter and summer capitals are listed separately rather than as one field."
+      ],
+      "status": "live"
+    },
+    "indicators": {
+      "name": "Shading indicators (districts per state, mapped area)",
+      "files": [
+        "data/meta/indicators.json"
+      ],
+      "kind": "derived",
+      "count": 36,
+      "count_basis": "One record per state/UT. `districts` and `area_km2` are computed from this atlas's boundary geometry by scripts/build-data.py; every other field (population, literacy, forest cover, power capacity, crop and mineral output, HDI) comes from a dated series whose source is printed in data/meta/catalog.json and shown under the legend.",
+      "source": "Geometry-derived fields computed in this repository; thematic series from the tables in data/raw/indicators-source.json, each with its own source name, URL and year",
+      "source_url": "https://github.com/chinmayapatro456/map/blob/main/scripts/build-data.py",
+      "licence": "Inherits the boundary licence (ODbL 1.0)",
+      "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved": "2026-12-15",
+      "vintage": "Mixed: Census 2011, ISFR 2023, IMD normals, and the vintages recorded per series in data/meta/catalog.json",
+      "as_of": "2026",
+      "limitations": [
+        "Mapped area is spherical geometry area of the simplified polygon: it is systematically smaller than the official state area and must not be quoted as an area figure.",
+        "Districts per state counts the districts in this atlas, which is 3 fewer than the LGD total overall (Haryana, Ladakh).",
+        "The thematic series are dated 2011-2025 depending on the field; the year is shown per map in the drawer, not in this file.",
+        "A boundary rebuild updates `districts` and `area_km2` only — the other fields are carried over untouched by design.",
+        "forest_cover_km2 and forest_cover_pct now carry ISFR 2023 (published Dec 2024); rainfall_mm is new in this build.",
+        "The seismic-zone series in data/meta/categories.json is the highest zone present in each state/UT, not a state-wide zone; its basis is recorded in that file’s _meta."
+      ],
+      "status": "live"
+    },
+    "notes-states": {
+      "name": "State & UT study notes",
+      "files": [
+        "data/notes/states-notes.json"
+      ],
+      "kind": "attribute",
+      "count": 36,
+      "count_basis": "One record per state/UT, keyed by Census st_code",
+      "source": "NCERT India Physical Environment; MoEFCC / Wildlife Institute of India protected-area lists; UNESCO World Heritage List; Government of India state profiles",
+      "source_url": "https://ncert.nic.in/textbook.php",
+      "licence": "Compiled notes, written for this atlas; qualitative facts attributed per record",
+      "licence_url": "https://github.com/chinmayapatro456/map/blob/main/docs/CONTENT-STYLE.md",
+      "retrieved": "2026-12-15",
+      "vintage": "content revision of 2026-12",
+      "as_of": "2026",
+      "limitations": [
+        "Notes are qualitative on purpose. Any number that appears is dated; anything undated should be treated as background, not a citable figure.",
+        "Heritage-site tags name the site, not the inscription year."
+      ],
+      "status": "live"
+    },
+    "notes-districts": {
+      "name": "District study notes",
+      "files": [
+        "data/notes/districts-notes.json"
+      ],
+      "kind": "attribute",
+      "count": null,
+      "count_basis": "Keyed by dt_code; covers districts that host a state capital, a Ramsar site, a mapped national park or sanctuary, a UNESCO site, a major dam or a GI-tagged product. Not every district has notes.",
+      "source": "Derived from this atlas's own layers (capitals, Ramsar, parks) plus UNESCO World Heritage List, CWC National Register of Large Dams and GI Registry entries, attributed per record",
+      "source_url": "https://www.unesco.org/en/world-heritage",
+      "licence": "Compiled notes, written for this atlas",
+      "licence_url": "https://github.com/chinmayapatro456/map/blob/main/docs/CONTENT-STYLE.md",
+      "retrieved": "2026-12-15",
+      "vintage": "content revision of 2026-12",
+      "as_of": "2026",
+      "limitations": [
+        "Notes cover the districts that matter for map practice, not all 787.",
+        "Where a site's boundary crosses districts, the note names the district that hosts the mapped polygon, which may not be the district named in the citation."
+      ],
+      "status": "live"
+    },
+    "questions": {
+      "name": "Question bank",
+      "files": [
+        "data/meta/questions.json"
+      ],
+      "kind": "attribute",
+      "count": null,
+      "count_basis": "Map-practice questions in the HOW-TO-EXTEND §7 schema, every answer keyed on st_code / dt_code / iso3, never on a name",
+      "source": "Authored for this atlas; each question carries its own `source` field naming the Act, list, dataset or database the answer comes from",
+      "source_url": "https://github.com/chinmayapatro456/map/blob/main/docs/CONTENT-STYLE.md",
+      "licence": "Authored content, MIT with the repository",
+      "licence_url": "https://github.com/chinmayapatro456/map/blob/main/LICENSE",
+      "retrieved": "2026-12-15",
+      "vintage": "content revision of 2026-12",
+      "as_of": "2026",
+      "limitations": [
+        "No PYQ (previous-year question) tags: the roadmap requires those to come from official UPSC question papers, and that audit has not been done. See SOURCES-NOTES.md.",
+        "Questions about counts (districts, Ramsar sites) are dated and will drift as the underlying lists change."
+      ],
+      "status": "live"
+    },
+    "world-countries": {
+      "name": "World countries & choropleth indicators",
+      "files": [
+        "data/world/countries.geojson",
+        "data/world/meta.json"
+      ],
+      "kind": "polygon",
+      "count": 242,
+      "count_basis": "Countries and territories in Natural Earth's Admin-0 file, including dependencies; not the 193 UN member states",
+      "source": "Natural Earth 1:50m Admin-0 Countries, simplified by scripts/build-world.py",
+      "source_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "vintage": "population and GDP are Natural Earth's own 2019 estimates (POP_EST, GDP_MD)",
+      "as_of": "2019",
+      "limitations": [
+        "Population and GDP are 2019 estimates, good for a world-scale choropleth and not for citing a current figure.",
+        "Boundaries are Natural Earth's world-overview depiction, not a political statement.",
+        "Income groups are the World Bank classification as carried by Natural Earth, not re-fetched."
+      ],
+      "status": "live"
+    },
+    "world-blocs": {
+      "name": "Geopolitical blocs",
+      "files": [
+        "data/world/blocs.json"
+      ],
+      "kind": "attribute",
+      "count": 12,
+      "count_basis": "Twelve groupings with members and, for some, partner countries, keyed by ISO-3166 alpha-3",
+      "source": "Each group's own published membership list, recorded per bloc with a source URL in the file",
+      "source_url": "https://github.com/chinmayapatro456/map/blob/main/scripts/build-world.py",
+      "licence": "Compiled from public membership lists",
+      "licence_url": "https://github.com/chinmayapatro456/map/blob/main/LICENSE",
+      "retrieved": "2026-12-15",
+      "vintage": "membership read December 2026",
+      "as_of": "2026-12",
+      "limitations": [
+        "Membership changes; the file is data, so update BLOCS in scripts/build-world.py and re-run it.",
+        "Partner/observer status is recorded in a separate field and is not the same as membership."
+      ],
+      "status": "live"
+    },
+    "world-physical": {
+      "name": "World physical: straits, seas, deserts, currents",
+      "files": [
+        "data/world/physical.geojson"
+      ],
+      "kind": "mixed",
+      "count": 59,
+      "count_basis": "20 straits and canals, 15 seas and gulfs, 12 deserts and 12 ocean currents (6 warm, 6 cold).",
+      "source": "Natural Earth 1:10m physical layers for positions; NCERT Class XI Fundamentals of Physical Geography for current directions and warm/cold classification",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0) for Natural Earth; NCERT text for educational use",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "vintage": "Physical features are stable; current paths are schematic",
+      "as_of": "2026",
+      "limitations": [
+        "Currents are drawn as two- or three-vertex schematic paths showing direction and basin, not measured streamlines.",
+        "Strait and sea points mark the narrowest section or the basin centre, so the label sits in open water.",
+        "Deserts are pinned at a representative centre; their margins are climatic, not mapped boundaries."
+      ],
+      "status": "live"
+    },
+    "relief": {
+      "name": "Elevation relief (Geographical toggle)",
+      "files": [],
+      "kind": "reference",
+      "count": null,
+      "count_basis": "Streamed terrain tiles; nothing is stored in this repository",
+      "source": "AWS Open Data terrain tiles (terrarium-encoded DEM)",
+      "source_url": "https://registry.opendata.aws/terrain-tiles/",
+      "licence": "Open data, no key required; see the registry entry for upstream terms",
+      "licence_url": "https://registry.opendata.aws/terrain-tiles/",
+      "retrieved": "2026-12-15",
+      "vintage": "composite DEM (SRTM and others), static",
+      "as_of": "live",
+      "limitations": [
+        "Hillshade and 3D terrain only; no contour lines, spot heights or elevation values on hover.",
+        "Vertical accuracy is not suitable for any measurement task."
+      ],
+      "status": "live"
+    },
+    "search-index": {
+      "name": "Search index",
+      "files": [
+        "data/meta/search-index.json"
+      ],
+      "kind": "derived",
+      "count": 823,
+      "count_basis": "36 states/UTs + 787 districts, generated by scripts/build-data.py",
+      "source": "Computed in this repository from the boundary files",
+      "source_url": "https://github.com/chinmayapatro456/map/blob/main/scripts/build-data.py",
+      "licence": "Inherits the boundary licence (ODbL 1.0)",
+      "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved": "2026-12-15",
+      "vintage": "recomputed on every boundary rebuild",
+      "as_of": "2026",
+      "limitations": [
+        "Names only; no fuzzy matching against alternative or former spellings."
+      ],
+      "status": "live"
+    },
+    "state-psc-notes": {
+      "name": "State-PSC deep-dive packs",
+      "files": [
+        "data/notes/state-psc/*.json"
+      ],
+      "kind": "attribute",
+      "count": 5,
+      "count_basis": "Five states (Odisha 21, Uttar Pradesh 09, Bihar 10, Maharashtra 27, Rajasthan 08), keyed by st_code",
+      "source": "NCERT India Physical Environment; Central Water Commission dam register; GI Registry; UNESCO; state portals",
+      "source_url": "https://ncert.nic.in/textbook.php",
+      "licence": "Compiled notes, written for this atlas",
+      "licence_url": "https://github.com/chinmayapatro456/map/blob/main/docs/CONTENT-STYLE.md",
+      "retrieved": "2026-12-15",
+      "vintage": "content revision of 2026-12",
+      "as_of": "2026",
+      "limitations": [
+        "Qualitative study pointers, not a substitute for the state PSC syllabus.",
+        "Figures that change yearly are avoided on purpose; the packs name districts and features, not counts."
+      ],
+      "status": "live"
+    },
+    "feature-ids": {
+      "name": "Feature id registry",
+      "files": [
+        "data/meta/feature-ids.json"
+      ],
+      "kind": "derived",
+      "count": 780,
+      "count_basis": "One stable id per river, range, park, Ramsar site and capital, so quiz answers key on a code instead of a label",
+      "source": "Generated from this repository's theme layers by scripts/build-feature-ids.py",
+      "source_url": "https://github.com/chinmayapatro456/map/blob/main/scripts/build-feature-ids.py",
+      "licence": "Inherits each layer's licence",
+      "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved": "2026-12-15",
+      "vintage": "regenerated whenever a theme layer is rebuilt",
+      "as_of": "2026",
+      "limitations": [
+        "Ids are derived from names: renaming a feature upstream produces a new id and orphans any question pointing at the old one. Re-run scripts/build-questions.py after a layer rebuild."
+      ],
+      "status": "live"
+    },
+    "heritage-sites": {
+      "name": "Heritage & sacred-site pins (History & Art)",
+      "files": [
+        "data/history/sites.json",
+        "data/raw/heritage-sites-source.json"
+      ],
+      "kind": "point",
+      "count": 126,
+      "count_basis": "126 sites across six collections: Indus Valley (25), Ashokan edicts (31), Buddhist (25), Jain (15), Bhakti/Sufi/Advaita (21), Sikh Takhts and gurdwaras (9)",
+      "source": "Wikipedia (English) article coordinates via the MediaWiki coordinates API, per collection; the exact URL used is recorded per collection in the file",
+      "source_url": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates",
+      "licence": "CC BY-SA 4.0 (Wikipedia text and coordinates)",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "retrieved": "2026-12-15",
+      "vintage": "Wikipedia as read in December 2026",
+      "as_of": "2026-12",
+      "limitations": [
+        "Coordinates are article coordinates, accurate to a town or site, not to a monument's gate.",
+        "Collection membership is editorial (which sites belong in 'Bhakti centres', say) and is not an official list.",
+        "Wikipedia is a secondary source: the atlas labels these as teaching pins, not as an authoritative site register.",
+        "Some sites lie outside India's present boundaries; the file marks them with in_india: false."
+      ],
+      "status": "live"
+    },
+    "thematic-catalog": {
+      "name": "Thematic map catalog (Maps+ and Economy)",
+      "files": [
+        "data/meta/catalog.json",
+        "data/meta/categories.json"
+      ],
+      "kind": "attribute",
+      "count": 18,
+      "count_basis": "18 maps the drawer can offer, each with its source, year and coverage; maps that could not be sourced are carried as kind 'unavailable' rather than filled with an estimate",
+      "source": "Generated by scripts/build-catalog.py from data/raw/indicators-source.json and data/raw/heritage-sites-source.json, which record a source name, URL and year per series",
+      "source_url": "https://github.com/chinmayapatro456/map/blob/main/scripts/build-catalog.py",
+      "licence": "Compiled series; each series keeps its own upstream licence, printed under the legend",
+      "licence_url": "https://github.com/chinmayapatro456/map/blob/main/docs/CONTENT-STYLE.md",
+      "retrieved": "2026-12-15",
+      "vintage": "per series, 2011-2025",
+      "as_of": "2026",
+      "limitations": [
+        "A map with no verifiable state-level table ships as 'unavailable' and says so in the drawer; it is never estimated.",
+        "Category maps (soil order, forest type, climate region) are empty today for the same reason."
+      ],
+      "status": "live"
+    },
+    "major-cities": {
+      "name": "Major cities",
+      "files": [
+        "data/themes/major-cities.geojson"
+      ],
+      "kind": "point",
+      "count": 100,
+      "count_basis": "The 100 Indian features with the largest pop_max in Natural Earth 1:10m populated places (214 Indian places in the file)",
+      "source": "Natural Earth 1:10m populated places, filtered to India and cut to the top 100 by scripts/build-parity-layers.py",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "vintage": "Natural Earth 1:10m, 5.x series",
+      "as_of": "2026",
+      "limitations": [
+        "pop_max is Natural Earth’s urban-agglomeration estimate, not a Census 2011 figure; the two disagree by design.",
+        "The cut is by population, so a state capital smaller than 1 lakh may be missing even though the Capitals layer has it."
+      ],
+      "retrieved": "2026-12-15",
+      "status": "live"
+    },
+    "peaks": {
+      "name": "Peaks",
+      "files": [
+        "data/themes/peaks.geojson"
+      ],
+      "kind": "point",
+      "count": 88,
+      "count_basis": "Summits inside the subcontinent window with a published elevation: 49 from Natural Earth 1:10m elevation points, 39 from the Wikipedia summit table",
+      "source": "Natural Earth 1:10m elevation points; Wikipedia, \"List of mountains in India\" (highest major summits), read 15 Dec 2026",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_in_India",
+      "licence": "Public domain (Natural Earth); CC BY-SA 4.0 (Wikipedia table)",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "vintage": "Elevations as published by the two sources; several differ by a few metres between them",
+      "as_of": "2026",
+      "limitations": [
+        "A peak is a point at the summit, not a mountain’s extent.",
+        "The window now reaches Everest, K2, Dhaulagiri, Nanga Parbat and Namcha Barwa, so the layer is no longer an India list.",
+        "One row of the Wikipedia table (Nanda Devi East) carries Karakoram coordinates and was dropped rather than corrected."
+      ],
+      "retrieved": "2026-12-15",
+      "status": "live"
+    },
+    "physiography-zones": {
+      "name": "Physiographic zones",
+      "files": [
+        "data/themes/physiography-zones.geojson"
+      ],
+      "kind": "polygon",
+      "count": 12,
+      "count_basis": "Named South Asian plains, plateaus, deserts, deltas, coasts, valleys and wetlands in Natural Earth",
+      "source": "Natural Earth 1:10m geography regions, clipped to the subcontinent window and restricted to South Asian zones by scripts/build-parity-layers.py",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "vintage": "Natural Earth 1:10m, 5.x series",
+      "as_of": "2026",
+      "limitations": [
+        "A whitelist keeps the layer on South Asia: the window also reaches the Taklimakan, the Malay peninsula and the Turan lowland, and none of those is drawn here.",
+        "These are Natural Earth’s generalised regions, not a surveyed physiographic division."
+      ],
+      "retrieved": "2026-12-15",
+      "status": "live"
+    },
+    "maritime-zones": {
+      "name": "Seas, gulfs & straits",
+      "files": [
+        "data/themes/maritime-zones.geojson"
+      ],
+      "kind": "polygon",
+      "count": 11,
+      "count_basis": "Named marine areas around the subcontinent: two seas, five gulfs, two straits, the Bay of Bengal, the Gulf of Oman and the Indian Ocean window",
+      "source": "Natural Earth 1:10m marine polygons, cut to a 66-98.5E / 5-38.5N window by scripts/build-parity-layers.py",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "vintage": "Natural Earth 1:10m, 5.x series",
+      "as_of": "2026",
+      "limitations": [
+        "Not a maritime-boundary layer: no territorial sea, EEZ or continental shelf is drawn.",
+        "The window stops at 60E, so the Persian Gulf and the Red Sea are outside it."
+      ],
+      "retrieved": "2026-12-15",
+      "status": "live"
+    },
+    "international-borders": {
+      "name": "International borders",
+      "files": [
+        "data/themes/international-borders.geojson"
+      ],
+      "kind": "line",
+      "count": 6,
+      "count_basis": "One line per neighbour with a land border of 15 km or more: Pakistan, Bangladesh, China, Nepal, Myanmar, Bhutan",
+      "source": "Derived here: this atlas’s own outline cut against Natural Earth 1:50m country polygons; lengths taken from data/meta/borders.json",
+      "source_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+      "licence": "ODbL 1.0 (outline) and public domain (Natural Earth)",
+      "licence_url": "https://www.openstreetmap.org/copyright",
+      "vintage": "Computed 15 Dec 2026 from the 2026 boundary build",
+      "as_of": "2026",
+      "limitations": [
+        "The drawn line is where two datasets with different vertices agree, so it is close to the mapped border, not to the surveyed one.",
+        "The length in the popup is the mapped length from borders.json, which runs below the Survey of India figures for the same border.",
+        "No line is drawn along the Line of Control or the Line of Actual Control as a separate feature: those sectors are part of the China and Pakistan lines as the boundary file draws them."
+      ],
+      "retrieved": "2026-12-15",
+      "status": "live"
+    },
+    "coastline": {
+      "name": "Coastline",
+      "files": [
+        "data/themes/coastline.geojson"
+      ],
+      "kind": "line",
+      "count": 36,
+      "count_basis": "Coastline segments of Natural Earth 1:10m that fall within 6 km of this atlas’s outline",
+      "source": "Natural Earth 1:10m coastline, cut to a band around the atlas outline by scripts/build-parity-layers.py",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "vintage": "Natural Earth 1:10m, 5.x series",
+      "as_of": "2026",
+      "limitations": [
+        "A generalised coastline at about 1:10m: creeks, lagoons and the Sundarbans creek network are not resolved.",
+        "The band cut means a short stretch of a neighbouring coast can appear where the two countries are close."
+      ],
+      "retrieved": "2026-12-15",
+      "status": "live"
+    },
+    "railways": {
+      "name": "Rail network",
+      "files": [
+        "data/themes/railways.geojson"
+      ],
+      "kind": "line",
+      "count": 461,
+      "count_basis": "Railway segments of Natural Earth 1:10m that fall inside this atlas’s outline",
+      "source": "Natural Earth 1:10m railroads, clipped by scripts/build-parity-layers.py",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "vintage": "Natural Earth 1:10m, 5.x series (the electrification flags are as old as that series)",
+      "as_of": "2026",
+      "limitations": [
+        "A network of mapped segments, not a count of lines, routes or trains: one railway line can be several features.",
+        "The source carries no line names and no station list, so the popup reports the electrified and multiple-track flags rather than a name it does not have.",
+        "Electrification has moved on since this snapshot: treat a segment marked not electrified as \"not flagged\", not as \"not electrified today\".",
+        "Metro and suburban systems are not separately identified."
+      ],
+      "retrieved": "2026-12-15",
+      "status": "live"
+    },
+    "airports": {
+      "name": "Airports",
+      "files": [
+        "data/themes/airports.geojson"
+      ],
+      "kind": "point",
+      "count": 51,
+      "count_basis": "Airport features inside this atlas’s outline that carry an IATA or GPS code",
+      "source": "Natural Earth 1:10m airports, filtered to India by scripts/build-parity-layers.py",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "vintage": "Natural Earth 1:10m, 5.x series",
+      "as_of": "2026",
+      "limitations": [
+        "A subset of India’s airports: the source lists the ones it considers mappable at 1:10m, and a small airstrip is not in it.",
+        "No passenger, runway or operator data is carried; a new airport may be missing and a closed one may still be listed.",
+        "The point marks the airport, not the terminal building or the boundary of the airfield."
+      ],
+      "retrieved": "2026-12-15",
+      "status": "live"
+    },
+    "urban-areas": {
+      "name": "Urban areas (built-up)",
+      "files": [
+        "data/themes/urban-areas.geojson"
+      ],
+      "kind": "polygon",
+      "count": 671,
+      "count_basis": "Built-up polygons of Natural Earth 1:10m urban areas that intersect this atlas’s outline",
+      "source": "Natural Earth 1:10m urban areas, clipped by scripts/build-parity-layers.py",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "vintage": "Natural Earth 1:10m, 5.x series",
+      "as_of": "2026",
+      "limitations": [
+        "A physical built-up footprint, not a municipal boundary and not a Census urban agglomeration: the polygon and the city’s administrative area are different objects.",
+        "The area printed in the popup is the source’s own figure for the whole polygon, before this atlas clipped it to the national outline.",
+        "No names: the polygons are unnamed in the source, so the Major cities layer is what names a place."
+      ],
+      "retrieved": "2026-12-15",
+      "status": "live"
+    },
+    "coalfields": {
+      "name": "Coalfields (basinal areas)",
+      "files": [
+        "data/themes/coalfields.geojson"
+      ],
+      "kind": "polygon",
+      "count": 62,
+      "count_basis": "Coalfield areas the source maps, each with the coalfield name and the age group it records (Gondwana or Tertiary)",
+      "source": "NGDR / Geological Survey of India coalfield basinal areas, rebuilt by scripts/build-ngdr-layers.py",
+      "vintage": "NGDR snapshot 2025-02, as redistributed",
+      "limitations": [
+        "The outline is the basinal area the source maps, not the lease boundary and not the extent of every seam inside it.",
+        "The source spells the field name in its own column (`coalfiled`), which is kept as published apart from capitalisation.",
+        "Areas are the source’s own figures; they are not a reserve and not a production figure."
+      ],
+      "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
+      "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-15",
+      "as_of": "2026",
+      "status": "live"
+    },
+    "coal-blocks": {
+      "name": "Coal blocks",
+      "files": [
+        "data/themes/coal-blocks.geojson"
+      ],
+      "kind": "polygon",
+      "count": 1060,
+      "count_basis": "Coal blocks the source lists, with coalfield, category, exploration status, area, resource and allotted company",
+      "source": "NGDR / Geological Survey of India coal blocks, rebuilt by scripts/build-ngdr-layers.py",
+      "vintage": "NGDR snapshot 2025-02, as redistributed",
+      "limitations": [
+        "A block is an administrative exploration or mining unit, not a geological body: two blocks in one coalfield can carry very different resources.",
+        "The resource field is the source’s own number where it has one; a blank resource means the source is blank, not that the block holds nothing.",
+        "Block boundaries are generalised to about 400 m for the web."
+      ],
+      "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
+      "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-15",
+      "as_of": "2026",
+      "status": "live"
+    },
+    "mineral-deposits": {
+      "name": "Mineral deposits",
+      "files": [
+        "data/themes/mineral-deposits.geojson"
+      ],
+      "kind": "point",
+      "count": 476,
+      "count_basis": "Deposits the source lists, each with a metallogenic belt, commodity, reserve, grade and host rock",
+      "source": "NGDR / Geological Survey of India mineral deposits, rebuilt by scripts/build-ngdr-layers.py",
+      "vintage": "NGDR snapshot 2025-02, as redistributed",
+      "limitations": [
+        "A point marks a deposit locality, not the extent of the ore body.",
+        "The commodity is the source’s chemical symbol or code; the popup shows both the name and the code so the two never drift.",
+        "Reserve and grade are copied as text from the source, including its own abbreviations (MT, g/t, %)."
+      ],
+      "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
+      "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-15",
+      "as_of": "2026",
+      "status": "live"
+    },
+    "hydrocarbon-blocks": {
+      "name": "Oil & gas blocks",
+      "files": [
+        "data/themes/hydrocarbon-blocks.geojson"
+      ],
+      "kind": "polygon",
+      "count": 810,
+      "count_basis": "Oil and gas blocks and fields the source lists: auction rounds (NELP, OALP, HELP), nomination blocks, PEL and PML areas and producing fields",
+      "source": "NGDR / Directorate General of Hydrocarbons blocks, rebuilt by scripts/build-ngdr-layers.py",
+      "vintage": "NGDR snapshot 2025-02, as redistributed",
+      "limitations": [
+        "Blocks of different vintages are drawn together: a nomination block from the 1990s and an OALP block from 2019 sit in the same layer.",
+        "The source names its blocks in one of two columns; both are read, and a block with neither is named after its basin rather than dropped.",
+        "Basin names are the source’s abbreviations (\"Aa & Aafb\", \"Kg\"), kept as published.",
+        "A block boundary is a licence area, not a field outline or a reserve."
+      ],
+      "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
+      "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-15",
+      "as_of": "2026",
+      "status": "live"
+    },
+    "critical-minerals": {
+      "name": "Critical minerals",
+      "files": [
+        "data/themes/critical-minerals.geojson"
+      ],
+      "kind": "point",
+      "count": 590,
+      "count_basis": "Critical-mineral localities the source lists, with commodity, resource, grade, host rock and age",
+      "source": "NGDR / Geological Survey of India critical mineral occurrences, rebuilt by scripts/build-ngdr-layers.py",
+      "vintage": "NGDR snapshot 2025-02, as redistributed",
+      "limitations": [
+        "An occurrence is a recorded locality, not a mine and not a reserve: most entries are prospects and indications.",
+        "The list follows the source’s own idea of \"critical\", which is the GSI list and not necessarily the Government of India’s 2023 list of 30 critical minerals.",
+        "Resource and grade are copied as text from the source, including its own qualifiers."
+      ],
+      "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
+      "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-15",
+      "as_of": "2026",
+      "status": "live"
+    },
+    "lakes": {
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "status": "live",
+      "as_of": "2026",
+      "name": "Lakes & reservoirs (subcontinent)",
+      "files": [
+        "data/themes/lakes.geojson"
+      ],
+      "kind": "polygon and point",
+      "count": 56,
+      "count_basis": "32 lake polygons Natural Earth carries in the subcontinent window, plus 24 named lakes a syllabus asks about, added as points from their published locations",
+      "source": "Natural Earth 1:10m lakes, clipped to the subcontinent window by scripts/build-world-physical.py, plus a curated list of published lake locations",
+      "vintage": "Natural Earth 1:10m, 5.x series; curated locations as published",
+      "limitations": [
+        "Natural Earth carries only the larger water bodies, and it does not carry Wular, Chilika, Sambhar, Loktak or Vembanad at all — which is why those are points.",
+        "A point marks the lake, not its shore: the curated entries are `approx` and the popup says so.",
+        "The window also reaches Thailand, so lakes east of 95E are excluded by centroid."
+      ]
+    },
+    "world-rivers": {
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "status": "live",
+      "as_of": "2026",
+      "name": "World rivers",
+      "files": [
+        "data/world/rivers.geojson"
+      ],
+      "kind": "line",
+      "count": 449,
+      "count_basis": "Named river centrelines of rank 1-8 in Natural Earth 1:50m",
+      "source": "Natural Earth 1:50m rivers and lake centrelines, simplified by scripts/build-world-physical.py",
+      "vintage": "As published by the source",
+      "limitations": [
+        "1:50m, so a national-scale tributary is not in it.",
+        "Simplified to about 6 km for country-scale drawing."
+      ]
+    },
+    "world-lakes": {
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "status": "live",
+      "as_of": "2026",
+      "name": "World lakes",
+      "files": [
+        "data/world/lakes.geojson"
+      ],
+      "kind": "polygon",
+      "count": 420,
+      "count_basis": "The 420 largest named lakes by polygon area",
+      "source": "Natural Earth 1:10m lakes, the 420 largest named ones, by scripts/build-world-physical.py",
+      "vintage": "As published by the source",
+      "limitations": [
+        "A cut by area, so a long narrow lake can be smaller in area than a round one of the same length.",
+        "Names are Natural Earth’s transliterations."
+      ]
+    },
+    "world-peaks": {
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "status": "live",
+      "as_of": "2026",
+      "name": "World peaks",
+      "files": [
+        "data/world/peaks.geojson"
+      ],
+      "kind": "polygon",
+      "count": 644,
+      "count_basis": "Named summits with a published elevation",
+      "source": "Natural Earth 1:10m geography regions elevation points, by scripts/build-world-physical.py",
+      "vintage": "As published by the source",
+      "limitations": [
+        "The label layer draws only summits above 6,000 m, so the map is not a wall of names.",
+        "Heights are the source’s; Everest is listed at 8,848 m, not the 2020 remeasured 8,848.86 m."
+      ]
+    },
+    "world-volcanoes": {
+      "source_url": "https://github.com/Jtrouern/Kazan",
+      "licence": "Smithsonian GVP data, free to use with attribution",
+      "licence_url": "https://volcano.si.edu/",
+      "retrieved": "2026-12-15",
+      "status": "live",
+      "as_of": "2026",
+      "name": "World volcanoes",
+      "files": [
+        "data/world/volcanoes.geojson"
+      ],
+      "kind": "polygon",
+      "count": 1215,
+      "count_basis": "Every volcano the Smithsonian lists as active in the last 12,000 years (Holocene)",
+      "source": "Smithsonian Institution, Global Volcanism Program, Volcanoes of the World (snapshot of 3 May 2026), via the snapshot in github.com/Jtrouern/Kazan",
+      "vintage": "As published by the source",
+      "limitations": [
+        "An entry in the catalogue is not evidence of current activity.",
+        "A negative last-eruption year is BCE; the popup prints it that way.",
+        "Pleistocene volcanoes are not included."
+      ]
+    },
+    "world-seas": {
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "status": "live",
+      "as_of": "2026",
+      "name": "Seas, gulfs & bays",
+      "files": [
+        "data/world/seas.geojson"
+      ],
+      "kind": "polygon",
+      "count": 199,
+      "count_basis": "Named oceans, seas, gulfs and bays",
+      "source": "Natural Earth 1:10m marine polygons, by scripts/build-world-physical.py",
+      "vintage": "As published by the source",
+      "limitations": [
+        "Not a maritime-boundary layer: no territorial sea, EEZ or median line is drawn."
+      ]
+    },
+    "world-straits": {
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "status": "live",
+      "as_of": "2026",
+      "name": "Straits & channels",
+      "files": [
+        "data/world/straits.geojson"
+      ],
+      "kind": "polygon",
+      "count": 73,
+      "count_basis": "Named straits, channels and sounds",
+      "source": "Natural Earth 1:10m marine polygons, by scripts/build-world-physical.py",
+      "vintage": "As published by the source",
+      "limitations": [
+        "The named chokepoints are here; a strait too small to draw at 1:10m is not."
+      ]
+    },
+    "world-deeps": {
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "status": "live",
+      "as_of": "2026",
+      "name": "Ocean deeps (7,000 m+)",
+      "files": [
+        "data/world/deeps.geojson"
+      ],
+      "kind": "polygon",
+      "count": 59,
+      "count_basis": "Bathymetric areas deeper than 7,000 m",
+      "source": "Natural Earth 1:10m bathymetry, the 7,000 m band, by scripts/build-world-physical.py",
+      "vintage": "As published by the source",
+      "limitations": [
+        "Natural Earth does not name trenches, so this is a depth band, not a list of trenches: the Mariana, Tonga, Kermadec, Puerto Rico and Java trenches lie inside it.",
+        "A depth contour is not a trench boundary."
+      ]
+    },
+    "ports": {
+      "name": "Major and non-major ports",
+      "files": [
+        "data/themes/ports.geojson"
+      ],
+      "kind": "point",
+      "count": 18,
+      "count_basis": "13 major ports as the Ministry lists them, plus the five largest non-major ports in operation",
+      "source": "Ministry of Ports, Shipping and Waterways for the major-port list; coordinates from Wikidata and Wikipedia GeoData",
+      "source_url": "https://shipmin.gov.in/",
+      "licence": "CC0 (Wikidata) / CC BY-SA (Wikipedia)",
+      "licence_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "retrieved": "2026-12-15",
+      "vintage": "Ministry list as of December 2026",
+      "as_of": "2026-12",
+      "limitations": [
+        "One point per port at the coordinate the source gives, not the port boundary.",
+        "The five non-major ports are a judgement call: they are the largest in operation, not a complete list."
+      ],
+      "status": "live"
+    },
+    "reserves": {
+      "name": "Tiger and biosphere reserves",
+      "files": [
+        "data/themes/reserves.geojson"
+      ],
+      "kind": "point",
+      "count": 75,
+      "count_basis": "58 tiger reserves on the NTCA list and 17 biosphere reserves",
+      "source": "NTCA list of tiger reserves and the MoEFCC/UNESCO biosphere reserve list, as tabulated with coordinates on Wikipedia",
+      "source_url": "https://ntca.gov.in/tiger-reserves/",
+      "licence": "Government of India (list) / CC BY-SA (Wikipedia coordinates)",
+      "licence_url": "https://ntca.gov.in/",
+      "retrieved": "2026-12-15",
+      "vintage": "NTCA list as of December 2026",
+      "as_of": "2026-12",
+      "limitations": [
+        "One point per reserve, usually at the core area: it marks the reserve, it is not its boundary.",
+        "The biosphere count varies by source; this layer follows the MoEFCC/UNESCO tabulation."
+      ],
+      "status": "live"
+    },
+    "deserts": {
+      "name": "Deserts",
+      "files": [
+        "data/world/deserts.geojson"
+      ],
+      "kind": "polygon",
+      "count": 34,
+      "count_basis": "Named desert regions of the world",
+      "source": "Natural Earth 1:50m geography regions",
+      "source_url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "vintage": "Natural Earth 1:50m, 5.x series",
+      "as_of": "2026",
+      "limitations": [
+        "Natural Earth carries the major deserts only; small arid basins are not in it.",
+        "The label anchor is carried separately from the centroid."
+      ],
+      "status": "live"
+    },
+    "islands": {
+      "name": "Island groups",
+      "files": [
+        "data/world/islands.geojson"
+      ],
+      "kind": "polygon",
+      "count": 43,
+      "count_basis": "Named island groups and archipelagos",
+      "source": "Natural Earth 1:50m geography regions",
+      "source_url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
+      "licence": "Public domain (CC0)",
+      "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "retrieved": "2026-12-15",
+      "vintage": "Natural Earth 1:50m, 5.x series",
+      "as_of": "2026",
+      "limitations": [
+        "Groups, not single islands: an individual island is not a feature of its own.",
+        "Small groups below the 1:50m threshold are missing."
+      ],
+      "status": "live"
+    },
+    "plates": {
+      "name": "Plate boundaries",
+      "files": [
+        "data/world/plates.geojson"
+      ],
+      "kind": "line",
+      "count": 241,
+      "count_basis": "Boundary segments of the PB2002 model",
+      "source": "PB2002 — Bird, P. (2003), An updated digital model of plate boundaries, Geochemistry Geophysics Geosystems 4(3) 1027",
+      "source_url": "https://doi.org/10.1029/2001GC000252",
+      "licence": "ODC-By 1.0 (Peter Bird; Hugo Ahlenius / Nordpil)",
+      "licence_url": "https://opendatacommons.org/licenses/odbl/",
+      "retrieved": "2026-12-15",
+      "vintage": "PB2002, 2003",
+      "as_of": "2003",
+      "limitations": [
+        "Segments are drawn as lines, not as filled plate polygons.",
+        "Boundaries are the 2003 model: later revision is not reflected."
+      ],
+      "status": "live"
+    }
   }
- },
- "layers": {
-  "boundaries-states": {
-   "name": "State & UT boundaries",
-   "files": [
-    "data/india-states.geojson"
-   ],
-   "kind": "boundary",
-   "count": 36,
-   "count_basis": "28 states + 8 union territories, dissolved from their districts so a click can never reveal a district outside the state outline",
-   "source": "vardhan-maps 0.21.0 (OpenStreetMap-derived, with editorial patches toward the Government of India depiction)",
-   "source_url": "https://registry.npmjs.org/vardhan-maps/-/vardhan-maps-0.21.0.tgz",
-   "licence": "ODbL 1.0 (data); MIT (code)",
-   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "retrieved": "2026-12-15",
-   "vintage": "2026 boundary set",
-   "as_of": "2026",
-   "limitations": [
-    "Derived from OpenStreetMap, not from the Survey of India: this is not an authoritative depiction of India's international boundary.",
-    "Border patches for Jammu & Kashmir, Ladakh and Arunachal Pradesh are a best-effort approximation made by the upstream package, not a survey-grade correction.",
-    "Area figures computed from this geometry differ from Census/SoI figures."
-   ],
-   "status": "live"
-  },
-  "boundaries-districts": {
-   "name": "District boundaries",
-   "files": [
-    "data/districts/*.geojson",
-    "data/districts/_index.json",
-    "data/raw/india-districts.geojson",
-    "data/meta/district-codes.json"
-   ],
-   "kind": "boundary",
-   "count": 787,
-   "count_basis": "Districts mapped in this build. The Local Government Directory (MHA/ORGI) listed 790 districts on 13 Dec 2026; the gap is Haryana (22 mapped vs 23 listed) and Ladakh (6 vs 8: Nubra and Changthang are not yet separate polygons in the source). See docs/DATA-AUDIT.md §2.",
-   "source": "vardhan-maps 0.21.0 district geometry; ids assigned by scripts/rebuild-boundaries.py",
-   "source_url": "https://registry.npmjs.org/vardhan-maps/-/vardhan-maps-0.21.0.tgz",
-   "licence": "ODbL 1.0 (data); MIT (code)",
-   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "retrieved": "2026-12-15",
-   "vintage": "2026 boundary set; replaces the previous Census-2011-era set of 724 districts",
-   "as_of": "2026",
-   "limitations": [
-    "District count is 3 short of the LGD total (Haryana, Ladakh).",
-    "The source carries names only, so dt_code is assigned here: 607 districts inherited the code they already had, 180 were minted from 9000 upwards. data/meta/district-codes.json is the registry.",
-    "District boundaries are OSM-derived and simplified; they are for study and orientation, not for survey, revenue or legal use.",
-    "Puducherry is mapped as 2 districts (Puducherry and Karaikal); LGD also lists Mahe and Yanam, which are Census districts rather than administrative ones."
-   ],
-   "status": "live"
-  },
-  "basemap": {
-   "name": "Basemap (roads, labels, landcover)",
-   "files": [],
-   "kind": "reference",
-   "count": null,
-   "count_basis": "Streamed vector tiles; nothing is stored in this repository",
-   "source": "OpenFreeMap styles on OpenMapTiles schema, data © OpenStreetMap contributors",
-   "source_url": "https://openfreemap.org",
-   "licence": "ODbL 1.0 (OpenStreetMap data)",
-   "licence_url": "https://www.openstreetmap.org/copyright",
-   "retrieved": "2026-12-15",
-   "vintage": "continuously updated by the provider",
-   "as_of": "live",
-   "limitations": [
-    "An OSM-derived basemap draws the LoC, the LAC and the China side of Arunachal Pradesh per OSM conventions, which differ from the Survey of India depiction; bharatmap.fixStyle() patches the lines at render time.",
-    "Tile styling is the provider's, not this atlas's, and may change without notice."
-   ],
-   "status": "live"
-  },
-  "border-correction": {
-   "name": "Border depiction correction",
-   "files": [],
-   "kind": "reference",
-   "count": null,
-   "count_basis": "Applied in the browser to the basemap's own line layers",
-   "source": "bharatmap 0.2.0",
-   "source_url": "https://bharatmap.vkrishna04.me/",
-   "licence": "Apache-2.0 (code); ODbL 1.0 (border data)",
-   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "retrieved": "2026-12-15",
-   "vintage": "0.2.0",
-   "as_of": "2026",
-   "limitations": [
-    "Redraws boundary lines in the basemap's style; it does not replace the Survey of India's authoritative depiction.",
-    "Pinned to 0.2.0 in index.html; a major release would need re-testing."
-   ],
-   "status": "live"
-  },
-  "rivers": {
-   "name": "Rivers & lake centrelines",
-   "files": [
-    "data/themes/rivers.geojson"
-   ],
-   "kind": "line",
-   "count": 89,
-   "count_basis": "Named river centrelines in the subcontinent window, one feature per river after merging the segments Natural Earth splits them into",
-   "source": "Natural Earth 1:10m rivers and lake centrelines, clipped to the subcontinent window (60-99E, 5-40N) by scripts/build-rivers.py",
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "retrieved": "2026-12-15",
-   "vintage": "Natural Earth 1:10m, 5.x series",
-   "as_of": "2026",
-   "limitations": [
-    "Clipped to a window, not to a coastline: the Indus, the Ganga and the Brahmaputra appear from their sources in Tibet and Nepal, and so do the Irrawaddy and Salween inside the eastern edge.",
-    "length_km is the length of the drawn line inside the window, not the length of the whole river.",
-    "Natural Earth carries the major rivers only; a peninsular river below its top rank is not in it."
-   ],
-   "status": "live"
-  },
-  "ranges": {
-   "name": "Ranges & plateaus",
-   "files": [
-    "data/themes/ranges.geojson"
-   ],
-   "kind": "polygon",
-   "count": 29,
-   "count_basis": "Named ranges and plateaus intersecting the subcontinent window",
-   "source": "Natural Earth 1:10m geography regions, clipped to the subcontinent window by scripts/build-extra-layers.py --extent subcontinent",
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "retrieved": "2026-12-15",
-   "vintage": "Natural Earth 1:10m, 5.x series",
-   "as_of": "2026",
-   "limitations": [
-    "A generalised region outline, not a surveyed boundary: the Himalaya polygon is one shape, not the range’s crest.",
-    "Plateaus and ranges are drawn from the same file, so the Tibetan plateau sits beside the Karakoram."
-   ],
-   "status": "live"
-  },
-  "glaciers": {
-   "name": "Glaciers & icefields",
-   "files": [
-    "data/themes/glaciers.geojson"
-   ],
-   "kind": "polygon",
-   "count": 344,
-   "count_basis": "Glaciated polygons intersecting the subcontinent window",
-   "source": "Natural Earth 1:10m glaciated areas, clipped to the subcontinent window by scripts/build-extra-layers.py --extent subcontinent",
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "retrieved": "2026-12-15",
-   "vintage": "Natural Earth 1:10m, 5.x series",
-   "as_of": "2026",
-   "limitations": [
-    "Not a glacier inventory: Siachen, Gangotri and the rest are not individually named in the source.",
-    "Extents are not current — glacier retreat is not reflected.",
-    "The window reaches the Tibetan and Karakoram ice fields, so the count is larger than the India-only build’s 131."
-   ],
-   "status": "live"
-  },
-  "highways": {
-   "name": "National Highways",
-   "files": [
-    "data/themes/highways.geojson"
-   ],
-   "kind": "line",
-   "count": 8105,
-   "count_basis": "Road segments in the published MoRTH layer, not numbered highways: many segments carry one NH number. The earlier UI label '36 National Highways' was wrong and is removed.",
-   "source": "Ministry of Road Transport & Highways, published through PM GatiShakti, redistributed by yashveeeeeeer/india-geodata",
-   "source_url": "https://github.com/yashveeeeeeer/india-geodata",
-   "licence": "CC0-1.0 (as published on the GatiShakti portal)",
-   "licence_url": "https://www.gatishakti.gov.in/",
-   "retrieved": "2026-12-15",
-   "vintage": "GatiShakti MoRTH layer snapshot, 2025-26",
-   "as_of": "2026",
-   "limitations": [
-    "Segments are simplified and clipped to the national outline; do not read them as survey-accurate alignments.",
-    "The layer does not carry NH numbering consistently, so it cannot answer 'how many national highways are there' — India has several hundred numbered NHs.",
-    "No traffic, lane or completion-status attributes."
-   ],
-   "status": "live"
-  },
-  "parks": {
-   "name": "National parks & wildlife sanctuaries",
-   "files": [
-    "data/themes/parks.geojson"
-   ],
-   "kind": "polygon",
-   "count": 615,
-   "count_basis": "615 protected-area polygons in the published MoEFCC/GatiShakti layer. The ministry's Annual Report 2024-25 counts 683 national parks and sanctuaries, and the Wildlife Institute of India listed 106 national parks and 573 wildlife sanctuaries as on 27 Nov 2023 — so this layer is a subset, not the national total.",
-   "source": "Ministry of Environment, Forest & Climate Change, published through PM GatiShakti, redistributed by yashveeeeeeer/india-geodata",
-   "source_url": "https://github.com/yashveeeeeeer/india-geodata",
-   "licence": "CC0-1.0 (as published on the GatiShakti portal)",
-   "licence_url": "https://www.gatishakti.gov.in/",
-   "retrieved": "2026-12-15",
-   "vintage": "GatiShakti MoEFCC layer snapshot; notification years run up to the 2020s",
-   "as_of": "2026 (layer); 2024-25 (MoEFCC total)",
-   "limitations": [
-    "Conservation reserves, community reserves and biosphere/tiger reserves are not in this layer.",
-    "Areas are the notified figures where the source carries them, and are not recomputed from geometry.",
-    "The count is a layer snapshot, not the official national protected-area total.",
-    "Roughly 68 national parks and sanctuaries counted by MoEFCC (683) have no polygon in this layer."
-   ],
-   "status": "live"
-  },
-  "ramsar": {
-   "name": "Ramsar wetlands",
-   "files": [
-    "data/themes/ramsar.geojson"
-   ],
-   "kind": "polygon",
-   "count": 99,
-   "count_basis": "99 mapped sites. India had 103 designated Ramsar sites on 15 Oct 2026 (PIB, 25 Oct 2026), so the layer is four designations behind the current list and must be read as '99 mapped of 103'.",
-   "source": "Bharatmaps / Parivesh (MoEFCC), redistributed by ramSeraph/indian_water_features",
-   "source_url": "https://github.com/ramSeraph/indian_water_features",
-   "licence": "CC0-1.0",
-   "licence_url": "https://www.gatishakti.gov.in/",
-   "retrieved": "2026-12-15",
-   "vintage": "snapshot at 99 sites (the designation list passed 99 in April 2026)",
-   "as_of": "2026-10-15 (authoritative total), 2026-04 (this layer)",
-   "limitations": [
-    "4 designations after the snapshot are missing: Surha Tal (100th, Jun 2026), Glaw Lake (101st, Aug 2026), Sauj Jheel and Sukhna Wetland (102nd-103rd, Oct 2026).",
-    "Polygons are the wetland boundary as mapped by the source, not the official Ramsar site boundary.",
-    "District names are the source's spellings and do not always match this atlas's district names."
-   ],
-   "status": "live"
-  },
-  "passes": {
-   "name": "Mountain passes of India",
-   "files": [
-    "data/themes/passes.geojson"
-   ],
-   "kind": "point",
-   "count": 35,
-   "count_basis": "35 named passes chosen for exam frequency. India has hundreds of named passes; this is a curated set, not a complete inventory.",
-   "source": "Survey of India 1:50k sheet names for pass positions; BRO / NHAI project documents for road and tunnel status; NCERT Class XI Indian Physical Environment",
-   "source_url": "https://onlinemaps.surveyofindia.gov.in/",
-   "licence": "GoI Open Data Licence (India) for Survey of India Open Series Maps; NCERT text for educational use",
-   "licence_url": "https://data.gov.in/goi-open-data-licence",
-   "retrieved": "2026-12-15",
-   "vintage": "Pass positions are physical and stable; road and tunnel status as of 2026",
-   "as_of": "2026",
-   "limitations": [
-    "Point geometry marks the pass saddle, not the road alignment through it.",
-    "Coordinates are rounded to three decimals (about 100 m); good for a map pin, not for a survey.",
-    "The set is curated for Prelims relevance and omits many locally important passes."
-   ],
-   "status": "live"
-  },
-  "dams": {
-   "name": "Dams, barrages and hydel projects",
-   "files": [
-    "data/themes/dams.geojson"
-   ],
-   "kind": "point",
-   "count": 37,
-   "count_basis": "37 major dams, barrages and hydel projects chosen for exam frequency. The National Register of Large Dams lists 5,745 large dams, so this is a curated subset.",
-   "source": "Central Water Commission National Register of Large Dams (2019) for dam identity and river; project operator releases for status and installed capacity",
-   "source_url": "https://cwc.gov.in/",
-   "licence": "GoI Open Data Licence (India)",
-   "licence_url": "https://data.gov.in/goi-open-data-licence",
-   "retrieved": "2026-12-15",
-   "vintage": "NRLD 2019 register; project status updated to 2026",
-   "as_of": "2026",
-   "limitations": [
-    "Point geometry marks the dam axis centre, not the reservoir spread.",
-    "Installed capacity is not shown because it changes with every unit commissioned; the file carries river and purpose instead.",
-    "Dam heights and capacities differ between CWC, state and operator sources and are deliberately not asserted here."
-   ],
-   "status": "live"
-  },
-  "tiger-reserves": {
-   "name": "Tiger reserves (NTCA)",
-   "files": [
-    "data/themes/tiger-reserves.geojson"
-   ],
-   "kind": "point",
-   "count": 58,
-   "count_basis": "All 58 tiger reserves notified under Project Tiger / NTCA as of the NTCA list of 14 December 2026. No 59th reserve had been notified.",
-   "source": "National Tiger Conservation Authority, 'List of Tiger Reserves'; PIB releases for the 56th-58th notifications",
-   "source_url": "https://ntca.gov.in/tiger-reserves/",
-   "licence": "GoI Open Data Licence (India)",
-   "licence_url": "https://data.gov.in/goi-open-data-licence",
-   "retrieved": "2026-12-15",
-   "vintage": "58 reserves, notifications to March 2025 (Madhav, the 58th)",
-   "as_of": "2026-12-14",
-   "limitations": [
-    "Core and buffer areas are NTCA's per-reserve figures. They add up to 84,865.45 sq km, while NTCA's own total row reads 84,487.83 sq km; the 378 sq km gap is in their table and is not corrected here.",
-    "Point geometry marks an approximate reserve centroid. Reserves are areas, so a pin can sit outside the notified boundary.",
-    "Areas are as notified, not as resurveyed; several reserves have pending boundary rationalisation.",
-    "core_pa names the national park or sanctuary that forms the notified core; where a reserve has several, only the main one is named."
-   ],
-   "status": "live"
-  },
-  "biosphere-reserves": {
-   "name": "Biosphere reserves",
-   "files": [
-    "data/themes/biosphere-reserves.geojson"
-   ],
-   "kind": "point",
-   "count": 18,
-   "count_basis": "All 18 biosphere reserves designated by MoEFCC, of which 12 are on the UNESCO MAB World Network. `mab` is true only for those 12.",
-   "source": "MoEFCC National Biosphere Reserve Programme; UNESCO Man and the Biosphere (MAB) Directory",
-   "source_url": "https://www.unesco.org/en/mab",
-   "licence": "GoI Open Data Licence (India); UNESCO MAB directory terms of use",
-   "licence_url": "https://www.unesco.org/en/terms-use",
-   "retrieved": "2026-12-15",
-   "vintage": "18 reserves designated; 12 on the UNESCO World Network (latest addition Panna, 2020)",
-   "as_of": "2026",
-   "limitations": [
-    "Point geometry marks an approximate reserve centroid; several reserves span two or three states.",
-    "The national designation and the UNESCO MAB listing are different things, and the layer keeps them apart on purpose.",
-    "Designation years are the MoEFCC notification years, which do not always match the year a reserve was proposed."
-   ],
-   "status": "live"
-  },
-  "unesco": {
-   "name": "UNESCO World Heritage properties",
-   "files": [
-    "data/themes/unesco.geojson"
-   ],
-   "kind": "point",
-   "count": 45,
-   "count_basis": "45 inscribed properties: 37 cultural, 7 natural, 1 mixed, as UNESCO counts them. Serial nominations such as the Mountain Railways and the Great Living Chola Temples are one property each.",
-   "source": "UNESCO World Heritage Centre, India state party page; PIB releases for the 2024, 2025 and 2026 inscriptions",
-   "source_url": "https://whc.unesco.org/en/statesparties/in/",
-   "licence": "UNESCO World Heritage Centre terms of use (attribution)",
-   "licence_url": "https://whc.unesco.org/en/terms-use/",
-   "retrieved": "2026-12-15",
-   "vintage": "45 properties as of the 48th session, Busan, 25 July 2026 (Sarnath, the 45th)",
-   "as_of": "2026-07-25",
-   "limitations": [
-    "Point geometry marks the main monument or entry point; several properties are serial and span many locations.",
-    "The Maratha Military Landscapes entry is pinned at Raigad, but the property includes 12 forts across Maharashtra and Tamil Nadu.",
-    "Inscription years for serial properties list every extension (for example 1987, 2004 for the Chola temples)."
-   ],
-   "status": "live"
-  },
-  "ports-waterways": {
-   "name": "Major ports and National Waterways",
-   "files": [
-    "data/themes/ports-waterways.geojson"
-   ],
-   "kind": "mixed",
-   "count": 20,
-   "count_basis": "13 port features (the 12 operating major ports plus Vadhavan) and 6 National Waterway lines, plus Haldia shown as a dock complex of Syama Prasad Mookerjee Port rather than a 14th major port.",
-   "source": "Ministry of Ports, Shipping and Waterways annual report and port sites; Inland Waterways Authority of India list of National Waterways",
-   "source_url": "https://shipmin.gov.in/",
-   "licence": "GoI Open Data Licence (India)",
-   "licence_url": "https://data.gov.in/goi-open-data-licence",
-   "retrieved": "2026-12-15",
-   "vintage": "12 operating major ports plus Vadhavan (approved 2024, under development); NW-1 to NW-6 as notified under the National Waterways Act, 2016",
-   "as_of": "2026",
-   "limitations": [
-    "Port points mark the harbour or dock basin centroid, not the berth.",
-    "Waterway lines are generalised courses between the notified terminal points, not surveyed fairway centrelines, and NW-4 in particular is a schematic of a canal network.",
-    "Cargo volumes are deliberately omitted: they change every quarter and would date the layer."
-   ],
-   "status": "live"
-  },
-  "places-in-news": {
-   "name": "Places in the news",
-   "files": [
-    "data/themes/places-in-news.json"
-   ],
-   "kind": "point",
-   "count": 36,
-   "count_basis": "36 curated hotspots, India and world, dated 2024 to 2026. Curated for Prelims likelihood, not exhaustive.",
-   "source": "PIB and MEA releases and wire reporting for each entry; summaries written for this atlas",
-   "source_url": "https://pib.gov.in/",
-   "licence": "Compilation of public government and press material; summaries are original text",
-   "licence_url": "https://pib.gov.in/",
-   "retrieved": "2026-12-15",
-   "vintage": "Entries dated October 2024 to December 2026",
-   "as_of": "2026-12",
-   "limitations": [
-    "The date is the month the location entered the news cycle, not the date of a specific event.",
-    "Summaries are one or two sentences and are a pointer to the syllabus reading, not a substitute for it.",
-    "News moves: a hotspot that matters in December 2026 may be cold by the next Prelims."
-   ],
-   "status": "live"
-  },
-  "capitals": {
-   "name": "State & UT capitals",
-   "files": [
-    "data/meta/capitals.json"
-   ],
-   "kind": "point",
-   "count": 42,
-   "count_basis": "42 capital city records for 36 states/UTs: six entities have two (Jammu & Kashmir, Himachal Pradesh, Uttarakhand, Maharashtra, DNH & Daman-Diu, Ladakh)",
-   "source": "Government of India state profiles; coordinates are approximate city centres (WGS 84)",
-   "source_url": "https://www.india.gov.in/state-and-ut",
-   "licence": "Government of India public information; coordinates hand-checked",
-   "licence_url": "https://www.india.gov.in/",
-   "retrieved": "2026-12-15",
-   "vintage": "current as of 2026 (post-2020 DNH & Daman-Diu merger, post-2019 J&K/Ladakh reorganisation)",
-   "as_of": "2026",
-   "limitations": [
-    "Coordinates are approximate city centres, not secretariat buildings.",
-    "Winter and summer capitals are listed separately rather than as one field."
-   ],
-   "status": "live"
-  },
-  "indicators": {
-   "name": "Shading indicators (districts per state, mapped area)",
-   "files": [
-    "data/meta/indicators.json"
-   ],
-   "kind": "derived",
-   "count": 36,
-   "count_basis": "One record per state/UT. `districts` and `area_km2` are computed from this atlas's boundary geometry by scripts/build-data.py; every other field (population, literacy, forest cover, power capacity, crop and mineral output, HDI) comes from a dated series whose source is printed in data/meta/catalog.json and shown under the legend.",
-   "source": "Geometry-derived fields computed in this repository; thematic series from the tables in data/raw/indicators-source.json, each with its own source name, URL and year",
-   "source_url": "https://github.com/chinmayapatro456/map/blob/main/scripts/build-data.py",
-   "licence": "Inherits the boundary licence (ODbL 1.0)",
-   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "retrieved": "2026-12-15",
-   "vintage": "Mixed: Census 2011, ISFR 2023, IMD normals, and the vintages recorded per series in data/meta/catalog.json",
-   "as_of": "2026",
-   "limitations": [
-    "Mapped area is spherical geometry area of the simplified polygon: it is systematically smaller than the official state area and must not be quoted as an area figure.",
-    "Districts per state counts the districts in this atlas, which is 3 fewer than the LGD total overall (Haryana, Ladakh).",
-    "The thematic series are dated 2011-2025 depending on the field; the year is shown per map in the drawer, not in this file.",
-    "A boundary rebuild updates `districts` and `area_km2` only — the other fields are carried over untouched by design.",
-    "forest_cover_km2 and forest_cover_pct now carry ISFR 2023 (published Dec 2024); rainfall_mm is new in this build.",
-    "The seismic-zone series in data/meta/categories.json is the highest zone present in each state/UT, not a state-wide zone; its basis is recorded in that file’s _meta."
-   ],
-   "status": "live"
-  },
-  "notes-states": {
-   "name": "State & UT study notes",
-   "files": [
-    "data/notes/states-notes.json"
-   ],
-   "kind": "attribute",
-   "count": 36,
-   "count_basis": "One record per state/UT, keyed by Census st_code",
-   "source": "NCERT India Physical Environment; MoEFCC / Wildlife Institute of India protected-area lists; UNESCO World Heritage List; Government of India state profiles",
-   "source_url": "https://ncert.nic.in/textbook.php",
-   "licence": "Compiled notes, written for this atlas; qualitative facts attributed per record",
-   "licence_url": "https://github.com/chinmayapatro456/map/blob/main/docs/CONTENT-STYLE.md",
-   "retrieved": "2026-12-15",
-   "vintage": "content revision of 2026-12",
-   "as_of": "2026",
-   "limitations": [
-    "Notes are qualitative on purpose. Any number that appears is dated; anything undated should be treated as background, not a citable figure.",
-    "Heritage-site tags name the site, not the inscription year."
-   ],
-   "status": "live"
-  },
-  "notes-districts": {
-   "name": "District study notes",
-   "files": [
-    "data/notes/districts-notes.json"
-   ],
-   "kind": "attribute",
-   "count": null,
-   "count_basis": "Keyed by dt_code; covers districts that host a state capital, a Ramsar site, a mapped national park or sanctuary, a UNESCO site, a major dam or a GI-tagged product. Not every district has notes.",
-   "source": "Derived from this atlas's own layers (capitals, Ramsar, parks) plus UNESCO World Heritage List, CWC National Register of Large Dams and GI Registry entries, attributed per record",
-   "source_url": "https://www.unesco.org/en/world-heritage",
-   "licence": "Compiled notes, written for this atlas",
-   "licence_url": "https://github.com/chinmayapatro456/map/blob/main/docs/CONTENT-STYLE.md",
-   "retrieved": "2026-12-15",
-   "vintage": "content revision of 2026-12",
-   "as_of": "2026",
-   "limitations": [
-    "Notes cover the districts that matter for map practice, not all 787.",
-    "Where a site's boundary crosses districts, the note names the district that hosts the mapped polygon, which may not be the district named in the citation."
-   ],
-   "status": "live"
-  },
-  "questions": {
-   "name": "Question bank",
-   "files": [
-    "data/meta/questions.json"
-   ],
-   "kind": "attribute",
-   "count": null,
-   "count_basis": "Map-practice questions in the HOW-TO-EXTEND §7 schema, every answer keyed on st_code / dt_code / iso3, never on a name",
-   "source": "Authored for this atlas; each question carries its own `source` field naming the Act, list, dataset or database the answer comes from",
-   "source_url": "https://github.com/chinmayapatro456/map/blob/main/docs/CONTENT-STYLE.md",
-   "licence": "Authored content, MIT with the repository",
-   "licence_url": "https://github.com/chinmayapatro456/map/blob/main/LICENSE",
-   "retrieved": "2026-12-15",
-   "vintage": "content revision of 2026-12",
-   "as_of": "2026",
-   "limitations": [
-    "No PYQ (previous-year question) tags: the roadmap requires those to come from official UPSC question papers, and that audit has not been done. See SOURCES-NOTES.md.",
-    "Questions about counts (districts, Ramsar sites) are dated and will drift as the underlying lists change."
-   ],
-   "status": "live"
-  },
-  "world-countries": {
-   "name": "World countries & choropleth indicators",
-   "files": [
-    "data/world/countries.geojson",
-    "data/world/meta.json"
-   ],
-   "kind": "polygon",
-   "count": 242,
-   "count_basis": "Countries and territories in Natural Earth's Admin-0 file, including dependencies; not the 193 UN member states",
-   "source": "Natural Earth 1:50m Admin-0 Countries, simplified by scripts/build-world.py",
-   "source_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "retrieved": "2026-12-15",
-   "vintage": "population and GDP are Natural Earth's own 2019 estimates (POP_EST, GDP_MD)",
-   "as_of": "2019",
-   "limitations": [
-    "Population and GDP are 2019 estimates, good for a world-scale choropleth and not for citing a current figure.",
-    "Boundaries are Natural Earth's world-overview depiction, not a political statement.",
-    "Income groups are the World Bank classification as carried by Natural Earth, not re-fetched."
-   ],
-   "status": "live"
-  },
-  "world-blocs": {
-   "name": "Geopolitical blocs",
-   "files": [
-    "data/world/blocs.json"
-   ],
-   "kind": "attribute",
-   "count": 12,
-   "count_basis": "Twelve groupings with members and, for some, partner countries, keyed by ISO-3166 alpha-3",
-   "source": "Each group's own published membership list, recorded per bloc with a source URL in the file",
-   "source_url": "https://github.com/chinmayapatro456/map/blob/main/scripts/build-world.py",
-   "licence": "Compiled from public membership lists",
-   "licence_url": "https://github.com/chinmayapatro456/map/blob/main/LICENSE",
-   "retrieved": "2026-12-15",
-   "vintage": "membership read December 2026",
-   "as_of": "2026-12",
-   "limitations": [
-    "Membership changes; the file is data, so update BLOCS in scripts/build-world.py and re-run it.",
-    "Partner/observer status is recorded in a separate field and is not the same as membership."
-   ],
-   "status": "live"
-  },
-  "world-physical": {
-   "name": "World physical: straits, seas, deserts, currents",
-   "files": [
-    "data/world/physical.geojson"
-   ],
-   "kind": "mixed",
-   "count": 59,
-   "count_basis": "20 straits and canals, 15 seas and gulfs, 12 deserts and 12 ocean currents (6 warm, 6 cold).",
-   "source": "Natural Earth 1:10m physical layers for positions; NCERT Class XI Fundamentals of Physical Geography for current directions and warm/cold classification",
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0) for Natural Earth; NCERT text for educational use",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "retrieved": "2026-12-15",
-   "vintage": "Physical features are stable; current paths are schematic",
-   "as_of": "2026",
-   "limitations": [
-    "Currents are drawn as two- or three-vertex schematic paths showing direction and basin, not measured streamlines.",
-    "Strait and sea points mark the narrowest section or the basin centre, so the label sits in open water.",
-    "Deserts are pinned at a representative centre; their margins are climatic, not mapped boundaries."
-   ],
-   "status": "live"
-  },
-  "relief": {
-   "name": "Elevation relief (Geographical toggle)",
-   "files": [],
-   "kind": "reference",
-   "count": null,
-   "count_basis": "Streamed terrain tiles; nothing is stored in this repository",
-   "source": "AWS Open Data terrain tiles (terrarium-encoded DEM)",
-   "source_url": "https://registry.opendata.aws/terrain-tiles/",
-   "licence": "Open data, no key required; see the registry entry for upstream terms",
-   "licence_url": "https://registry.opendata.aws/terrain-tiles/",
-   "retrieved": "2026-12-15",
-   "vintage": "composite DEM (SRTM and others), static",
-   "as_of": "live",
-   "limitations": [
-    "Hillshade and 3D terrain only; no contour lines, spot heights or elevation values on hover.",
-    "Vertical accuracy is not suitable for any measurement task."
-   ],
-   "status": "live"
-  },
-  "search-index": {
-   "name": "Search index",
-   "files": [
-    "data/meta/search-index.json"
-   ],
-   "kind": "derived",
-   "count": 823,
-   "count_basis": "36 states/UTs + 787 districts, generated by scripts/build-data.py",
-   "source": "Computed in this repository from the boundary files",
-   "source_url": "https://github.com/chinmayapatro456/map/blob/main/scripts/build-data.py",
-   "licence": "Inherits the boundary licence (ODbL 1.0)",
-   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "retrieved": "2026-12-15",
-   "vintage": "recomputed on every boundary rebuild",
-   "as_of": "2026",
-   "limitations": [
-    "Names only; no fuzzy matching against alternative or former spellings."
-   ],
-   "status": "live"
-  },
-  "state-psc-notes": {
-   "name": "State-PSC deep-dive packs",
-   "files": [
-    "data/notes/state-psc/*.json"
-   ],
-   "kind": "attribute",
-   "count": 5,
-   "count_basis": "Five states (Odisha 21, Uttar Pradesh 09, Bihar 10, Maharashtra 27, Rajasthan 08), keyed by st_code",
-   "source": "NCERT India Physical Environment; Central Water Commission dam register; GI Registry; UNESCO; state portals",
-   "source_url": "https://ncert.nic.in/textbook.php",
-   "licence": "Compiled notes, written for this atlas",
-   "licence_url": "https://github.com/chinmayapatro456/map/blob/main/docs/CONTENT-STYLE.md",
-   "retrieved": "2026-12-15",
-   "vintage": "content revision of 2026-12",
-   "as_of": "2026",
-   "limitations": [
-    "Qualitative study pointers, not a substitute for the state PSC syllabus.",
-    "Figures that change yearly are avoided on purpose; the packs name districts and features, not counts."
-   ],
-   "status": "live"
-  },
-  "feature-ids": {
-   "name": "Feature id registry",
-   "files": [
-    "data/meta/feature-ids.json"
-   ],
-   "kind": "derived",
-   "count": 780,
-   "count_basis": "One stable id per river, range, park, Ramsar site and capital, so quiz answers key on a code instead of a label",
-   "source": "Generated from this repository's theme layers by scripts/build-feature-ids.py",
-   "source_url": "https://github.com/chinmayapatro456/map/blob/main/scripts/build-feature-ids.py",
-   "licence": "Inherits each layer's licence",
-   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "retrieved": "2026-12-15",
-   "vintage": "regenerated whenever a theme layer is rebuilt",
-   "as_of": "2026",
-   "limitations": [
-    "Ids are derived from names: renaming a feature upstream produces a new id and orphans any question pointing at the old one. Re-run scripts/build-questions.py after a layer rebuild."
-   ],
-   "status": "live"
-  },
-  "heritage-sites": {
-   "name": "Heritage & sacred-site pins (History & Art)",
-   "files": [
-    "data/history/sites.json",
-    "data/raw/heritage-sites-source.json"
-   ],
-   "kind": "point",
-   "count": 126,
-   "count_basis": "126 sites across six collections: Indus Valley (25), Ashokan edicts (31), Buddhist (25), Jain (15), Bhakti/Sufi/Advaita (21), Sikh Takhts and gurdwaras (9)",
-   "source": "Wikipedia (English) article coordinates via the MediaWiki coordinates API, per collection; the exact URL used is recorded per collection in the file",
-   "source_url": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates",
-   "licence": "CC BY-SA 4.0 (Wikipedia text and coordinates)",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "retrieved": "2026-12-15",
-   "vintage": "Wikipedia as read in December 2026",
-   "as_of": "2026-12",
-   "limitations": [
-    "Coordinates are article coordinates, accurate to a town or site, not to a monument's gate.",
-    "Collection membership is editorial (which sites belong in 'Bhakti centres', say) and is not an official list.",
-    "Wikipedia is a secondary source: the atlas labels these as teaching pins, not as an authoritative site register.",
-    "Some sites lie outside India's present boundaries; the file marks them with in_india: false."
-   ],
-   "status": "live"
-  },
-  "thematic-catalog": {
-   "name": "Thematic map catalog (Maps+ and Economy)",
-   "files": [
-    "data/meta/catalog.json",
-    "data/meta/categories.json"
-   ],
-   "kind": "attribute",
-   "count": 18,
-   "count_basis": "18 maps the drawer can offer, each with its source, year and coverage; maps that could not be sourced are carried as kind 'unavailable' rather than filled with an estimate",
-   "source": "Generated by scripts/build-catalog.py from data/raw/indicators-source.json and data/raw/heritage-sites-source.json, which record a source name, URL and year per series",
-   "source_url": "https://github.com/chinmayapatro456/map/blob/main/scripts/build-catalog.py",
-   "licence": "Compiled series; each series keeps its own upstream licence, printed under the legend",
-   "licence_url": "https://github.com/chinmayapatro456/map/blob/main/docs/CONTENT-STYLE.md",
-   "retrieved": "2026-12-15",
-   "vintage": "per series, 2011-2025",
-   "as_of": "2026",
-   "limitations": [
-    "A map with no verifiable state-level table ships as 'unavailable' and says so in the drawer; it is never estimated.",
-    "Category maps (soil order, forest type, climate region) are empty today for the same reason."
-   ],
-   "status": "live"
-  },
-  "major-cities": {
-   "name": "Major cities",
-   "files": [
-    "data/themes/major-cities.geojson"
-   ],
-   "kind": "point",
-   "count": 100,
-   "count_basis": "The 100 Indian features with the largest pop_max in Natural Earth 1:10m populated places (214 Indian places in the file)",
-   "source": "Natural Earth 1:10m populated places, filtered to India and cut to the top 100 by scripts/build-parity-layers.py",
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "vintage": "Natural Earth 1:10m, 5.x series",
-   "as_of": "2026",
-   "limitations": [
-    "pop_max is Natural Earth’s urban-agglomeration estimate, not a Census 2011 figure; the two disagree by design.",
-    "The cut is by population, so a state capital smaller than 1 lakh may be missing even though the Capitals layer has it."
-   ],
-   "retrieved": "2026-12-15",
-   "status": "live"
-  },
-  "peaks": {
-   "name": "Peaks",
-   "files": [
-    "data/themes/peaks.geojson"
-   ],
-   "kind": "point",
-   "count": 88,
-   "count_basis": "Summits inside the subcontinent window with a published elevation: 49 from Natural Earth 1:10m elevation points, 39 from the Wikipedia summit table",
-   "source": "Natural Earth 1:10m elevation points; Wikipedia, \"List of mountains in India\" (highest major summits), read 15 Dec 2026",
-   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_in_India",
-   "licence": "Public domain (Natural Earth); CC BY-SA 4.0 (Wikipedia table)",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "vintage": "Elevations as published by the two sources; several differ by a few metres between them",
-   "as_of": "2026",
-   "limitations": [
-    "A peak is a point at the summit, not a mountain’s extent.",
-    "The window now reaches Everest, K2, Dhaulagiri, Nanga Parbat and Namcha Barwa, so the layer is no longer an India list.",
-    "One row of the Wikipedia table (Nanda Devi East) carries Karakoram coordinates and was dropped rather than corrected."
-   ],
-   "retrieved": "2026-12-15",
-   "status": "live"
-  },
-  "physiography-zones": {
-   "name": "Physiographic zones",
-   "files": [
-    "data/themes/physiography-zones.geojson"
-   ],
-   "kind": "polygon",
-   "count": 12,
-   "count_basis": "Named South Asian plains, plateaus, deserts, deltas, coasts, valleys and wetlands in Natural Earth",
-   "source": "Natural Earth 1:10m geography regions, clipped to the subcontinent window and restricted to South Asian zones by scripts/build-parity-layers.py",
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "vintage": "Natural Earth 1:10m, 5.x series",
-   "as_of": "2026",
-   "limitations": [
-    "A whitelist keeps the layer on South Asia: the window also reaches the Taklimakan, the Malay peninsula and the Turan lowland, and none of those is drawn here.",
-    "These are Natural Earth’s generalised regions, not a surveyed physiographic division."
-   ],
-   "retrieved": "2026-12-15",
-   "status": "live"
-  },
-  "maritime-zones": {
-   "name": "Seas, gulfs & straits",
-   "files": [
-    "data/themes/maritime-zones.geojson"
-   ],
-   "kind": "polygon",
-   "count": 11,
-   "count_basis": "Named marine areas around the subcontinent: two seas, five gulfs, two straits, the Bay of Bengal, the Gulf of Oman and the Indian Ocean window",
-   "source": "Natural Earth 1:10m marine polygons, cut to a 66-98.5E / 5-38.5N window by scripts/build-parity-layers.py",
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "vintage": "Natural Earth 1:10m, 5.x series",
-   "as_of": "2026",
-   "limitations": [
-    "Not a maritime-boundary layer: no territorial sea, EEZ or continental shelf is drawn.",
-    "The window stops at 60E, so the Persian Gulf and the Red Sea are outside it."
-   ],
-   "retrieved": "2026-12-15",
-   "status": "live"
-  },
-  "international-borders": {
-   "name": "International borders",
-   "files": [
-    "data/themes/international-borders.geojson"
-   ],
-   "kind": "line",
-   "count": 6,
-   "count_basis": "One line per neighbour with a land border of 15 km or more: Pakistan, Bangladesh, China, Nepal, Myanmar, Bhutan",
-   "source": "Derived here: this atlas’s own outline cut against Natural Earth 1:50m country polygons; lengths taken from data/meta/borders.json",
-   "source_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
-   "licence": "ODbL 1.0 (outline) and public domain (Natural Earth)",
-   "licence_url": "https://www.openstreetmap.org/copyright",
-   "vintage": "Computed 15 Dec 2026 from the 2026 boundary build",
-   "as_of": "2026",
-   "limitations": [
-    "The drawn line is where two datasets with different vertices agree, so it is close to the mapped border, not to the surveyed one.",
-    "The length in the popup is the mapped length from borders.json, which runs below the Survey of India figures for the same border.",
-    "No line is drawn along the Line of Control or the Line of Actual Control as a separate feature: those sectors are part of the China and Pakistan lines as the boundary file draws them."
-   ],
-   "retrieved": "2026-12-15",
-   "status": "live"
-  },
-  "coastline": {
-   "name": "Coastline",
-   "files": [
-    "data/themes/coastline.geojson"
-   ],
-   "kind": "line",
-   "count": 36,
-   "count_basis": "Coastline segments of Natural Earth 1:10m that fall within 6 km of this atlas’s outline",
-   "source": "Natural Earth 1:10m coastline, cut to a band around the atlas outline by scripts/build-parity-layers.py",
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "vintage": "Natural Earth 1:10m, 5.x series",
-   "as_of": "2026",
-   "limitations": [
-    "A generalised coastline at about 1:10m: creeks, lagoons and the Sundarbans creek network are not resolved.",
-    "The band cut means a short stretch of a neighbouring coast can appear where the two countries are close."
-   ],
-   "retrieved": "2026-12-15",
-   "status": "live"
-  },
-  "railways": {
-   "name": "Rail network",
-   "files": [
-    "data/themes/railways.geojson"
-   ],
-   "kind": "line",
-   "count": 461,
-   "count_basis": "Railway segments of Natural Earth 1:10m that fall inside this atlas’s outline",
-   "source": "Natural Earth 1:10m railroads, clipped by scripts/build-parity-layers.py",
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "vintage": "Natural Earth 1:10m, 5.x series (the electrification flags are as old as that series)",
-   "as_of": "2026",
-   "limitations": [
-    "A network of mapped segments, not a count of lines, routes or trains: one railway line can be several features.",
-    "The source carries no line names and no station list, so the popup reports the electrified and multiple-track flags rather than a name it does not have.",
-    "Electrification has moved on since this snapshot: treat a segment marked not electrified as \"not flagged\", not as \"not electrified today\".",
-    "Metro and suburban systems are not separately identified."
-   ],
-   "retrieved": "2026-12-15",
-   "status": "live"
-  },
-  "airports": {
-   "name": "Airports",
-   "files": [
-    "data/themes/airports.geojson"
-   ],
-   "kind": "point",
-   "count": 51,
-   "count_basis": "Airport features inside this atlas’s outline that carry an IATA or GPS code",
-   "source": "Natural Earth 1:10m airports, filtered to India by scripts/build-parity-layers.py",
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "vintage": "Natural Earth 1:10m, 5.x series",
-   "as_of": "2026",
-   "limitations": [
-    "A subset of India’s airports: the source lists the ones it considers mappable at 1:10m, and a small airstrip is not in it.",
-    "No passenger, runway or operator data is carried; a new airport may be missing and a closed one may still be listed.",
-    "The point marks the airport, not the terminal building or the boundary of the airfield."
-   ],
-   "retrieved": "2026-12-15",
-   "status": "live"
-  },
-  "urban-areas": {
-   "name": "Urban areas (built-up)",
-   "files": [
-    "data/themes/urban-areas.geojson"
-   ],
-   "kind": "polygon",
-   "count": 671,
-   "count_basis": "Built-up polygons of Natural Earth 1:10m urban areas that intersect this atlas’s outline",
-   "source": "Natural Earth 1:10m urban areas, clipped by scripts/build-parity-layers.py",
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "vintage": "Natural Earth 1:10m, 5.x series",
-   "as_of": "2026",
-   "limitations": [
-    "A physical built-up footprint, not a municipal boundary and not a Census urban agglomeration: the polygon and the city’s administrative area are different objects.",
-    "The area printed in the popup is the source’s own figure for the whole polygon, before this atlas clipped it to the national outline.",
-    "No names: the polygons are unnamed in the source, so the Major cities layer is what names a place."
-   ],
-   "retrieved": "2026-12-15",
-   "status": "live"
-  },
-  "coalfields": {
-   "name": "Coalfields (basinal areas)",
-   "files": [
-    "data/themes/coalfields.geojson"
-   ],
-   "kind": "polygon",
-   "count": 62,
-   "count_basis": "Coalfield areas the source maps, each with the coalfield name and the age group it records (Gondwana or Tertiary)",
-   "source": "NGDR / Geological Survey of India coalfield basinal areas, rebuilt by scripts/build-ngdr-layers.py",
-   "vintage": "NGDR snapshot 2025-02, as redistributed",
-   "limitations": [
-    "The outline is the basinal area the source maps, not the lease boundary and not the extent of every seam inside it.",
-    "The source spells the field name in its own column (`coalfiled`), which is kept as published apart from capitalisation.",
-    "Areas are the source’s own figures; they are not a reserve and not a production figure."
-   ],
-   "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
-   "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
-   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "retrieved": "2026-12-15",
-   "as_of": "2026",
-   "status": "live"
-  },
-  "coal-blocks": {
-   "name": "Coal blocks",
-   "files": [
-    "data/themes/coal-blocks.geojson"
-   ],
-   "kind": "polygon",
-   "count": 1060,
-   "count_basis": "Coal blocks the source lists, with coalfield, category, exploration status, area, resource and allotted company",
-   "source": "NGDR / Geological Survey of India coal blocks, rebuilt by scripts/build-ngdr-layers.py",
-   "vintage": "NGDR snapshot 2025-02, as redistributed",
-   "limitations": [
-    "A block is an administrative exploration or mining unit, not a geological body: two blocks in one coalfield can carry very different resources.",
-    "The resource field is the source’s own number where it has one; a blank resource means the source is blank, not that the block holds nothing.",
-    "Block boundaries are generalised to about 400 m for the web."
-   ],
-   "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
-   "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
-   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "retrieved": "2026-12-15",
-   "as_of": "2026",
-   "status": "live"
-  },
-  "mineral-deposits": {
-   "name": "Mineral deposits",
-   "files": [
-    "data/themes/mineral-deposits.geojson"
-   ],
-   "kind": "point",
-   "count": 476,
-   "count_basis": "Deposits the source lists, each with a metallogenic belt, commodity, reserve, grade and host rock",
-   "source": "NGDR / Geological Survey of India mineral deposits, rebuilt by scripts/build-ngdr-layers.py",
-   "vintage": "NGDR snapshot 2025-02, as redistributed",
-   "limitations": [
-    "A point marks a deposit locality, not the extent of the ore body.",
-    "The commodity is the source’s chemical symbol or code; the popup shows both the name and the code so the two never drift.",
-    "Reserve and grade are copied as text from the source, including its own abbreviations (MT, g/t, %)."
-   ],
-   "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
-   "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
-   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "retrieved": "2026-12-15",
-   "as_of": "2026",
-   "status": "live"
-  },
-  "hydrocarbon-blocks": {
-   "name": "Oil & gas blocks",
-   "files": [
-    "data/themes/hydrocarbon-blocks.geojson"
-   ],
-   "kind": "polygon",
-   "count": 810,
-   "count_basis": "Oil and gas blocks and fields the source lists: auction rounds (NELP, OALP, HELP), nomination blocks, PEL and PML areas and producing fields",
-   "source": "NGDR / Directorate General of Hydrocarbons blocks, rebuilt by scripts/build-ngdr-layers.py",
-   "vintage": "NGDR snapshot 2025-02, as redistributed",
-   "limitations": [
-    "Blocks of different vintages are drawn together: a nomination block from the 1990s and an OALP block from 2019 sit in the same layer.",
-    "The source names its blocks in one of two columns; both are read, and a block with neither is named after its basin rather than dropped.",
-    "Basin names are the source’s abbreviations (\"Aa & Aafb\", \"Kg\"), kept as published.",
-    "A block boundary is a licence area, not a field outline or a reserve."
-   ],
-   "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
-   "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
-   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "retrieved": "2026-12-15",
-   "as_of": "2026",
-   "status": "live"
-  },
-  "critical-minerals": {
-   "name": "Critical minerals",
-   "files": [
-    "data/themes/critical-minerals.geojson"
-   ],
-   "kind": "point",
-   "count": 590,
-   "count_basis": "Critical-mineral localities the source lists, with commodity, resource, grade, host rock and age",
-   "source": "NGDR / Geological Survey of India critical mineral occurrences, rebuilt by scripts/build-ngdr-layers.py",
-   "vintage": "NGDR snapshot 2025-02, as redistributed",
-   "limitations": [
-    "An occurrence is a recorded locality, not a mine and not a reserve: most entries are prospects and indications.",
-    "The list follows the source’s own idea of \"critical\", which is the GSI list and not necessarily the Government of India’s 2023 list of 30 critical minerals.",
-    "Resource and grade are copied as text from the source, including its own qualifiers."
-   ],
-   "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
-   "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
-   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "retrieved": "2026-12-15",
-   "as_of": "2026",
-   "status": "live"
-  },
-  "lakes": {
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "retrieved": "2026-12-15",
-   "status": "live",
-   "as_of": "2026",
-   "name": "Lakes & reservoirs (subcontinent)",
-   "files": [
-    "data/themes/lakes.geojson"
-   ],
-   "kind": "polygon and point",
-   "count": 56,
-   "count_basis": "32 lake polygons Natural Earth carries in the subcontinent window, plus 24 named lakes a syllabus asks about, added as points from their published locations",
-   "source": "Natural Earth 1:10m lakes, clipped to the subcontinent window by scripts/build-world-physical.py, plus a curated list of published lake locations",
-   "vintage": "Natural Earth 1:10m, 5.x series; curated locations as published",
-   "limitations": [
-    "Natural Earth carries only the larger water bodies, and it does not carry Wular, Chilika, Sambhar, Loktak or Vembanad at all — which is why those are points.",
-    "A point marks the lake, not its shore: the curated entries are `approx` and the popup says so.",
-    "The window also reaches Thailand, so lakes east of 95E are excluded by centroid."
-   ]
-  },
-  "world-rivers": {
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "retrieved": "2026-12-15",
-   "status": "live",
-   "as_of": "2026",
-   "name": "World rivers",
-   "files": [
-    "data/world/rivers.geojson"
-   ],
-   "kind": "line",
-   "count": 449,
-   "count_basis": "Named river centrelines of rank 1-8 in Natural Earth 1:50m",
-   "source": "Natural Earth 1:50m rivers and lake centrelines, simplified by scripts/build-world-physical.py",
-   "vintage": "As published by the source",
-   "limitations": [
-    "1:50m, so a national-scale tributary is not in it.",
-    "Simplified to about 6 km for country-scale drawing."
-   ]
-  },
-  "world-lakes": {
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "retrieved": "2026-12-15",
-   "status": "live",
-   "as_of": "2026",
-   "name": "World lakes",
-   "files": [
-    "data/world/lakes.geojson"
-   ],
-   "kind": "polygon",
-   "count": 420,
-   "count_basis": "The 420 largest named lakes by polygon area",
-   "source": "Natural Earth 1:10m lakes, the 420 largest named ones, by scripts/build-world-physical.py",
-   "vintage": "As published by the source",
-   "limitations": [
-    "A cut by area, so a long narrow lake can be smaller in area than a round one of the same length.",
-    "Names are Natural Earth’s transliterations."
-   ]
-  },
-  "world-peaks": {
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "retrieved": "2026-12-15",
-   "status": "live",
-   "as_of": "2026",
-   "name": "World peaks",
-   "files": [
-    "data/world/peaks.geojson"
-   ],
-   "kind": "polygon",
-   "count": 644,
-   "count_basis": "Named summits with a published elevation",
-   "source": "Natural Earth 1:10m geography regions elevation points, by scripts/build-world-physical.py",
-   "vintage": "As published by the source",
-   "limitations": [
-    "The label layer draws only summits above 6,000 m, so the map is not a wall of names.",
-    "Heights are the source’s; Everest is listed at 8,848 m, not the 2020 remeasured 8,848.86 m."
-   ]
-  },
-  "world-volcanoes": {
-   "source_url": "https://github.com/Jtrouern/Kazan",
-   "licence": "Smithsonian GVP data, free to use with attribution",
-   "licence_url": "https://volcano.si.edu/",
-   "retrieved": "2026-12-15",
-   "status": "live",
-   "as_of": "2026",
-   "name": "World volcanoes",
-   "files": [
-    "data/world/volcanoes.geojson"
-   ],
-   "kind": "polygon",
-   "count": 1215,
-   "count_basis": "Every volcano the Smithsonian lists as active in the last 12,000 years (Holocene)",
-   "source": "Smithsonian Institution, Global Volcanism Program, Volcanoes of the World (snapshot of 3 May 2026), via the snapshot in github.com/Jtrouern/Kazan",
-   "vintage": "As published by the source",
-   "limitations": [
-    "An entry in the catalogue is not evidence of current activity.",
-    "A negative last-eruption year is BCE; the popup prints it that way.",
-    "Pleistocene volcanoes are not included."
-   ]
-  },
-  "world-seas": {
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "retrieved": "2026-12-15",
-   "status": "live",
-   "as_of": "2026",
-   "name": "Seas, gulfs & bays",
-   "files": [
-    "data/world/seas.geojson"
-   ],
-   "kind": "polygon",
-   "count": 199,
-   "count_basis": "Named oceans, seas, gulfs and bays",
-   "source": "Natural Earth 1:10m marine polygons, by scripts/build-world-physical.py",
-   "vintage": "As published by the source",
-   "limitations": [
-    "Not a maritime-boundary layer: no territorial sea, EEZ or median line is drawn."
-   ]
-  },
-  "world-straits": {
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "retrieved": "2026-12-15",
-   "status": "live",
-   "as_of": "2026",
-   "name": "Straits & channels",
-   "files": [
-    "data/world/straits.geojson"
-   ],
-   "kind": "polygon",
-   "count": 73,
-   "count_basis": "Named straits, channels and sounds",
-   "source": "Natural Earth 1:10m marine polygons, by scripts/build-world-physical.py",
-   "vintage": "As published by the source",
-   "limitations": [
-    "The named chokepoints are here; a strait too small to draw at 1:10m is not."
-   ]
-  },
-  "world-deeps": {
-   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-   "licence": "Public domain (CC0)",
-   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-   "retrieved": "2026-12-15",
-   "status": "live",
-   "as_of": "2026",
-   "name": "Ocean deeps (7,000 m+)",
-   "files": [
-    "data/world/deeps.geojson"
-   ],
-   "kind": "polygon",
-   "count": 59,
-   "count_basis": "Bathymetric areas deeper than 7,000 m",
-   "source": "Natural Earth 1:10m bathymetry, the 7,000 m band, by scripts/build-world-physical.py",
-   "vintage": "As published by the source",
-   "limitations": [
-    "Natural Earth does not name trenches, so this is a depth band, not a list of trenches: the Mariana, Tonga, Kermadec, Puerto Rico and Java trenches lie inside it.",
-    "A depth contour is not a trench boundary."
-   ]
-  }
- }
 }
