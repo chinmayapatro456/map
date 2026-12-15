@@ -320,6 +320,132 @@
    "blurb": "Scheduled Caste population as a share of every state's and UT's population, Census 2011; all-India was 16.63%. Punjab (31.94%), Himachal Pradesh (25.19%), West Bengal (23.51%), Uttar Pradesh (20.70%), Haryana (20.17%) and Tamil Nadu (20.01%) are the high band, while the north-east and the island territories return almost none — Arunachal Pradesh, Nagaland, Lakshadweep and the Andaman and Nicobar Islands at 0.0%, Mizoram at 0.11%. Exam hook: the concentration is in the north-west and the Gangetic plain, which is a different map from the scheduled-tribe one; the two are rarely asked together, and the pair is the point.",
    "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
    "practice_topic": "polity"
+  },
+  {
+   "id": "mapsplus-geology",
+   "mode": "mapsplus",
+   "group": "Physical & Geological",
+   "title": "Geology, formations, faults and thrusts",
+   "kind": "unavailable",
+   "note": "Not bundled yet: the Geological Survey of India publishes its geological map as printed sheets and PDFs, not as an open vector file, and no polygon set of the Archaean, Dharwar, Cuddapah, Vindhyan and Gondwana formations could be attributed here. Drawing formation boundaries from memory would be a guess, so nothing is drawn.",
+   "blurb": "India’s rock systems from Archaean gneiss to the Deccan Trap, with the major faults and thrusts, planned as a Maps+ layer. Waits on a GSI vector file or a written licence to derive one."
+  },
+  {
+   "id": "mapsplus-temperature-pressure",
+   "mode": "mapsplus",
+   "group": "Climate & Monsoon",
+   "title": "Temperature and pressure",
+   "kind": "unavailable",
+   "note": "Not bundled yet: temperature and pressure normals live in IMD gridded datasets and in its printed normals atlas. Neither is a vector layer this atlas can draw, and a state-average table would be a different map from the isotherms the printed atlases show.",
+   "blurb": "Mean temperature and pressure across India, planned as a Maps+ layer. Waits on an IMD gridded product with a stated licence and a raster-to-polygon step."
+  },
+  {
+   "id": "mapsplus-winds",
+   "mode": "mapsplus",
+   "group": "Climate & Monsoon",
+   "title": "Winds and wind roses",
+   "kind": "unavailable",
+   "note": "Not bundled yet: seasonal wind direction is published as station wind roses and gridded reanalysis, not as a vector layer. A wind map drawn without the station periods named would mislead more than it teaches.",
+   "blurb": "Prevailing winds by season, planned as a Maps+ layer. Waits on IMD or reanalysis data with the period stated."
+  },
+  {
+   "id": "mapsplus-humidity",
+   "mode": "mapsplus",
+   "group": "Climate & Monsoon",
+   "title": "Relative humidity",
+   "kind": "unavailable",
+   "note": "Not bundled yet: relative humidity normals are an IMD gridded product with no vector equivalent in the repository. The annual rainfall normals map beside this one covers precipitation only.",
+   "blurb": "Relative humidity by month or annual mean, planned as a Maps+ layer. Waits on an IMD gridded humidity product."
+  },
+  {
+   "id": "mapsplus-biogeographic",
+   "mode": "mapsplus",
+   "group": "Soils, Forests & Vegetation",
+   "title": "Bio-geographic zones",
+   "kind": "unavailable",
+   "note": "Not bundled yet: the Wildlife Institute of India’s ten bio-geographic zones are published as a map in its report, and no openly licensed polygon file of them is in the repository. The reserves, parks and Ramsar layers show individual sites, not the zones.",
+   "blurb": "The ten bio-geographic zones of India, planned as a Maps+ layer. Waits on a licensed polygon set from WII."
+  },
+  {
+   "id": "mapsplus-basins",
+   "mode": "mapsplus",
+   "group": "Physical & Geological",
+   "title": "Drainage basins",
+   "kind": "unavailable",
+   "note": "Not bundled yet: basin and sub-basin boundaries are an India-WRIS product and their reuse terms have not been read. The rivers layer carries centrelines only, so it cannot be dissolved into basins without inventing the divides.",
+   "blurb": "Major river basins and the east- and west-flowing split, planned as a Maps+ layer. Waits on India-WRIS basin polygons and a licence read."
+  },
+  {
+   "id": "economy-irrigation",
+   "mode": "economy",
+   "group": "Agriculture, Crops & Irrigation",
+   "title": "Irrigation and net irrigated area",
+   "kind": "unavailable",
+   "note": "Not bundled yet: net irrigated area by state is published as tables by the Directorate of Economics and Statistics and in India-WRIS. The values have not been transcribed or checked against a citable edition, and a state-level table would also not show canal, tank and groundwater sources separately.",
+   "blurb": "Net irrigated area by state, planned as an Economy layer. Waits on a citable state table; source-wise split needs a second table."
+  },
+  {
+   "id": "economy-livestock",
+   "mode": "economy",
+   "group": "Agriculture, Crops & Irrigation",
+   "title": "Livestock, milk and fisheries",
+   "kind": "unavailable",
+   "note": "Not bundled yet: the 20th Livestock Census and the Department of Animal Husbandry’s milk and fisheries statistics are published as PDF tables. None has been transcribed, and a state total for livestock is a different map from the density the printed atlases show.",
+   "blurb": "Livestock population, milk production and fish catch by state, planned as an Economy layer. Waits on transcribed census tables."
+  },
+  {
+   "id": "economy-cash-crops",
+   "mode": "economy",
+   "group": "Agriculture, Crops & Irrigation",
+   "title": "Cash crops",
+   "kind": "unavailable",
+   "note": "Not bundled yet: the rice and wheat maps beside this one come from a state production table already in the repository. Cotton, sugarcane, jute, oilseeds, tea and coffee are not in that table, so they cannot be drawn without a second source.",
+   "blurb": "Cotton, sugarcane, jute, oilseeds, tea and coffee by state, planned as an Economy layer. Waits on a state production table covering them."
+  },
+  {
+   "id": "economy-mineral-production",
+   "mode": "economy",
+   "group": "Minerals, Fuels & Atomic",
+   "title": "Mineral production",
+   "kind": "unavailable",
+   "note": "Not bundled yet: the Indian Bureau of Mines Yearbook carries metallic and non-metallic production as PDF tables. The mineral layers in Explore show where deposits are, not how much is produced, and production is the figure the exam asks for.",
+   "blurb": "Metallic and non-metallic mineral production by state, planned as an Economy layer. Waits on the IBM Yearbook tables being transcribed."
+  },
+  {
+   "id": "economy-industries",
+   "mode": "economy",
+   "group": "Industries, Power & Transport",
+   "title": "Industrial regions and development",
+   "kind": "unavailable",
+   "note": "Not bundled yet: industrial regions are a published map rather than a dataset, and the Annual Survey of Industries gives state totals of factories and output, not a spatial layer. Nothing in the repository carries plant locations.",
+   "blurb": "Industrial regions and levels of industrial development, planned as an Economy layer. Waits on plant-level locations or a state ASI table."
+  },
+  {
+   "id": "economy-religions-languages",
+   "mode": "economy",
+   "group": "Population, Society & HDI",
+   "title": "Religions and languages",
+   "kind": "unavailable",
+   "note": "Not bundled yet: the Census 2011 C-8 and C-9 tables carry religion and language by state, but they have not been transcribed here. The population, literacy and sex-ratio maps beside this one come from tables already in the repository.",
+   "blurb": "Religious and linguistic composition by state, planned as an Economy layer. Waits on the C-8 and C-9 tables being transcribed."
+  },
+  {
+   "id": "economy-tourism",
+   "mode": "economy",
+   "group": "Population, Society & HDI",
+   "title": "Tourism",
+   "kind": "unavailable",
+   "note": "Not bundled yet: domestic and foreign tourist visits by state are published by the Ministry of Tourism as annual PDF tables. Nothing in the repository carries them, and the UNESCO layer shows sites rather than visitors.",
+   "blurb": "Tourist visits by state, planned as an Economy layer. Waits on the ministry’s state tables."
+  },
+  {
+   "id": "mapsplus-hazards",
+   "mode": "mapsplus",
+   "group": "Hazards",
+   "title": "Flood, drought, cyclone and landslide",
+   "kind": "unavailable",
+   "note": "Not bundled yet: the seismic zone map beside this one is the only hazard layer with data here. Flood and cyclone hazard maps are Bhuvan products whose terms forbid derivative works and redistribution, and drought and landslide susceptibility have no open vector source in the repository.",
+   "blurb": "Flood, drought, cyclone and landslide exposure, planned as Maps+ layers. Blocked on licensing for the Bhuvan sets and on a source for the rest."
   }
  ]
 }
