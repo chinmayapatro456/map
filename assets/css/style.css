@@ -2724,3 +2724,18 @@ body.is-blind-map.is-peeking .maplibregl-canvas { opacity: 1; }
   background: transparent; color: var(--ink);
 }
 .news-filter .nf-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+/* The options panel is 272 px wide and hangs off a button near the right edge,
+   so on a phone it used to run off the left of the screen and clip the start of
+   every label — including the one that leaves for the main site. Anchored to
+   the header's own box instead, it keeps them all. */
+@media (max-width: 700px) {
+  #options-menu {
+    position: fixed;
+    top: var(--hdr);
+    right: 8px;
+    width: min(272px, calc(100vw - 16px));
+    max-height: calc(100vh - var(--hdr) - 16px);
+    overflow-y: auto;
+  }
+}
