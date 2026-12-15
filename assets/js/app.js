@@ -1094,6 +1094,15 @@ function layoutBottomBars() {
   const h = Math.round(attrib.getBoundingClientRect().height);
   if (!h) return;
   document.documentElement.style.setProperty('--attrib-h', h + 'px');
+  /* The header is one row on a desktop and two on a phone, because the mode
+     strip wraps rather than scrolls (a scroll container would clip the Thematic
+     Atlas menu). Its height is therefore measured, not assumed: every panel and
+     crumb that starts below the header reads --hdr. */
+  const bar = document.getElementById('topbar');
+  if (bar) {
+    const hb = Math.round(bar.getBoundingClientRect().height);
+    if (hb) document.documentElement.style.setProperty('--hdr', hb + 'px');
+  }
 }
 
 /* The notes are a compact card beside the map, not a long panel over it: on a
@@ -2423,6 +2432,10 @@ function wireUI() {
   };
 
   renderCrumbs('india');
+  /* On a phone the layers drawer is a bottom sheet: open at boot it covers the
+     map before the reader has seen it, so it starts collapsed and the dock
+     button opens it. On a desktop it stays a side panel, as designed. */
+  if (window.innerWidth <= 700) collapseLayers(true);
   wireOptionsMenu();
   sources.init();   /* PHASE-3: wire the "Data & sources" buttons */
   document.querySelectorAll('#layers .group').forEach((g) => {

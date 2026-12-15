@@ -51,7 +51,10 @@ export const MODES = {
 
 /* UPSC Prelims marking, as the commission publishes it: +2 for a right answer,
    one-third of 2 off for a wrong one, nothing for a question left alone. */
-export const UPSC = { right: 2, wrong: -2 / 3 };
+/* UPSC deducts one-third of the question's marks for a wrong answer, i.e. 0.66
+   of 2. Stored as the published figure rather than 2/3 so the mark shown under
+   the feedback and the scorecard total agree with the syllabus wording. */
+export const UPSC = { right: 2, wrong: -0.66 };
 
 export function upscScore(answers) {
   let s = 0;
@@ -552,17 +555,21 @@ export function buildDeck(opts = {}) {
       (!opts.difficulty || opts.difficulty === 'all' || Number(q.difficulty || 1) === Number(opts.difficulty))
   );
 
-  /* a mode that forces a type keeps only the questions that can be asked that
+  /* A mode that forces a type keeps only the questions that can be asked that
      way — identify and name-it need a highlighted feature, which every level
-     here has. Ordering and pair-counting questions are their own thing and are
-     kept only for their own mode. */
+     here has, so any single-feature question works for them. Ordering and
+     pair-counting are the opposite: they are a whole question shape, so their
+     modes take those questions and nothing else. */
   const forcedType = MODES[mode] && MODES[mode].type;
   if (forcedType) {
-    pool = pool.filter((q) => {
-      const t = q.type || 'map-click';
-      if (t === 'order' || t === 'pairs') return t === forcedType;
-      return true;
-    });
+    if (forcedType === 'order' || forcedType === 'pairs') {
+      pool = pool.filter((q) => (q.type || '') === forcedType);
+    } else {
+      pool = pool.filter((q) => {
+        const t = q.type || '';
+        return t !== 'order' && t !== 'pairs';
+      });
+    }
     /* ordering lives on one level (capitals) and pair-counting on three, so a
        mode picked before its level would otherwise open an empty round. Fall back
        to every question of that type rather than show nothing. */

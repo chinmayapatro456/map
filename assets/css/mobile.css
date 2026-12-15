@@ -126,19 +126,20 @@
 
 @media (max-width: 700px) {
   /* The mode tabs were hidden on phones, which made the World atlas
-     unreachable without a typed URL. Keep them, scrollable, one line. */
+     unreachable without a typed URL. They wrap onto their own row instead of
+     scrolling: a scroll container clips the Thematic Atlas menu, which is why
+     style.css made this nav overflow-visible in the first place. */
   #modes {
     display: flex;
     gap: 0;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    overflow: visible;
     margin-right: 4px;
   }
-  #modes::-webkit-scrollbar { display: none; }
+  /* four destinations at 360 px: the padding is what has to give, not the tap
+     target, so the strip stays one row and the header stays short */
   .mode {
-    padding: 10px 11px;
-    font-size: 12.5px;
+    padding: 8px 7px;
+    font-size: 12px;
     min-height: 44px;
   }
 
@@ -149,10 +150,19 @@
     padding-right: max(8px, env(safe-area-inset-right));
     height: auto;
     min-height: var(--hdr);
-    flex-wrap: nowrap;
+    /* The brand row and the mode strip stack: one row cannot hold a brand, the
+       hub link, four utility buttons and four modes at 360 px, and a row that
+       cannot fit pushes the whole page wider than the screen (the phone then
+       zooms out and clips the right-hand modes). style.css sets the two-row
+       layout; this file only adds the phone padding above it. */
+    flex-wrap: wrap;
   }
-  .brand { flex: 0 0 auto; }
+  .brand { flex: 0 0 auto; min-width: 0; }
   .topbar-tools { flex: 0 0 auto; gap: 4px; }
+  /* a flex child will not shrink below its content unless it is told it may, and
+     the mode strip is the one that has to scroll instead of widening the bar */
+  #modes { min-width: 0; }
+  .hub-link-text { font-size: 11px; }
 
   /* Bottom sheets: a drawer comes up from the bottom edge, full width, with a
      grab handle and its own scroll, instead of floating over the middle of the
@@ -205,11 +215,19 @@
     padding-top: 16px;
     min-height: 52px;
   }
-  /* a collapsed drawer is a pill in the corner again, not a sheet */
+  /* A collapsed drawer is a pill in the corner again, not a sheet. top and
+     height are set explicitly because style.css's older phone block also sets a
+     top on #layers; without this the pill inherits that top, keeps its full
+     content height and covers the map it was collapsed to reveal. */
   #layers.is-collapsed,
   #world.is-collapsed {
-    left: auto; right: 8px; bottom: 52px;
+    top: auto; height: auto; left: auto; right: 8px;
+    bottom: calc(var(--attrib-h, 40px) + 84px);
+    /* under the sheets: an open practice or study sheet covers the map, and the
+       layers pill has no business floating over its buttons */
+    z-index: 22;
     max-height: none;
+    overflow: hidden;
     border-radius: 999px;
     padding-bottom: 0;
   }
@@ -219,8 +237,21 @@
   /* the study sheet sits above the bottom HUD */
   #study:not([hidden]) { bottom: 46px; max-height: 66vh; }
 
+  /* the guide's actions must not need hunting: the card still scrolls, but the
+     footer stays pinned to the bottom edge of the card, so Start exploring is
+     on screen at every height */
+  .modal-card { max-height: 88%; }
+  .guide-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background: var(--panel-solid);
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+  }
+
   #hud-tl { top: calc(var(--hdr) + 6px); left: 8px; right: 8px; }
-  #crumbs { top: calc(var(--hdr) + 56px); left: 8px; max-width: calc(100% - 16px); overflow-x: auto; }
+  #crumbs { top: calc(var(--hdr) + 6px); left: 8px; max-width: calc(100% - 16px); overflow-x: auto; }
   #hud-bl { bottom: calc(52px + env(safe-area-inset-bottom)); left: 8px; }
   #hud-br { bottom: calc(52px + env(safe-area-inset-bottom)); right: 8px; }
   #notes-bar {

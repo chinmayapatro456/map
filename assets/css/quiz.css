@@ -2,11 +2,45 @@
    the theme variables without redefining any of them. */
 
 #quiz {
+  /* the panel is a floating card: without a position the top/left/width below
+     are ignored and it renders in the page flow, over the header */
+  position: absolute;
   top: calc(var(--hdr) + 12px);
   left: 12px;
   width: 372px;
-  max-height: calc(100% - var(--hdr) - 76px);
-  z-index: 24;
+  max-height: calc(100% - var(--hdr) - 96px);
+  /* above the search bar and the Blind/Border/Outline strip (z 25): the panel's
+     own head sits in the same corner, and a close button you cannot click
+     because a map chip is on top of it is worse than no button */
+  z-index: 26;
+  /* the setup list is longer than the panel on a phone (and on a short desktop
+     window), so the panel is a column with its own scroll: the head stays put
+     and the body scrolls, instead of the buttons running off the bottom edge
+     with no way to reach them */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* the title and its close button on one row: without a flex rule the button
+   drops under the heading and the head grows by a whole line */
+#quiz .quiz-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px 8px;
+}
+
+#quiz .quiz-head h2 { margin: 0; font-size: 17px; letter-spacing: -0.01em; }
+
+#quiz > .quiz-head { flex: 0 0 auto; }
+
+#quiz .quiz-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  min-height: 0;
 }
 
 #quiz .drawer-body { padding: 0 14px 14px; }
@@ -231,7 +265,48 @@
 
 /* on a phone the practice panel is a bottom sheet, like the study panel */
 @media (max-width: 700px) {
+  /* the primary action must be reachable without scrolling a long setup list:
+     Start, Next and Finish stay pinned to the bottom edge of the sheet */
+  #quiz .quiz-actions,
+  #quiz .quiz-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-top: 8px;
+    padding: 8px 0 10px;
+    border-top: 1px solid var(--line);
+    background: var(--panel-solid);
+  }
+  #quiz .quiz-head { padding: 10px 12px 6px; }
+  #quiz .quiz-blurb { font-size: 11.5px; margin-top: 2px; }
+  /* once the round is running the mode sentence is no longer news: the space
+     goes to the question and the answer controls */
+  #quiz[data-view="play"] .quiz-blurb,
+  #quiz[data-view="end"] .quiz-blurb { display: none; }
+  #quiz[data-view="play"] .quiz-head { padding-bottom: 2px; }
+  /* the ordering drill: four names in two columns and a tighter sequence, so
+     the whole question, the sequence and Check fit one phone sheet without
+     scrolling past the Skip row */
+  #quiz .quiz-order-tray {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  #quiz .quiz-order-tray .quiz-option {
+    padding: 9px 10px;
+    font-size: 12.5px;
+    text-align: left;
+  }
+  #quiz .quiz-order-slot { padding: 6px 10px; font-size: 12.5px; }
+  #quiz .quiz-order-seq { gap: 3px; margin-bottom: 8px; }
+  #quiz .quiz-order-check { margin-top: 8px; }
+  /* after marking, the verdict replaces the sequence on a phone */
+  #quiz .quiz-answer.is-answered { display: none; }
+  /* a long pair label wraps instead of running off the sheet */
+  #quiz .quiz-pair-list li { overflow-wrap: anywhere; }
+
   #quiz {
+    position: fixed;
     left: 8px;
     right: 8px;
     width: auto;

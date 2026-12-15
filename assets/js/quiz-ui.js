@@ -220,6 +220,10 @@ function onMapClick(e) {
 
 /* ------------------------------------------------------------------- views */
 function setView(name) {
+  /* the panel carries its view, so the phone layout can drop the mode blurb
+     once a round is running and give the space to the question */
+  const panel = $('quiz');
+  if (panel) panel.dataset.view = name;
   $('quiz-setup').hidden = name !== 'setup';
   $('quiz-play').hidden = name !== 'play';
   $('quiz-end').hidden = name !== 'end';
@@ -381,6 +385,7 @@ function renderPlay() {
   $('quiz-question').textContent = q.question;
   const answer = $('quiz-answer');
   answer.innerHTML = '';
+  answer.classList.remove('is-answered');
   const feedback = $('quiz-feedback');
   feedback.hidden = true;
   feedback.className = 'quiz-feedback';
@@ -565,10 +570,10 @@ function renderOrder(q, answer) {
   const seq = document.createElement('ol');
   seq.className = 'quiz-order-seq';
   const tray = document.createElement('div');
-  tray.className = 'quiz-options';
+  tray.className = 'quiz-options quiz-order-tray';
   const check = document.createElement('button');
   check.type = 'button';
-  check.className = 'chip primary';
+  check.className = 'chip primary quiz-order-check';
   check.textContent = 'Check the order';
   check.disabled = true;
 
@@ -682,6 +687,12 @@ function showFeedback(res, item) {
     p.textContent = q.explain;
     fb.appendChild(p);
   }
+  /* the ordering drill answers with a whole sequence, so once it is marked the
+     sequence list and its Check button are dead weight above the verdict */
+  if (item.type === 'order') {
+    const ans = $('quiz-answer');
+    if (ans) ans.classList.add('is-answered');
+  }
   /* the mark this answer earned under UPSC marking, shown only where the
      question is marked that way */
   if (item.type === 'pairs') {
@@ -743,6 +754,13 @@ function stopTimer() {
 async function startRound(opts = {}) {
   const setup = Object.assign({}, state.setup, opts);
   const mode = setup.mode;
+  /* The ordering drill only exists on capitals and the pair-counting drill on
+     states, parks and wetlands. Asking for one of those modes must load the
+     layer it lives on, or the round opens with nothing in it. */
+  if (mode === 'order') setup.levels = ['capital'];
+  if (mode === 'pairs' && !setup.levels.some((l) => ['state', 'park', 'ramsar'].includes(l))) {
+    setup.levels = ['state'];
+  }
   open();
   setView('play');
   $('quiz-question').textContent = 'Loading…';
@@ -750,9 +768,17 @@ async function startRound(opts = {}) {
   $('quiz-feedback').hidden = true;
 
   /* the acceptance rule: a level's layer is loaded before its questions are
-     served, never after */
+     served, never after. ensureLayer() takes the layer-key map the layer drawer
+     uses ({capitals: true}), not a list of levels, so the levels are translated
+     through quiz.LEVELS first — passing the list straight through asked for
+     keys '0', '1', … and loaded nothing. */
   if (app.hooks.ensureLayer) {
-    await app.hooks.ensureLayer(setup.levels);
+    const want = {};
+    setup.levels.forEach((level) => {
+      const meta = quiz.LEVELS[level];
+      if (meta && meta.layer) want[meta.layer] = true;
+    });
+    await app.hooks.ensureLayer(want);
   }
   await quiz.loadQuestions();
 
