@@ -64,7 +64,9 @@ and load the file next to the other `getJSON` calls in `app.js` (`map.on('load')
      tight angle limit, a meandering river places zero labels; 60–70° with
      `symbol-spacing` around 300 works.
 
-4. In `index.html`, give the checkbox a real key: `data-layer="parks"`, drop `disabled`
+4. In `index.html`, give the checkbox a real key: `data-layer="parks"`, drop `disabled`, and
+   wrap the visible label text in `<span data-i18n="layer.parks">…</span>` with a matching key
+   in `assets/js/i18n.js` (both the `en` and `hi` tables) if you want it translated
    and the `soon` tag. Add `parks: false` to `app.layers` in `state.js`, call
    `ensureParks()` from the checkbox handler in `app.js`, add the line to
    `applyVisibility()`, and add the key to every preset in `PRESETS`.

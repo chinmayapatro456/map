@@ -1,0 +1,71 @@
+{
+  "name": "Bharat Map — Educational Atlas",
+  "short_name": "Bharat Map",
+  "description": "An interactive atlas of India for exam revision: 28 states and 8 union territories with district drill-down, rivers, ranges, glaciers, national parks, Ramsar wetlands, study notes, distance measurement, and a world atlas of 242 countries with twelve geopolitical blocs.",
+  "id": "/map/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "any",
+  "background_color": "#efe4cf",
+  "theme_color": "#9a5b18",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "reference",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "World atlas",
+      "short_name": "World",
+      "description": "242 countries, twelve blocs, five reference lines",
+      "url": "./#/world"
+    },
+    {
+      "name": "Ecology layers",
+      "short_name": "Ecology",
+      "description": "Rivers, national parks and Ramsar wetlands together",
+      "url": "./#/explore?layers=states,state-labels,districts,rivers,parks,ramsar"
+    },
+    {
+      "name": "Physical layers",
+      "short_name": "Physical",
+      "description": "Rivers, ranges, glaciers and the Tropic of Cancer",
+      "url": "./#/explore?layers=states,state-labels,districts,rivers,ranges,glaciers,tropic"
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+/* ==========================================================================
+   mobile.css — Phase 7: mobile layout, touch, accessibility.
+
+   Loaded after style.css on every screen, not only on phones: the utilities at
+   the top (skip link, screen-reader-only text, focus rings, reduced motion)
+   apply everywhere. The layout rules are scoped to small screens so the desktop
+   framing, which the atlas is designed around, does not move.
+
+   Contents
+     1. Utilities — skip link, .sr-only, focus rings, reduced motion
+     2. Touch — 44 px targets, larger hit areas
+     3. Phone layout — bottom sheets, mode bar, HUD stacking
+     4. Collapsible layer groups
+     5. The accessible table view
+     6. Language (Devanagari) and theme details
+   ========================================================================== */
+
+/* --------------------------------------------------------- 1. utilities */
+
+/* Visible only to a screen reader. Used for headings, live regions and the
+   caption of the table view. */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  overflow: hidden; white-space: nowrap;
+}
+
+/* The first tab stop on the page: jump straight past the header into the map
+   or the panels. Hidden until it has focus. */
+.skip-link {
+  position: fixed;
+  top: 8px; left: 8px;
+  z-index: 100;
+  transform: translateY(-200%);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+.skip-link:focus,
+.skip-link:focus-visible { transform: translateY(0); outline: 3px solid var(--panel-solid); outline-offset: 2px; }
+
+/* A keyboard user has to be able to see where they are. Only :focus-visible, so
+   a mouse click does not draw a ring around every control. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* The map canvas takes focus for arrow-key navigation (a11y.js); show it. */
+#map:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+/* Live region for state changes a sighted user sees and a screen-reader user
+   would otherwise miss. */
+#a11y-live {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* the map still needs to move between views, but instantly */
+  .maplibregl-canvas { transition: none !important; }
+}
+
+/* Windows High Contrast / forced-colors: keep borders visible when the system
+   throws the palette away. */
+@media (forced-colors: active) {
+  .panel, .drawer, .chip, .icon-btn, .row input { border: 1px solid CanvasText; }
+  .mode.is-active, .chip.primary { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+
+/* ------------------------------------------------------------- 2. touch */
+
+/* Every interactive control gets at least a 44 px target on a touch screen —
+   the size a thumb can hit without aiming. Padding grows, the visual size of
+   the control does not have to. */
+@media (pointer: coarse) {
+  .chip,
+  .mode,
+  .seg button,
+  .icon-btn,
+  .ghost,
+  .menu-item,
+  .crumb,
+  #hud-br button,
+  .pill-btn,
+  .study-actions button,
+  .chips button,
+  #search-results .hit,
+  .bloc-chips .chip {
+    min-height: 44px;
+  }
+  .icon-btn, .ghost { min-width: 44px; }
+  .icon-seg button { width: 44px; height: 44px; }
+  #hud-br button { width: 44px; height: 44px; font-size: 18px; }
+  /* a checkbox is not a tap target; its label row is */
+  .row { min-height: 44px; padding: 2px 0; }
+  .row input[type="checkbox"], .row input[type="radio"] {
+    width: 20px; height: 20px;
+  }
+  /* keep the whole label row tappable, not just the 20 px box */
+  .row { position: relative; }
+  #notes-bar input[type="range"] { min-height: 44px; }
+  #ink-color { width: 44px; height: 44px; }
+}
+
+/* ------------------------------------------------------ 3. phone layout */
+
+@media (max-width: 700px) {
+  /* The mode tabs were hidden on phones, which made the World atlas
+     unreachable without a typed URL. Keep them, scrollable, one line. */
+  #modes {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-right: 4px;
+  }
+  #modes::-webkit-scrollbar { display: none; }
+  .mode {
+    padding: 10px 11px;
+    font-size: 12.5px;
+    min-height: 44px;
+  }
+
+  #topbar {
+    gap: 6px;
+    padding: 0 8px;
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+    height: auto;
+    min-height: var(--hdr);
+    flex-wrap: nowrap;
+  }
+  .brand { flex: 0 0 auto; }
+  .topbar-tools { flex: 0 0 auto; gap: 4px; }
+
+  /* Bottom sheets: a drawer comes up from the bottom edge, full width, with a
+     grab handle and its own scroll, instead of floating over the middle of the
+     map. One-handed reach is the point. */
+  #layers,
+  #world,
+  #study {
+    position: fixed;
+    left: 0; right: 0;
+    bottom: 0;
+    top: auto;
+    width: auto;
+    max-height: min(76vh, 640px);
+    border-radius: 18px 18px 0 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.18);
+    z-index: 28;
+  }
+  #layers:not(.is-collapsed),
+  #world:not(.is-collapsed),
+  #study:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+  #layers:not(.is-collapsed) .drawer-body,
+  #world:not(.is-collapsed) .drawer-body,
+  #study .drawer-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* the grab handle, drawn with a pseudo-element so it needs no markup */
+  #layers:not(.is-collapsed) .drawer-head::before,
+  #world:not(.is-collapsed) .drawer-head::before,
+  #study:not([hidden]) .drawer-head::before {
+    content: "";
+    position: absolute;
+    top: 6px; left: 50%;
+    width: 38px; height: 4px;
+    margin-left: -19px;
+    border-radius: 999px;
+    background: var(--line);
+  }
+  #layers .drawer-head,
+  #world .drawer-head,
+  #study .drawer-head {
+    position: relative;
+    padding-top: 16px;
+    min-height: 52px;
+  }
+  /* a collapsed drawer is a pill in the corner again, not a sheet */
+  #layers.is-collapsed,
+  #world.is-collapsed {
+    left: auto; right: 8px; bottom: 52px;
+    max-height: none;
+    border-radius: 999px;
+    padding-bottom: 0;
+  }
+  #layers.is-collapsed .drawer-head::before,
+  #world.is-collapsed .drawer-head::before { display: none; }
+
+  /* the study sheet sits above the bottom HUD */
+  #study:not([hidden]) { bottom: 46px; max-height: 66vh; }
+
+  #hud-tl { top: calc(var(--hdr) + 6px); left: 8px; right: 8px; }
+  #crumbs { top: calc(var(--hdr) + 56px); left: 8px; max-width: calc(100% - 16px); overflow-x: auto; }
+  #hud-bl { bottom: calc(52px + env(safe-area-inset-bottom)); left: 8px; }
+  #hud-br { bottom: calc(52px + env(safe-area-inset-bottom)); right: 8px; }
+  #notes-bar {
+    left: 8px; right: 8px;
+    bottom: calc(52px + env(safe-area-inset-bottom));
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+  #attrib { padding-bottom: max(3px, env(safe-area-inset-bottom)); }
+  .modal-card { width: calc(100vw - 20px); max-height: 86vh; }
+  .guide-tabs { overflow-x: auto; }
+}
+
+/* Landscape phone: the sheets must not eat the whole viewport. */
+@media (max-width: 900px) and (orientation: landscape) {
+  #layers, #world, #study { max-height: 82vh; }
+}
+
+/* --------------------------------------- 4. collapsible layer groups */
+
+/* a11y.js turns each group heading into a button; the rule below is what the
+   fold actually does. Kept in CSS so the panel still works if JS fails. */
+#layers .group.is-folded .row,
+#layers .group.is-folded .layer-note,
+#layers .group.is-folded #legend,
+#layers .group.is-folded .foot-note { display: none; }
+
+#layers .group h3 { margin: 0 0 2px; }
+#layers .group-toggle {
+  cursor: pointer;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  padding: 6px 0;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border-radius: 6px;
+}
+#layers .group-toggle:hover { color: var(--accent-ink); }
+#layers .group-toggle .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); opacity: 0.65;
+  flex: 0 0 auto;
+}
+#layers .group-toggle .count { margin-left: auto; }
+#layers .group-toggle::after {
+  content: "▾";
+  font-size: 10px;
+  opacity: 0.7;
+  margin-left: 2px;
+}
+#layers .group.is-folded .group-toggle::after { content: "▸"; }
+
+/* ------------------------------------------ 5. the accessible table view */
+
+#a11y-table {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.42);
+}
+#a11y-table[hidden] { display: none; }
+#a11y-table .table-card {
+  width: min(1080px, 100%);
+  max-height: min(88vh, 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#a11y-table .table-body { overflow: auto; padding: 0 14px 14px; }
+#a11y-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+#a11y-table caption {
+  text-align: left;
+  padding: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+#a11y-table th,
+#a11y-table td {
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+#a11y-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--panel-solid);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  z-index: 1;
+}
+#a11y-table tbody tr:hover { background: var(--accent-soft); }
+#a11y-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+#a11y-table button.linkish {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 4px 0;
+  text-align: left;
+  text-decoration: underline;
+  font: inherit;
+}
+
+/* ------------------------------------------- 5b. the "new version" bar */
+
+/* Shown by pwa.js when a service worker update is waiting. Sits above the
+   attribution strip and never covers a control. */
+#update-bar {
+  position: fixed;
+  z-index: 45;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(30px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  max-width: calc(100vw - 24px);
+}
+#update-bar[hidden] { display: none; }
+@media (max-width: 700px) {
+  #update-bar { bottom: calc(60px + env(safe-area-inset-bottom)); flex-wrap: wrap; justify-content: center; }
+}
+
+/* --------------------------------- 6. language, colour-blind mode, themes */
+
+/* Devanagari needs its own face: DM Sans has no Devanagari glyphs, and a
+   fallback that renders tofu boxes is worse than no Hindi at all. */
+html[data-lang="hi"] body,
+html[data-lang="hi"] button,
+html[data-lang="hi"] input,
+html[data-lang="hi"] select {
+  font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", var(--font);
+}
+html[data-lang="hi"] .brand-text strong { letter-spacing: 0; }
+
+/* Colour-blind-safe mode: a11y.js swaps the choropleth ramp for a
+   perceptually uniform one and raises the boundary contrast. This rule only
+   thickens the outlines that carry the meaning. */
+html[data-cvd="on"] .legend .ramp,
+html[data-cvd="on"] .legend-card .ramp { filter: saturate(0.9); }
+
+/* Dark theme: the attribution strip and the scale bar were tuned for light
+   panels and lose contrast on the dark background. */
+html[data-theme="dark"] #attrib { color: #b7c4d4; }
+html[data-theme="dark"] #attrib a { color: #7dd3fc; }
+html[data-theme="dark"] .maplibregl-ctrl-attrib { background: rgba(15, 23, 35, 0.8); }
+html[data-theme="dark"] .maplibregl-ctrl-attrib a { color: #93c5fd; }
+
+/* The atlas palette's muted ink is the one colour that misses WCAG AA: #7b6a52
+   is 4.14:1 on the page background and 4.93:1 on a panel. #6b5a44 measures
+   5.26:1 and 6.26:1 — same sepia family, above the 4.5:1 floor for body text.
+   (Ratios computed with the WCAG 2.x relative-luminance formula; see
+   docs/A11Y-REPORT.md for the full table.) */
+html[data-theme="atlas"] { --muted: #6b5a44; }
