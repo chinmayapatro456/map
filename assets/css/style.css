@@ -780,6 +780,29 @@ html[data-theme="dark"] .swatch.current-cold { background: #60a5fa; }
 .country-list .country:hover { border-color: var(--accent); color: var(--accent); }
 .country-list .country span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* ------------------------------------------------- 24 nations, admin-1 divisions
+   A two-column grid of nations, each with the number of first-order divisions
+   behind it; the active one is marked so it is clear which nation is drawn. */
+.admin1-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  max-height: 214px; overflow: auto; margin-top: 8px; padding-right: 2px;
+}
+.admin1-chip {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  border: 1px solid var(--line); background: var(--panel-solid); color: var(--ink);
+  border-radius: 8px; padding: 5px 7px; font-size: 11.5px; cursor: pointer;
+  text-align: left; min-width: 0;
+}
+.admin1-chip span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin1-chip .count { color: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.admin1-chip:hover { border-color: var(--accent); color: var(--accent); }
+.admin1-chip.is-on {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+.admin1-chip.is-on .count { color: rgba(255, 255, 255, 0.8); }
+.admin1-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.admin1-actions .foot-note { margin: 0; }
+
 #world .legend .key-list i {
   width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px;
 }
@@ -2785,5 +2808,93 @@ body.is-blind-map.is-peeking .maplibregl-canvas { opacity: 1; }
     width: min(272px, calc(100vw - 16px));
     max-height: calc(100vh - var(--hdr) - 16px);
     overflow-y: auto;
+  }
+}
+
+/* ==========================================================================
+   25-era chronology — History & Art
+   A compact pill at the bottom centre that expands into a horizontally
+   scrollable era track. The track scrolls on its own (its own overflow box), so
+   walking 25 eras never shifts the map underneath.
+   ========================================================================== */
+.timeline {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--attrib-h, 40px) + 84px);
+  z-index: 23;
+  /* the expanded track is wide, so the container is given a width instead of
+     shrink-to-fit: otherwise the collapsed pill stretches to the track's width */
+  width: min(620px, calc(100% - 24px));
+}
+.tl-collapsed {
+  display: flex; align-items: center; gap: 2px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: var(--shadow); padding: 3px;
+  -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass);
+}
+.tl-step {
+  border: 0; background: transparent; color: var(--ink); cursor: pointer;
+  width: 30px; height: 30px; border-radius: 999px; font-size: 16px; line-height: 1;
+}
+.tl-step:hover { background: var(--accent-soft); }
+.tl-now {
+  border: 0; background: transparent; color: var(--ink); cursor: pointer;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  padding: 3px 8px; border-radius: 999px; min-width: 168px; text-align: left;
+}
+.tl-now:hover { background: var(--accent-soft); }
+.tl-now span:first-child { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.tl-span { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.tl-expanded {
+  margin-top: 6px; padding: 8px 10px 10px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass);
+}
+.tl-controls { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.tl-count { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl-scroll {
+  display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: thin; padding-bottom: 4px;
+}
+.tl-era {
+  flex: 0 0 auto; display: flex; flex-direction: column; gap: 1px;
+  border: 1px solid var(--line); background: var(--panel-solid); color: var(--ink);
+  border-radius: 9px; padding: 5px 9px; cursor: pointer; text-align: left;
+}
+.tl-era:hover { border-color: var(--accent); }
+.tl-era[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tl-era-name { font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.tl-era-span { font-size: 10px; opacity: 0.75; white-space: nowrap; }
+
+.era-dossier {
+  position: absolute; z-index: 27;
+  left: 12px; top: calc(var(--hdr) + 12px);
+  width: 336px; max-height: calc(100% - var(--hdr) - 150px);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.era-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  padding: 12px 14px 8px; border-bottom: 1px solid var(--line);
+}
+.era-head h2 { margin: 0; font-size: 16px; letter-spacing: -0.01em; }
+.era-span { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+.era-body { padding: 10px 14px 14px; overflow-y: auto; }
+.era-overview { margin: 0 0 10px; font-size: 12.5px; line-height: 1.55; }
+.era-row { margin-bottom: 8px; }
+.era-key {
+  display: block; font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 4px;
+}
+.era-insights { margin: 10px 0 8px; padding-left: 18px; font-size: 12.5px; line-height: 1.5; }
+.era-insights li { margin-bottom: 6px; }
+
+@media (max-width: 700px) {
+  .timeline { bottom: calc(var(--attrib-h, 40px) + 84px); left: 8px; right: 8px; transform: none; max-width: none; }
+  .tl-now { min-width: 0; flex: 1; }
+  .era-dossier {
+    left: 8px; right: 8px; width: auto;
+    top: auto; bottom: calc(var(--attrib-h, 40px) + 84px);
+    max-height: 52vh;
   }
 }

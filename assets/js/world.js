@@ -10,6 +10,7 @@ import { DATA } from './config.js';
 import { app, getJSON, fmt, setStatus } from './state.js';
 import * as legend from './legend.js';
 import * as worldPhysical from './world-physical.js';
+import * as admin1 from './world-admin1.js';
 
 export const WORLD_BOUNDS = [[-168, -56], [178, 79]];
 export const WORLD_CENTER = [16, 12];
@@ -484,16 +485,20 @@ export async function enter() {
   renderRefPills();
   renderCountryList();
   syncRefInputs();
+  /* the 24-nation division list is fetched once, the first time World opens */
+  admin1.init();
 }
 
 export function leave() {
   applyVisibility();
+  admin1.clearLayer();
 }
 
 export function rebuild() {
   if (!app.world.geo) return;
   addLayers();
   refreshData();
+  admin1.rebuild();
 }
 
 export function setMetric(kind) {
@@ -562,6 +567,7 @@ export function bindPanel() {
   });
   const filter = document.getElementById('world-filter');
   if (filter) filter.addEventListener('input', renderCountryList);
+  admin1.init();
   const toggle = document.getElementById('world-toggle');
   if (toggle) {
     toggle.addEventListener('click', () => {

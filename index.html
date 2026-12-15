@@ -23,10 +23,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet" />
 <link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet" />
-<link href="./assets/css/style.css?v=16" rel="stylesheet" />
-<link href="./assets/css/quiz.css?v=16" rel="stylesheet" />
-<link href="./assets/css/study.css?v=16" rel="stylesheet" />
-<link href="./assets/css/mobile.css?v=16" rel="stylesheet" />
+<link href="./assets/css/style.css?v=17" rel="stylesheet" />
+<link href="./assets/css/quiz.css?v=17" rel="stylesheet" />
+<link href="./assets/css/study.css?v=17" rel="stylesheet" />
+<link href="./assets/css/mobile.css?v=17" rel="stylesheet" />
 </head>
 <body>
 
@@ -776,6 +776,28 @@
       <p class="foot-note">Population and GDP are Natural Earth estimates, 2019 vintage. Click a country for its dossier.</p>
       </div>
     </section>
+
+    <!-- 24 major nations, first-order divisions, on demand -->
+    <section class="group" data-group="w-admin1" data-world-section="geopolitics">
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-w-admin1">
+          <svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg>
+          <span class="group-title">Major nations · divisions</span>
+          <span class="count" data-count>24</span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="group-info" type="button" aria-expanded="false" aria-controls="notes-w-admin1" title="About these maps" aria-label="About these maps">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        </button>
+      </div>
+      <div class="group-rows" id="grp-w-admin1">
+        <div id="world-admin1" class="admin1-list"></div>
+        <div class="group-notes" id="notes-w-admin1" hidden>
+          <p class="layer-note">First-order divisions — states, provinces, governorates, oblasts, prefectures — for 24 nations, from Natural Earth 1:10m Admin-1 (public domain). Pick a nation and its internal boundaries are drawn; hover a division for its name and type.</p>
+          <p class="layer-note">Counts are what Natural Earth carries, which is not always the official count: India 36 (28 states and 8 UTs), China 32, Türkiye 81, Japan 47, Germany 16, United States 51. Each nation is its own file, so nothing is fetched until you pick one.</p>
+        </div>
+      </div>
+    </section>
   </div>
 </aside>
 
@@ -825,6 +847,10 @@
 </section>
 
 <!-- the tool dock: one bar for every panel and drawing tool -->
+<!-- ─────────────────────  history timeline (History & Art only)  ───────────────────── -->
+<div id="history-timeline" class="timeline" hidden aria-label="Historical eras"></div>
+<aside id="era-dossier" class="panel era-dossier" hidden aria-label="Era dossier"></aside>
+
 <nav id="dock" aria-label="Map tools">
   <button class="dock-btn" data-dock="search" aria-label="Search" aria-expanded="false">
     <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
@@ -1276,6 +1302,6 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bharatmap@0.2.0/dist/bharatmap.iife.js"></script>
-<script type="module" src="./assets/js/app.js?v=16"></script>
+<script type="module" src="./assets/js/app.js?v=17"></script>
 </body>
 </html>

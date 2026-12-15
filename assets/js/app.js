@@ -4,6 +4,7 @@ import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-
 import { DATA, STYLES, INDIA_BOUNDS, INDIA_CENTER, BUILD, FEEDBACK_EMAIL, MODES } from './config.js';
 import { app, getJSON, setStatus, DEFAULT_LAYERS } from './state.js';
 import * as layers from './layers.js';
+import * as historyTimeline from './history-timeline.js';
 import * as study from './study-panel.js';
 import * as world from './world.js';
 import * as worldPhysical from './world-physical.js';
@@ -521,6 +522,12 @@ async function setMode(mode, opts = {}) {
   const picker = document.getElementById('mode-select');
   if (picker) picker.value = mode;
   if (worldEl) worldEl.hidden = !isWorld;
+  /* the 25-era chronology belongs to History & Art, and its tour stops when the
+     mode is left */
+  const timeline = document.getElementById('history-timeline');
+  if (timeline) timeline.hidden = mode !== 'history';
+  if (mode === 'history') historyTimeline.init();
+  else historyTimeline.leave();
   if (crumbs) crumbs.hidden = isWorld;
   if (pills) pills.hidden = !isWorld;
 
