@@ -21,14 +21,14 @@ This is an independent personal study project, not affiliated with that site.
 | 36 state/UT polygons, hover highlight, one label per state | `data/india-states.geojson`, `assets/js/layers.js` |
 | Click a state → zoom, breadcrumb, districts, study panel | `assets/js/study-panel.js` |
 | 787 districts in 36 per-state files, loaded only when clicked, with a boundary-vintage badge | `data/districts/*.geojson` |
-| Study panel: capital, districts, mapped area, physiographic zone, drainage, forest, exam notes, heritage sites | `data/notes/states-notes.json` |
+| Study panel: capital, districts, mapped area, **border states** (derived from the boundary file, with shared lengths), physiographic zone, drainage, forest, exam notes, heritage sites | `data/notes/states-notes.json` |
 | District study panel: notes keyed by `dt_code` for the 150 districts that host a capital, Ramsar site, park, UNESCO site, dam or GI product | `data/notes/districts-notes.json` |
 | **Question bank: 443 map-practice questions** (map-click, identify-highlighted, name-it, north–south / west–east ordering, and UPSC "how many pairs" items marked +2 / −0.66) in the `HOW-TO-EXTEND` §7 schema, every answer keyed on a code | `data/meta/questions.json` |
 | **Practice mode**: a drill engine over the question bank — topic and type filters, map-click / four-choice / typed / drag-to-label / blank-outline answering, north–south and west–east **ordering** drills, UPSC **"how many pairs"** items marked **+2 / −0.66**, keyboard answering, a session summary with a paper score, accuracy by topic, a wrong-answer queue on a 1 / 3 / 7 / 14-day ladder, and deep links (`#/practice?topic=rivers&type=map-click`) | `assets/js/quiz.js`, `assets/js/quiz-ui.js` |
 | **UPSC overlays**: passes, dams, tiger reserves, biosphere reserves (UNESCO MAB shaded separately), UNESCO sites, ports and waterways, places in news, and world physical — each with an exam note on hover and a per-row loading state | `assets/js/upsc-layers.js`, `data/themes/` |
 | State-PSC deep-dive packs for Odisha, Uttar Pradesh, Bihar, Maharashtra and Rajasthan | `data/notes/state-psc/<st_code>.json` |
 | **Data & sources modal**: per-layer source, licence, retrieval date, vintage, count basis and limitations | `data/meta/provenance.json`, `assets/js/sources.js` |
-| **Maps+ / Economy / History & Art modes**: 19 thematic maps (including a seismic-zone map and annual rainfall normals) generated from sourced tables (including annual rainfall normals and ISFR 2023 forest cover), plus 126 heritage pins in six collections. Each map has its own info tab — a breadcrumb, a two-or-three sentence blurb with an exam hook, a legend you can show or hide, and a drill on its topic | `data/meta/catalog.json`, `data/history/sites.json`, `assets/js/thematic.js` |
+| **Maps+ / Economy / History & Art modes**: 35 thematic maps (16 Maps+ · 17 Economy · 2 History maps, including a seismic-zone map and annual rainfall normals) generated from sourced tables (including annual rainfall normals and ISFR 2023 forest cover), plus 126 heritage pins in six collections. Each map has its own info tab — a breadcrumb, a two-or-three sentence blurb with an exam hook, a legend you can show or hide, and a drill on its topic | `data/meta/catalog.json`, `data/history/sites.json`, `assets/js/thematic.js` |
 | Instant search over 5,205 entries — states, districts, rivers, ranges, parks, Ramsar sites, heritage pins, countries, blocs, cities, peaks, physiographic zones, seas, passes, dams, ports and places in news — with filter chips and match counts | `assets/js/search.js` |
 | Data shading: districts per state, mapped area (choropleth + legend) | `data/meta/indicators.json` |
 | Capitals layer (42 points, including second/winter capitals) | `data/meta/capitals.json` |
@@ -56,13 +56,13 @@ This is an independent personal study project, not affiliated with that site.
 | **Reference overlays strip** inside the Maps+, Economy and History drawers: states, rivers, capitals, the Tropic, the IST meridian and the graticule, without leaving the drawer | `assets/js/thematic.js` |
 | **Geographical** relief toggle: hillshade + 3D terrain from AWS Terrain Tiles, with an elevation key and rivers | `assets/js/layers.js` |
 | On-map controls: zoom in/out, pan lock, reset to India, and a live scale + context bar (`1.0× · 250 km · National overview`) | `assets/js/app.js` |
-| Layer drawer on the right with a `Filter layers…` box, **collapsible groups** (each with a master *All* switch and a live `on/total` count), **Expand/Collapse all**, and nine presets — 35 layer switches in all | `index.html`, `assets/js/app.js` |
+| Layer drawer on the right with a `Filter layers…` box, **collapsible groups** (each with a master *All* switch and a live `on/total` count), **Expand/Collapse all**, and nine presets — 62 layer switches in all | `index.html`, `assets/js/app.js` |
 | Options menu (theme, label size, user guide, copy link) and a boot banner that names the actual failure — module, basemap, container or data — with a Retry that rebuilds only what failed and falls back to a plain background when the basemap host is down | `index.html`, `assets/js/app.js` |
 | Tropic of Cancer 23.5°N, IST meridian 82.5°E, lat/lon graticule | generated in `assets/js/layers.js` |
 | Three themes (Light / Atlas / Dark), label sizes A / A+ / A++ | `assets/css/style.css`, `assets/js/app.js` |
 | Measure distance (great-circle, multi-point) and freehand notes (pen, highlighter, eraser, undo, save PNG) | `assets/js/tools.js` |
 | **World physical features**: seven layers — rivers (1:50m), lakes (420 largest), peaks (644), **volcanoes** (1,215, Smithsonian GVP), seas and gulfs (199), straits and channels (73) and ocean deeps below 7,000 m (59) | `assets/js/world-physical.js`, `data/world/` |
-| **World atlas**: 242 countries, choropleths (population, GDP, GDP per person, income group, continent), 12 geopolitical blocs, the five latitude/longitude reference lines, per-country dossiers and a searchable country list | `assets/js/world.js`, `data/world/` |
+| **World atlas**: 241 countries and territories, choropleths (population, GDP, GDP per person, income group, continent), 17 geopolitical blocs, the five latitude/longitude reference lines, per-country dossiers and a searchable country list | `assets/js/world.js`, `data/world/` |
 | Shareable views: `#/explore?layers=…&s=kerala&z=5.4` and `#/world?metric=pop&bloc=brics`, plus a **share** button and *Copy link to this view*. The back button walks views (modes, maps, states) because discrete changes are pushed to history; camera moves are not | `assets/js/router.js`, `assets/js/app.js` |
 | **Real paths**: `/economy/rice-production` and `/explore/kerala` are generated stub pages with their own title, description and canonical link, so a shared link is readable and indexable. `404.html` routes anything without a stub back into the atlas | `scripts/build-routes.py`, `404.html`, `assets/js/router.js` |
 | **Four navigation destinations** — Explore, Thematic Atlas (Maps+, Economy, History & Art as sub-modes), Practice, World — kept separate from the **tool dock** (Search / Layers / Study / Measure / Notes / More), so "what am I studying?" never looks like "what am I doing on this map?" | `index.html`, `assets/js/app.js` |
@@ -118,7 +118,7 @@ map/
 │   │   ├── district-codes.json   the dt_code registry (787 entries)
 │   │   └── provenance.json       per-layer source, licence, vintage, count basis, limitations
 │   ├── world/
-│   │   ├── countries.geojson     242 countries + population, GDP, income group (0.6 MB)
+│   │   ├── countries.geojson     241 countries and territories + population, GDP, income group (0.6 MB)
 │   │   ├── blocs.json            12 groupings with members, partners and sources
 │   │   └── meta.json             counts, years, source for the panel footer
 │   ├── themes/

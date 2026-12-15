@@ -158,6 +158,35 @@ def main():
     if thin:
         warn(f"states with fewer than 3 exam_notes: {', '.join(thin)}")
 
+    # ------------------------------------------------------- border neighbours
+    # The dossier prints a state's neighbours from these two files, and a
+    # published audit of a comparable atlas caught a landlocked state shown as
+    # "Island / Coastal" because its border array was empty. So: every unit must
+    # carry a derived list, the list must agree with the border file that holds
+    # the shared lengths, and `island` must be true only for the two island UTs.
+    borders = load("data/meta/borders.json", {}).get("states", {})
+    no_border = []
+    disagree = []
+    for code in sorted(indicators):
+        rec = notes.get(code) or {}
+        derived = rec.get("border_states")
+        if derived is None:
+            no_border.append(code)
+            continue
+        shipped = sorted(n.get("name") for n in (borders.get(code) or {}).get("neighbours") or [])
+        if sorted(derived) != shipped:
+            disagree.append(f"{code}: notes {sorted(derived)} / borders {shipped}")
+        if rec.get("island") and code not in ("35", "31"):
+            disagree.append(f"{code}: marked island but it has land neighbours")
+    if no_border:
+        fail(f"states-notes.json has no border_states for: {', '.join(no_border)} "
+             f"(run scripts/build-border-states.py)")
+    elif disagree:
+        for d in disagree[:6]:
+            fail(f"border mismatch {d}")
+    else:
+        ok("border_states in states-notes.json agrees with borders.json for all 36 states/UTs")
+
     for code, rec in notes.items():
         if code == "_meta":
             continue

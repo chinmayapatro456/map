@@ -4,13 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Bharat Map — India educational atlas</title>
-<meta name="description" content="Interactive map of India: 28 states and 8 union territories with district drill-down, national highways, rivers, ranges, glaciers, national parks, Ramsar wetlands, UPSC overlays, map drills, study notes, search and distance measurement — plus a world atlas of 242 countries, twelve geopolitical blocs and shareable views. Built for exam revision." />
+<meta name="description" content="Interactive map of India: 28 states and 8 union territories with district drill-down, national highways, rivers, ranges, glaciers, national parks, Ramsar wetlands, UPSC overlays, map drills, study notes, search and distance measurement — plus a world atlas of 241 countries and territories, seventeen geopolitical blocs and shareable views. Built for exam revision." />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0f766e" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bharat Map" />
 <meta property="og:title" content="Bharat Map — India educational atlas" />
-<meta property="og:description" content="36 states and UTs, 787 districts, 18 thematic maps, 242 countries, 443 map drills and every layer with its source. Built for exam revision." />
+<meta property="og:description" content="36 states and UTs, 787 districts, 35 thematic maps, 241 countries and territories, 443 map drills and every layer with its source. Built for exam revision." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -756,6 +756,7 @@
         <div class="group-notes" id="notes-w-physical" hidden>
           <p class="layer-note">The physical world, layer by layer: rivers at 1:50m, lakes, peaks and marine areas at 1:10m, and every volcano the Smithsonian lists as active in the last 12,000 years. Natural Earth does not name trenches, so the deepest layer is bathymetry — everything below 7,000 m, which is where the Mariana, Tonga and Java trenches lie.</p>
           <p class="layer-note">These layers appear in World mode only, and each one is fetched the first time you tick it.</p>
+          <p class="layer-note">Each badge counts the features in that layer's own file: the point layers (peaks, volcanoes) are curated exam markers, while the river, lake and marine layers are Natural Earth geometry. There is no single "total features" number, because adding a curated pin to 1,215 volcanoes would say nothing useful about either.</p>
         </div>
       </div>
     </section>
@@ -1009,7 +1010,7 @@
         </button>
         <button class="welcome-btn" data-welcome="thematic">
           <svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>
-          <span>Browse thematic maps<small>18 topic maps</small></span>
+          <span>Browse thematic maps<small>35 topic maps</small></span>
         </button>
       </div>
     </div>
@@ -1027,7 +1028,7 @@
         <li><b>Layers</b> sit on the right. Filter them, or use a preset — Political, Physical, Ecology, Grids. Every checkbox loads a real overlay.</li>
         <li><b>Geographical</b> adds elevation relief and rivers, with an elevation key, for physiography questions.</li>
         <li><b>Measure</b> shows great-circle distances between points; <b>Notes</b> draws on the map and saves a PNG.</li>
-        <li><b>World</b> switches to 242 countries with global shading, twelve blocs and the five reference lines.</li>
+        <li><b>World</b> switches to 241 countries and territories with global shading, seventeen blocs and the five reference lines.</li>
       </ol>
       <div class="key-grid">
         <span><kbd>/</kbd> search</span>
@@ -1036,6 +1037,11 @@
         <span><kbd>Esc</kbd> close panels</span>
       </div>
       <p class="guide-lede">The full list is on the <b>Keyboard</b> tab.</p>
+      <p class="guide-lede">In numbers: <b>36</b> states and UTs, <b>787</b> districts,
+      <b>35</b> thematic maps, <b>126</b> heritage pins, <b>62</b> layer switches,
+      <b>241</b> countries and territories, <b>17</b> geopolitical blocs and <b>443</b>
+      practice questions. <b>Practice</b> in the header (or <code>#/practice</code>) drills
+      them — map-click, name-it, ordering and UPSC “how many pairs” at +2 / −0.66.</p>
     </div>
 
     <div class="guide-body" data-guide-panel="study" hidden>
@@ -1051,7 +1057,7 @@
     <div class="guide-body" data-guide-panel="world" hidden>
       <ol class="guide-steps">
         <li><b>Shade the world</b> by population, GDP, GDP per person, income group or continent. The ramp is by rank, so every colour holds about a fifth of the countries.</li>
-        <li><b>Pick a bloc</b> — BRICS+, QUAD, SCO, BIMSTEC, ASEAN, G7, G20, EU-27, NATO, OPEC+, Mercosur, African Union. Members are solid, partner countries lighter.</li>
+        <li><b>Pick a bloc</b> — BRICS+, QUAD, SCO, BIMSTEC, ASEAN, G7, G20, EU-27, NATO, OPEC+, Mercosur, African Union, SAARC, I2U2, IORA, Arctic Council and MGC. Members are solid, partner countries lighter.</li>
         <li><b>Reference lines</b> — Arctic Circle, Tropic of Cancer, Equator, Tropic of Capricorn and the Prime Meridian — toggle from the pills at the top or the panel.</li>
         <li><b>Click a country</b> for its dossier: population, GDP, GDP per person, income group and every bloc it belongs to.</li>
         <li><b>Share</b> the share icon in the header copies a link to the exact mode, layers, bloc and zoom you are looking at.</li>
@@ -1065,6 +1071,11 @@
         <div><dt><kbd>?</kbd></dt><dd>Open this guide.</dd></div>
         <div><dt><kbd>B</kbd></dt><dd>Blank map — hide every label for a blind recall pass. Press again to restore.</dd></div>
         <div><dt><kbd>R</kbd></dt><dd>Reset the view: India in Explore, the world in World mode.</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd>Measure — great-circle distance between points.</dd></div>
+        <div><dt><kbd>N</kbd></dt><dd>Notes — draw on the map and export a PNG.</dd></div>
+        <div><dt><kbd>U</kbd> <kbd>⇧U</kbd></dt><dd>Undo and redo the last ink stroke.</dd></div>
+        <div><dt><kbd>P</kbd></dt><dd>Save the current view as a PNG.</dd></div>
+        <div><dt><kbd>Space</kbd></dt><dd>In blind-map mode, hold to peek at the labels; let go to hide them again.</dd></div>
         <div><dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Zoom in and out.</dd></div>
         <div><dt><kbd>0</kbd></dt><dd>Reset the view, same as <kbd>R</kbd>.</dd></div>
         <div><dt><kbd>Esc</kbd></dt><dd>Close the open dialog, the study panel or the options menu.</dd></div>
@@ -1265,6 +1276,6 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bharatmap@0.2.0/dist/bharatmap.iife.js"></script>
-<script type="module" src="./assets/js/app.js?v=15"></script>
+<script type="module" src="./assets/js/app.js?v=16"></script>
 </body>
 </html>

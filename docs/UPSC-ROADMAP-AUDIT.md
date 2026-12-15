@@ -143,7 +143,7 @@ not the thing asked for · **Missing** = nothing in the repository.
 
 | Roadmap item | Status | Evidence |
 |---|---|---|
-| Countries and boundaries | **Shipped** | `countries.geojson` (242), `international-borders.geojson`. |
+| Countries and boundaries | **Shipped** | `countries.geojson` (241), `international-borders.geojson`. |
 | Disputed territories and claims | **Missing** | Nothing as data. |
 | Landlocked countries, enclaves, dependencies | **Missing** | Nothing as data. |
 | EEZs, continental shelves, maritime boundaries | **Partial** | `maritime-zones.geojson` (India-centric). No global EEZ. |

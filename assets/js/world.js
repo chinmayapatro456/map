@@ -1,4 +1,4 @@
-/* world.js — the World atlas mode: 242 countries, global choropleths, twelve
+/* world.js — the World atlas mode: 241 countries and territories, global choropleths, seventeen
    geopolitical blocs and the five latitude / longitude reference lines.
 
    Data is data/world/ (built by scripts/build-world.py from Natural Earth 1:50m
@@ -366,7 +366,7 @@ export function renderLegend() {
     ramp: C.ramp,
     ticks: [short(b[1]), short(b[3]), short(b[5])],
     note: 'Five equal-count steps: each colour holds about a fifth of the world\u2019s countries.',
-    source: 'Natural Earth 2019 estimates, 242 countries',
+    source: 'Natural Earth 2019 estimates, 241 countries and territories',
   };
   legend.setLegend(phys.length ? { ...spec, groups: [{ ...spec, title: def.label }, ...phys] } : spec);
 }

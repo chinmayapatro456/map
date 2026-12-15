@@ -137,6 +137,45 @@ def main():
         else:
             passes.append(f"vintage badge states {total} districts, matching the files")
 
+    # ---------------------------------------------------------- headline inventory
+    # The atlas must never understate or overstate what it holds: a published audit
+    # of a comparable atlas found its copy claiming 40+ thematic maps while the
+    # drawers held 84, and 242 countries where the data held 241. Every headline
+    # number in the interface and in README.md is checked against the file behind it.
+    countries = len(json.load(open(os.path.join(ROOT, "data/world/countries.geojson"),
+                                  encoding="utf-8"))["features"])
+    blocs = len(json.load(open(os.path.join(ROOT, "data/world/blocs.json"),
+                               encoding="utf-8"))["blocs"])
+    maps = len(json.load(open(os.path.join(ROOT, "data/meta/catalog.json"),
+                              encoding="utf-8"))["maps"])
+    switches = len(re.findall(r'data-layer="', html))
+    questions = len(json.load(open(os.path.join(ROOT, "data/meta/questions.json"),
+                                   encoding="utf-8"))["questions"])
+    pins = sum(len(c["sites"]) for c in json.load(
+        open(os.path.join(ROOT, "data/history/sites.json"), encoding="utf-8"))["collections"].values())
+    entries = len(json.load(open(os.path.join(ROOT, "data/meta/search-index.json"),
+                                 encoding="utf-8")))
+
+    readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+    # (?<![\d.:-]) keeps "1:50m Admin-0 Countries" out of it: a number that is
+    # part of a dataset name is not a claim about the atlas
+    headline = [
+        (r"(?<![\d.:-])(\d+)\s+countries", countries, "countries"),
+        (r"(?<![\d.:-])(\d+)\s+geopolitical blocs", blocs, "geopolitical blocs"),
+        (r"(?<![\d.:-])(\d+)\s+(?:thematic|topic) maps", maps, "thematic maps"),
+        (r"(?<![\d.:-])(\d+)\s+layer switches", switches, "layer switches"),
+        (r"(?<![\d.:-])(\d+)\s+(?:practice questions|map drills)", questions, "practice questions"),
+        (r"(?<![\d.:-])(\d+)\s+heritage pins", pins, "heritage pins"),
+    ]
+    for doc, name in ((html, "index.html"), (readme, "README.md")):
+        for pattern, actual, label in headline:
+            for m in re.finditer(pattern, doc, re.I):
+                n = int(m.group(1).replace(",", ""))
+                if n != actual:
+                    fails.append(f'{name} says "{m.group(0)}" for the {label}, data holds {actual}')
+                else:
+                    passes.append(f"{name}: {label} stated as {n}, matching the data")
+
     for p in passes:
         print(f"  ok    {p}")
     if fails:

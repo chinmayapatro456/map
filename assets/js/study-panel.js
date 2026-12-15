@@ -130,9 +130,47 @@ async function fillPscTab(code, host) {
    computed from this atlas's own boundary file. It was used only by the Border
    Inspector, so the one fact a state dossier most needs — who it touches, and
    for how long — was three clicks away. */
+/* The count in the stat grid and the card below it read the same two sources:
+   data/meta/borders.json for the shared lengths and states-notes.json for the
+   derived neighbour list. Neither is allowed to answer "no border" for a unit
+   that simply has no record — that is the fallback a published audit caught
+   printing "Island / Coastal" for Madhya Pradesh. */
+function borderCount(note) {
+  const list = note.border_states || [];
+  if (list.length) return String(list.length);
+  return note.island ? 'Island' : '—';
+}
+
 function borderCard(code) {
   const rec = (app.borders && app.borders.states && app.borders.states[code]) || null;
-  if (!rec) return '';
+  const note = app.notes[code] || {};
+  const computed = note.border_states || [];
+  if (!rec && !computed.length) {
+    return studyCard({
+      title: 'Border states',
+      icon: 'i-lines',
+      tag: 'GS I — Geography',
+      body: note.island
+        ? '<p>No land border — island territory.</p>'
+        : '<p class="tab-note">No neighbour list is recorded for this unit yet. ' +
+          'Run <code>scripts/build-border-states.py</code> to derive it from the boundary file.</p>',
+    });
+  }
+  if (!rec) {
+    return studyCard({
+      title: 'Border states',
+      icon: 'i-lines',
+      tag: 'GS I — Geography',
+      body:
+        '<p class="layer-note">Shares a border with ' + computed.length +
+        (computed.length === 1 ? ' state or UT' : ' states and UTs') + '.</p>' +
+        '<div class="chips">' + computed
+          .map((n) => '<button class="chip plain" data-goto="' + esc(n) + '">' + esc(n) + '</button>')
+          .join('') + '</div>' +
+        '<p class="foot-note">Derived from the boundary file; the shared lengths live in ' +
+        '<code>data/meta/borders.json</code>.</p>',
+    });
+  }
   const inner = (rec.neighbours || []).map(
     (n) =>
       '<button class="chip plain" data-goto="' + esc(n.name) + '">' + esc(n.name) +
@@ -148,7 +186,9 @@ function borderCard(code) {
       title: 'Border states',
       icon: 'i-lines',
       tag: 'GS I — Geography',
-      body: '<p>No shared land border of 1 km or more with another state or country.</p>',
+      body: note.island
+        ? '<p>No land border — island territory.</p>'
+        : '<p>No shared land border with another state, UT or country.</p>',
     });
   }
   return studyCard({
@@ -391,6 +431,7 @@ export function openState(props) {
       <div class="stat"><dt>Capital</dt><dd>${esc(note.capital || '—')}</dd></div>
       <div class="stat"><dt>Districts</dt><dd>${fmt(ind.districts ?? entry.districts ?? districts.length)}</dd></div>
       <div class="stat"><dt>Mapped area</dt><dd>${ind.area_km2 ? fmt(ind.area_km2) + ' km²' : '—'}</dd></div>
+      <div class="stat"><dt>Border states</dt><dd>${borderCount(note)}</dd></div>
       <div class="stat"><dt>State code</dt><dd>${esc(code || '—')}</dd></div>
     </div>
 

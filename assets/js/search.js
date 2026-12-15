@@ -1,6 +1,6 @@
 /* search.js — one box over the whole atlas.
    States and districts are only a third of what this site holds: there are rivers,
-   mountain ranges, 615 parks and sanctuaries, Ramsar wetlands, heritage pins, 242
+   mountain ranges, 615 parks and sanctuaries, Ramsar wetlands, heritage pins, 241
    world countries and the blocs they sit in. Every one of them is in
    data/meta/search-index.json (built by scripts/build-data.py), and every entry says
    how to reach it — a bbox or a centre to fly to, the layer to switch on, and the

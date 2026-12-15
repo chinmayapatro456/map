@@ -186,9 +186,9 @@ cannot drift from the map:
 * **82.5°E crosses 5 states**: Uttar Pradesh, Madhya Pradesh, Chhattisgarh, Odisha,
   Andhra Pradesh.
 
-### 3.7 World atlas: 242 countries
+### 3.7 World atlas: 241 countries and territories
 
-Natural Earth 1:50m Admin-0 includes dependencies and territories, so 242 ≠ the 193 UN
+Natural Earth 1:50m Admin-0 includes dependencies and territories, so 241 ≠ the 193 UN
 member states. Population and GDP are Natural Earth's own 2019 estimates (POP_EST,
 GDP_MD), which the World panel states. **Verified against the file; the file's own
 provenance is Natural Earth, not the World Bank.**
@@ -273,7 +273,7 @@ from this atlas's own geometry, so the source is the file itself.
 | 42 | Capital records | 42 | GoI state profiles | 6 entities with two capitals |
 | 43 | Tropic of Cancer states | 8 | Computed at 23.5°N | matches the standard list |
 | 44 | 82.5°E meridian states | 5 | Computed at 82.5°E | matches the standard list |
-| 45 | World countries | 242 | Natural Earth 1:50m | includes dependencies, not 193 |
+| 45 | World countries | 241 | Natural Earth 1:50m | includes dependencies, not 193 |
 | 46 | World population/GDP vintage | 2019 | Natural Earth POP_EST/GDP_MD | dated in the UI |
 | 47 | Geopolitical blocs | 12 | each bloc's own list, Dec 2026 | per-bloc source URL in the file |
 | 48 | Rivers in layer | 43 features | Natural Earth 1:10m | major rivers only |

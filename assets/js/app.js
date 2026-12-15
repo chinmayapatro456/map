@@ -526,7 +526,7 @@ async function setMode(mode, opts = {}) {
 
   const searchBox = document.getElementById('search');
   if (searchBox) {
-    searchBox.placeholder = isWorld ? 'Search 242 countries…' : 'Search states, districts…';
+    searchBox.placeholder = isWorld ? 'Search 241 countries and territories…' : 'Search states, districts…';
     searchBox.setAttribute('aria-label', isWorld ? 'Search countries' : 'Search states and districts');
   }
 
@@ -1505,7 +1505,7 @@ function setTitle(place) {
   let desc = '';
   if (app.mode === 'world') {
     title = 'World atlas — ' + BASE_TITLE;
-    desc = '242 countries, twelve geopolitical blocs, five global choropleths and a dossier for every country.';
+    desc = '241 countries and territories, seventeen geopolitical blocs, five global choropleths and a dossier for every country.';
   } else if (map && place === null) {
     title = map.title + ' — ' + BASE_TITLE;
     desc = (map.blurb || '').slice(0, 180) || (map.source || '');

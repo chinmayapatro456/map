@@ -72,6 +72,23 @@
         "history": {
           "type": "string",
           "minLength": 2
+        },
+        "border_states": {
+          "description": "Names of the states/UTs this unit shares a land border with, derived from data/india-states.geojson by scripts/build-border-states.py. Checked against data/meta/borders.json by scripts/audit-data.py.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "border_count": {
+          "description": "Length of border_states; kept in the file so the dossier grid can print it without counting.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "island": {
+          "description": "True only for a territory with no land neighbour that lies off the mainland (Andaman & Nicobar, Lakshadweep). An empty border list must never be read as island by default.",
+          "type": "boolean"
         }
       },
       "additionalProperties": false
