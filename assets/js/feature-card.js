@@ -3,9 +3,9 @@
  * Hovering a feature on this map names it. Clicking one should do more than that:
  * a reader who taps "Jharia" wants the coalfield's numbers and a way to read
  * about it. This module is that card — a small panel with the facts the layer
- * already carries, and two ways out: the Wikipedia article for that name, and a
- * plain web search as the fallback when the name is a code or a locality that no
- * article covers.
+ * already carries, and three ways out: the Wikipedia article for that name, a
+ * plain Google search as the fallback when the name is a code or a locality that
+ * no article covers, and the same feature on Google Maps.
  *
  *   featureCard.show({ title, kicker, facts: [[label, value], ...], query, source })
  *   featureCard.hide()
@@ -25,11 +25,25 @@ const esc = (s) =>
    else lands on the search results for the name, which is what a reader wants
    when the article is called something slightly different. */
 export function wikiUrl(name) {
-  return 'https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(String(name || ''));
+  /* go=Go is MediaWiki's own "Go" button: the reader lands on the article when
+     a page with that title exists, and on the search results when it does not. */
+  return 'https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(String(name || '')) + '&go=Go';
 }
 
 export function googleUrl(name) {
   return 'https://www.google.com/search?q=' + encodeURIComponent(String(name || ''));
+}
+
+/* Google Maps takes the exact point when the caller knows where the feature is,
+   and the name otherwise. The api=1 form is the one Google documents for links
+   into Maps from another page. */
+export function gmapsUrl(name, point) {
+  const lat = point ? Number(point.lat) : NaN;
+  const lng = point ? Number(point.lng) : NaN;
+  const q = Number.isFinite(lat) && Number.isFinite(lng)
+    ? lat + ',' + lng
+    : encodeURIComponent(String(name || ''));
+  return 'https://www.google.com/maps/search/?api=1&query=' + q;
 }
 
 const el = () => document.getElementById('feature-card');
@@ -46,6 +60,7 @@ export function hide() {
  * @param {string} [spec.kicker] what kind of thing it is ("Coalfield", "Peak")
  * @param {Array<[string,string]>} [spec.facts] label/value rows
  * @param {string} [spec.query]  the string to search for; defaults to the title
+ * @param {{lat:number,lng:number}} [spec.point] where the feature is, for Google Maps
  * @param {string} [spec.source] the layer's source line
  */
 export function show(spec) {
@@ -67,7 +82,9 @@ export function show(spec) {
     '<a class="fc-link" href="' + wikiUrl(query) + '" target="_blank" rel="noopener noreferrer">' +
     'Wikipedia<svg class="ico" aria-hidden="true"><use href="#i-share"/></svg></a>' +
     '<a class="fc-link quiet" href="' + googleUrl(query) + '" target="_blank" rel="noopener noreferrer">' +
-    'Web search</a>' +
+    'Google search</a>' +
+    '<a class="fc-link quiet" href="' + gmapsUrl(query, spec.point) + '" target="_blank" rel="noopener noreferrer">' +
+    'Open in Google Maps</a>' +
     '</p>' +
     (spec.source ? '<p class="fc-source">' + esc(spec.source) + '</p>' : '');
   card.hidden = false;

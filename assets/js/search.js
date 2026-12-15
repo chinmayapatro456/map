@@ -178,6 +178,8 @@ export async function initSearch() {
               ['Layer', hit.layer ? hit.layer.replace(/^w-/, '').replace(/-/g, ' ') : ''],
             ],
             query: hit.name + (hit.type === 'district' && hit.state ? ' ' + hit.state : ''),
+            /* the index stores centre as [lng, lat] */
+            point: Array.isArray(hit.center) ? { lat: hit.center[1], lng: hit.center[0] } : null,
           });
         } catch (err) {
           console.error('search goTo', err);

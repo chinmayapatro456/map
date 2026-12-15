@@ -2113,6 +2113,9 @@ export function initFeatureCards(m) {
       kicker: spec.kicker,
       facts: spec.facts(p),
       query: spec.query(p) || name,
+      /* the click point is where the reader actually pointed, which is a truer
+         "here" for Google Maps than a polygon's centroid */
+      point: e.lngLat ? { lat: e.lngLat.lat, lng: e.lngLat.lng } : null,
       source: CARD_SOURCES[f.layer.id] || '',
     });
   });

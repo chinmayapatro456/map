@@ -348,7 +348,11 @@ function initCards(m) {
     const build = CARD[f.layer.id];
     if (!build) return;
     const spec = build(f.properties || {});
-    featureCard.show({ title: (f.properties || {}).name || spec.kicker, ...spec });
+    featureCard.show({
+      title: (f.properties || {}).name || spec.kicker,
+      point: e.lngLat ? { lat: e.lngLat.lat, lng: e.lngLat.lng } : null,
+      ...spec,
+    });
   });
   m.__wpCards = true;
 }

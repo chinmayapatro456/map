@@ -3,7 +3,7 @@
    a heritage site and a country each open the same drawer. */
 
 import { app, fmt, valueOf, labelOf, ranking, effectiveMap } from './state.js';
-import { wikiUrl, googleUrl } from './feature-card.js';
+import { wikiUrl, googleUrl, gmapsUrl } from './feature-card.js';
 
 const esc = (s) =>
   String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, (c) =>
@@ -297,9 +297,9 @@ function wirePractise() {
 }
 
 /* --------------------------------------------------------- shared fragments */
-/* Every dossier ends with the same two ways out. A state or a district is a name
-   a reader can look up, and the atlas should not make them copy it into another
-   tab by hand. */
+/* Every dossier ends with the same three ways out. A state or a district is a
+   name a reader can look up, and the atlas should not make them copy it into
+   another tab by hand. */
 function readMore(query, what) {
   return `
     <div class="study-actions read-more">
@@ -307,7 +307,10 @@ function readMore(query, what) {
         <svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>Wikipedia
       </a>
       <a class="chip" href="${googleUrl(query)}" target="_blank" rel="noopener noreferrer">
-        Web search
+        Google search
+      </a>
+      <a class="chip" href="${gmapsUrl(query)}" target="_blank" rel="noopener noreferrer">
+        Open in Google Maps
       </a>
     </div>
     <p class="foot-note">Opens ${esc(what)} in a new tab: the Wikipedia lookup goes straight to the article when the title matches, and to Wikipedia\u2019s own search results when it does not.</p>`;
