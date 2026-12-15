@@ -16,10 +16,13 @@ const body = () => document.getElementById('study-body');
 export function close() {
   panel().hidden = true;
   if (app.hooks.crumbs) app.hooks.crumbs('india');
+  /* the map gives back the width the notes column was covering */
+  if (app.hooks.studyLayout) app.hooks.studyLayout();
 }
 
 function open() {
   panel().hidden = false;
+  if (app.hooks.studyLayout) app.hooks.studyLayout();
 }
 
 /* --------------------------------------------------------------- tab shell */

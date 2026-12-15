@@ -11,7 +11,7 @@ import * as featureCard from './feature-card.js';
 import * as thematic from './thematic.js';
 import * as router from './router.js';
 import { initSearch } from './search.js';
-import { initTools, toggleMeasure, toggleNotes, notesCanvas, toggleBlankMap } from './tools.js';
+import { initTools, toggleMeasure, toggleNotes, notesCanvas, toggleBlankMap, peekBlank } from './tools.js';
 import * as sources from './sources.js';   /* PHASE-3: data & sources modal */
 import * as legend from './legend.js';     /* one legend card for every series */
 /* the drill engine is imported the first time Practice opens: a reader who
@@ -646,7 +646,12 @@ function setLabelScale(n) {
   document.querySelectorAll('[data-label]').forEach((b) =>
     b.classList.toggle('is-active', Number(b.dataset.label) === n)
   );
+  /* A / A+ / A++ is one type scale, not a map-label setting: the panel, legend
+     and drawer text over the map step up with it, so a reader who enlarged the
+     labels for a projector is not left with 11 px rows underneath them */
+  document.documentElement.dataset.uiScale = String(n);
   layers.applyPaints();
+  if (app.hooks.studyLayout) app.hooks.studyLayout();
 }
 
 /* the Explore drawer's two computed series, shaped like catalog maps so the
@@ -1041,7 +1046,40 @@ function closeTopLayer() {
   }
 }
 
+/* ------------------------------------------------- study notes as a column */
+/* the attribution strip is legal text and grows with the reader's font, so the
+   floating bars above it are placed from its measured height rather than from a
+   guessed 44 px — on a phone the search-and-dock row used to sit on top of it */
+function layoutBottomBars() {
+  const attrib = document.getElementById('attrib');
+  if (!attrib) return;
+  const h = Math.round(attrib.getBoundingClientRect().height);
+  if (!h) return;
+  document.documentElement.style.setProperty('--attrib-h', h + 'px');
+}
+
+/* The notes are a compact card beside the map, not a long panel over it: on a
+   wide screen #stage gives up the column's width and the map is a real column
+   beside it, so a state opened from a click is still fitted into the space the
+   reader can see. On a phone the same card is a bottom sheet and nothing moves.
+   (Padding the camera instead fought the fitBounds that follows a selection.) */
+function layoutStudySplit() {
+  const map = app.map;
+  const panel = document.getElementById('study');
+  if (!panel) return;
+  const asColumn = !panel.hidden && window.innerWidth > 900;
+  if (document.body.classList.contains('has-study') === asColumn) return;
+  document.body.classList.toggle('has-study', asColumn);
+  /* the map must re-measure before the caller fits a state into it */
+  if (map && typeof map.resize === 'function') map.resize();
+}
+
 function wireShortcuts() {
+  document.addEventListener('keyup', (e) => {
+    if (e.key === ' ' && document.body.classList.contains('is-peeking')) {
+      peekBlank(app.map, false);
+    }
+  });
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     const t = e.target || {};
@@ -1088,6 +1126,38 @@ function wireShortcuts() {
         break;
       case '0':
         resetView();
+        break;
+      /* the four tools on the dock are reachable from the keyboard, and each
+         one's tooltip names its key, so the shortcut is discoverable */
+      case 'm':
+      case 'M':
+        e.preventDefault();
+        document.querySelector('[data-dock="measure"]')?.click();
+        break;
+      case 'n':
+      case 'N':
+        e.preventDefault();
+        document.querySelector('[data-dock="notes"]')?.click();
+        break;
+      case 'u':
+      case 'U':
+        e.preventDefault();
+        if (e.shiftKey) document.getElementById('ink-redo')?.click();
+        else document.getElementById('ink-undo')?.click();
+        break;
+      case 'p':
+      case 'P':
+        e.preventDefault();
+        screenshot();
+        break;
+      /* self-testing with the names hidden: hold Space to see them, let go to
+         go back to the drill. Only in blind mode, and never while a button has
+         focus (Space is that button's own key). */
+      case ' ':
+        if (!document.body.classList.contains('is-blind-map')) break;
+        if (tag === 'button' || tag === 'a' || t.getAttribute?.('role') === 'button') break;
+        e.preventDefault();
+        peekBlank(app.map, true);
         break;
       case 'Escape':
         closeTopLayer();
@@ -1553,12 +1623,36 @@ function wireThematicMenu() {
    "Drainage & water bodies" open should not have to open it every visit. */
 const GROUPS_KEY = 'bharatmap.groups.closed';
 
+/* Only the political frame is open on a first visit. Ten expanded groups came
+   to 3,436 px of scrolling — 4.7 screens — before a reader saw the second half
+   of the list, so every secondary group now starts folded with its on/total
+   count showing. Picking a preset opens the groups that preset uses. */
+const DEFAULT_CLOSED = [
+  'physical', 'relief', 'water', 'parks', 'mining', 'borders', 'infra', 'upsc',
+  'grid', 'shading',
+];
+
+/* which groups a preset needs open, so choosing "Ecology" reveals its rows */
+const PRESET_GROUPS = {
+  political: ['political'],
+  physical: ['physical', 'relief'],
+  ecology: ['water', 'parks'],
+  wetlands: ['water'],
+  minerals: ['mining'],
+  borders: ['borders', 'infra'],
+  upsc: ['upsc'],
+  grids: ['grid'],
+  clear: ['political'],
+};
+
 function closedGroups() {
   try {
-    const raw = JSON.parse(localStorage.getItem(GROUPS_KEY) || '[]');
-    return new Set(Array.isArray(raw) ? raw : []);
+    const raw = localStorage.getItem(GROUPS_KEY);
+    if (raw === null) return new Set(DEFAULT_CLOSED);
+    const parsed = JSON.parse(raw || '[]');
+    return new Set(Array.isArray(parsed) ? parsed : []);
   } catch (err) {
-    return new Set();
+    return new Set(DEFAULT_CLOSED);
   }
 }
 
@@ -1621,9 +1715,23 @@ export function refreshGroupCounts() {
   });
 }
 
+function openPresetGroups(key) {
+  const want = PRESET_GROUPS[key];
+  if (!want) return;
+  const set = closedGroups();
+  want.forEach((k) => {
+    const group = document.querySelector('#layers .group[data-group="' + k + '"]');
+    if (group) setGroupOpen(group, true, false);
+    set.delete(k);
+  });
+  saveClosedGroups(set);
+}
+
 function wireGroups() {
   const closed = closedGroups();
-  document.querySelectorAll('#layers .group').forEach((group) => {
+  /* the layers drawer and the world drawer now use the same disclosure, so one
+     wiring covers both and they cannot drift apart */
+  document.querySelectorAll('#layers .group, #world .group').forEach((group) => {
     const key = group.dataset.group || '';
     if (!group.querySelector('.group-toggle')) return;
     setGroupOpen(group, !closed.has(key), false);
@@ -1701,6 +1809,14 @@ function syncLayerSummary() {
 
   const strip = document.getElementById('active-layers');
   const chips = document.getElementById('active-chips');
+  /* the dock is the only place the count can live once the drawer is shut */
+  const dockCount = document.getElementById('dock-layers-count');
+  if (dockCount) {
+    dockCount.textContent = String(on.length);
+    dockCount.hidden = false;
+    const layersBtn = document.querySelector('[data-dock="layers"]');
+    if (layersBtn) layersBtn.setAttribute('aria-label', 'Layers, ' + on.length + ' on');
+  }
   if (!strip || !chips) return;
 
   /* the three that are always on are the atlas itself: naming them every time
@@ -1762,6 +1878,28 @@ async function toggleEveryUpscRow(on) {
   }
 }
 
+/* --------------------------------------------------- the preset row's state */
+/* Political, Physical, Ecology and Grids are secondary buttons that behave like
+   radio buttons: one is in force at a time, it says so, and the moment the
+   reader ticks a box by hand the row admits the setup is now Custom rather than
+   leaving a preset highlighted over a map it no longer describes. */
+function setPresetActive(key) {
+  document.querySelectorAll('[data-preset]').forEach((btn) => {
+    const on = Boolean(key) && btn.dataset.preset === key;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', String(on));
+  });
+  const state = document.getElementById('preset-state');
+  const text = document.getElementById('preset-state-text');
+  if (!state) return;
+  if (key) {
+    state.hidden = true;
+    return;
+  }
+  state.hidden = false;
+  if (text) text.textContent = 'Custom — layers changed by hand';
+}
+
 function wireUI() {
   /* theme */
   document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
@@ -1796,6 +1934,8 @@ function wireUI() {
       layers.renderLegend();
       syncLayerSummary();
       refreshGroupCounts();
+      /* a hand-ticked box means the reader has left the preset they started on */
+      setPresetActive(null);
     });
   });
 
@@ -1856,6 +1996,8 @@ function wireUI() {
       layers.renderLegend();
       syncLayerSummary();
       refreshGroupCounts();
+      setPresetActive(key);
+      openPresetGroups(key);
     });
   });
 
@@ -1938,6 +2080,11 @@ function wireUI() {
       const kind = btn.dataset.dock;
       if (kind === 'search') {
         const s = document.getElementById('search');
+        /* on a phone the floating search bar stands down for the dock, so the
+           dock brings it back — full width, at the top centre — for as long as
+           the reader is searching. Without this the dock's Search button
+           focused a field inside a display:none parent and did nothing. */
+        document.body.classList.add('is-search-open');
         if (s) { s.focus(); s.select(); }
       } else if (kind === 'layers') {
         const el = document.getElementById('layers');
@@ -2038,8 +2185,72 @@ function wireUI() {
     });
   });
 
-  /* keyboard: /, Q, B, R, +, −, 0, Esc */
+  /* the world drawer's two study tabs: the sections are already in the DOM, so
+     a tab only decides which half of them is visible */
+  const worldBody = document.getElementById('world-body');
+  if (worldBody) {
+    worldBody.dataset.tab = 'physical';
+    document.querySelectorAll('[data-world-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        worldBody.dataset.tab = tab.dataset.worldTab;
+        document.querySelectorAll('[data-world-tab]').forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
+        });
+      });
+    });
+  }
+
+  /* flat map or 3D globe: MapLibre 6 can do both, and great-circle work reads
+     better on the sphere. Guarded, because the projection call is optional. */
+  const globe = document.getElementById('world-globe');
+  if (globe) {
+    globe.addEventListener('click', () => {
+      const m = app.map;
+      if (!m || typeof m.setProjection !== 'function') {
+        setStatus('This browser cannot switch to a globe — the flat map stays.');
+        setTimeout(() => setStatus(''), 3000);
+        return;
+      }
+      const on = globe.getAttribute('aria-pressed') !== 'true';
+      try {
+        m.setProjection({ type: on ? 'globe' : 'mercator' });
+        globe.setAttribute('aria-pressed', String(on));
+        globe.textContent = on ? 'Flat' : 'Globe';
+      } catch (err) {
+        setStatus('The globe view failed to load — the flat map stays.');
+        setTimeout(() => setStatus(''), 3000);
+      }
+    });
+  }
+
+  /* the phone search bar closes again on Escape or when the field is left */
+  const searchField = document.getElementById('search');
+  if (searchField) {
+    searchField.addEventListener('blur', () => {
+      setTimeout(() => {
+        if (document.activeElement !== searchField) document.body.classList.remove('is-search-open');
+      }, 160);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.body.classList.remove('is-search-open');
+    });
+  }
+
+  /* keyboard: /, Q, B, R, M, N, U, P, +, −, 0, Esc */
   wireShortcuts();
+
+  /* the study notes sit beside the map rather than on top of it: the map pads
+     the width the column covers, so a state opened from a click stays centred
+     in the space the reader can actually see */
+  window.addEventListener('resize', () => { layoutStudySplit(); layoutBottomBars(); });
+  app.hooks.studyLayout = () => layoutStudySplit();
+  layoutBottomBars();
+  /* the web fonts land after first paint and change the strip's height */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => layoutBottomBars());
+  }
 
   /* hooks used by the layer and panel modules */
   app.hooks.crumbs = renderCrumbs;

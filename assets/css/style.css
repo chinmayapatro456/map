@@ -8,7 +8,7 @@
   --ink: #16202e;
   --muted: #5f6b7a;
   --line: #dde4ec;
-  --panel: rgba(255, 255, 255, 0.74);
+  --panel: rgba(255, 255, 255, 0.90);
   --panel-solid: #ffffff;
   --bg: #eef2f7;
   --accent: #0f766e;
@@ -22,24 +22,60 @@
   --glass: blur(14px) saturate(1.4);
   --radius: 14px;
   --hdr: 58px;
-  --font: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  /* one width for both right-hand drawers, and the bars beside them are placed
+     from it, so #layers and #world can never disagree about the gap */
+  --drawer-w: 300px;
+  /* the credit strip's measured height, set in app.js: every floating bar at
+     the bottom of the map is anchored above it rather than to a guess */
+  --attrib-h: 40px;
+  /* two shapes, not four: rounded rectangles for actions, pills for toggles */
+  --radius-ctl: 10px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --danger-ink: #9e2f23;
+  /* two families, no more: a serif for headings and notes (it is what gives an
+     atlas its printed feel) and a sans for everything the reader operates */
+  --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font: var(--font-ui);
+  /* the A / A+ / A++ control is one type scale for the map labels and the UI */
+  --ts: 1;
+  /* semantic hue per layer group: swatch, legend key and map paint share it */
+  --hue-water: #1d6fb8;
+  --hue-parks: #2f7d32;
+  --hue-relief: #8a5a2b;
+  --hue-ice: #6fb6dd;
+  --hue-transport: #5b6675;
+  --hue-political: #0f766e;
+  --hue-mining: #8a4b1f;
+  --hue-grid: #94a3b8;
 }
 
 /* Atlas — the default. Warm parchment, sepia ink, glass panels over the map. */
 html[data-theme="atlas"] {
   --ink: #2a2119;
-  --muted: #7b6a52;
+  --muted: #66543a;
   --line: rgba(122, 92, 52, 0.24);
-  --panel: rgba(253, 248, 238, 0.76);
+  --panel: rgba(253, 248, 238, 0.90);
   --panel-solid: #fdf8ee;
   --bg: #efe4cf;
-  --accent: #9a5b18;
-  --accent-soft: rgba(154, 91, 24, 0.13);
+  /* 4.88:1 on the map background and 6.15:1 for white on it — the earlier
+     #9a5b18 dropped to 4.29:1 wherever the glass panel let the map through */
+  --accent: #8f5314;
+  --accent-soft: rgba(143, 83, 20, 0.13);
   --accent-ink: #7a4712;
   --accent-relief: #2f6b3f;
   --accent-tool: #6b21a8;
   --accent-warn: #a3541a;
   --shadow: 0 10px 26px rgba(80, 55, 20, 0.14), 0 1px 2px rgba(80, 55, 20, 0.10);
+  --hue-water: #1e5aa8;
+  --hue-parks: #3f7a3a;
+  --hue-relief: #8a6a2a;
+  --hue-ice: #4d8fbf;
+  --hue-transport: #6b6152;
+  --hue-political: #9a5b18;
+  --hue-mining: #7a4712;
+  --hue-grid: #a08a6a;
 }
 
 html[data-theme="dark"] {
@@ -55,7 +91,17 @@ html[data-theme="dark"] {
   --accent-relief: #34d399;
   --accent-tool: #a78bfa;
   --accent-warn: #fbbf24;
+  --danger-ink: #f2a793;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  /* the dark theme keeps the hues it shipped with */
+  --hue-water: #60a5fa;
+  --hue-parks: #34d399;
+  --hue-relief: #d6b06a;
+  --hue-ice: #7dd3fc;
+  --hue-transport: #fbbf24;
+  --hue-political: #2dd4bf;
+  --hue-mining: #fbbf24;
+  --hue-grid: #475569;
 }
 
 * { box-sizing: border-box; }
@@ -188,7 +234,7 @@ a { color: var(--accent); }
 
 .ghost {
   border: 1px solid var(--line); background: var(--panel-solid); cursor: pointer;
-  width: 24px; height: 24px; border-radius: 7px; line-height: 1;
+  width: 32px; height: 32px; border-radius: 9px; line-height: 1;
   color: var(--muted); font-size: 15px;
 }
 .ghost:hover { color: var(--accent); border-color: var(--accent); }
@@ -197,7 +243,7 @@ a { color: var(--accent); }
 #layers {
   top: calc(var(--hdr) + 12px);
   right: 12px;
-  width: 288px;
+  width: var(--drawer-w);
   max-height: calc(100% - var(--hdr) - 76px);
 }
 #layers.is-collapsed .drawer-body { display: none; }
@@ -227,8 +273,9 @@ a { color: var(--accent); }
 .row.is-off { opacity: .48; cursor: default; }
 .row.radio { font-size: 12.5px; }
 .tag {
-  margin-left: auto; font-size: 10px; color: var(--muted);
-  background: var(--accent-soft); border-radius: 999px; padding: 1px 6px;
+  margin-left: auto; font-size: 11px; color: var(--muted);
+  background: var(--accent-soft); border-radius: 999px; padding: 1px 7px;
+  font-variant-numeric: tabular-nums;
 }
 .tag.soon { background: transparent; border: 1px solid var(--line); }
 
@@ -333,8 +380,14 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 #crumbs .crumb.is-current { color: var(--ink); font-weight: 600; }
 #crumbs .sep { color: var(--line); font-size: 11px; }
 
-#status { left: 50%; transform: translateX(-50%); bottom: 84px; color: var(--ink); }
-#status.is-error { border-color: #ef4444; color: #ef4444; }
+#status {
+  left: 50%; transform: translateX(-50%); bottom: 84px; color: var(--ink);
+  /* a status line must not run under the zoom stack or the open drawer */
+  max-width: min(560px, calc(100vw - 380px));
+}
+/* one banner at a time: while the boot banner is up, the status line stays quiet */
+body:has(#boot-error:not([hidden])) #status { display: none; }
+#status.is-error { border-color: var(--danger-ink); color: var(--danger-ink); }
 #status:not(.is-error) { border-color: var(--accent-warn); }
 
 /* ---------------------------------------------------------------- notes */
@@ -516,7 +569,7 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
   box-shadow: var(--shadow); padding: 4px; backdrop-filter: blur(12px);
 }
 .ctrl-stack button {
-  width: 32px; height: 30px; border: 0; border-radius: 8px; cursor: pointer;
+  width: 36px; height: 36px; border: 0; border-radius: 8px; cursor: pointer;
   background: transparent; color: var(--ink); font-size: 17px; line-height: 1;
   display: inline-flex; align-items: center; justify-content: center;
 }
@@ -553,9 +606,9 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 .boot-error {
   position: absolute; z-index: 60; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: min(400px, calc(100% - 32px)); padding: 16px 18px;
-  border-color: #ef4444;
+  border-color: var(--danger-ink);
 }
-.boot-error strong { display: block; font-size: 14px; margin-bottom: 4px; color: #b91c1c; }
+.boot-error strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--danger-ink); }
 .boot-error p { margin: 0 0 12px; font-size: 12.5px; color: var(--ink); }
 .boot-actions { display: flex; gap: 8px; }
 
@@ -622,7 +675,7 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 #world {
   top: calc(var(--hdr) + 12px);
   right: 12px;
-  width: 302px;
+  width: var(--drawer-w);
   max-height: calc(100% - var(--hdr) - 76px);
 }
 #world.is-collapsed .drawer-body { display: none; }
@@ -688,7 +741,7 @@ html[data-mode="world"] #relief-toggle { display: none; }
 
 /* keep the bottom HUD clear of the drawers */
 #layers:not(.is-collapsed) ~ #hud-br,
-#world:not(.is-collapsed):not([hidden]) ~ #hud-br { right: 326px; }
+#world:not(.is-collapsed):not([hidden]) ~ #hud-br { right: calc(var(--drawer-w) + 28px); }
 #study:not([hidden]) ~ #hud-bl { left: 400px; }
 @media (max-width: 900px) {
   #layers:not(.is-collapsed) ~ #hud-br,
@@ -1076,7 +1129,7 @@ body.is-blank #scalebar { opacity: .35; }
 #dock {
   position: absolute; z-index: 24;
   left: 50%; transform: translateX(-50%);
-  bottom: 32px;
+  bottom: calc(var(--attrib-h, 40px) + 12px);
   display: flex; align-items: center; gap: 2px;
   padding: 4px; border-radius: 16px;
   background: var(--panel); border: 1px solid var(--line);
@@ -2141,7 +2194,7 @@ body.is-notes-mode #district-hover { display: none; }
    for the same corner.
    ========================================================================== */
 #feature-card {
-  position: fixed; left: 16px; bottom: 96px; z-index: 6;
+  position: fixed; left: 16px; bottom: calc(var(--attrib-h, 40px) + 128px); z-index: 26;
   width: min(320px, calc(100vw - 32px));
   max-height: min(58vh, 460px); overflow: auto;
   padding: 12px 14px 11px;
@@ -2185,3 +2238,399 @@ body.is-notes-mode #feature-card { display: none; }
 @media (max-width: 700px) {
   #feature-card { left: 8px; right: 8px; width: auto; bottom: 78px; max-height: 46vh; }
 }
+
+/* ==========================================================================
+   Atlas pass — colour by layer group, a serif for headings and notes, one type
+   scale, a three-level button hierarchy, a centred search and a study column.
+   Everything below reuses the theme custom properties at the top of the file,
+   so the light and atlas themes both keep WCAG AA contrast over map tiles.
+   ========================================================================== */
+
+/* ------------------------------------------- typography: two families only */
+h1, h2, h3, h4,
+.brand-text strong,
+.drawer-head h2,
+.study h2,
+#legend-title,
+.legend-head strong,
+.group-title,
+.menu-head,
+.boot-head strong,
+#feature-card .fc-title {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.005em;
+}
+
+/* the prose an atlas actually asks you to read — notes, keys, captions — is set
+   in the serif; everything you operate stays in the sans */
+.notes li,
+.field p,
+.layer-note,
+.legend-note,
+.legend-source,
+.prov-basis,
+.prov-limits li,
+.study .foot-note {
+  font-family: var(--font-serif);
+}
+
+/* --------------------------------------------- the A / A+ / A++ type scale */
+html[data-ui-scale="1.25"] { --ts: 1.07; }
+html[data-ui-scale="1.5"] { --ts: 1.15; }
+
+#layers .row { font-size: calc(13px * var(--ts)); }
+#layers .group-title { font-size: calc(11px * var(--ts)); }
+#layers .layer-note,
+#layers .foot-note { font-size: calc(10.5px * var(--ts)); }
+.chip { font-size: calc(11.5px * var(--ts)); }
+.legend-card { font-size: calc(11.5px * var(--ts)); }
+.legend-card .ticks,
+.legend .ticks { font-size: calc(10.5px * var(--ts)); }
+#scalebar { font-size: calc(11.5px * var(--ts)); }
+.study .field p,
+.study .notes li { font-size: calc(12.5px * var(--ts)); }
+.drawer-head h2 { font-size: calc(14px * var(--ts)); }
+
+/* tabular numerals: coordinates, distances and areas line up in a column, so a
+   reader can compare two numbers without reading them twice */
+#scalebar,
+.legend-card .ticks,
+.legend .ticks,
+.stat dd,
+.study .code,
+#attrib,
+#district-hover,
+.fc-facts dd,
+.prov-table td.num,
+#measure-readout {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------- one hue per group, used everywhere */
+.group[data-group="water"] .group-toggle .ico { color: var(--hue-water); }
+.group[data-group="parks"] .group-toggle .ico { color: var(--hue-parks); }
+.group[data-group="physical"] .group-toggle .ico,
+.group[data-group="relief"] .group-toggle .ico { color: var(--hue-relief); }
+.group[data-group="borders"] .group-toggle .ico,
+.group[data-group="infra"] .group-toggle .ico { color: var(--hue-transport); }
+.group[data-group="political"] .group-toggle .ico { color: var(--hue-political); }
+.group[data-group="mining"] .group-toggle .ico { color: var(--hue-mining); }
+.group[data-group="grid"] .group-toggle .ico { color: var(--hue-grid); }
+.group[data-group="water"] .group h3 .dot,
+.group[data-group="parks"] .dot { background: currentColor; }
+
+/* the swatch column reads from the same tokens as the map paint */
+.sw-river::after { background: var(--hue-water); }
+.sw-range::after { border-top-color: var(--hue-relief); }
+.sw-road::after { border-top-color: var(--hue-transport); }
+.sw-wet { background: #9fd8e6; border-color: var(--hue-water); }
+.sw-park { background: #cfe3c4; border-color: var(--hue-parks); }
+.sw-glacier { background: #bfe3f5; border-color: var(--hue-ice); }
+@supports (background: color-mix(in srgb, red 20%, white)) {
+  .sw-wet { background: color-mix(in srgb, var(--hue-water) 28%, #fff); }
+  .sw-park { background: color-mix(in srgb, var(--hue-parks) 26%, #fff); }
+  .sw-glacier { background: color-mix(in srgb, var(--hue-ice) 38%, #fff); }
+}
+/* the shading swatch is the ramp itself, so the row looks like the legend */
+.sw-ramp {
+  background: linear-gradient(135deg, #440154, #31688e, #35b779, #fde725);
+  border-color: var(--line);
+}
+
+/* ------------------------------- buttons: primary, secondary, ghost — three */
+.chip {
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 500;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+.chip.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.chip.primary:hover { color: #fff; filter: brightness(1.05); }
+.chip.quiet {
+  background: transparent; border-color: transparent; color: var(--muted); font-weight: 500;
+}
+.chip.quiet:hover { background: var(--accent-soft); border-color: var(--line); color: var(--ink); }
+
+/* a preset that is in force stays visibly in force — not just on hover */
+.chip.is-active,
+.chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.chip.is-active::before,
+.chip[aria-pressed="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.chip.quiet[aria-pressed="true"] { box-shadow: none; }
+
+/* and the row says so in words once the reader leaves the preset behind */
+.preset-state {
+  display: flex; align-items: center; gap: 6px;
+  margin: -6px 0 8px;
+  font-size: 10px; letter-spacing: .07em; text-transform: uppercase;
+  font-weight: 600; color: var(--muted);
+}
+.preset-state-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent-warn); flex: none;
+}
+
+/* the legend's pin is a toggle, so it looks pressed when it is */
+#legend-pin[aria-pressed="true"] {
+  color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft);
+}
+
+/* ------------------------------------------- search: top centre, not corner */
+#hud-tl { left: 50%; transform: translateX(-50%); }
+#hud-tl #search-results { left: 50%; transform: translateX(-50%); width: 360px; }
+@media (max-width: 900px) {
+  #hud-tl { left: 8px; right: 8px; transform: none; }
+  #hud-tl #search-results { left: 0; right: 0; transform: none; width: auto; }
+}
+
+/* --------------------------------------- the study notes as a column, not a sheet */
+@media (min-width: 901px) {
+  .study {
+    top: calc(var(--hdr) + 12px);
+    bottom: 56px;
+    left: 12px;
+    width: 360px;
+    max-height: none;
+  }
+}
+
+/* ---------------------------------------------- phone: the layers bottom sheet */
+@media (max-width: 700px) {
+  #layers:not(.is-collapsed),
+  #world:not(.is-collapsed),
+  #study:not(.is-collapsed) {
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.22);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  #layers.is-collapsed, #world.is-collapsed { border-radius: 999px; }
+  .sheet-handle { display: flex; }
+  .presets .chip { padding: 8px 11px; }
+}
+
+/* --------------------------------------------------- roadmap rows read as soon */
+.tag.soon {
+  background: transparent;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+tr.is-roadmap th,
+tr.is-roadmap td { color: var(--muted); }
+tr.is-roadmap th { font-weight: 500; }
+
+/* ------------------------------------------- 44 px targets on any touch device */
+@media (pointer: coarse) {
+  .chip, .pill-btn, .menu-item, .ghost, .icon-btn,
+  .ctrl-stack button, .seg button, .dock-btn, .linkish {
+    min-height: 44px;
+  }
+  .ghost, .icon-btn, .ctrl-stack button, .seg button { min-width: 44px; }
+  .row { min-height: 44px; }
+}
+
+/* the phone's dock brings the search bar back, full width at the top centre */
+@media (max-width: 700px) {
+  body.is-search-open #hud-tl {
+    display: flex !important;
+    left: 8px; right: 8px;
+    top: calc(var(--hdr) + 8px);
+    transform: none;
+  }
+  body.is-search-open #hud-tl .search-wrap { width: 100%; }
+  body.is-search-open #search { width: 100%; }
+}
+
+/* the search field itself is what sits at the centre; the Mains practice rail
+   rides beside it rather than pushing it off centre */
+#hud-tl { align-items: flex-start; }
+#hud-tl .search-wrap { flex: none; }
+#hud-tl #mains-tools {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 2px;
+}
+/* where the right-hand layers panel is wide, the rail moves to the other side
+   of the field so the two never meet */
+@media (max-width: 1280px) {
+  #hud-tl #mains-tools { left: auto; right: calc(100% + 8px); }
+}
+/* the mode marker sits under the search bar, not on it */
+.mode-marker { top: calc(var(--hdr) + 58px); }
+
+@media (max-width: 700px) {
+  body.is-search-open #hud-tl { flex-wrap: wrap; }
+  body.is-search-open #hud-tl #mains-tools {
+    position: static; left: auto; right: auto;
+    order: 3; width: 100%; margin-top: 6px;
+    justify-content: center;
+  }
+  body.is-search-open #hud-tl #mains-tools button { height: 44px; }
+}
+
+/* the phone's floating bars sit above the attribution strip, measured rather
+   than guessed: --attrib-h is set from the strip's own height in app.js */
+@media (max-width: 700px) {
+  #dock { bottom: calc(6px + var(--attrib-h, 70px)); }
+  #layers, #world, #study { bottom: calc(6px + var(--attrib-h, 70px)); }
+  #legend.legend-card { bottom: calc(70px + var(--attrib-h, 70px)); }
+  /* the collapsed-drawer rules are (2 ids + a class), so they are repeated here
+     to win: the bars go above the dock, which itself sits above the credit line */
+  #hud-bl,
+  #layers.is-collapsed ~ #hud-bl,
+  #world.is-collapsed ~ #hud-bl { bottom: calc(84px + var(--attrib-h, 70px)); }
+  #hud-br,
+  #layers.is-collapsed ~ #hud-br,
+  #world.is-collapsed ~ #hud-br { bottom: calc(70px + var(--attrib-h, 70px)); }
+  #status { bottom: calc(120px + var(--attrib-h, 70px)); }
+  .hint-chip { bottom: calc(74px + var(--attrib-h, 70px)); }
+}
+
+/* the study notes are a column beside the map on a wide screen, not a sheet
+   over it: #stage gives up the column's width and the map re-measures */
+@media screen and (min-width: 901px) {
+  #stage { transition: left .16s ease; }
+  body.has-study #stage { left: 384px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage { transition: none; }
+}
+
+/* ==========================================================================
+   Audit pass — the measured defects and the drawer parity items.
+   ========================================================================== */
+
+/* ------------------------------------------------ world drawer: two study tabs */
+.world-tabs {
+  display: flex; gap: 3px; padding: 3px; margin: 0 0 10px;
+  background: var(--accent-soft); border-radius: var(--radius-ctl);
+}
+.world-tab {
+  flex: 1; border: 0; background: transparent; cursor: pointer;
+  padding: 6px 8px; border-radius: 8px;
+  font-size: 11.5px; font-weight: 500; color: var(--muted);
+  min-height: 32px;
+}
+.world-tab:hover { color: var(--ink); }
+.world-tab.is-active {
+  background: var(--panel-solid); color: var(--accent-ink);
+  font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+#world-body[data-tab="physical"] .group[data-world-section="geopolitics"],
+#world-body[data-tab="geopolitics"] .group[data-world-section="physical"] { display: none; }
+
+/* the world drawer reuses the layers drawer's group header, so both behave alike */
+#world .group-head { display: flex; align-items: center; gap: 6px; }
+#world .group-toggle { flex: 1; }
+#world .group .count:empty,
+.group-toggle .count:empty { display: none; }
+#world .group-title { font-size: calc(11.5px * var(--ts)); }
+#world .drawer-head-actions { flex: none; }
+#world #world-globe[aria-pressed="true"] {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+
+/* --------------------------------------------------- the preset rail */
+/* nine chips wrapped into four rows pushed the layer list off the first screen;
+   one scrolling rail keeps them on a single line, with Clear all pinned */
+.presets {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent 100%);
+}
+.presets::-webkit-scrollbar { display: none; }
+.presets .chip { flex: none; }
+.presets .chip.quiet {
+  position: sticky; right: 0;
+  background: var(--panel-solid);
+  box-shadow: -10px 0 12px -10px rgba(0, 0, 0, .35);
+}
+
+/* --------------------------------- the dock's Layers button counts what is on */
+.dock-count {
+  font-size: 10px; font-weight: 600; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 5px; border-radius: 999px;
+  background: var(--accent); color: #fff;
+}
+
+/* ------------------------------------------- glass that survives a busy basemap */
+.panel {
+  /* a hairline of light along the top edge reads as glass without lowering
+     contrast the way a stronger blur does */
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --panel: #ffffff; }
+  html[data-theme="atlas"] { --panel: #fdf8ee; }
+  html[data-theme="dark"] { --panel: #0f1723; }
+  .panel, #topbar, #attrib { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ------------------------------------------- bottom bars, above the credit line */
+@media (min-width: 701px) {
+  #hud-bl { bottom: calc(var(--attrib-h, 40px) + 16px); }
+  #hud-br { bottom: calc(var(--attrib-h, 40px) + 16px); }
+  #legend.legend-card { bottom: calc(var(--attrib-h, 40px) + 74px); }
+  #status { bottom: calc(var(--attrib-h, 40px) + 54px); }
+  .hint-chip { bottom: calc(var(--attrib-h, 40px) + 74px); }
+  /* the drawers stop short of the credit strip too */
+  #layers, #world { max-height: calc(100% - var(--hdr) - var(--attrib-h, 40px) - 34px); }
+  .study { bottom: calc(var(--attrib-h, 40px) + 16px); }
+}
+
+/* --------------------------------------------------- breadcrumb and zoom targets */
+#crumbs .crumb { min-height: 30px; display: inline-flex; align-items: center; }
+@media (pointer: coarse) {
+  .ctrl-stack button { width: 44px; height: 44px; }
+  .ghost { width: 44px; height: 44px; }
+  .world-tab { min-height: 44px; }
+}
+
+/* --------------------------------------------------- hold Space to peek (blind) */
+/* self-testing with the names hidden: hold Space and they come back while the
+   key is down, so a guess can be checked without leaving the drill */
+body.is-blind-map.is-peeking .maplibregl-canvas { opacity: 1; }
+
+/* the boot banner also carries .panel, whose border is the neutral line colour;
+   the error path states its own danger edge after it so no hardcoded red is
+   left anywhere in the sheet */
+.boot-error {
+  border: 1px solid var(--danger-ink);
+  border-left-width: 4px;
+}
+
+/* the search bar owns the top-centre row now, so the two context strips that
+   used to sit there move down one row and the mode marker below them: nothing
+   overlaps, and each row keeps its own meaning */
+@media (min-width: 901px) {
+  #crumbs { top: calc(var(--hdr) + 58px); }
+  #world-pills { top: calc(var(--hdr) + 58px); }
+  .mode-marker { top: calc(var(--hdr) + 104px); }
+}
+
+/* the preset rail scrolls, so it snaps chip-to-chip and the fade starts later:
+   a half-cut label reads as a broken control, a faded one reads as "more" */
+.presets { scroll-snap-type: x proximity; }
+.presets .chip { scroll-snap-align: start; }
+.presets .chip.quiet { box-shadow: -16px 0 14px -6px var(--panel-solid); }

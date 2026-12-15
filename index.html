@@ -21,9 +21,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 6l4 6-4 2 3 5-3 7-4-6 3-3-3-4z' fill='%23fff'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet" />
 <link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet" />
-<link href="./assets/css/style.css?v=7" rel="stylesheet" />
+<link href="./assets/css/style.css?v=9" rel="stylesheet" />
 </head>
 <body>
 
@@ -128,7 +128,7 @@
       <button id="btn-full" class="icon-btn" title="Fullscreen" aria-label="Fullscreen" aria-pressed="false">
         <svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>
       </button>
-      <button id="btn-shot" class="icon-btn" title="Save map as PNG" aria-label="Save map as PNG">
+      <button id="btn-shot" class="icon-btn" title="Save map as PNG (P)" aria-label="Save map as PNG (P)">
         <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
       </button>
     </div>
@@ -184,8 +184,8 @@
 <!-- search, top-left -->
 <div id="hud-tl">
   <div class="search-wrap panel">
-    <input id="search" type="search" placeholder="Search states, districts…" autocomplete="off"
-           aria-label="Search states and districts" aria-expanded="false" />
+    <input id="search" type="search" placeholder="Search states, districts, rivers, parks…" autocomplete="off"
+           aria-label="Search states, districts, rivers and parks" aria-expanded="false" />
     <kbd>/</kbd>
   </div>
   <div id="search-results" class="panel" hidden></div>
@@ -236,16 +236,19 @@
     <!-- a preset is a study route, not just four checkboxes: each one says
          what it helps you revise -->
     <div class="presets" role="group" aria-label="Layer presets">
-      <button class="chip" data-preset="physical" data-desc="Ranges, plateaus, glaciers, peaks, physiographic zones and the Tropic of Cancer — physiography and relief.">Physical</button>
-      <button class="chip" data-preset="political" data-desc="States, union territories, districts, capitals and the 100 largest cities — the administrative frame.">Political</button>
-      <button class="chip" data-preset="ecology" data-desc="Rivers, national parks and wildlife sanctuaries, Ramsar wetlands and biosphere reserves — environment and biodiversity.">Ecology</button>
-      <button class="chip" data-preset="wetlands" data-desc="Ramsar wetlands and the UNESCO World Heritage sites, the two lists most often asked as 'how many and where'.">Wetlands &amp; UNESCO</button>
-      <button class="chip" data-preset="minerals" data-desc="Coalfields, mineral deposits and oil and gas blocks — the geology the Economy maps count the output of.">Coal &amp; minerals</button>
-      <button class="chip" data-preset="borders" data-desc="National Highways, the international border with each neighbour, and the coastline — movement and the edge of the territory.">Roads &amp; borders</button>
-      <button class="chip" data-preset="upsc" data-desc="Passes, dams, tiger reserves, biosphere reserves, UNESCO sites, ports and places in news.">UPSC high-yield</button>
-      <button class="chip" data-preset="grids" data-desc="Tropic of Cancer, the IST meridian and the graticule — latitude and longitude practice.">Grids</button>
-      <button class="chip quiet" data-preset="clear" data-desc="Everything off except boundaries, state names and districts.">Clear all</button>
+      <button class="chip" data-preset="physical" aria-pressed="false" data-desc="Ranges, plateaus, glaciers, peaks, physiographic zones and the Tropic of Cancer — physiography and relief.">Physical</button>
+      <button class="chip" data-preset="political" aria-pressed="false" data-desc="States, union territories, districts, capitals and the 100 largest cities — the administrative frame.">Political</button>
+      <button class="chip" data-preset="ecology" aria-pressed="false" data-desc="Rivers, national parks and wildlife sanctuaries, Ramsar wetlands and biosphere reserves — environment and biodiversity.">Ecology</button>
+      <button class="chip" data-preset="wetlands" aria-pressed="false" data-desc="Ramsar wetlands and the UNESCO World Heritage sites, the two lists most often asked as 'how many and where'.">Wetlands &amp; UNESCO</button>
+      <button class="chip" data-preset="minerals" aria-pressed="false" data-desc="Coalfields, mineral deposits and oil and gas blocks — the geology the Economy maps count the output of.">Coal &amp; minerals</button>
+      <button class="chip" data-preset="borders" aria-pressed="false" data-desc="National Highways, the international border with each neighbour, and the coastline — movement and the edge of the territory.">Roads &amp; borders</button>
+      <button class="chip" data-preset="upsc" aria-pressed="false" data-desc="Passes, dams, tiger reserves, biosphere reserves, UNESCO sites, ports and places in news.">UPSC high-yield</button>
+      <button class="chip" data-preset="grids" aria-pressed="false" data-desc="Tropic of Cancer, the IST meridian and the graticule — latitude and longitude practice.">Grids</button>
+      <button class="chip quiet" data-preset="clear" aria-pressed="false" data-desc="Everything off except boundaries, state names and districts.">Clear all</button>
     </div>
+    <!-- the preset row is a choice, so it says which one is in force — and says
+         "Custom" the moment a checkbox is changed by hand -->
+    <p class="preset-state" id="preset-state" hidden><span class="preset-state-dot" aria-hidden="true"></span><span id="preset-state-text">Custom</span></p>
     <p class="preset-desc" id="preset-desc" aria-live="polite">Hover or pick a preset to see what it helps you study.</p>
 
     <!-- what is on right now, so a learner never loses track of the setup -->
@@ -507,7 +510,7 @@
     <p class="foot-note">Shading numbers are computed from the boundary file itself.</p>
     <p class="foot-note" id="vintage-badge">Districts: <b>787</b> mapped · Local Government Directory listed 790 on 13 Dec 2026 · boundaries 2026 vintage, OSM-derived. <button class="linkish" data-open-sources>Data &amp; sources</button></p>
     <footer class="drawer-foot">
-      <span id="build-stamp">Updated 15 Dec 2026 · build 12</span>
+      <span id="build-stamp">Updated 15 Dec 2026 · build 14</span>
       <button class="linkish" id="drawer-feedback">Report a mistake</button>
     </footer>
   </div>
@@ -523,46 +526,99 @@
       <h2>Countries &amp; blocs</h2>
       <nav class="crumbs-mini" id="world-crumbs" aria-label="World breadcrumb"></nav>
     </div>
-    <button id="world-toggle" class="ghost icon-only" aria-expanded="true" aria-controls="world-body" title="Collapse the world panel">
+    <div class="drawer-head-actions">
+      <button id="world-globe" class="chip" aria-pressed="false" title="Flat map or 3D globe">Globe</button>
+      <button id="world-toggle" class="ghost icon-only" aria-expanded="true" aria-controls="world-body" title="Collapse the world panel">
       <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
-      <span class="sr-only">Collapse the world panel</span>
-    </button>
+        <span class="sr-only">Collapse the world panel</span>
+      </button>
+    </div>
   </header>
 
   <div class="drawer-body" id="world-body">
-    <section class="group">
-      <h3><span class="dot"></span>Global shading</h3>
+    <div class="world-tabs" role="tablist" aria-label="World atlas sections">
+      <button class="world-tab is-active" type="button" role="tab" data-world-tab="physical" aria-selected="true" aria-controls="world-body">Physical systems</button>
+      <button class="world-tab" type="button" role="tab" data-world-tab="geopolitics" aria-selected="false" aria-controls="world-body">Geopolitics &amp; countries</button>
+    </div>
+    <section class="group" data-group="w-shading" data-world-section="geopolitics">
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-w-shading">
+          <svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg>
+          <span class="group-title">Global shading</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="group-rows" id="grp-w-shading">
       <label class="row radio"><input type="radio" name="wmetric" value="none" checked /> No shading</label>
       <label class="row radio"><input type="radio" name="wmetric" value="pop" /> Population <span class="tag">2019</span></label>
       <label class="row radio"><input type="radio" name="wmetric" value="gdp" /> GDP, nominal US$ <span class="tag">2019</span></label>
       <label class="row radio"><input type="radio" name="wmetric" value="gdp_pc" /> GDP per person</label>
       <label class="row radio"><input type="radio" name="wmetric" value="income" /> Income group (World Bank)</label>
       <label class="row radio"><input type="radio" name="wmetric" value="continent" /> Continent</label>
+      </div>
     </section>
 
-    <section class="group">
-      <h3><span class="dot"></span>Geopolitical blocs <span class="count">12</span></h3>
+    <section class="group" data-group="w-blocs" data-world-section="geopolitics">
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-w-blocs">
+          <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>
+          <span class="group-title">Geopolitical blocs</span>
+          <span class="count">12</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="group-rows" id="grp-w-blocs">
       <div class="chips bloc-chips" id="world-blocs"></div>
       <p class="layer-note" id="bloc-note">Pick a bloc to shade its members. Members are solid, partner countries lighter.</p>
+      </div>
     </section>
 
-    <section class="group">
-      <h3><span class="dot"></span>Reference lines</h3>
+    <section class="group" data-group="w-refs" data-world-section="physical">
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-w-refs">
+          <svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg>
+          <span class="group-title">Reference lines</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="group-rows" id="grp-w-refs">
       <label class="row"><input type="checkbox" data-ref="arctic" /> Arctic Circle 66.5° N</label>
       <label class="row"><input type="checkbox" data-ref="cancer" /> Tropic of Cancer 23.5° N</label>
       <label class="row"><input type="checkbox" data-ref="equator" /> Equator 0°</label>
       <label class="row"><input type="checkbox" data-ref="capricorn" /> Tropic of Capricorn 23.5° S</label>
       <label class="row"><input type="checkbox" data-ref="meridian" /> Prime Meridian 0° lon</label>
+      </div>
     </section>
 
-    <section class="group" id="upsc-world-group" hidden>
-      <h3><span class="dot"></span>World physical <span class="count"></span></h3>
+    <section class="group" id="upsc-world-group" hidden data-group="w-upsc" data-world-section="physical">
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-w-upsc">
+          <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+          <span class="group-title">World physical</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="group-rows" id="grp-w-upsc">
       <div id="upsc-world-rows"></div>
       <p class="layer-note">Straits, seas, deserts and ocean currents. Warm currents are drawn warm, cold currents cool.</p>
+      </div>
     </section>
 
-    <section class="group" id="world-physical-group">
-      <h3><span class="dot"></span>Physical features <span class="count">7</span></h3>
+    <section class="group" id="world-physical-group" data-group="w-physical" data-world-section="physical">
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-w-physical">
+          <svg class="ico" aria-hidden="true"><use href="#i-mountain"/></svg>
+          <span class="group-title">Physical features</span>
+          <span class="count">7</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="group-rows" id="grp-w-physical">
       <label class="row"><input type="checkbox" data-world-layer="rivers" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Rivers</span><span class="tag">449</span></label>
       <label class="row"><input type="checkbox" data-world-layer="lakes" /><i class="sw sw-wet" aria-hidden="true"></i><span class="row-name">Lakes</span><span class="tag">420</span></label>
       <label class="row"><input type="checkbox" data-world-layer="peaks" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Peaks</span><span class="tag">644</span></label>
@@ -572,13 +628,23 @@
       <label class="row"><input type="checkbox" data-world-layer="deeps" /><i class="sw sw-area" aria-hidden="true"></i><span class="row-name">Ocean deeps (7,000 m+)</span><span class="tag">59</span></label>
       <p class="layer-note">The physical world, layer by layer: rivers at 1:50m, lakes, peaks and marine areas at 1:10m, and every volcano the Smithsonian lists as active in the last 12,000 years. Natural Earth does not name trenches, so the deepest layer is bathymetry — everything below 7,000 m, which is where the Mariana, Tonga and Java trenches lie.</p>
       <p class="layer-note">These layers appear in World mode only, and each one is fetched the first time you tick it.</p>
+      </div>
     </section>
 
-    <section class="group" data-group="countries">
-      <h3><span class="dot"></span>Countries <span class="count"></span></h3>
+    <section class="group" data-group="w-countries" data-world-section="geopolitics">
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-w-countries">
+          <svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>
+          <span class="group-title">Countries</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="group-rows" id="grp-w-countries">
       <input id="world-filter" type="search" placeholder="Filter countries…" aria-label="Filter countries" autocomplete="off" />
       <div id="world-list" class="country-list"></div>
       <p class="foot-note">Population and GDP are Natural Earth estimates, 2019 vintage. Click a country for its dossier.</p>
+      </div>
     </section>
   </div>
 </aside>
@@ -630,23 +696,24 @@
 
 <!-- the tool dock: one bar for every panel and drawing tool -->
 <nav id="dock" aria-label="Map tools">
-  <button class="dock-btn" data-dock="search" aria-label="Search">
+  <button class="dock-btn" data-dock="search" aria-label="Search" aria-expanded="false">
     <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
     <span>Search</span>
   </button>
   <button class="dock-btn" data-dock="layers" aria-label="Layers" aria-expanded="true">
     <svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>
     <span>Layers</span>
+    <span class="dock-count" id="dock-layers-count" hidden></span>
   </button>
-  <button class="dock-btn" data-dock="study" aria-label="Study notes">
+  <button class="dock-btn" data-dock="study" aria-label="Study notes" aria-expanded="false">
     <svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
     <span>Study</span>
   </button>
-  <button class="dock-btn" data-dock="measure" aria-label="Measure distance" aria-pressed="false">
+  <button class="dock-btn" data-dock="measure" aria-label="Measure distance" aria-pressed="false" title="Measure distance (M)">
     <svg class="ico" aria-hidden="true"><use href="#i-ruler"/></svg>
     <span>Measure</span>
   </button>
-  <button class="dock-btn" data-dock="notes" aria-label="Draw notes" aria-pressed="false">
+  <button class="dock-btn" data-dock="notes" aria-label="Draw notes" aria-pressed="false" title="Draw notes (N)">
     <svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg>
     <span>Notes</span>
   </button>
@@ -855,8 +922,8 @@
     <output id="notes-size-out">3 px</output>
   </label>
   <div class="seg" id="ink-patterns" role="group" aria-label="Stroke pattern"></div>
-  <button id="ink-undo" class="chip">Undo</button>
-  <button id="ink-redo" class="chip">Redo</button>
+  <button id="ink-undo" class="chip" title="Undo the last stroke (U)">Undo</button>
+  <button id="ink-redo" class="chip" title="Redo the stroke (Shift+U)">Redo</button>
   <button id="ink-clear" class="chip">Clear</button>
   <button id="ink-save" class="chip primary">Save PNG</button>
 </div>
@@ -986,6 +1053,6 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bharatmap@0.2.0/dist/bharatmap.iife.js"></script>
-<script type="module" src="./assets/js/app.js?v=7"></script>
+<script type="module" src="./assets/js/app.js?v=9"></script>
 </body>
 </html>

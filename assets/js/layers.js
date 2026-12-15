@@ -57,12 +57,28 @@ function shadeColor() {
   }
   const r = shadeRange();
   if (!r) return P.fill;
+  const ramp = shadeRamp();
+  /* the ramp is a perceptual scale of any length (viridis and the ColorBrewer
+     sequential are seven classes); each quantile stop takes the colour at the
+     same relative position, so the legend strip and the map agree */
+  const expr = ['interpolate', ['linear'], ['get', '__v']];
+  r.stops.forEach((stop, i) => {
+    const t = r.stops.length === 1 ? 1 : i / (r.stops.length - 1);
+    expr.push(stop, ramp[Math.round(t * (ramp.length - 1))]);
+  });
   return [
     'case',
     ['==', ['coalesce', ['get', '__v'], null], null], P.nodata,
-    ['interpolate', ['linear'], ['get', '__v'],
-      r.stops[0], P.ramp[0], r.stops[1], P.ramp[1], r.stops[2], P.ramp[2], r.stops[3], P.ramp[3]],
+    expr,
   ];
+}
+
+/* "Districts per state" and "Mapped area" are different questions, so they get
+   different scales: viridis for a count, YlGnBu for an area. Both are
+   colour-blind safe and both run light to dark in one direction only. */
+function shadeRamp() {
+  const P = pal();
+  return app.shade === 'area_km2' && P.rampArea ? P.rampArea : P.ramp;
 }
 
 function fillPaint() {
@@ -726,7 +742,7 @@ export function renderLegend() {
   emit({
     title: label,
     unit: map && map.unit ? map.unit : r.key === 'area_km2' ? 'km²' : 'count',
-    ramp: P.ramp,
+    ramp: shadeRamp(),
     ticks: r.ticks.map(fmtv),
     /* the classes are quantiles, not equal intervals: say so, because an
        equal-interval ramp on skewed data hides the story */

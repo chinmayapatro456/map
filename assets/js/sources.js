@@ -52,8 +52,8 @@ function row(key, rec) {
       : Number(rec.count).toLocaleString('en-IN');
   const limits = (rec.limitations || []).map((l) => `<li>${esc(l)}</li>`).join('');
   return `
-    <tr>
-      <th scope="row">${esc(rec.name)}${rec.status === 'roadmap' ? ' <span class="tag soon">roadmap</span>' : ''}</th>
+    <tr${rec.status === 'roadmap' ? ' class="is-roadmap"' : ''}>
+      <th scope="row">${esc(rec.name)}${rec.status === 'roadmap' ? ' <span class="tag soon">soon</span>' : ''}</th>
       <td data-label="Source">${link(rec.source_url, rec.source)}</td>
       <td data-label="Licence">${link(rec.licence_url, rec.licence)}</td>
       <td class="num" data-label="In file">${count}</td>

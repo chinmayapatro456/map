@@ -435,6 +435,28 @@ function restoreFromBlank(m) {
  * @param {boolean} [enabled] force on/off instead of toggling
  * @returns {boolean} whether the blind map is now on
  */
+/* Hold Space while self-testing: the names come back for as long as the key is
+   down, then vanish again. BLANK.on never changes, so letting go restores the
+   drill exactly as it was. */
+export function peekBlank(map, on) {
+  const m = map || app.map;
+  if (!m || !BLANK.on) return;
+  if (on) {
+    BLANK.saved.forEach((vis, id) => {
+      if (!m.getLayer(id)) return;
+      try {
+        m.setLayoutProperty(id, 'visibility', 'visible');
+      } catch (err) {
+        /* a layer removed by a theme swap: nothing to show */
+      }
+    });
+    document.body.classList.add('is-peeking');
+  } else {
+    document.body.classList.remove('is-peeking');
+    hideForBlank(m);
+  }
+}
+
 export function toggleBlankMap(map, enabled) {
   const m = map || app.map;
   if (!m) return false;
