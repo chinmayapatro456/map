@@ -500,8 +500,12 @@ export function applyVisibility() {
   set('grid-tropic', app.layers.tropic);
   set('grid-ist', app.layers.ist);
   set('grid-graticule', app.layers.graticule);
-  set('highways-line', app.layers.highways);
-  set('highways-hit', app.layers.highways);
+  /* the four road classes share one source and one pair of layers: four
+     checkboxes, one filter, no second download — the same shape as parks */
+  const roadsOn = Boolean(app.layers.highways || app.layers['highways-sh']
+    || app.layers['highways-expressway'] || app.layers['highways-other']);
+  set('highways-line', roadsOn);
+  set('highways-hit', roadsOn);
   set('ranges-fill', app.layers.ranges);
   set('ranges-line', app.layers.ranges);
   set('ranges-label', app.layers.ranges);
@@ -546,6 +550,34 @@ export function applyVisibility() {
 
 /* the category split: 'parks' is the whole source, the two newer keys are halves
    of it. Nothing is fetched twice. */
+/* The four road classes in data/themes/highways.geojson, by its `type`
+   property. A reader who wants only the national grid should not have to look
+   at 62 state highways to find it. */
+const ROAD_TYPES = {
+  highways: 'National Highway',
+  'highways-sh': 'State Highway',
+  'highways-expressway': 'State Expressway',
+  'highways-other': 'Other Major Road',
+};
+
+function highwaysFilter() {
+  const m = app.map;
+  if (!m || !m.getLayer('highways-line')) return;
+  const on = Object.keys(ROAD_TYPES).filter((k) => app.layers[k]).map((k) => ROAD_TYPES[k]);
+  if (!on.length) return;
+  const filter = on.length === Object.keys(ROAD_TYPES).length
+    ? null
+    : ['in', ['get', 'type'], ['literal', on]];
+  ['highways-line', 'highways-hit'].forEach((id) => {
+    if (!m.getLayer(id)) return;
+    try {
+      m.setFilter(id, filter);
+    } catch (err) {
+      console.warn('highways filter', err);
+    }
+  });
+}
+
 function parksFilter() {
   const m = app.map;
   if (!m || !m.getLayer('parks-fill')) return;
@@ -562,6 +594,7 @@ function parksFilter() {
       console.warn('parks filter', err);
     }
   });
+  highwaysFilter();
 }
 
 export function setVisibility(key, on) {
@@ -1246,7 +1279,7 @@ export async function ensureHighways() {
   }
   bindHover(m, 'highways-hit', (p) =>
     '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' +
-    (p.km ? esc(p.km) + ' km in ' + esc(p.state) : 'National Highway') + '</span>');
+    esc(p.type || 'Road') + (p.km ? ' · ' + esc(p.km) + ' km in ' + esc(p.state) : '') + '</span>');
   applyVisibility();
 }
 
@@ -2190,7 +2223,8 @@ export async function setRelief(on) {
 /* Leaving Explore must not leave its overlays on the map under another mode. */
 export function clearModeLayers() {
   const keys = ['capitals', 'rivers', 'lakes', 'highways', 'ranges', 'glaciers', 'parks', 'ramsar',
-    'national-parks', 'sanctuaries', 'cities', 'peaks', 'physiography', 'maritime',
+    'national-parks', 'sanctuaries', 'highways-sh', 'highways-expressway', 'highways-other',
+    'cities', 'peaks', 'physiography', 'maritime',
     'intl-borders', 'coastline', 'railways', 'airports', 'urban-areas',
     'coalfields', 'coal-blocks', 'mineral-deposits', 'hydrocarbon-blocks',
     'critical-minerals', 'tropic', 'ist', 'graticule'];
