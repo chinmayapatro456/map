@@ -1,0 +1,34 @@
+{
+  "name": "bharat-map",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bharat Map — an educational India atlas built on MapLibre, served as static files from GitHub Pages. This package exists for validation, tests and CI; the site itself has no build step.",
+  "homepage": "https://chinmayapatro456.github.io/map/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chinmayapatro456/map.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "validate": "node scripts/validate.mjs",
+    "validate:strict": "node scripts/validate.mjs --strict",
+    "check:links": "node scripts/check-links.mjs",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:install": "playwright install --with-deps chromium",
+    "ci": "npm run validate:strict && npm run test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "dependencies": {
+    "ajv-formats": "^3.0.1"
+  }
+}
