@@ -21,8 +21,12 @@ import unicodedata
 
 from shapely.geometry import shape, mapping, box
 from shapely.ops import unary_union
+from shapely.validation import make_valid
 
 WINDOW = box(66.0, 5.0, 98.5, 38.5)   # generous India window, cuts the global file fast
+# the South Asian subcontinent: Pakistan and the Indus basin, Nepal, Bhutan,
+# Bangladesh, Sri Lanka, Afghanistan and Tibet. Chosen with --extent subcontinent.
+SUBCONTINENT = box(60.0, 5.0, 99.0, 40.0)
 SIMPLIFY = 0.004                       # ~400 m: keeps the shape of a river at country zoom
 MIN_KM = 25                            # drop fragments shorter than this
 
@@ -74,7 +78,16 @@ def lines_of(geom):
 
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else 'ne-rivers.json'
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    extent = 'india'
+    for a in sys.argv[1:]:
+        if a.startswith('--extent='):
+            extent = a.split('=', 1)[1]
+        elif a == '--extent':
+            i = sys.argv.index(a)
+            extent = sys.argv[i + 1] if i + 1 < len(sys.argv) else 'india'
+    args = [a for a in args if a not in ('india', 'subcontinent')]
+    src = args[0] if args else 'ne-rivers.json'
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     os.chdir(root)
 
@@ -83,7 +96,20 @@ def main():
 
     with open('data/india-states.geojson', encoding='utf-8') as fh:
         states = json.load(fh)
-    india = unary_union([shape(f['geometry']) for f in states['features']]).buffer(0.02)
+    # the outline is only needed for the India clip, and one ring in the shipped
+    # boundary file is self-touching, so every part is made valid before the union
+    india = None
+    if extent != 'subcontinent':
+        parts = []
+        for f in states['features']:
+            g = shape(f['geometry'])
+            if not g.is_valid:
+                g = make_valid(g)
+            parts.append(g)
+        india = unary_union(parts).buffer(0.02)
+    # a river outside the clip is dropped; the subcontinent clip is a window, not a
+    # coastline, because the Indus, the Ganga and the Brahmaputra all rise outside India
+    clip = SUBCONTINENT if extent == 'subcontinent' else india
 
     feats = []
     kept = dropped = 0
@@ -92,9 +118,9 @@ def main():
         if not f.get('geometry'):
             continue
         geom = shape(f['geometry'])
-        if not geom.intersects(WINDOW):
+        if not geom.intersects(SUBCONTINENT if extent == 'subcontinent' else WINDOW):
             continue
-        clipped = geom.intersection(india)
+        clipped = geom.intersection(clip)
         if clipped.is_empty:
             continue
         simple = clipped.simplify(SIMPLIFY, preserve_topology=False)
@@ -156,8 +182,14 @@ def main():
         'features': feats,
         '_meta': {
             'source': 'Natural Earth 1:10m rivers + lake centrelines (public domain, CC0)',
-            'note': 'Clipped to the India outline in data/india-states.geojson, simplified to about 400 m. '
-                    'length_km is the length of the drawn segment inside India, not the whole river.',
+            'extent': extent,
+            'note': ('Clipped to the subcontinent window (60-99E, 5-40N) so the Indus, the Ganga '
+                     'and the Brahmaputra appear from their sources, simplified to about 400 m. '
+                     'length_km is the length of the drawn segment inside the window, not the '
+                     'whole river.'
+                     if extent == 'subcontinent' else
+                     'Clipped to the India outline in data/india-states.geojson, simplified to about 400 m. '
+                     'length_km is the length of the drawn segment inside India, not the whole river.'),
         },
     }
     os.makedirs('data/themes', exist_ok=True)

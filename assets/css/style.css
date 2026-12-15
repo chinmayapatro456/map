@@ -8,7 +8,7 @@
   --ink: #16202e;
   --muted: #5f6b7a;
   --line: #dde4ec;
-  --panel: rgba(255, 255, 255, 0.74);
+  --panel: rgba(255, 255, 255, 0.90);
   --panel-solid: #ffffff;
   --bg: #eef2f7;
   --accent: #0f766e;
@@ -22,24 +22,60 @@
   --glass: blur(14px) saturate(1.4);
   --radius: 14px;
   --hdr: 58px;
-  --font: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  /* one width for both right-hand drawers, and the bars beside them are placed
+     from it, so #layers and #world can never disagree about the gap */
+  --drawer-w: 300px;
+  /* the credit strip's measured height, set in app.js: every floating bar at
+     the bottom of the map is anchored above it rather than to a guess */
+  --attrib-h: 40px;
+  /* two shapes, not four: rounded rectangles for actions, pills for toggles */
+  --radius-ctl: 10px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --danger-ink: #9e2f23;
+  /* two families, no more: a serif for headings and notes (it is what gives an
+     atlas its printed feel) and a sans for everything the reader operates */
+  --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font: var(--font-ui);
+  /* the A / A+ / A++ control is one type scale for the map labels and the UI */
+  --ts: 1;
+  /* semantic hue per layer group: swatch, legend key and map paint share it */
+  --hue-water: #1d6fb8;
+  --hue-parks: #2f7d32;
+  --hue-relief: #8a5a2b;
+  --hue-ice: #6fb6dd;
+  --hue-transport: #5b6675;
+  --hue-political: #0f766e;
+  --hue-mining: #8a4b1f;
+  --hue-grid: #94a3b8;
 }
 
 /* Atlas — the default. Warm parchment, sepia ink, glass panels over the map. */
 html[data-theme="atlas"] {
   --ink: #2a2119;
-  --muted: #7b6a52;
+  --muted: #66543a;
   --line: rgba(122, 92, 52, 0.24);
-  --panel: rgba(253, 248, 238, 0.76);
+  --panel: rgba(253, 248, 238, 0.90);
   --panel-solid: #fdf8ee;
   --bg: #efe4cf;
-  --accent: #9a5b18;
-  --accent-soft: rgba(154, 91, 24, 0.13);
+  /* 4.88:1 on the map background and 6.15:1 for white on it — the earlier
+     #9a5b18 dropped to 4.29:1 wherever the glass panel let the map through */
+  --accent: #8f5314;
+  --accent-soft: rgba(143, 83, 20, 0.13);
   --accent-ink: #7a4712;
   --accent-relief: #2f6b3f;
   --accent-tool: #6b21a8;
   --accent-warn: #a3541a;
   --shadow: 0 10px 26px rgba(80, 55, 20, 0.14), 0 1px 2px rgba(80, 55, 20, 0.10);
+  --hue-water: #1e5aa8;
+  --hue-parks: #3f7a3a;
+  --hue-relief: #8a6a2a;
+  --hue-ice: #4d8fbf;
+  --hue-transport: #6b6152;
+  --hue-political: #9a5b18;
+  --hue-mining: #7a4712;
+  --hue-grid: #a08a6a;
 }
 
 html[data-theme="dark"] {
@@ -55,7 +91,17 @@ html[data-theme="dark"] {
   --accent-relief: #34d399;
   --accent-tool: #a78bfa;
   --accent-warn: #fbbf24;
+  --danger-ink: #f2a793;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  /* the dark theme keeps the hues it shipped with */
+  --hue-water: #60a5fa;
+  --hue-parks: #34d399;
+  --hue-relief: #d6b06a;
+  --hue-ice: #7dd3fc;
+  --hue-transport: #fbbf24;
+  --hue-political: #2dd4bf;
+  --hue-mining: #fbbf24;
+  --hue-grid: #475569;
 }
 
 * { box-sizing: border-box; }
@@ -188,7 +234,7 @@ a { color: var(--accent); }
 
 .ghost {
   border: 1px solid var(--line); background: var(--panel-solid); cursor: pointer;
-  width: 24px; height: 24px; border-radius: 7px; line-height: 1;
+  width: 32px; height: 32px; border-radius: 9px; line-height: 1;
   color: var(--muted); font-size: 15px;
 }
 .ghost:hover { color: var(--accent); border-color: var(--accent); }
@@ -197,7 +243,7 @@ a { color: var(--accent); }
 #layers {
   top: calc(var(--hdr) + 12px);
   right: 12px;
-  width: 288px;
+  width: var(--drawer-w);
   max-height: calc(100% - var(--hdr) - 76px);
 }
 #layers.is-collapsed .drawer-body { display: none; }
@@ -227,8 +273,9 @@ a { color: var(--accent); }
 .row.is-off { opacity: .48; cursor: default; }
 .row.radio { font-size: 12.5px; }
 .tag {
-  margin-left: auto; font-size: 10px; color: var(--muted);
-  background: var(--accent-soft); border-radius: 999px; padding: 1px 6px;
+  margin-left: auto; font-size: 11px; color: var(--muted);
+  background: var(--accent-soft); border-radius: 999px; padding: 1px 7px;
+  font-variant-numeric: tabular-nums;
 }
 .tag.soon { background: transparent; border: 1px solid var(--line); }
 
@@ -333,8 +380,14 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 #crumbs .crumb.is-current { color: var(--ink); font-weight: 600; }
 #crumbs .sep { color: var(--line); font-size: 11px; }
 
-#status { left: 50%; transform: translateX(-50%); bottom: 84px; color: var(--ink); }
-#status.is-error { border-color: #ef4444; color: #ef4444; }
+#status {
+  left: 50%; transform: translateX(-50%); bottom: 84px; color: var(--ink);
+  /* a status line must not run under the zoom stack or the open drawer */
+  max-width: min(560px, calc(100vw - 380px));
+}
+/* one banner at a time: while the boot banner is up, the status line stays quiet */
+body:has(#boot-error:not([hidden])) #status { display: none; }
+#status.is-error { border-color: var(--danger-ink); color: var(--danger-ink); }
 #status:not(.is-error) { border-color: var(--accent-warn); }
 
 /* ---------------------------------------------------------------- notes */
@@ -424,7 +477,6 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
   #hud-bl { left: 8px; bottom: 62px; gap: 6px; }
   #scalebar { font-size: 10.5px; }
   #hud-br { right: 8px; bottom: 62px; }
-  #relief-legend { width: 200px; }
   #status { bottom: 118px; font-size: 11px; max-width: calc(100% - 24px); }
   #notes-bar { bottom: 34px; border-radius: 14px; justify-content: center; }
   #attrib { font-size: 9px; padding: 3px 8px; }
@@ -517,7 +569,7 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
   box-shadow: var(--shadow); padding: 4px; backdrop-filter: blur(12px);
 }
 .ctrl-stack button {
-  width: 32px; height: 30px; border: 0; border-radius: 8px; cursor: pointer;
+  width: 36px; height: 36px; border: 0; border-radius: 8px; cursor: pointer;
   background: transparent; color: var(--ink); font-size: 17px; line-height: 1;
   display: inline-flex; align-items: center; justify-content: center;
 }
@@ -554,9 +606,9 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 .boot-error {
   position: absolute; z-index: 60; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: min(400px, calc(100% - 32px)); padding: 16px 18px;
-  border-color: #ef4444;
+  border-color: var(--danger-ink);
 }
-.boot-error strong { display: block; font-size: 14px; margin-bottom: 4px; color: #b91c1c; }
+.boot-error strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--danger-ink); }
 .boot-error p { margin: 0 0 12px; font-size: 12.5px; color: var(--ink); }
 .boot-actions { display: flex; gap: 8px; }
 
@@ -574,17 +626,62 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 }
 
 
+/* PHASE-3: data & sources modal, vintage badge, inline link buttons */
+.modal-card.wide { width: min(880px, 100%); }
+.linkish {
+  font: inherit; color: var(--accent); background: none; border: 0; padding: 0;
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.linkish:hover { color: var(--ink); }
+.prov-body { padding: 0 22px 20px; }
+.prov-intro { font-size: 12.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+.prov-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 6px; }
+.prov-table th, .prov-table td {
+  text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-top: 1px solid var(--line);
+}
+.prov-table thead th { border-top: 0; font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.prov-table th[scope="row"] { font-weight: 600; width: 20%; }
+.prov-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prov-table a { color: var(--accent); }
+.prov-detail td { border-top: 0; padding: 0 0 10px; }
+.prov-basis { margin: 0; font-size: 11.5px; color: var(--muted); }
+.prov-limits { margin: 4px 0 0; padding-left: 16px; font-size: 11.5px; color: var(--muted); }
+.prov-limits li { margin-bottom: 2px; }
+.prov-h { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 6px; }
+.prov-foot { font-size: 11px; line-height: 1.5; color: var(--muted); margin: 14px 0 0; }
+.prov-foot code { font: 10.5px/1 ui-monospace, monospace; }
+
+@media (max-width: 700px) {
+  .prov-body { padding: 0 12px 16px; }
+  .prov-table { font-size: 12px; }
+  /* a five-column table cannot be read on a phone: stack each row into a card */
+  .prov-table thead { display: none; }
+  .prov-table, .prov-table tbody, .prov-table tr { display: block; }
+  .prov-table tr { border-top: 1px solid var(--line); padding: 8px 0 2px; }
+  .prov-table th[scope="row"], .prov-table td {
+    display: block; width: auto; border: 0; padding: 0 0 3px; text-align: left;
+  }
+  .prov-table th[scope="row"] { font-size: 13px; }
+  .prov-table td::before {
+    content: attr(data-label) ': '; color: var(--muted); font-size: 11px;
+  }
+  .prov-table td.num { text-align: left; }
+  .prov-table .prov-detail td { padding: 4px 0 8px; }
+  .prov-table .prov-detail td::before { content: ''; }
+  .prov-limits { padding-left: 14px; }
+}
+
 /* ------------------------------------------------------------ world mode */
 #world {
   top: calc(var(--hdr) + 12px);
   right: 12px;
-  width: 302px;
+  width: var(--drawer-w);
   max-height: calc(100% - var(--hdr) - 76px);
 }
 #world.is-collapsed .drawer-body { display: none; }
 #world.is-collapsed { width: auto; }
 #world .drawer-head h2 { font-size: 15px; }
-#world .legend { position: static; background: transparent; }
+/* the world drawer used to carry its own legend; the shared card has it now */
 
 .bloc-chips { margin-bottom: 2px; }
 .bloc-chips .chip { display: inline-flex; align-items: center; gap: 5px; }
@@ -606,8 +703,7 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 }
 .country-list .country:hover { border-color: var(--accent); color: var(--accent); }
 .country-list .country span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#world .legend .key-list { display: grid; gap: 3px; margin-top: 6px; }
-#world .legend .key-list .key-row { margin: 0; font-size: 11px; color: var(--muted); }
+
 #world .legend .key-list i {
   width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px;
 }
@@ -641,12 +737,11 @@ html[data-theme="dark"] .swatch.river { background: #60a5fa; }
 .row.inline { font-size: 11.5px; color: var(--muted); padding: 0; }
 
 /* the Geographical relief belongs to the India atlas */
-html[data-mode="world"] #relief-toggle,
-html[data-mode="world"] #relief-legend { display: none; }
+html[data-mode="world"] #relief-toggle { display: none; }
 
 /* keep the bottom HUD clear of the drawers */
 #layers:not(.is-collapsed) ~ #hud-br,
-#world:not(.is-collapsed):not([hidden]) ~ #hud-br { right: 326px; }
+#world:not(.is-collapsed):not([hidden]) ~ #hud-br { right: calc(var(--drawer-w) + 28px); }
 #study:not([hidden]) ~ #hud-bl { left: 400px; }
 @media (max-width: 900px) {
   #layers:not(.is-collapsed) ~ #hud-br,
@@ -662,3 +757,1880 @@ html[data-mode="world"] #relief-legend { display: none; }
   #study:not([hidden]) ~ #hud-br,
   #study:not([hidden]) ~ #hud-bl { display: none; }
 }
+
+/* ==========================================================================
+   Phase 2 — mode panels, thematic catalogs, study tabs, history chips and
+   the notes focus mode.
+   ========================================================================== */
+
+.drawer-blurb {
+  margin: 2px 0 0; font-size: 10px; letter-spacing: .04em; color: var(--muted);
+  text-transform: uppercase; font-weight: 600;
+}
+.mode-panel { display: block; }
+.mode-blurb { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+
+.active-map {
+  margin: 0 0 12px; padding: 9px 11px; border-radius: 11px;
+  background: var(--accent-soft); border: 1px solid var(--line);
+}
+.active-map .active-head { display: flex; align-items: center; justify-content: space-between; }
+.active-map .eyebrow {
+  margin: 0; font-size: 9.5px; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700;
+}
+.active-map strong { display: block; font-size: 13px; margin-top: 2px; }
+.active-map .active-meta { margin: 1px 0 0; font-size: 11px; color: var(--muted); }
+.active-map .active-source {
+  margin: 3px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.catalog-filter { margin: 0 0 10px; }
+.catalog-filter input {
+  width: 100%; padding: 6px 10px; font-size: 12.5px; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 9px; background: var(--panel-solid);
+  outline: none;
+}
+.catalog-filter input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.catalog-group { border-top: 1px solid var(--line); padding: 4px 0; }
+.catalog-group summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  cursor: pointer; padding: 5px 0; list-style: none;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--muted); font-weight: 600;
+}
+.catalog-group summary::-webkit-details-marker { display: none; }
+.catalog-group summary em {
+  font-style: normal; font-size: 10px; background: var(--accent-soft);
+  border-radius: 999px; padding: 1px 7px; color: var(--accent-ink);
+}
+.catalog-group[open] summary { color: var(--ink); }
+
+.map-row {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  border: 1px solid transparent; background: transparent; cursor: pointer;
+  padding: 5px 7px; border-radius: 8px; text-align: left; font-size: 12.5px;
+  color: var(--ink);
+}
+.map-row:hover { background: var(--accent-soft); }
+.map-row .map-title { flex: 1; }
+.map-row .map-tag {
+  font-size: 9.5px; color: var(--muted); background: var(--accent-soft);
+  border-radius: 999px; padding: 1px 6px; white-space: nowrap;
+}
+.map-row .map-tag.warn { background: transparent; border: 1px solid var(--line); color: #b45309; }
+.map-row.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.map-row.is-active .map-tag { background: rgba(255,255,255,.22); color: #fff; }
+.map-row.is-off { opacity: .5; cursor: default; }
+
+.legend-classes { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 4px 0 2px; }
+.legend-class { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--ink); }
+.legend-class i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.legend-source {
+  margin: 5px 0 0; font-size: 10px; color: var(--muted); line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.study-tabs {
+  display: flex; gap: 2px; background: var(--accent-soft); padding: 2px;
+  border-radius: 10px; margin: 0 0 10px; flex-wrap: wrap;
+}
+.study-tabs button {
+  flex: 1; border: 0; background: transparent; cursor: pointer; padding: 6px 8px;
+  border-radius: 8px; font-size: 11px; color: var(--muted); white-space: nowrap;
+}
+.study-tabs button:hover { color: var(--ink); }
+.study-tabs button.is-active {
+  background: var(--panel-solid); color: var(--accent-ink); font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+.tab-note { margin: 0 0 8px; font-size: 11px; color: var(--muted); line-height: 1.4; }
+.big-value { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+
+.rank-list { margin: 2px 0 10px; padding: 0; list-style: none; font-size: 12px; }
+.rank-list li {
+  display: flex; align-items: center; gap: 7px; padding: 2px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.rank-list li:last-child { border-bottom: 0; }
+.rank-list .rank {
+  width: 17px; height: 17px; flex: none; border-radius: 5px; background: var(--accent-soft);
+  color: var(--accent-ink); font-size: 10px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.rank-list button {
+  border: 0; background: transparent; cursor: pointer; padding: 0; font-size: 12px;
+  color: var(--ink); text-align: left; flex: 1;
+}
+.rank-list button:hover { color: var(--accent); text-decoration: underline; }
+.rank-list .rank-value { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.rank-list.low .rank { background: rgba(190, 24, 93, .10); color: #be185d; }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.data-table th {
+  text-align: left; font-size: 9.5px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); font-weight: 600; padding: 4px 5px; border-bottom: 1px solid var(--line);
+}
+.data-table td { padding: 3px 5px; border-bottom: 1px solid var(--line); }
+.data-table tr.is-current { background: var(--accent-soft); }
+.data-table tr.is-current button { font-weight: 700; color: var(--accent-ink); }
+.data-table button {
+  border: 0; background: transparent; padding: 0; cursor: pointer;
+  font-size: 11.5px; color: var(--ink); text-align: left;
+}
+.data-table button:hover { color: var(--accent); text-decoration: underline; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .muted { color: var(--muted); }
+
+.set-chips { margin-bottom: 10px; }
+.set-chips .count { font-size: 9.5px; opacity: .7; }
+.history-list .layer-note { margin-left: 0; }
+
+#notes-pill {
+  top: calc(var(--hdr) + 12px); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; z-index: 28;
+  background: #7c3aed; border-color: #7c3aed; color: #fff; font-size: 12px;
+}
+#notes-pill button {
+  border: 0; background: rgba(255,255,255,.22); color: #fff; cursor: pointer;
+  border-radius: 999px; padding: 2px 10px; font-size: 11.5px; font-weight: 600;
+}
+#notes-pill button:hover { background: rgba(255,255,255,.34); }
+
+body.is-notes-mode #topbar,
+body.is-notes-mode #layers,
+body.is-notes-mode #study,
+body.is-notes-mode #crumbs,
+body.is-notes-mode #hud-tl,
+body.is-notes-mode #hud-bl,
+body.is-notes-mode #hud-br { display: none !important; }
+
+.seg.swatches { gap: 3px; padding: 3px; }
+.swatches button {
+  width: 17px; height: 17px; border-radius: 50%; padding: 0; cursor: pointer;
+  border: 2px solid transparent; background: var(--sw);
+}
+.swatches button.is-active { border-color: var(--ink); box-shadow: 0 0 0 2px var(--panel-solid); }
+#ink-sizes button, #ink-patterns button { font-size: 10.5px; padding: 4px 6px; min-width: 24px; }
+#ink-patterns button { min-width: auto; }
+
+/* these two belong to the phone layout; the @media wrapper was lost and the
+   stray brace made them apply at every width */
+@media (max-width: 700px) {
+  #notes-bar { font-size: 11px; gap: 6px; }
+  .swatches button { width: 15px; height: 15px; }
+}
+
+/* four quantile ticks under a thematic legend */
+.legend .ticks.four span { flex: 1; }
+.legend .ticks.four span:last-child { text-align: right; }
+.legend .ticks.four span:first-child { text-align: left; }
+.legend .ticks.four span:nth-child(2) { text-align: center; }
+.legend .ticks.four span:nth-child(3) { text-align: center; }
+
+/* ==========================================================================
+   Phase 5 — Agent 5 shell pass.
+   Mobile bottom sheets, 44 px touch targets, motion safety, visible focus,
+   the Practice panel shell and the blank-map (blind) mode.
+   Every rule here reuses the theme custom properties above, so light, atlas
+   and dark all keep WCAG AA contrast.
+   ========================================================================== */
+
+/* ---------------------------------------------------- visible focus (2.4.7) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* the search field already draws its own ring */
+#search:focus-visible { outline: none; }
+/* the map canvas takes focus for keyboard panning; a ring around the whole
+   canvas would be noise, so mark it with an inset shadow instead */
+#map canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+/* ------------------------------------------------------- motion safety (2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------- bottom-sheet drag handle */
+.sheet-handle {
+  display: none; flex: none;
+  align-items: center; justify-content: center;
+  height: 18px; cursor: grab; touch-action: none;
+  background: transparent; border: 0; padding: 0;
+}
+.sheet-handle span {
+  display: block; width: 40px; height: 4px; border-radius: 999px; background: var(--line);
+}
+.sheet-handle:active { cursor: grabbing; }
+.sheet-handle:focus-visible span { background: var(--accent); }
+
+/* --------------------------------------------------------- blank map mode */
+#blank-toggle.is-active {
+  background: var(--accent-tool); border-color: var(--accent-tool); color: #fff;
+}
+body.is-blank #crumbs,
+body.is-blank #scalebar { opacity: .35; }
+
+/* --------------------------------------------------------- practice panel */
+.practice-panel { display: grid; gap: 10px; padding-bottom: 4px; }
+.practice-card {
+  border: 1px dashed var(--line); border-radius: 12px; padding: 12px 13px;
+  background: var(--accent-soft);
+}
+.practice-card h3 { margin: 2px 0 6px; font-size: 14px; line-height: 1.3; }
+.practice-card p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.practice-card p:last-child { margin-bottom: 0; }
+.practice-stat { display: flex; align-items: baseline; gap: 7px; margin: 0 0 8px; }
+.practice-stat b { font-size: 22px; line-height: 1; color: var(--ink); font-weight: 600; }
+.practice-stat span { font-size: 12px; color: var(--muted); }
+.practice-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+/* --------------------------------------------- keyboard table in the guide */
+.guide-lede { margin: 8px 0 0; padding: 0 22px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.key-table { margin: 0; padding: 10px 22px 4px; display: grid; gap: 0; }
+.key-table > div {
+  display: flex; gap: 12px; align-items: baseline;
+  padding: 7px 0; border-bottom: 1px solid var(--line);
+}
+.key-table > div:last-child { border-bottom: 0; }
+.key-table dt { flex: none; min-width: 76px; }
+.key-table dd { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.key-table kbd, .guide-lede kbd {
+  font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px;
+  background: var(--panel-solid); color: var(--ink);
+}
+
+/* ==========================================================================
+   Phones: drawers become bottom sheets and every control grows to a thumb.
+   These rules sit after the Phase-1 block on purpose, so they win on equal
+   specificity without rewriting it.
+   ========================================================================== */
+@media (max-width: 700px) {
+  .sheet-handle { display: flex; }
+
+  /* the sheet floats above the attribution strip, which must stay readable */
+  #layers, #world, #study,
+  #layers:not(.is-collapsed), #world:not(.is-collapsed) {
+    left: 0; right: 0; width: auto;
+    top: auto; bottom: 44px;
+    max-height: 52vh;
+    border-radius: 16px 16px 0 0;
+    border-left: 0; border-right: 0; border-bottom: 0;
+    box-shadow: 0 -12px 32px rgba(15, 23, 42, .20);
+    overflow: hidden;
+    transition: transform .22s ease;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  #layers.is-collapsed, #world.is-collapsed {
+    border-radius: 16px 16px 0 0; max-height: 60px;
+  }
+  #layers.is-collapsed .drawer-head, #world.is-collapsed .drawer-head {
+    padding: 2px 12px 10px; align-items: center;
+  }
+  #layers.is-collapsed .drawer-head h2 { font-size: 13px; }
+  /* a collapsed bar carries the panel's name and nothing else, so the map
+     keeps its height; the mode picker comes back with the sheet */
+  #layers.is-collapsed .drawer-blurb,
+  #layers.is-collapsed .eyebrow { display: none; }
+  #layers .drawer-body, #world .drawer-body, #study .drawer-body {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 18px;
+  }
+  #study { z-index: 26; }
+  #study .sheet-handle span { background: var(--accent); opacity: .5; }
+
+  /* the on-map controls step out of the way of the sheet */
+  #layers.is-collapsed ~ #hud-bl,
+  #world.is-collapsed ~ #hud-bl,
+  #layers.is-collapsed ~ #hud-br,
+  #world.is-collapsed ~ #hud-br { bottom: 112px; }
+  #study:not([hidden]) ~ #hud-bl { display: none; }
+
+  /* ---------------------------------------------------- 44 px touch targets */
+  .icon-btn { width: 44px; height: 44px; border-radius: 12px; }
+  .icon-btn svg { width: 18px; height: 18px; }
+  #hud-tl .icon-seg button { width: 44px; height: 44px; }
+  .ctrl-stack { gap: 3px; }
+  .ctrl-stack button { width: 44px; height: 44px; font-size: 20px; border-radius: 11px; }
+  .ghost { width: 44px; height: 44px; border-radius: 11px; font-size: 19px; }
+  .search-wrap { min-height: 44px; }
+  #search { min-height: 44px; font-size: 16px; } /* 16 px also stops iOS zoom-on-focus */
+  .search-wrap kbd { display: none; }
+  .row { min-height: 44px; padding: 8px 0; font-size: 13.5px; }
+  .row input[type="checkbox"], .row input[type="radio"] { width: 20px; height: 20px; flex: none; }
+  .row.inline { min-height: 44px; }
+  .chip { min-height: 44px; padding: 10px 13px; font-size: 12.5px; }
+  .pill-btn { min-height: 44px; padding: 0 14px; font-size: 12.5px; }
+  .menu-item { min-height: 44px; display: flex; align-items: center; }
+  .guide-tab { min-height: 44px; }
+  #search-results .hit { min-height: 44px; }
+  .seg button { min-height: 38px; padding: 5px 11px; }
+  /* the guide needs four tabs on a narrow screen */
+  .guide-tabs { flex-wrap: wrap; }
+  /* the reference-line pills float over the map: keep them compact */
+  #world-pills .chip { min-height: 32px; padding: 4px 9px; }
+  #world-pills .chip { font-size: 10.5px; }
+}
+
+/* ------------------------------------ Agent 2: UPSC layer tooltip (patch §5) */
+.upsc-popup .maplibregl-popup-content { padding: 10px 12px; max-width: 300px; }
+.upsc-tt { font: 12.5px/1.45 var(--font); color: var(--ink); }
+.upsc-tt-head { display: flex; flex-direction: column; gap: 1px; margin-bottom: 6px; }
+.upsc-tt-head b { font-size: 13.5px; }
+.upsc-tt-head span { font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.upsc-tt-note { margin: 0 0 7px; color: var(--ink); }
+.upsc-tt-row { display: flex; justify-content: space-between; gap: 12px; padding: 1.5px 0; border-top: 1px solid var(--line); }
+.upsc-tt-row span { color: var(--muted); }
+.upsc-tt-row b { font-weight: 600; text-align: right; }
+.upsc-tt-src { margin-top: 7px; font-size: 10px; color: var(--muted); }
+
+/* ==========================================================================
+   Phase 6 — the shell pass, part two.
+
+   One dock, one legend, one mode control, a real tour, the drill engine, and a
+   print stylesheet. Every rule reuses the theme custom properties above, so
+   light / atlas / dark all keep the same contrast. Spacing follows an 8 px
+   scale (4 / 8 / 12 / 16 / 24) instead of the mixed 10 / 12 / 14 / 16 the
+   panels had grown into.
+   ========================================================================== */
+
+/* --------------------------------------------------------- skip link (2.4.1) */
+.skip-link {
+  position: fixed; z-index: 200; top: -60px; left: 12px;
+  padding: 10px 16px; border-radius: 0 0 12px 12px;
+  background: var(--accent); color: #fff; font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: top .16s ease;
+}
+.skip-link:focus { top: 0; }
+
+/* the map is the main landmark, so it fills the stage */
+#stage { position: absolute; inset: 0; }
+#stage #map { position: absolute; inset: 0; }
+
+/* ------------------------------------------------------------- the tool dock */
+#dock {
+  position: absolute; z-index: 24;
+  left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--attrib-h, 40px) + 12px);
+  display: flex; align-items: center; gap: 2px;
+  padding: 4px; border-radius: 16px;
+  background: var(--panel); border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass);
+}
+.dock-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: transparent; cursor: pointer; color: var(--ink);
+  padding: 7px 11px; border-radius: 12px; font-size: 12.5px; white-space: nowrap;
+  min-height: 34px;
+}
+.dock-btn:hover { background: var(--accent-soft); color: var(--accent-ink); }
+.dock-btn[aria-pressed="true"] { background: var(--accent-tool); color: #fff; }
+.dock-btn svg { flex: none; }
+
+/* ------------------------------------------------------------ the legend card */
+#legend.legend-card {
+  position: absolute; z-index: 22;
+  left: 12px; bottom: 104px;
+  width: 248px; max-width: calc(100% - 24px);
+  padding: 0; font-size: 11.5px; overflow: hidden;
+}
+.legend-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 8px 8px 12px; cursor: default;
+}
+.legend-head strong {
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--muted); font-weight: 700; margin: 0;
+}
+.legend-actions { display: flex; align-items: center; gap: 2px; }
+.legend-actions .ghost {
+  width: 24px; height: 24px; min-height: 24px; padding: 0; line-height: 1;
+  border-radius: 7px; font-size: 13px;
+}
+.legend-actions .ghost.is-active { background: var(--accent-soft); color: var(--accent-ink); }
+#legend-body { padding: 0 12px 10px; }
+#legend .legend-note { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+#legend .legend-source { margin: 4px 0 0; font-size: 10px; color: var(--muted); line-height: 1.35; opacity: .85; }
+
+/* collapsed: the card becomes a chip you can tap back open */
+#legend.legend-card.is-collapsed { width: auto; }
+#legend.legend-card.is-collapsed #legend-body { display: none; }
+#legend.legend-card.is-collapsed .legend-head { padding: 6px 6px 6px 12px; cursor: pointer; }
+#legend.legend-card.is-collapsed .legend-actions #legend-pin { display: none; }
+
+/* ---------------------------------------------------------- freshness dots */
+.fresh {
+  display: inline-block; width: 6px; height: 6px; margin-left: 5px;
+  border-radius: 50%; background: var(--accent-warn); vertical-align: super;
+}
+.mode.is-active .fresh { background: #fff; }
+
+/* ---------------------------------------------------------- drawer footer */
+.drawer-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 16px 0 4px; padding-top: 10px; border-top: 1px solid var(--line);
+  font-size: 10.5px; color: var(--muted);
+}
+.drawer-foot .linkish { font-size: 10.5px; }
+
+/* ------------------------------------------------------- the per-map info tab */
+.map-info {
+  margin: 0 0 12px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--panel-solid);
+}
+.crumbs-mini {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  font-size: 10.5px; color: var(--muted); margin-bottom: 6px;
+}
+.crumbs-mini .sep { opacity: .5; }
+.crumbs-mini strong { color: var(--ink); font-weight: 600; }
+#world-crumbs { margin: 4px 0 0; }
+.map-blurb { margin: 0 0 8px; font-size: 12px; line-height: 1.55; color: var(--ink); }
+.map-info-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.map-info-actions .chip { font-size: 11px; padding: 5px 10px; text-decoration: none; }
+.map-info .foot-note { margin: 8px 0 0; }
+
+/* per-row loading state in the layer drawer */
+.row-state { margin-left: 6px; font-size: 10px; color: var(--muted); }
+
+/* ------------------------------------------------------------- hint chip */
+.hint-chip {
+  left: 50%; transform: translateX(-50%); bottom: 84px;
+  cursor: pointer; border-color: var(--accent);
+  color: var(--accent-ink); background: var(--accent-soft);
+  font-size: 11.5px; padding: 6px 12px;
+}
+
+/* ------------------------------------------------------------------- tour */
+.tour {
+  position: absolute; z-index: 60; left: 50%; top: calc(var(--hdr) + 72px);
+  transform: translateX(-50%);
+  width: min(320px, calc(100% - 24px));
+  padding: 14px 16px; border-radius: 16px;
+  background: var(--panel-solid); border: 1px solid var(--accent);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .22);
+}
+.tour.is-docked { transform: none; }
+.tour .eyebrow {
+  margin: 0 0 2px; font-size: 9.5px; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
+}
+.tour h3 { margin: 0 0 4px; font-size: 15px; }
+.tour p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.tour-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* the control the tour is talking about */
+.tour-target {
+  position: relative; z-index: 61;
+  box-shadow: 0 0 0 3px var(--accent), 0 0 0 7px var(--accent-soft) !important;
+  border-radius: 14px;
+}
+
+/* --------------------------------------------------------------- practice */
+.practice-card { display: flex; flex-direction: column; gap: 10px; }
+.practice-card h3 { margin: 0; font-size: 15px; line-height: 1.35; }
+.practice-card p { margin: 0; font-size: 12px; line-height: 1.55; }
+.practice-card .eyebrow {
+  margin: 0; font-size: 9.5px; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
+}
+.practice-stat { display: flex; align-items: baseline; gap: 8px; }
+.practice-stat b { font-size: 24px; letter-spacing: -.02em; }
+.practice-stat span { font-size: 11px; color: var(--muted); }
+.practice-filters { display: grid; gap: 8px; }
+.practice-filters label {
+  display: grid; gap: 3px; font-size: 10px; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--muted); font-weight: 600;
+}
+.practice-filters select {
+  width: 100%; padding: 7px 8px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--panel-solid); color: var(--ink); font-size: 12.5px;
+}
+.practice-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.practice-meta { font-size: 11.5px; color: var(--muted); }
+.practice-summary h3 { font-size: 18px; }
+
+.q-card { gap: 8px; }
+.q-head { display: flex; align-items: center; justify-content: space-between; }
+.q-score { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.q-bar { height: 4px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+.q-bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .25s ease; }
+.q-prompt { font-size: 14px; font-weight: 600; line-height: 1.45; }
+.q-hint { font-size: 11.5px; color: var(--muted); }
+.q-choices { display: grid; gap: 6px; }
+.q-choice {
+  display: flex; align-items: center; gap: 8px; text-align: left;
+  padding: 9px 11px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel-solid); color: var(--ink);
+  font-size: 12.5px; min-height: 40px;
+}
+.q-choice:hover:not(:disabled) { border-color: var(--accent); }
+.q-choice:disabled { cursor: default; opacity: .85; }
+.q-choice.is-right { border-color: #15803d; background: rgba(21, 128, 61, .12); }
+.q-choice.is-wrong { border-color: #b91c1c; background: rgba(185, 28, 28, .10); }
+.q-key {
+  flex: none; width: 18px; height: 18px; border-radius: 5px;
+  display: grid; place-items: center; font-size: 10px;
+  background: var(--accent-soft); color: var(--accent-ink); font-weight: 700;
+}
+.q-form { display: flex; gap: 6px; }
+.q-form input {
+  flex: 1; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel-solid); color: var(--ink); font-size: 13px;
+}
+.q-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.q-feedback { font-size: 12.5px; font-weight: 600; padding: 8px 10px; border-radius: 10px; }
+.q-feedback.ok { color: #15803d; background: rgba(21, 128, 61, .12); }
+.q-feedback.bad { color: #b91c1c; background: rgba(185, 28, 28, .10); }
+.q-explain { font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+.q-source { display: block; margin-top: 4px; font-size: 10.5px; opacity: .8; }
+.q-diff { font-size: 9px; letter-spacing: 2px; color: var(--accent-warn); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.topic-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.topic-table caption {
+  text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); font-weight: 700; padding-bottom: 4px;
+}
+.topic-table th, .topic-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.topic-table td.num, .topic-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.topic-table th { font-weight: 600; }
+
+/* the provenance modal's per-layer report link */
+.prov-report {
+  display: inline-block; margin-top: 6px; font-size: 11px;
+  color: var(--accent); text-decoration: none; border-bottom: 1px dashed currentColor;
+}
+
+/* --------------------------------------------------------------- phones */
+@media (max-width: 700px) {
+  /* the dock carries every tool, so the floating clusters stand down */
+  #hud-tl { display: none; }
+  #hud-bl #relief-toggle,
+  #hud-bl #blank-toggle { display: none; }
+  #hud-bl { left: 8px; bottom: 92px; }
+  #dock { bottom: 28px; gap: 0; padding: 3px; border-radius: 14px; width: calc(100% - 16px); justify-content: space-between; }
+  .dock-btn { flex-direction: column; gap: 2px; padding: 6px 4px; font-size: 9.5px; flex: 1; min-height: 44px; }
+  .dock-btn span { font-size: 9.5px; letter-spacing: .01em; }
+  #legend.legend-card { left: 8px; right: 8px; width: auto; bottom: 92px; }
+  #legend.legend-card:not(.is-collapsed) { bottom: 92px; }
+  .hint-chip { bottom: 96px; max-width: calc(100% - 24px); }
+  #status { bottom: 140px; }
+  .tour { top: calc(var(--hdr) + 12px); }
+}
+
+@media (max-width: 420px) {
+  .dock-btn span { display: none; }
+  .dock-btn { min-height: 40px; }
+}
+
+/* a wide screen keeps the dock out of the legend's way */
+@media (min-width: 901px) {
+  #hud-bl { bottom: 48px; }
+  #legend.legend-card { bottom: 96px; }
+}
+
+/* ------------------------------------------------------------- print (A4) */
+/* A study atlas gets printed. Everything that is a control disappears; the
+   map, the legend and the attribution stay, on A4 landscape. */
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+
+  html, body { height: auto; overflow: visible; background: #fff; color: #000; }
+  #topbar, #dock, #hud-tl, #hud-br, #hud-bl, #crumbs, #world-pills,
+  #layers, #world, #study, #notes-bar, #notes-pill, #status, #hint-chip,
+  #options-menu, #guide, #tour, #sources, #boot-error, .skip-link,
+  .maplibregl-ctrl, .sheet-handle { display: none !important; }
+
+  #stage, #stage #map { position: static; width: 100%; height: 170mm; }
+
+  #legend.legend-card {
+    position: static; width: 80mm; margin-top: 4mm; padding: 3mm;
+    border: 1px solid #999; box-shadow: none; background: #fff;
+  }
+  #legend.legend-card.is-collapsed #legend-body { display: block; }
+  .legend-actions { display: none; }
+
+  #attrib {
+    position: static; display: block; font-size: 8pt; color: #333;
+    border-top: 1px solid #ccc; padding-top: 2mm; margin-top: 4mm;
+  }
+  #attrib a { color: #333; text-decoration: none; }
+  .q-card, .practice-card { display: none !important; }
+}
+
+/* --------------------------------------------------------- Phase 6 fixes */
+
+/* the guide footer: three actions and a sentence, laid out instead of squeezed */
+.guide-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  padding-top: 12px; border-top: 1px solid var(--line);
+}
+.guide-foot .row.inline { flex: 0 0 auto; }
+.guide-foot .chip { flex: 0 0 auto; white-space: nowrap; }
+.guide-feedback {
+  flex: 1 1 100%; margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted);
+}
+
+/* On a phone the modes stay one control, not none: the header wraps onto a
+   second row and the strip scrolls, which fits six items at 390 px. */
+@media (max-width: 700px) {
+  :root { --hdr: 92px; }
+  #topbar {
+    height: auto; min-height: var(--hdr);
+    flex-wrap: wrap; gap: 0 10px; padding: 6px 10px 0;
+  }
+  #topbar .brand { order: 1; }
+  #topbar .topbar-tools { order: 2; margin-left: auto; }
+  #modes {
+    order: 3; flex: 1 0 100%; display: flex;
+    margin: 4px 0 6px; padding: 2px; gap: 2px;
+    overflow-x: auto; scrollbar-width: none;
+    background: var(--accent-soft); border-radius: 10px;
+  }
+  .mode { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .mode.is-active { background: var(--accent); }
+  /* the search box lives in the dock on a phone; the top row stays a header */
+  #hud-tl { display: none; }
+  #crumbs { top: calc(var(--hdr) + 6px); }
+  #world-pills { top: calc(var(--hdr) + 6px); }
+  #layers, #world { top: calc(var(--hdr) + 8px); }
+  #legend.legend-card { bottom: 96px; }
+  #hud-bl { bottom: 96px; }
+  .hint-chip { bottom: 100px; }
+  #status { bottom: 148px; }
+}
+
+/* a printed page holds the map, the legend and the attribution, and nothing else */
+@media print {
+  #stage, #stage #map { height: 120mm; }
+  #legend.legend-card { width: 100mm; }
+}
+
+/* the legend grows to fit its source line instead of clipping it */
+#legend.legend-card { overflow: visible; max-height: 46vh; }
+#legend-body { max-height: calc(46vh - 34px); overflow: auto; }
+
+/* a drill is not a thematic map: the map's info tab belongs to the map */
+html[data-mode="practice"] #map-info,
+html[data-mode="practice"] #active-map { display: none; }
+
+/* a collapsed sheet on a phone is a bar, not an empty card */
+@media (max-width: 700px) {
+  #layers.is-collapsed, #world.is-collapsed {
+    /* top and bottom are both set on the drawer, so a collapsed sheet has to
+       release bottom as well or it stretches to the floor */
+    max-height: none; height: auto; bottom: auto; padding-bottom: 0;
+  }
+  #layers.is-collapsed .drawer-body,
+  #world.is-collapsed .drawer-body { display: none !important; }
+  #layers.is-collapsed .drawer-head,
+  #world.is-collapsed .drawer-head { border-bottom: 0; padding-bottom: 8px; }
+}
+
+/* ==========================================================================
+   Phase 7 — the atlas pass.
+
+   The audit's two structural points drive this section:
+     1. navigation (what am I studying?) and tools (what am I doing on this
+        map?) are different ideas and must not look alike;
+     2. the interface should read as a printed study atlas, so reading
+        surfaces are near-opaque and the map keeps the colour.
+   Every rule reuses the theme tokens, so Light, Atlas and Dark all follow.
+   Spacing uses the 4 / 8 / 12 / 16 / 24 / 32 scale.
+   ========================================================================== */
+
+:root {
+  /* the spacing scale, so panels stop inventing 10, 14 and 18 px */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  /* surfaces: reading panels are near-opaque, floating controls are not */
+  --surface: rgba(255, 254, 250, 0.96);
+  --surface-float: rgba(255, 254, 250, 0.82);
+  --radius-card: 14px;
+  --radius-ctl: 10px;
+  --focus-ring: 0 0 0 3px var(--accent-soft);
+}
+
+html[data-theme="atlas"] {
+  --surface: rgba(253, 248, 238, 0.96);
+  --surface-float: rgba(253, 248, 238, 0.84);
+}
+
+html[data-theme="dark"] {
+  --surface: rgba(15, 23, 35, 0.96);
+  --surface-float: rgba(15, 23, 35, 0.86);
+}
+
+/* reading surfaces lose the glass; small floating controls keep it */
+.panel { background: var(--surface); }
+#topbar, #dock, .pill, .pills { background: var(--surface-float); }
+
+/* ------------------------------------------------------------------- icons */
+/* One family: 24 x 24 viewBox drawn at 18 px (compact) or 20 px (prominent),
+   1.75 stroke, round caps. Nothing else in the UI draws a symbol. */
+.ico {
+  width: 18px; height: 18px; flex: none;
+  display: inline-block; vertical-align: -3px;
+  pointer-events: none;
+}
+.dock-btn .ico { width: 20px; height: 20px; }
+.icon-btn .ico { width: 18px; height: 18px; }
+.ghost .ico { width: 16px; height: 16px; }
+.pill-btn .ico { width: 16px; height: 16px; }
+.group h3 .ico { width: 14px; height: 14px; opacity: .75; }
+.mode .ico { width: 16px; height: 16px; }
+
+/* a compact icon-only button still gets a 44 px hit area on touch */
+.icon-only { display: inline-flex; align-items: center; justify-content: center; }
+
+/* ------------------------------------------------------------------ header */
+#topbar { gap: var(--s3); padding: 0 var(--s3); }
+
+.brand-text small { letter-spacing: .08em; }
+
+/* primary navigation: destinations, not actions */
+#modes { gap: var(--s1); align-items: center; }
+.mode {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 12px; border-radius: var(--radius-ctl);
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  border: 1px solid transparent;
+}
+.mode:hover { background: var(--accent-soft); color: var(--ink); }
+.mode.is-active {
+  background: var(--accent); border-color: var(--accent);
+  color: #fff; font-weight: 600;
+}
+.mode .caret { width: 14px; height: 14px; opacity: .7; }
+.mode.is-active .caret { opacity: .9; }
+.mode-wrap { position: relative; display: flex; }
+
+/* the sub-mode menu hangs under its button, not under the header edge */
+#thematic-menu {
+  position: absolute; top: calc(100% + 6px); left: 0;
+  min-width: 262px; padding: 6px; z-index: 60;
+}
+#thematic-menu .menu-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  text-align: left; border-radius: 9px; padding: 8px 10px;
+}
+#thematic-menu .menu-item span { display: flex; flex-direction: column; line-height: 1.25; }
+#thematic-menu .menu-item small {
+  font-size: 11px; color: var(--muted); font-weight: 400;
+}
+#thematic-menu .menu-item.is-active { background: var(--accent-soft); }
+#thematic-menu .menu-item.is-active span { color: var(--accent-ink); font-weight: 600; }
+
+/* utilities: quieter than navigation, all the same geometry */
+.topbar-tools { gap: var(--s2); }
+.util-group { display: flex; align-items: center; gap: 2px; }
+.util-div { width: 1px; height: 22px; background: var(--line); flex: none; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: var(--radius-ctl);
+  border: 1px solid transparent; background: transparent;
+  color: var(--muted); cursor: pointer;
+}
+.icon-btn:hover { background: var(--accent-soft); color: var(--accent-ink); }
+.icon-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* the header sheds its three least urgent utilities before it shrinks them all */
+@media (max-width: 1180px) {
+  .util-group #btn-share,
+  .util-group #btn-full,
+  .util-group #btn-shot { display: none; }
+}
+@media (min-width: 1181px) {
+  .menu .util-overflow { display: none; }
+}
+
+/* ------------------------------------------------------------ mode marker */
+.mode-marker {
+  top: calc(var(--hdr) + 44px); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: baseline; gap: 7px; padding: 4px 12px;
+  max-width: min(94vw, 560px); white-space: nowrap; overflow: hidden;
+}
+.mode-marker b { font-size: 11.5px; letter-spacing: .02em; }
+.mode-marker span {
+  font-size: 11px; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ------------------------------------------------------------------ drawer */
+.drawer-head { align-items: center; padding: 12px var(--s4) 10px; }
+.drawer-head h2 { font-size: 16px; font-weight: 600; letter-spacing: -.005em; }
+.drawer-head-actions { display: flex; align-items: center; gap: var(--s2); }
+.drawer-blurb { font-size: 11px; letter-spacing: .02em; text-transform: none; font-weight: 400; }
+
+/* "3 on" — a compact answer to "what have I switched on?" */
+.active-count {
+  font-size: 10.5px; font-variant-numeric: tabular-nums;
+  color: var(--accent-ink); background: var(--accent-soft);
+  border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+}
+#layers-toggle .ico { transition: transform .18s ease; }
+#layers-toggle.is-collapsed .ico { transform: rotate(180deg); }
+
+/* filter with its own clear control */
+.filter-wrap { position: relative; display: flex; align-items: center; margin-bottom: var(--s3); }
+#layer-filter {
+  width: 100%; padding: 8px 32px 8px 11px;
+  border: 1px solid var(--line); border-radius: var(--radius-ctl);
+  background: var(--panel-solid); color: var(--ink);
+  font-size: 13px; outline: none;
+}
+#layer-filter:focus { border-color: var(--accent); box-shadow: var(--focus-ring); }
+.filter-clear {
+  position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border: 0; border-radius: 7px;
+  background: var(--accent-soft); color: var(--accent-ink); cursor: pointer;
+}
+.filter-clear .ico { width: 13px; height: 13px; }
+
+/* presets: named study routes, each with a one-line reason */
+.presets { gap: 6px; margin-bottom: 6px; }
+.chip {
+  padding: 5px 11px; font-size: 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.chip.quiet { color: var(--muted); border-style: dashed; }
+.preset-desc {
+  margin: 0 0 var(--s3); font-size: 11.5px; line-height: 1.45;
+  color: var(--muted); min-height: 2.6em;
+}
+
+/* the active-layer strip */
+.active-layers {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  margin: 0 0 var(--s3); padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: var(--radius-ctl);
+  background: var(--accent-soft);
+}
+.active-label {
+  font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent-ink); font-weight: 700; margin-right: 2px;
+}
+.active-chips { display: contents; }
+.active-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid var(--line); background: var(--panel-solid);
+  border-radius: 999px; padding: 2px 6px 2px 9px;
+  font-size: 11px; color: var(--ink); cursor: pointer;
+}
+.active-chip:hover { border-color: var(--accent-warn); color: var(--accent-warn); }
+.active-chip .ico { width: 11px; height: 11px; opacity: .6; }
+.active-more { font-size: 10.5px; color: var(--muted); }
+
+/* ------------------------------------------------------------------- groups */
+.group { border-top: 1px solid var(--line); padding: var(--s3) 0 6px; }
+.group h3 {
+  margin: 0 0 7px; font-size: 10.5px; letter-spacing: .08em;
+  color: var(--muted); font-weight: 700; gap: 7px;
+}
+.group h3 .count {
+  margin-left: auto; font-size: 10px; letter-spacing: 0;
+  text-transform: none; font-weight: 500; color: var(--muted);
+  background: var(--accent-soft); border-radius: 999px; padding: 1px 7px;
+}
+.group h3 .count:empty { display: none; }
+
+/* a layer row: [checkbox] [swatch] name … [tag] [state] */
+.row {
+  display: flex; align-items: center; gap: var(--s2);
+  padding: 6px 4px; font-size: 13px; line-height: 1.35;
+  border-radius: 8px;
+}
+.row:hover { background: var(--accent-soft); }
+.row input[type="checkbox"], .row input[type="radio"] {
+  flex: none; width: 15px; height: 15px; accent-color: var(--accent); margin: 0;
+}
+.row-name { flex: 1; min-width: 0; }
+.row .tag {
+  margin-left: 0; flex: none; font-size: 10px; padding: 1px 7px;
+  background: var(--accent-soft); color: var(--muted);
+}
+.row:has(input:checked) .row-name { font-weight: 500; }
+
+/* the swatch column: colour *and* shape, so meaning never rests on colour */
+.sw {
+  flex: none; width: 14px; height: 14px; border-radius: 3px;
+  display: inline-block; position: relative;
+}
+.sw-line { background: none; }
+.sw-line::after {
+  content: ""; position: absolute; inset: 6px 0; border-radius: 2px; background: var(--accent);
+}
+.sw-area { background: var(--accent-soft); border: 1.5px solid var(--accent); }
+.sw-label { background: none; }
+.sw-label::after {
+  content: ""; position: absolute; inset: 5px 1px;
+  border-top: 2px dotted var(--accent); border-bottom: 2px dotted var(--accent);
+}
+.sw-point { background: none; }
+.sw-point::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--panel-solid);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.sw-range { background: none; }
+.sw-range::after {
+  content: ""; position: absolute; inset: 3px 0;
+  border-top: 2px solid #a16207; border-radius: 2px;
+}
+.sw-glacier { background: #bfe3f5; border: 1.5px solid #4d8fbf; }
+.sw-river { background: none; }
+.sw-river::after {
+  content: ""; position: absolute; inset: 6px 0; border-radius: 2px; background: #1e5aa8;
+}
+html[data-theme="dark"] .sw-river::after { background: #60a5fa; }
+.sw-wet { background: #9fd8e6; border: 1.5px solid #2f7f96; border-radius: 50%; }
+.sw-park { background: #cfe3c4; border: 1.5px solid #3f7a3a; }
+.sw-road { background: none; }
+.sw-road::after {
+  content: ""; position: absolute; inset: 5px 0;
+  border-top: 2px dashed #9a3b12;
+}
+.sw-special { background: none; }
+.sw-special::after {
+  content: ""; position: absolute; inset: 6px 0;
+  border-top: 2px dashed var(--accent-warn);
+}
+.sw-grid { background: none; }
+.sw-grid::after {
+  content: ""; position: absolute; inset: 2px;
+  border: 1px solid var(--line); background:
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 4px);
+}
+.sw-none { background: none; border: 1.5px dashed var(--line); }
+.sw-ramp {
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent));
+  border: 1px solid var(--line);
+}
+.sw-upsc { background: none; }
+.sw-upsc::after {
+  content: ""; position: absolute; inset: 3px;
+  border: 1.5px solid var(--accent-tool); border-radius: 50% 50% 50% 2px;
+  transform: rotate(45deg);
+}
+
+/* per-row load state: words and a glyph, never colour alone */
+.row-state {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  font-size: 10px; color: var(--muted); white-space: nowrap;
+}
+.row-state .ico { width: 11px; height: 11px; }
+.row-state.is-on { color: var(--accent-relief); }
+.row-state.is-error { color: var(--accent-warn); }
+.row-retry {
+  border: 1px solid currentColor; background: transparent; cursor: pointer;
+  border-radius: 999px; padding: 0 6px; font-size: 10px; color: inherit;
+}
+.row-retry:hover { background: var(--accent-warn); color: #fff; }
+.spinner {
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 1.5px solid var(--line); border-top-color: var(--accent);
+  animation: bm-spin .8s linear infinite;
+}
+@keyframes bm-spin { to { transform: rotate(360deg); } }
+
+.layer-note { margin: 2px 0 6px 31px; font-size: 11px; line-height: 1.45; }
+.foot-note { font-size: 11px; line-height: 1.5; }
+.linkish { font-size: 11.5px; }
+
+/* ------------------------------------------------------------------ legend */
+#legend.legend-card { width: 268px; }
+.legend-head strong {
+  font-size: 11px; text-transform: none; letter-spacing: 0;
+  color: var(--ink); font-weight: 600;
+}
+#legend .legend-unit {
+  margin: 0 0 4px; font-size: 10.5px; color: var(--muted);
+}
+#legend .legend-group { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+#legend .legend-group:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+#legend .legend-group > summary {
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; list-style: none; font-size: 11px; font-weight: 600;
+  color: var(--ink); padding: 2px 0;
+}
+#legend .legend-group > summary::-webkit-details-marker { display: none; }
+#legend .legend-group > summary::after {
+  content: ""; width: 7px; height: 7px; flex: none;
+  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg); margin-left: 8px;
+}
+#legend .legend-group[open] > summary::after { transform: rotate(-135deg); }
+#legend .legend-vintage { margin: 5px 0 0; font-size: 10px; color: var(--muted); }
+#legend .legend-sample {
+  display: inline-block; width: 16px; height: 3px; border-radius: 2px;
+  margin-right: 6px; vertical-align: middle;
+}
+
+/* ------------------------------------------------------------ study panel */
+/* The dossier is a revision interface: sections you can close, exam tags only
+   where the fact really belongs to an exam, and actions that carry the
+   selected state into the next view. */
+.study-card {
+  border: 1px solid var(--line); border-radius: var(--radius-card);
+  margin: 0 0 var(--s2); background: var(--panel-solid); overflow: hidden;
+}
+.study-card > summary {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 11px; cursor: pointer; list-style: none;
+  font-size: 12.5px; font-weight: 600; color: var(--ink);
+}
+.study-card > summary::-webkit-details-marker { display: none; }
+.study-card > summary::after {
+  content: ""; width: 7px; height: 7px; flex: none; margin-left: auto;
+  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg);
+}
+.study-card[open] > summary::after { transform: rotate(-135deg); }
+.study-card > summary .ico { width: 14px; height: 14px; color: var(--accent); }
+.study-card-body { padding: 0 11px 10px; }
+.study-card-body p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.55; }
+.study-card-body p:last-child { margin-bottom: 0; }
+
+/* exam relevance, stated quietly and only where it is true */
+.exam-tag {
+  display: inline-block; margin-left: auto; flex: none;
+  font-size: 9.5px; letter-spacing: .04em; text-transform: none;
+  color: var(--accent-ink); background: var(--accent-soft);
+  border-radius: 999px; padding: 1px 7px; font-weight: 600;
+}
+.study-card > summary .exam-tag { margin-left: 0; }
+
+.study-actions { flex-wrap: wrap; gap: 6px; margin-top: var(--s3); }
+.study-actions button, .study-actions a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  flex: 1 1 auto; min-width: 104px; padding: 8px 10px;
+  border-radius: var(--radius-ctl); font-size: 12px;
+  border: 1px solid var(--line); background: var(--panel-solid);
+  color: var(--ink); text-decoration: none; cursor: pointer;
+}
+.study-actions button:hover, .study-actions a:hover {
+  border-color: var(--accent); color: var(--accent-ink);
+}
+.study-actions .ico { width: 14px; height: 14px; }
+.study-actions .primary {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+.study-actions .primary:hover { color: #fff; opacity: .92; }
+
+.study-tabs { gap: 3px; padding: 3px; }
+.study-tabs button { font-size: 11.5px; padding: 6px 8px; }
+
+/* ---------------------------------------------------------------- practice */
+/* Correct and wrong are spelled out with a glyph and a word; the tint is a
+   second signal, never the only one. */
+.q-choice { gap: 9px; }
+.q-choice .q-mark { flex: none; width: 16px; display: inline-flex; }
+.q-choice .q-mark .ico { width: 14px; height: 14px; }
+.q-choice.is-right { border-color: #15803d; border-width: 2px; }
+.q-choice.is-wrong { border-color: #b91c1c; border-width: 2px; }
+.q-feedback { display: flex; align-items: center; gap: 7px; }
+.q-feedback .ico { width: 15px; height: 15px; flex: none; }
+.practice-exit {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: transparent; cursor: pointer;
+  font-size: 11.5px; color: var(--muted); padding: 2px 0;
+}
+.practice-exit:hover { color: var(--accent-ink); }
+.practice-exit .ico { width: 13px; height: 13px; }
+.q-progress { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------ boot banner */
+.boot-error {
+  position: absolute; z-index: 70; left: 50%; top: calc(var(--hdr) + 72px);
+  transform: translateX(-50%);
+  width: min(420px, calc(100% - 24px));
+  padding: 14px 16px; border-radius: var(--radius-card);
+  border-left: 4px solid var(--accent-warn);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .22);
+}
+.boot-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.boot-head .ico { width: 16px; height: 16px; color: var(--accent-warn); }
+.boot-error strong { font-size: 13.5px; }
+.boot-error p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.boot-error[data-kind="dead"] { border-left-color: #b91c1c; }
+.boot-error[data-kind="dead"] .ico { color: #b91c1c; }
+.boot-detail {
+  font: 10.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--accent-soft); border-radius: 7px; padding: 6px 8px;
+  word-break: break-all;
+}
+.boot-actions { display: flex; gap: 8px; margin-top: 4px; }
+
+/* ------------------------------------------------------- menus and options */
+.menu { border-radius: var(--radius-card); padding: 6px; }
+.menu-item {
+  display: flex; align-items: center; gap: 8px;
+  border-radius: 9px; padding: 7px 9px; font-size: 12.5px;
+}
+.menu-item .ico { width: 15px; height: 15px; color: var(--muted); }
+
+/* ---------------------------------------------------------- phone treatment */
+/* Keep the destinations and the tool labels visible: an icon-only dock at
+   420 px is how a first-time reader loses Measure and Notes for good. */
+@media (max-width: 700px) {
+  :root { --hdr: 96px; }
+  .brand-text small { display: block; }
+  .mode { padding: 7px 9px; font-size: 12px; gap: 5px; }
+  .mode .ico { width: 15px; height: 15px; }
+  .mode-marker { top: calc(var(--hdr) + 8px); font-size: 10.5px; padding: 3px 10px; }
+  #crumbs, #world-pills { top: calc(var(--hdr) + 8px); }
+  .mode-marker { top: calc(var(--hdr) + 40px); }
+  .drawer-head h2 { font-size: 15px; }
+  .row { font-size: 13.5px; min-height: 44px; }
+  .row-state { font-size: 11px; }
+  .study-card > summary { min-height: 44px; }
+  #thematic-menu { min-width: min(84vw, 300px); }
+}
+
+@media (max-width: 420px) {
+  /* labels stay; the type gets smaller and the icons carry the rest */
+  .dock-btn span { display: block; font-size: 9px; }
+  .dock-btn { min-height: 46px; padding: 5px 2px; }
+  .dock-btn .ico { width: 19px; height: 19px; }
+  .mode span:not(.fresh) { font-size: 11.5px; }
+  .brand-text small { display: none; }
+  .active-label { display: none; }
+}
+
+/* ---------------------------------------------------------------- print */
+@media print {
+  .mode-marker, .active-layers, .preset-desc { display: none !important; }
+}
+
+/* ------------------------------------------------------- first-run welcome */
+/* Three ways in, each one a destination rather than a paragraph of advice. */
+.welcome { padding: 4px 22px 12px; }
+.welcome-lede {
+  margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--muted);
+}
+.welcome-actions { display: grid; gap: 8px; }
+.welcome-btn {
+  display: flex; align-items: center; gap: 11px; width: 100%;
+  text-align: left; cursor: pointer;
+  padding: 11px 13px; border-radius: var(--radius-card);
+  border: 1px solid var(--line); background: var(--panel-solid); color: var(--ink);
+}
+.welcome-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.welcome-btn .ico { width: 20px; height: 20px; color: var(--accent); }
+.welcome-btn span { display: flex; flex-direction: column; line-height: 1.3; font-size: 13px; font-weight: 600; }
+.welcome-btn small { font-size: 11px; font-weight: 400; color: var(--muted); }
+
+/* ==========================================================================
+   Phase 7 corrections — panel geometry and narrow-screen reach.
+
+   The earlier passes left three contradictions behind: the phone block that
+   re-declared `#layers` clobbered the collapsed-pill geometry, the drawers were
+   anchored to the top while their radius and shadow pointed at the floor, and
+   the legend kept the study panel's own corner. These rules resolve them in
+   one place, at the end of the file.
+   ========================================================================== */
+
+/* the legend and the scale bar move out from under an open study panel */
+@media (min-width: 901px) {
+  #study:not([hidden]) ~ #legend.legend-card { left: 400px; }
+  #study:not([hidden]) ~ #hud-bl { left: 400px; }
+}
+
+@media (max-width: 700px) {
+  /* the wordmark stays: a bare logo tells a first-time reader nothing */
+  .brand-text { display: flex; }
+  .brand-text strong { font-size: 13.5px; }
+
+  /* four destinations must fit 360 px: the icons step aside before the labels */
+  #modes { gap: 2px; }
+  .mode { padding: 6px 8px; font-size: 11.5px; gap: 4px; }
+  #modes .mode .ico { display: none; }
+  #mode-thematic .caret { display: inline-block; }
+
+  /* collapsed drawer = a pill at the top right; open drawer = a sheet that
+     drops from the header and leaves the map visible below it */
+  #layers.is-collapsed,
+  #world.is-collapsed {
+    left: auto; right: 8px; width: auto; max-width: calc(100% - 16px);
+    top: calc(var(--hdr) + 8px); bottom: auto;
+    max-height: none; height: auto; border-radius: 999px;
+    box-shadow: var(--shadow);
+  }
+  #layers.is-collapsed .sheet-handle,
+  #world.is-collapsed .sheet-handle { display: none; }
+  #layers:not(.is-collapsed),
+  #world:not(.is-collapsed),
+  #study {
+    left: 8px; right: 8px; width: auto;
+    top: calc(var(--hdr) + 8px); bottom: auto;
+    max-height: 62vh;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .20);
+  }
+
+  /* the dock clears the attribution strip; the floating cards clear the dock */
+  #dock { bottom: 46px; }
+  #legend.legend-card { left: 8px; right: 8px; width: auto; bottom: 114px; }
+  #hint-chip { bottom: 118px; }
+  #status { bottom: 172px; }
+  #hud-bl { bottom: 112px; }
+
+  /* the active mode tab already says which mode this is */
+  .mode-marker { display: none; }
+}
+
+/* --- phones: the attribution strip and the dock must both stay readable --- */
+@media (max-width: 700px) {
+  /* the strip can run to four lines at 360 px; it keeps its whole text, the
+     dock simply sits above it instead of on top of it */
+  #attrib { font-size: 8.5px; line-height: 1.3; padding: 3px 8px; }
+  #dock { bottom: 62px; }
+  #legend.legend-card { bottom: 130px; }
+  #hint-chip { bottom: 134px; }
+  #status { bottom: 188px; }
+  #hud-bl { bottom: 128px; }
+  /* a two-line tool label is worse than a smaller one */
+  .dock-btn span { white-space: nowrap; }
+  .dock-btn { padding: 5px 1px; }
+}
+
+/* the legend sits above the scale bar cluster, never on top of it */
+@media (min-width: 901px) {
+  #legend.legend-card { bottom: 176px; }
+  #study:not([hidden]) ~ #legend.legend-card { left: 400px; }
+}
+
+/* the Mains practice rail: labelled, so the three tools are findable */
+/* `#hud-tl .icon-seg button` is (1,1,1), so this needs two ids to win */
+#hud-tl #mains-tools { gap: 2px; padding: 3px; }
+#hud-tl #mains-tools button {
+  /* flex: none matters: with the default flex-shrink the rail squeezed the
+     labels down to 30 px and they overlapped */
+  flex: none; width: auto; height: 32px; padding: 0 9px; gap: 5px;
+  font-size: 11.5px; color: var(--muted);
+}
+#hud-tl #mains-tools button:hover { color: var(--accent-ink); }
+#hud-tl #mains-tools button.is-active { background: var(--accent); color: #fff; }
+#hud-tl #mains-tools .ico { width: 14px; height: 14px; }
+@media (max-width: 1100px) {
+  /* below this the rail would crowd the search field: the labels step aside
+     first, and the accessible name stays */
+  #hud-tl #mains-tools button span { display: none; }
+  #hud-tl #mains-tools button { padding: 0 7px; }
+}
+
+/* ------------------------------------------------------- dark-theme contrast */
+/* The Dark theme's accent is a bright teal, so white on it is 1.86:1 — under
+   WCAG AA for the active mode tab and every primary chip. Dark ink on the same
+   accent is 8.98:1, so the filled states invert instead of glowing. */
+html[data-theme="dark"] .mode.is-active,
+html[data-theme="dark"] .chip.primary,
+html[data-theme="dark"] .icon-btn[aria-pressed="true"],
+html[data-theme="dark"] .study-actions .primary,
+html[data-theme="dark"] #mains-tools button.is-active,
+html[data-theme="dark"] .filter-clear,
+html[data-theme="dark"] .guide-tab.is-active,
+html[data-theme="dark"] .map-row.is-active,
+html[data-theme="dark"] .row-retry:hover {
+  color: #06221f;
+}
+html[data-theme="dark"] .mode.is-active .fresh { background: #06221f; }
+html[data-theme="dark"] .chip.primary:hover { color: #06221f; }
+html[data-theme="dark"] .study-actions .primary:hover { color: #06221f; }
+
+/* The mode nav used to scroll horizontally, which made it a scroll container:
+   the Thematic Atlas menu was clipped to the nav's own box and rendered over the
+   buttons. Four destinations fit, so it wraps instead of scrolling. */
+#modes {
+  overflow: visible;
+  flex-wrap: wrap;
+  row-gap: 2px;
+  align-content: center;
+}
+
+/* ==========================================================================
+   Sprint 2 — collapsible layer groups, the reference overlay strip, the
+   district hover card, the notes bar's width slider, and the fix that keeps the
+   bottom dock out of Notes mode.
+
+   Everything here is additive: no existing selector is redefined, so a build
+   without these features would still look like itself.
+   ========================================================================== */
+
+/* ------------------------------------------------------- layer group header */
+.group-head {
+  display: flex; align-items: center; gap: 6px; margin: 0 0 4px;
+}
+.group-toggle {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; align-items: center; gap: 6px;
+  margin: 0; padding: 4px 2px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--muted); cursor: pointer;
+  font: inherit; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em; text-align: left;
+}
+.group-toggle:hover { color: var(--ink); background: var(--accent-soft); }
+.group-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.group-toggle .group-title { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.group-toggle .ico { width: 14px; height: 14px; opacity: .75; flex: none; }
+.group-toggle .chev { transition: transform .18s ease; }
+.group.is-closed .group-toggle .chev { transform: rotate(-90deg); }
+.group .count {
+  flex: none; font-size: 10px; font-weight: 600; letter-spacing: 0;
+  text-transform: none; color: var(--accent);
+  background: var(--accent-soft); border-radius: 999px; padding: 1px 6px;
+}
+.group .count:empty { display: none; }
+.group.is-closed .count { opacity: .7; }
+.group-all {
+  flex: none; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; color: var(--muted); cursor: pointer;
+  padding: 2px 4px; border-radius: 8px;
+}
+.group-all:hover { color: var(--ink); }
+.group-all input { accent-color: var(--accent); margin: 0; cursor: pointer; }
+.group-all input:disabled { opacity: .35; cursor: default; }
+.group-rows[hidden] { display: none; }
+.group-rows { padding-bottom: 2px; }
+
+/* the drawer's own expand/collapse-all control */
+#groups-toggle .ico { transform: rotate(90deg); }
+#groups-toggle[aria-expanded="false"] .ico { transform: rotate(-90deg); }
+
+/* --------------------------------------------------- reference overlay strip */
+.ref-overlays {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+  margin: 10px 0 4px; padding-top: 8px; border-top: 1px dashed var(--line);
+}
+.ref-label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--muted); font-weight: 600; margin-right: 2px;
+}
+.chip.tiny { font-size: 10.5px; padding: 3px 8px; }
+
+/* --------------------------------------------------------- district hover card */
+#district-hover {
+  position: fixed; right: 16px; bottom: 92px; z-index: 5;
+  max-width: 260px; display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 11px; border-radius: 12px;
+  background: var(--surface-float); color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgb(15 23 42 / .16);
+  pointer-events: none;
+}
+#district-hover[hidden] { display: none; }
+#district-hover .dh-name { font-size: 13px; font-weight: 650; }
+#district-hover .dh-state { font-size: 11px; color: var(--muted); }
+#district-hover .dh-note {
+  font-size: 11px; color: var(--muted); margin-top: 3px;
+  border-top: 1px solid var(--line); padding-top: 4px;
+}
+body.is-notes-mode #district-hover, body.is-blind-map #district-hover { display: none; }
+
+/* ------------------------------------------------------------ districts grid */
+.district-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 5px;
+}
+.district-grid button {
+  font-size: 11.5px; text-align: left; padding: 5px 8px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--ink); cursor: pointer;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.district-grid button:hover { border-color: var(--accent); color: var(--accent-ink); }
+.study-card .chips .chip .count { font-size: 9.5px; opacity: .65; margin-left: 5px; }
+
+/* --------------------------------------------------------- the notes bar */
+.notes-fold { transform: rotate(90deg); }
+#notes-bar.is-folded .seg,
+#notes-bar.is-folded input[type="color"],
+#notes-bar.is-folded .notes-size,
+#notes-bar.is-folded .chip { display: none; }
+#notes-bar.is-folded .notes-fold { transform: rotate(-90deg); }
+.notes-size { display: inline-flex; align-items: center; gap: 6px; }
+.notes-size input[type="range"] { width: 84px; accent-color: var(--accent); }
+.notes-size output { font-size: 10.5px; color: var(--muted); min-width: 34px; }
+
+/* Notes mode hides the chrome so a stylus draws on the map. The bottom dock was
+   missing from this list, so it sat on top of the pen controls. */
+body.is-notes-mode #dock { display: none !important; }
+body.is-notes-mode #district-hover { display: none; }
+
+/* ==========================================================================
+   The feature card — what a click on a mapped feature opens.
+
+   Hover names a feature; this is the panel that carries its numbers and the two
+   ways out (the Wikipedia article for that name, and a web search). It sits above
+   the dock on the left, opposite the district hover card, so the two never fight
+   for the same corner.
+   ========================================================================== */
+#feature-card {
+  position: fixed; left: 16px; bottom: calc(var(--attrib-h, 40px) + 128px); z-index: 26;
+  width: min(320px, calc(100vw - 32px));
+  max-height: min(58vh, 460px); overflow: auto;
+  padding: 12px 14px 11px;
+  background: var(--surface-float);
+  border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 12px 32px rgb(15 23 42 / .18);
+}
+#feature-card[hidden] { display: none; }
+#feature-card .fc-close {
+  position: absolute; top: 8px; right: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; padding: 0;
+  border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
+}
+#feature-card .fc-close:hover { background: var(--accent-soft); color: var(--ink); }
+#feature-card .fc-close .ico { width: 14px; height: 14px; }
+#feature-card .fc-kicker {
+  margin: 0 22px 1px 0; font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em; color: var(--accent);
+}
+#feature-card .fc-title { margin: 0 22px 8px 0; font-size: 15px; line-height: 1.25; color: var(--ink); }
+#feature-card .fc-facts {
+  display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  gap: 3px 10px; margin: 0 0 10px; font-size: 11.5px;
+}
+#feature-card .fc-facts dt { color: var(--muted); }
+#feature-card .fc-facts dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+#feature-card .fc-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+#feature-card .fc-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 600;
+  text-decoration: none;
+}
+#feature-card .fc-link:hover { filter: brightness(1.06); }
+#feature-card .fc-link.quiet { background: var(--accent-soft); color: var(--accent-ink); }
+#feature-card .fc-link .ico { width: 12px; height: 12px; }
+#feature-card .fc-source { margin: 8px 0 0; font-size: 10.5px; color: var(--muted); }
+
+body.is-notes-mode #feature-card { display: none; }
+@media (max-width: 700px) {
+  #feature-card { left: 8px; right: 8px; width: auto; bottom: 78px; max-height: 46vh; }
+}
+
+/* ==========================================================================
+   Atlas pass — colour by layer group, a serif for headings and notes, one type
+   scale, a three-level button hierarchy, a centred search and a study column.
+   Everything below reuses the theme custom properties at the top of the file,
+   so the light and atlas themes both keep WCAG AA contrast over map tiles.
+   ========================================================================== */
+
+/* ------------------------------------------- typography: two families only */
+h1, h2, h3, h4,
+.brand-text strong,
+.drawer-head h2,
+.study h2,
+#legend-title,
+.legend-head strong,
+.group-title,
+.menu-head,
+.boot-head strong,
+#feature-card .fc-title {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.005em;
+}
+
+/* the prose an atlas actually asks you to read — notes, keys, captions — is set
+   in the serif; everything you operate stays in the sans */
+.notes li,
+.field p,
+.layer-note,
+.legend-note,
+.legend-source,
+.prov-basis,
+.prov-limits li,
+.study .foot-note {
+  font-family: var(--font-serif);
+}
+
+/* --------------------------------------------- the A / A+ / A++ type scale */
+html[data-ui-scale="1.25"] { --ts: 1.07; }
+html[data-ui-scale="1.5"] { --ts: 1.15; }
+
+#layers .row { font-size: calc(13px * var(--ts)); }
+#layers .group-title { font-size: calc(11px * var(--ts)); }
+#layers .layer-note,
+#layers .foot-note { font-size: calc(10.5px * var(--ts)); }
+.chip { font-size: calc(11.5px * var(--ts)); }
+.legend-card { font-size: calc(11.5px * var(--ts)); }
+.legend-card .ticks,
+.legend .ticks { font-size: calc(10.5px * var(--ts)); }
+#scalebar { font-size: calc(11.5px * var(--ts)); }
+.study .field p,
+.study .notes li { font-size: calc(12.5px * var(--ts)); }
+.drawer-head h2 { font-size: calc(14px * var(--ts)); }
+
+/* tabular numerals: coordinates, distances and areas line up in a column, so a
+   reader can compare two numbers without reading them twice */
+#scalebar,
+.legend-card .ticks,
+.legend .ticks,
+.stat dd,
+.study .code,
+#attrib,
+#district-hover,
+.fc-facts dd,
+.prov-table td.num,
+#measure-readout {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------- one hue per group, used everywhere */
+.group[data-group="water"] .group-toggle .ico { color: var(--hue-water); }
+.group[data-group="parks"] .group-toggle .ico { color: var(--hue-parks); }
+.group[data-group="physical"] .group-toggle .ico,
+.group[data-group="relief"] .group-toggle .ico { color: var(--hue-relief); }
+.group[data-group="borders"] .group-toggle .ico,
+.group[data-group="infra"] .group-toggle .ico { color: var(--hue-transport); }
+.group[data-group="political"] .group-toggle .ico { color: var(--hue-political); }
+.group[data-group="mining"] .group-toggle .ico { color: var(--hue-mining); }
+.group[data-group="grid"] .group-toggle .ico { color: var(--hue-grid); }
+.group[data-group="water"] .group h3 .dot,
+.group[data-group="parks"] .dot { background: currentColor; }
+
+/* the swatch column reads from the same tokens as the map paint */
+.sw-river::after { background: var(--hue-water); }
+.sw-range::after { border-top-color: var(--hue-relief); }
+.sw-road::after { border-top-color: var(--hue-transport); }
+.sw-wet { background: #9fd8e6; border-color: var(--hue-water); }
+.sw-park { background: #cfe3c4; border-color: var(--hue-parks); }
+.sw-glacier { background: #bfe3f5; border-color: var(--hue-ice); }
+@supports (background: color-mix(in srgb, red 20%, white)) {
+  .sw-wet { background: color-mix(in srgb, var(--hue-water) 28%, #fff); }
+  .sw-park { background: color-mix(in srgb, var(--hue-parks) 26%, #fff); }
+  .sw-glacier { background: color-mix(in srgb, var(--hue-ice) 38%, #fff); }
+}
+/* the shading swatch is the ramp itself, so the row looks like the legend */
+.sw-ramp {
+  background: linear-gradient(135deg, #440154, #31688e, #35b779, #fde725);
+  border-color: var(--line);
+}
+
+/* ------------------------------- buttons: primary, secondary, ghost — three */
+.chip {
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 500;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+.chip.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.chip.primary:hover { color: #fff; filter: brightness(1.05); }
+.chip.quiet {
+  background: transparent; border-color: transparent; color: var(--muted); font-weight: 500;
+}
+.chip.quiet:hover { background: var(--accent-soft); border-color: var(--line); color: var(--ink); }
+
+/* a preset that is in force stays visibly in force — not just on hover */
+.chip.is-active,
+.chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.chip.is-active::before,
+.chip[aria-pressed="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.chip.quiet[aria-pressed="true"] { box-shadow: none; }
+
+/* and the row says so in words once the reader leaves the preset behind */
+.preset-state {
+  display: flex; align-items: center; gap: 6px;
+  margin: -6px 0 8px;
+  font-size: 10px; letter-spacing: .07em; text-transform: uppercase;
+  font-weight: 600; color: var(--muted);
+}
+.preset-state-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent-warn); flex: none;
+}
+
+/* the legend's pin is a toggle, so it looks pressed when it is */
+#legend-pin[aria-pressed="true"] {
+  color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft);
+}
+
+/* ------------------------------------------- search: top centre, not corner */
+#hud-tl { left: 50%; transform: translateX(-50%); }
+#hud-tl #search-results { left: 50%; transform: translateX(-50%); width: 360px; }
+@media (max-width: 900px) {
+  #hud-tl { left: 8px; right: 8px; transform: none; }
+  #hud-tl #search-results { left: 0; right: 0; transform: none; width: auto; }
+}
+
+/* --------------------------------------- the study notes as a column, not a sheet */
+@media (min-width: 901px) {
+  .study {
+    top: calc(var(--hdr) + 12px);
+    bottom: 56px;
+    left: 12px;
+    width: 360px;
+    max-height: none;
+  }
+}
+
+/* ---------------------------------------------- phone: the layers bottom sheet */
+@media (max-width: 700px) {
+  #layers:not(.is-collapsed),
+  #world:not(.is-collapsed),
+  #study:not(.is-collapsed) {
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.22);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  #layers.is-collapsed, #world.is-collapsed { border-radius: 999px; }
+  .sheet-handle { display: flex; }
+  .presets .chip { padding: 8px 11px; }
+}
+
+/* --------------------------------------------------- roadmap rows read as soon */
+.tag.soon {
+  background: transparent;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+tr.is-roadmap th,
+tr.is-roadmap td { color: var(--muted); }
+tr.is-roadmap th { font-weight: 500; }
+
+/* ------------------------------------------- 44 px targets on any touch device */
+@media (pointer: coarse) {
+  .chip, .pill-btn, .menu-item, .ghost, .icon-btn,
+  .ctrl-stack button, .seg button, .dock-btn, .linkish {
+    min-height: 44px;
+  }
+  .ghost, .icon-btn, .ctrl-stack button, .seg button { min-width: 44px; }
+  .row { min-height: 44px; }
+}
+
+/* the phone's dock brings the search bar back, full width at the top centre */
+@media (max-width: 700px) {
+  body.is-search-open #hud-tl {
+    display: flex !important;
+    left: 8px; right: 8px;
+    top: calc(var(--hdr) + 8px);
+    transform: none;
+  }
+  body.is-search-open #hud-tl .search-wrap { width: 100%; }
+  body.is-search-open #search { width: 100%; }
+}
+
+/* the search field itself is what sits at the centre; the Mains practice rail
+   rides beside it rather than pushing it off centre */
+#hud-tl { align-items: flex-start; }
+#hud-tl .search-wrap { flex: none; }
+#hud-tl #mains-tools {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 2px;
+}
+/* where the right-hand layers panel is wide, the rail moves to the other side
+   of the field so the two never meet */
+@media (max-width: 1280px) {
+  #hud-tl #mains-tools { left: auto; right: calc(100% + 8px); }
+}
+/* the mode marker sits under the search bar, not on it */
+.mode-marker { top: calc(var(--hdr) + 58px); }
+
+@media (max-width: 700px) {
+  body.is-search-open #hud-tl { flex-wrap: wrap; }
+  body.is-search-open #hud-tl #mains-tools {
+    position: static; left: auto; right: auto;
+    order: 3; width: 100%; margin-top: 6px;
+    justify-content: center;
+  }
+  body.is-search-open #hud-tl #mains-tools button { height: 44px; }
+}
+
+/* the phone's floating bars sit above the attribution strip, measured rather
+   than guessed: --attrib-h is set from the strip's own height in app.js */
+@media (max-width: 700px) {
+  #dock { bottom: calc(6px + var(--attrib-h, 70px)); }
+  #layers, #world, #study { bottom: calc(6px + var(--attrib-h, 70px)); }
+  #legend.legend-card { bottom: calc(70px + var(--attrib-h, 70px)); }
+  /* the collapsed-drawer rules are (2 ids + a class), so they are repeated here
+     to win: the bars go above the dock, which itself sits above the credit line */
+  #hud-bl,
+  #layers.is-collapsed ~ #hud-bl,
+  #world.is-collapsed ~ #hud-bl { bottom: calc(84px + var(--attrib-h, 70px)); }
+  #hud-br,
+  #layers.is-collapsed ~ #hud-br,
+  #world.is-collapsed ~ #hud-br { bottom: calc(70px + var(--attrib-h, 70px)); }
+  #status { bottom: calc(120px + var(--attrib-h, 70px)); }
+  .hint-chip { bottom: calc(74px + var(--attrib-h, 70px)); }
+}
+
+/* the study notes are a column beside the map on a wide screen, not a sheet
+   over it: #stage gives up the column's width and the map re-measures */
+@media screen and (min-width: 901px) {
+  #stage { transition: left .16s ease; }
+  body.has-study #stage { left: 384px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage { transition: none; }
+}
+
+/* ==========================================================================
+   Audit pass — the measured defects and the drawer parity items.
+   ========================================================================== */
+
+/* ------------------------------------------------ world drawer: two study tabs */
+.world-tabs {
+  display: flex; gap: 3px; padding: 3px; margin: 0 0 10px;
+  background: var(--accent-soft); border-radius: var(--radius-ctl);
+}
+.world-tab {
+  flex: 1; border: 0; background: transparent; cursor: pointer;
+  padding: 6px 8px; border-radius: 8px;
+  font-size: 11.5px; font-weight: 500; color: var(--muted);
+  min-height: 32px;
+}
+.world-tab:hover { color: var(--ink); }
+.world-tab.is-active {
+  background: var(--panel-solid); color: var(--accent-ink);
+  font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+#world-body[data-tab="physical"] .group[data-world-section="geopolitics"],
+#world-body[data-tab="geopolitics"] .group[data-world-section="physical"] { display: none; }
+
+/* the world drawer reuses the layers drawer's group header, so both behave alike */
+#world .group-head { display: flex; align-items: center; gap: 6px; }
+#world .group-toggle { flex: 1; }
+#world .group .count:empty,
+.group-toggle .count:empty { display: none; }
+#world .group-title { font-size: calc(11.5px * var(--ts)); }
+#world .drawer-head-actions { flex: none; }
+#world #world-globe[aria-pressed="true"] {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+
+/* --------------------------------------------------- the preset rail */
+/* nine chips wrapped into four rows pushed the layer list off the first screen;
+   one scrolling rail keeps them on a single line, with Clear all pinned */
+.presets {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent 100%);
+}
+.presets::-webkit-scrollbar { display: none; }
+.presets .chip { flex: none; }
+.presets .chip.quiet {
+  position: sticky; right: 0;
+  background: var(--panel-solid);
+  box-shadow: -10px 0 12px -10px rgba(0, 0, 0, .35);
+}
+
+/* --------------------------------- the dock's Layers button counts what is on */
+.dock-count {
+  font-size: 10px; font-weight: 600; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 5px; border-radius: 999px;
+  background: var(--accent); color: #fff;
+}
+
+/* ------------------------------------------- glass that survives a busy basemap */
+.panel {
+  /* a hairline of light along the top edge reads as glass without lowering
+     contrast the way a stronger blur does */
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --panel: #ffffff; }
+  html[data-theme="atlas"] { --panel: #fdf8ee; }
+  html[data-theme="dark"] { --panel: #0f1723; }
+  .panel, #topbar, #attrib { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ------------------------------------------- bottom bars, above the credit line */
+@media (min-width: 701px) {
+  #hud-bl { bottom: calc(var(--attrib-h, 40px) + 16px); }
+  #hud-br { bottom: calc(var(--attrib-h, 40px) + 16px); }
+  #legend.legend-card { bottom: calc(var(--attrib-h, 40px) + 74px); }
+  #status { bottom: calc(var(--attrib-h, 40px) + 54px); }
+  .hint-chip { bottom: calc(var(--attrib-h, 40px) + 74px); }
+  /* the drawers stop short of the credit strip too */
+  #layers, #world { max-height: calc(100% - var(--hdr) - var(--attrib-h, 40px) - 34px); }
+  .study { bottom: calc(var(--attrib-h, 40px) + 16px); }
+}
+
+/* --------------------------------------------------- breadcrumb and zoom targets */
+#crumbs .crumb { min-height: 30px; display: inline-flex; align-items: center; }
+@media (pointer: coarse) {
+  .ctrl-stack button { width: 44px; height: 44px; }
+  .ghost { width: 44px; height: 44px; }
+  .world-tab { min-height: 44px; }
+}
+
+/* --------------------------------------------------- hold Space to peek (blind) */
+/* self-testing with the names hidden: hold Space and they come back while the
+   key is down, so a guess can be checked without leaving the drill */
+body.is-blind-map.is-peeking .maplibregl-canvas { opacity: 1; }
+
+/* the boot banner also carries .panel, whose border is the neutral line colour;
+   the error path states its own danger edge after it so no hardcoded red is
+   left anywhere in the sheet */
+.boot-error {
+  border: 1px solid var(--danger-ink);
+  border-left-width: 4px;
+}
+
+/* the search bar owns the top-centre row now, so the two context strips that
+   used to sit there move down one row and the mode marker below them: nothing
+   overlaps, and each row keeps its own meaning */
+@media (min-width: 901px) {
+  #crumbs { top: calc(var(--hdr) + 58px); }
+  #world-pills { top: calc(var(--hdr) + 58px); }
+  .mode-marker { top: calc(var(--hdr) + 104px); }
+}
+
+/* the preset rail scrolls, so it snaps chip-to-chip and the fade starts later:
+   a half-cut label reads as a broken control, a faded one reads as "more" */
+.presets { scroll-snap-type: x proximity; }
+.presets .chip { scroll-snap-align: start; }
+.presets .chip.quiet { box-shadow: -16px 0 14px -6px var(--panel-solid); }

@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Page not found — Bharat Map</title>
+<meta name="robots" content="noindex" />
 <style>
   body { margin:0; height:100vh; display:grid; place-items:center; background:#f8fafc;
          color:#0f172a; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
@@ -11,11 +12,44 @@
   h1 { font-size:40px; margin:0 0 6px; color:#0f766e; }
   a { color:#0f766e; }
 </style>
+<script>
+/* GitHub Pages serves static files, so /economy/rice-production has no file to
+   serve and lands here. Hand the path to the atlas and let it route:
+   router.fromPath() turns /economy/rice-production into #/economy?map=….
+   The path is kept in sessionStorage rather than the query string, so the
+   address the reader sees after the redirect is the one they asked for.
+
+   The site may live under a project prefix (/map/), so the base is whatever
+   sits before the first known mode segment — never a bare '/'. */
+(function () {
+  var MODES = ['explore', 'mapsplus', 'economy', 'history', 'practice', 'world'];
+  try {
+    var path = location.pathname.replace(/\/index\.html$/, '');
+    if (!path || path === '/' || /\.[a-z0-9]+$/i.test(path)) throw new Error('static');
+    var parts = path.split('/').filter(Boolean);
+    var at = -1;
+    for (var i = 0; i < parts.length; i += 1) {
+      if (MODES.indexOf(parts[i]) !== -1) { at = i; break; }
+    }
+    if (at === -1) throw new Error('static');
+    var base = '/' + parts.slice(0, at).join('/');
+    if (base !== '/') base += '/';
+    sessionStorage.setItem('bm-path', '/' + parts.slice(at).join('/'));
+    location.replace(base + location.search + location.hash);
+    return;
+  } catch (err) {
+    /* storage blocked or not a route: fall through to the static message */
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('msg').hidden = false;
+  });
+})();
+</script>
 </head>
 <body>
   <div>
     <h1>404</h1>
-    <p>That page is not here. <a href="./">Back to the map</a>.</p>
+    <p id="msg" hidden>That page is not here. <a href="./">Back to the map</a>.</p>
   </div>
 </body>
 </html>

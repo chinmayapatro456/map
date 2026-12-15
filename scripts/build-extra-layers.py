@@ -35,12 +35,15 @@ import sys
 
 from shapely.geometry import shape, mapping, box
 from shapely.ops import unary_union
+from shapely.validation import make_valid
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, 'data', 'themes')
 STATES = os.path.join(HERE, 'data', 'india-states.geojson')
 
 WINDOW = box(66.0, 5.0, 98.5, 38.5)      # fast pre-filter for the global files
+# the South Asian subcontinent, used by --extent subcontinent for ranges and glaciers
+SUBCONTINENT = box(60.0, 5.0, 99.0, 40.0)
 ND = 4                                    # ~11 m of precision, plenty here
 
 
@@ -48,11 +51,39 @@ def log(msg):
     print(msg, file=sys.stderr)
 
 
+def prop(p, key, default=None):
+    """Natural Earth's canonical GeoJSON upper-cases its field names and the
+    martynafford mirror lower-cases them; both are read here."""
+    for k in (key, key.upper(), key.lower()):
+        if k in p and p[k] is not None:
+            return p[k]
+    return default
+
+
+def source(src, stem):
+    """The Natural Earth mirror ships .json, the canonical repository ships
+    .geojson; either name is accepted so the docstring's two download routes both work."""
+    for ext in ('.json', '.geojson'):
+        path = os.path.join(src, stem + ext)
+        if os.path.exists(path):
+            return path
+    return os.path.join(src, stem + '.json')
+
+
 def outline():
     """India's national outline, unioned from the state boundary file."""
     with open(STATES) as fh:
         geo = json.load(fh)
-    parts = [shape(f['geometry']) for f in geo['features'] if f['geometry']]
+    # one ring in the shipped boundary file is self-touching, so each part is made
+    # valid before the union or GEOS refuses the whole dissolve
+    parts = []
+    for f in geo['features']:
+        if not f['geometry']:
+            continue
+        g = shape(f['geometry'])
+        if not g.is_valid:
+            g = make_valid(g)
+        parts.append(g)
     land = unary_union(parts)
     # a hair of buffer keeps coastal parks and river mouths from being cut off
     return land.buffer(0.02)
@@ -150,13 +181,13 @@ RANGE_CLASSES = {'Range/mtn', 'Plateau'}
 
 
 def build_ranges(src, land, simplify=0.03):
-    path = os.path.join(src, 'ne_10m_geography_regions_polys.json')
+    path = source(src, 'ne_10m_geography_regions_polys')
     with open(path) as fh:
         geo = json.load(fh)
     feats = []
     for f in geo['features']:
         p = f.get('properties') or {}
-        if p.get('featurecla') not in RANGE_CLASSES:
+        if prop(p, 'featurecla') not in RANGE_CLASSES:
             continue
         geom = shape(f['geometry'])
         if not geom.intersects(WINDOW):
@@ -167,9 +198,9 @@ def build_ranges(src, land, simplify=0.03):
         feats.append({
             'type': 'Feature',
             'properties': {
-                'name': p.get('name') or 'Unnamed',
-                'kind': 'Plateau' if p.get('featurecla') == 'Plateau' else 'Range',
-                'rank': p.get('scalerank'),
+                'name': prop(p, 'name') or prop(p, 'label') or 'Unnamed',
+                'kind': 'Plateau' if prop(p, 'featurecla') == 'Plateau' else 'Range',
+                'rank': prop(p, 'scalerank'),
             },
             'geometry': clipped,
         })
@@ -179,7 +210,7 @@ def build_ranges(src, land, simplify=0.03):
 
 # --------------------------------------------------------------- glaciers
 def build_glaciers(src, land, simplify=0.01):
-    path = os.path.join(src, 'ne_10m_glaciated_areas.json')
+    path = source(src, 'ne_10m_glaciated_areas')
     with open(path) as fh:
         geo = json.load(fh)
     feats = []
@@ -193,7 +224,7 @@ def build_glaciers(src, land, simplify=0.01):
             continue
         feats.append({
             'type': 'Feature',
-            'properties': {'name': p.get('name') or 'Glaciated area'},
+            'properties': {'name': prop(p, 'name') or 'Glaciated area'},
             'geometry': clipped,
         })
     write('glaciers.geojson', feats)
@@ -274,6 +305,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--src', default='/scratch/work/ne', help='directory holding the downloaded sources')
     ap.add_argument('--only', default='', help='comma-separated: highways,ranges,glaciers,parks,ramsar')
+    ap.add_argument('--extent', default='india', choices=['india', 'subcontinent'],
+                    help='clip for ranges and glaciers: India\u2019s outline (default) or the '
+                         'subcontinent window. Highways, parks and Ramsar sites are always India.')
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     land = outline()
@@ -289,7 +323,10 @@ def main():
         if want and name not in want:
             continue
         log('building %s…' % name)
-        fn(args.src, land)
+        # only the two physical layers follow the extent: a highway or a Ramsar site
+        # outside India is not part of this atlas's administrative data
+        clip = SUBCONTINENT if (args.extent == 'subcontinent' and name in ('ranges', 'glaciers')) else land
+        fn(args.src, clip)
 
 
 if __name__ == '__main__':

@@ -17,32 +17,64 @@ This is an independent personal study project, not affiliated with that site.
 | Full-screen map, pan/zoom, scale bar, zoom readout | `index.html`, `assets/js/app.js` |
 | 36 state/UT polygons, hover highlight, one label per state | `data/india-states.geojson`, `assets/js/layers.js` |
 | Click a state → zoom, breadcrumb, districts, study panel | `assets/js/study-panel.js` |
-| 724 districts in 36 per-state files, loaded only when clicked | `data/districts/*.geojson` |
+| 787 districts in 36 per-state files, loaded only when clicked, with a boundary-vintage badge | `data/districts/*.geojson` |
 | Study panel: capital, districts, mapped area, physiographic zone, drainage, forest, exam notes, heritage sites | `data/notes/states-notes.json` |
-| Instant search over 36 states and 724 districts, with filter chips and match counts | `assets/js/search.js` |
+| District study panel: notes keyed by `dt_code` for the 150 districts that host a capital, Ramsar site, park, UNESCO site, dam or GI product | `data/notes/districts-notes.json` |
+| **Question bank: 337 map-practice questions** (map-click, identify-highlighted, name-it) in the `HOW-TO-EXTEND` §7 schema, every answer keyed on a code | `data/meta/questions.json` |
+| **Practice mode**: a drill engine over the question bank — topic and type filters, map-click / four-choice / typed answering, keyboard answering, a session summary, accuracy by topic, a wrong-answer queue on a 1 / 3 / 7-day ladder, and deep links (`#/practice?topic=rivers&type=map-click`) | `assets/js/practice.js`, `assets/js/progress.js` |
+| **UPSC overlays**: passes, dams, tiger reserves, biosphere reserves (UNESCO MAB shaded separately), UNESCO sites, ports and waterways, places in news, and world physical — each with an exam note on hover and a per-row loading state | `assets/js/upsc-layers.js`, `data/themes/` |
+| State-PSC deep-dive packs for Odisha, Uttar Pradesh, Bihar, Maharashtra and Rajasthan | `data/notes/state-psc/<st_code>.json` |
+| **Data & sources modal**: per-layer source, licence, retrieval date, vintage, count basis and limitations | `data/meta/provenance.json`, `assets/js/sources.js` |
+| **Maps+ / Economy / History & Art modes**: 19 thematic maps (including a seismic-zone map and annual rainfall normals) generated from sourced tables (including annual rainfall normals and ISFR 2023 forest cover), plus 126 heritage pins in six collections. Each map has its own info tab — a breadcrumb, a two-or-three sentence blurb with an exam hook, a legend you can show or hide, and a drill on its topic | `data/meta/catalog.json`, `data/history/sites.json`, `assets/js/thematic.js` |
+| Instant search over 5,205 entries — states, districts, rivers, ranges, parks, Ramsar sites, heritage pins, countries, blocs, cities, peaks, physiographic zones, seas, passes, dams, ports and places in news — with filter chips and match counts | `assets/js/search.js` |
 | Data shading: districts per state, mapped area (choropleth + legend) | `data/meta/indicators.json` |
 | Capitals layer (42 points, including second/winter capitals) | `data/meta/capitals.json` |
-| Rivers layer: 40 rivers as one merged line per name, labels at two zoom bands, hover shows length inside India | `data/themes/rivers.geojson` |
+| Rivers layer: 89 rivers as one merged line per name, drawn across the **South Asian subcontinent** so the Indus, Ganga and Brahmaputra run from their sources, labels at two zoom bands, hover shows length inside the window | `data/themes/rivers.geojson` |
 | National Highways layer: 8,105 MoRTH segments, hover shows name, state and length | `data/themes/highways.geojson` |
-| Ranges & plateaus (17 named), glaciers and icefields (131), hover for names | `data/themes/ranges.geojson`, `glaciers.geojson` |
-| National parks & sanctuaries (615 MoEFCC polygons), hover for area and year notified | `data/themes/parks.geojson` |
-| Ramsar wetlands (99 sites), hover for district and state | `data/themes/ramsar.geojson` |
+| Ranges & plateaus (29 named, Himalaya to the Tibetan plateau), glaciers and icefields (344) | `data/themes/ranges.geojson`, `glaciers.geojson` |
+| National parks and wildlife sanctuaries (615 MoEFCC polygons of the 683 the ministry counts) behind **two switches**, one per category, so either half can be drawn on its own — hover for area and year notified | `data/themes/parks.geojson` |
+| Ramsar wetlands (99 mapped sites of the 103 designated on 15 Oct 2026), hover for district and state | `data/themes/ramsar.geojson` |
+| **Major cities**: the 100 largest Indian urban places in Natural Earth 1:10m, hover for state and the agglomeration estimate | `data/themes/major-cities.geojson` |
+| **Peaks**: 88 summits across the subcontinent with a published elevation — Everest, K2, Kangchenjunga, Nanga Parbat, Namcha Barwa — hover for elevation, range and state | `data/themes/peaks.geojson` |
+| **Lakes & reservoirs**: 56, the larger water bodies of the subcontinent and Tibet plus the named lakes a syllabus asks about (Wular, Chilika, Sambhar, Loktak, Vembanad…) | `data/themes/lakes.geojson` |
+| **Physiographic zones**: 12 South Asian plains, plateaus, deserts, deltas, coasts, valleys and wetlands | `data/themes/physiography-zones.geojson` |
+| **Seas, gulfs & straits**: 11 named marine areas around the subcontinent, from the Gulf of Oman to the Strait of Malacca, drawn under the land layers | `data/themes/maritime-zones.geojson` |
+| **International borders**: one line per neighbour, coloured by country, with the mapped length in km in the popup | `data/themes/international-borders.geojson` |
+| **Coastline**: India's coast from Natural Earth 1:10m | `data/themes/coastline.geojson` |
+| **Rail network**: 461 mapped segments, drawn dashed, with the source's electrified and multiple-track flags in the popup — no line names, because the source has none | `data/themes/railways.geojson` |
+| **Airports**: 51 with an IATA or GPS code, labelled by code and searchable by name or code | `data/themes/airports.geojson` |
+| **Urban areas**: 671 built-up footprints with the source's own area in km² — a physical footprint, not a municipal boundary | `data/themes/urban-areas.geojson` |
+| **Coalfields**: 62 basinal areas, coloured by the age the source records (Gondwana or Tertiary) | `data/themes/coalfields.geojson` |
+| **Coal blocks**: 1,060 blocks with coalfield, exploration status, resource and allotted company in the popup | `data/themes/coal-blocks.geojson` |
+| **Mineral deposits**: 476 deposits coloured by commodity, with metallogenic belt, reserve and grade | `data/themes/mineral-deposits.geojson` |
+| **Oil & gas blocks**: 810 blocks and fields — auction rounds, nomination, PEL/PML and producing — coloured onland against offshore, with basin and operator | `data/themes/hydrocarbon-blocks.geojson` |
+| **Critical minerals**: 590 recorded localities for lithium, rare earths, copper and the rest of the GSI list | `data/themes/critical-minerals.geojson` |
+| **Reference overlays strip** inside the Maps+, Economy and History drawers: states, rivers, capitals, the Tropic, the IST meridian and the graticule, without leaving the drawer | `assets/js/thematic.js` |
 | **Geographical** relief toggle: hillshade + 3D terrain from AWS Terrain Tiles, with an elevation key and rivers | `assets/js/layers.js` |
 | On-map controls: zoom in/out, pan lock, reset to India, and a live scale + context bar (`1.0× · 250 km · National overview`) | `assets/js/app.js` |
-| Layer drawer on the right with a `Filter layers…` box, per-group counts and five presets | `index.html`, `assets/js/app.js` |
-| Options menu (theme, label size, user guide, copy link) and a boot-failure banner with Retry | `index.html`, `assets/js/app.js` |
+| Layer drawer on the right with a `Filter layers…` box, **collapsible groups** (each with a master *All* switch and a live `on/total` count), **Expand/Collapse all**, and nine presets — 35 layer switches in all | `index.html`, `assets/js/app.js` |
+| Options menu (theme, label size, user guide, copy link) and a boot banner that names the actual failure — module, basemap, container or data — with a Retry that rebuilds only what failed and falls back to a plain background when the basemap host is down | `index.html`, `assets/js/app.js` |
 | Tropic of Cancer 23.5°N, IST meridian 82.5°E, lat/lon graticule | generated in `assets/js/layers.js` |
 | Three themes (Light / Atlas / Dark), label sizes A / A+ / A++ | `assets/css/style.css`, `assets/js/app.js` |
 | Measure distance (great-circle, multi-point) and freehand notes (pen, highlighter, eraser, undo, save PNG) | `assets/js/tools.js` |
+| **World physical features**: seven layers — rivers (1:50m), lakes (420 largest), peaks (644), **volcanoes** (1,215, Smithsonian GVP), seas and gulfs (199), straits and channels (73) and ocean deeps below 7,000 m (59) | `assets/js/world-physical.js`, `data/world/` |
 | **World atlas**: 242 countries, choropleths (population, GDP, GDP per person, income group, continent), 12 geopolitical blocs, the five latitude/longitude reference lines, per-country dossiers and a searchable country list | `assets/js/world.js`, `data/world/` |
-| Shareable views: `#/explore?layers=…&s=kerala&z=5.4` and `#/world?metric=pop&bloc=brics`, plus a **share** button and *Copy link to this view* | `assets/js/router.js`, `assets/js/app.js` |
+| Shareable views: `#/explore?layers=…&s=kerala&z=5.4` and `#/world?metric=pop&bloc=brics`, plus a **share** button and *Copy link to this view*. The back button walks views (modes, maps, states) because discrete changes are pushed to history; camera moves are not | `assets/js/router.js`, `assets/js/app.js` |
+| **Real paths**: `/economy/rice-production` and `/explore/kerala` are generated stub pages with their own title, description and canonical link, so a shared link is readable and indexable. `404.html` routes anything without a stub back into the atlas | `scripts/build-routes.py`, `404.html`, `assets/js/router.js` |
+| **Four navigation destinations** — Explore, Thematic Atlas (Maps+, Economy, History & Art as sub-modes), Practice, World — kept separate from the **tool dock** (Search / Layers / Study / Measure / Notes / More), so "what am I studying?" never looks like "what am I doing on this map?" | `index.html`, `assets/js/app.js` |
+| **Feature card**: clicking any mapped feature, any search result or any dossier opens a panel with that feature's own facts and two links — the Wikipedia article for the name, and a plain web search when the name is a code | `assets/js/feature-card.js` |
+| One legend card for every series, grouped per layer with units, vintage and the caveat that matters, and a three-step first-run tour that acts on the map | `index.html`, `assets/js/legend.js`, `assets/js/tour.js` |
+| One **icon family** in a single inline sprite (24 px grid, 1.75 stroke) — see `docs/ICON-SYSTEM.md` | `index.html`, `docs/ICON-SYSTEM.md` |
 | Default **Atlas** theme with DM Sans, frosted glass panels and semantic accent colours (relief, tools, warnings) | `assets/css/style.css` |
 | User guide: three tabs (controls, study workflow, world & sharing) with *don't show on startup* | `index.html`, `assets/js/app.js` |
 
-Every checkbox in the drawer now loads a real file. Three overlays are still on the
-roadmap, listed under *Not built yet* in the drawer rather than as dead checkboxes:
-dams & canals, mountain passes, and UNESCO World Heritage sites. Each needs a source
-this project can verify; adding one is one GeoJSON file and one `addLayer` call — see
+Every checkbox in the drawer loads a real file, and every one of them has a live
+provenance record in `data/meta/provenance.json` — that record is the gate, so a
+missing file can never turn into a dead checkbox. The seven UPSC overlays (mountain
+passes 35, dams 37, tiger reserves 58, biosphere reserves 18, UNESCO sites 45, ports
+and waterways 20, places in news 36) and the world physical layer (59) are all live.
+
+Adding one is one GeoJSON file, one `addLayer` call and one provenance record — see
 *Adding a thematic layer* below.
 
 ## Repository layout
@@ -65,33 +97,47 @@ map/
 │       ├── tools.js              measure + notes canvas
 │       └── app.js                boot, modes, theme, breadcrumbs, deep links, wiring
 ├── data/
-│   ├── india-states.geojson      36 dissolved state/UT polygons (107 KB)
+│   ├── india-states.geojson      36 dissolved state/UT polygons (860 KB)
 │   ├── districts/
 │   │   ├── _index.json           name → slug → file → districts → bbox
-│   │   └── <slug>.geojson        36 files, 508 KB in total
-│   ├── notes/states-notes.json   study notes keyed by Census st_code
+│   │   └── <slug>.geojson        36 files, 1,459 KB in total (787 districts)
+│   ├── notes/
+│   │   ├── states-notes.json     study notes keyed by Census st_code
+│   │   ├── districts-notes.json  district notes keyed by dt_code (150 districts)
+│   │   └── state-psc/<st_code>.json  five state-PSC deep-dive packs
 │   ├── meta/
 │   │   ├── indicators.json       districts + mapped area, computed from geometry
 │   │   ├── capitals.json         42 capital points
-│   │   └── search-index.json     760 search rows
+│   │   ├── search-index.json     823 search rows (36 states + 787 districts)
+│   │   ├── questions.json        337 questions, answers keyed on codes
+│   │   ├── feature-ids.json      780 stable ids for rivers, ranges, parks, wetlands, capitals
+│   │   ├── district-codes.json   the dt_code registry (787 entries)
+│   │   └── provenance.json       per-layer source, licence, vintage, count basis, limitations
 │   ├── world/
 │   │   ├── countries.geojson     242 countries + population, GDP, income group (0.6 MB)
 │   │   ├── blocs.json            12 groupings with members, partners and sources
 │   │   └── meta.json             counts, years, source for the panel footer
 │   ├── themes/
 │   │   └── rivers.geojson        40 rivers, clipped to India (97 KB)
-│   └── raw/india-districts.geojson   the one download everything derives from
-├── schemas/                      JSON Schemas for every data file (Phase 8)
-├── tests/                        Playwright smoke tests, desktop + mobile
-├── .github/workflows/            validation, Lighthouse, weekly link check
+│   └── raw/india-districts.geojson   the one download everything derives from (787 districts)
 └── scripts/
+    ├── rebuild-boundaries.py     per-state GeoJSON → national file + dt_code registry
     ├── build-data.py             the boundary + notes data layer, in one command
     ├── build-rivers.py           Natural Earth rivers → clipped, merged, simplified
     ├── build-extra-layers.py     highways, parks, Ramsar, ranges, glaciers
+    ├── build-parity-layers.py    cities, peaks, physiographic and maritime zones,
+    │                             international borders, coastline, railways,
+    │                             airports, urban areas (Natural Earth)
+    ├── build-ngdr-layers.py      coalfields, coal blocks, mineral deposits,
+    │                             oil and gas blocks, critical minerals (NGDR/GSI)
+    ├── build-world-physical.py   world rivers, lakes, peaks, volcanoes, seas,
+    │                             straits, ocean deeps + subcontinent lakes
     ├── build-world.py            countries + bloc membership for the World mode
-    ├── validate.mjs              schemas + data invariants (npm run validate)
-    ├── check-links.mjs           every cited source URL still answers
-    └── serve.mjs                 dependency-free static server for local checks
+    ├── build-feature-ids.py      stable fids for rivers, ranges, parks, wetlands, capitals
+    ├── build-questions.py        the question bank, with derived answers
+    ├── build-district-notes.py   district notes from the atlas's own layers + curated table
+    ├── audit-data.py             structural validation (exit 1 on any failure)
+    └── audit-counts.py           every count the UI shows vs the file behind it
 ```
 
 The split is deliberate: geometry lives in `data/`, facts live in `data/notes/` and
@@ -100,19 +146,41 @@ multi-megabyte coordinate file.
 
 ## Rebuilding the data layer
 
-One national district file goes in, everything else comes out:
+Per-state district files go in, everything else comes out:
 
 ```bash
-curl -L -o data/raw/india-districts.geojson \
-  https://cdn.jsdelivr.net/gh/udit-001/india-maps-data@2884453/geojson/india.geojson
+# 1. fetch the 36 per-state district files from the boundary source
+mkdir -p boundaries
+for s in andhra-pradesh assam bihar ... ; do
+  curl -sL -o "boundaries/$s.geojson" \
+    "https://raw.githubusercontent.com/.../geojson/states/$s.geojson"
+done
 
 pip install shapely
+
+# 2. merge, assign dt_codes, repair invalid rings
+python3 scripts/rebuild-boundaries.py boundaries
+
+# 3. dissolve, index, search index, indicators
 python3 scripts/build-data.py data/raw/india-districts.geojson
+
+# 4. regenerate everything keyed on the new codes
+python3 scripts/build-feature-ids.py
+python3 scripts/build-questions.py
+python3 scripts/build-district-notes.py
+
+# 5. prove it
+python3 scripts/audit-data.py
+python3 scripts/audit-counts.py
 ```
+
+`rebuild-boundaries.py` keeps the `dt_code` a district already had, so notes, quiz
+answers and deep links survive a boundary refresh. It mints new codes only for
+districts that are genuinely new, and it never hands out a code twice.
 
 The script:
 
-1. groups the 760 district features by `st_nm` and writes one minified file per state;
+1. groups the 787 district features by `st_nm` and writes one minified file per state;
 2. merges districts that arrive as several polygons (and drops nameless features),
    so the district count in the panel matches the polygons on the map;
 3. dissolves each state's districts into a single outline — the state border is
@@ -162,6 +230,21 @@ curl -sL -o /tmp/ne/ne_10m_geography_regions_polys.json \
 curl -sL -o /tmp/ne/ne_10m_glaciated_areas.json \
   https://cdn.jsdelivr.net/gh/martynafford/natural-earth-geojson/10m/physical/ne_10m_glaciated_areas.json
 
+# Cities, peaks, physiographic and maritime zones, borders and coastline
+# (Natural Earth 1:10m/50m, public domain)
+curl -sL -o /tmp/ne/ne_10m_populated_places_simple.geojson \
+  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson
+curl -sL -o /tmp/ne/ne_10m_geography_regions_elevation_points.geojson \
+  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_regions_elevation_points.geojson
+curl -sL -o /tmp/ne/ne_10m_geography_regions_polys.geojson \
+  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_regions_polys.geojson
+curl -sL -o /tmp/ne/ne_10m_geography_marine_polys.geojson \
+  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson
+curl -sL -o /tmp/ne/ne_10m_coastline.geojson \
+  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_coastline.geojson
+
+python3 scripts/build-parity-layers.py --src /tmp/ne           # all six
+
 python3 scripts/build-extra-layers.py --src /tmp/ne            # all five
 python3 scripts/build-extra-layers.py --src /tmp/ne --only parks,ramsar
 ```
@@ -190,6 +273,34 @@ the World panel shows when you select it.
 Population and GDP are Natural Earth's own estimates (2019 vintage, `POP_EST` and
 `GDP_MD`). They are fine for a rank-shaded choropleth and wrong for quoting as current
 figures — the panel says so.
+
+## Simplifying the boundary files
+
+```bash
+npm i -g mapshaper                       # the one build step outside Python
+python3 scripts/simplify-geo.py          # states, parks, highways, rivers, ramsar, glaciers, ranges
+python3 scripts/simplify-geo.py --check  # report the sizes, write nothing
+```
+
+The states file was 297 KB gzipped and sat on the critical path before the atlas
+was usable. It is now about 102 KB: each shared border is stored once (through
+TopoJSON), coordinates are quantized to about 11 m, and the vertex count is cut
+back. The script checks every feature afterwards and writes any feature that lost
+more than 2 % of its area (0.4 km² sanctuaries, short road segments) from the
+original, quantized only — so Lakshadweep and Chandigarh keep their shape while
+Rajasthan loses most of its vertices. Run `scripts/audit-data.py` afterwards: the
+feature counts and codes must not move.
+
+## Generating the real paths
+
+```bash
+python3 scripts/build-routes.py           # /economy/rice-production, /explore/kerala, …
+```
+
+One stub page per thematic map and per state/UT: title, description, canonical
+link and a redirect into the atlas. Regenerate it whenever the catalog or the
+district index changes; `router.fromPath()` is the reader and `404.html` is the
+fallback.
 
 ## Run it locally
 
@@ -265,12 +376,12 @@ its own source note — a soil map without its classification is decoration.
 
 ## Data sources and attribution
 
-- **Boundaries** — India district boundaries from
-  [udit-001/india-maps-data](https://github.com/udit-001/india-maps-data), curated from
-  public sources (largely DataMeet / Survey of India outlines, CC BY 4.0). The repository
-  carries no licence file, so treat the boundaries as *derived from public sources* and
-  verify before republishing. If you want an unambiguous licence, rebuild from
-  [DataMeet maps](https://github.com/datameet/maps) (CC BY 4.0) with the same script.
+- **Boundaries** — 36 states/UTs and 787 districts from
+  [vardhan-maps](https://www.npmjs.com/package/vardhan-maps) 0.21.0: OSM-derived, with
+  editorial patches toward the Government of India depiction. Code MIT, **data ODbL
+  1.0**, which is why every page carries "© OpenStreetMap contributors". Rebuilt and
+  re-coded by `scripts/rebuild-boundaries.py`; see `docs/DATA-AUDIT.md` for the district
+  counts against the Local Government Directory and the three-district gap.
 - **Basemap** — [OpenFreeMap](https://openfreemap.org), styles from OpenMapTiles, data
   © OpenStreetMap contributors. No API key, no request limit.
 - **Border depiction** — corrected in the browser by
