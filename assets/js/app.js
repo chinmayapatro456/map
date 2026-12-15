@@ -269,6 +269,11 @@ async function bootOnce() {
       /* the overlay rows are built from the register on every successful boot:
          a retry after a failed register fetch has to bring them back */
       loadUpscLayers();
+      /* the news filter only draws once its own file is in, and it stays hidden
+         until the reader turns the layer on */
+      import('./news-filter.js').then((m) => m.initNewsFilter()).catch((err) => {
+        console.warn('news filter', err);
+      });
     } catch (err) {
       console.error(err);
       bootFail('data', err && err.message ? err.message : '');

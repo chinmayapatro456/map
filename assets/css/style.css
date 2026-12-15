@@ -2691,3 +2691,38 @@ body.is-blind-map.is-peeking .maplibregl-canvas { opacity: 1; }
 .presets { scroll-snap-type: x proximity; }
 .presets .chip { scroll-snap-align: start; }
 .presets .chip.quiet { box-shadow: -16px 0 14px -6px var(--panel-solid); }
+
+/* ==========================================================================
+   Places in the news — the filter bar under the UPSC overlay rows. Three
+   selects and a reset, sized to sit inside the drawer without crowding it.
+   ========================================================================== */
+.news-filter {
+  margin: 10px 0 2px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-solid);
+}
+.news-filter .nf-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 8px; margin-bottom: 8px; font-size: 12px;
+}
+.news-filter .nf-head b { font-weight: 600; color: var(--ink); }
+.news-filter #news-filter-count { font-size: 11px; color: var(--muted); }
+.news-filter .nf-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.news-filter label {
+  display: flex; flex-direction: column; gap: 3px;
+  font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+}
+.news-filter select {
+  font: inherit; font-size: 12px; padding: 4px 6px; max-width: 168px;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel-solid); color: var(--ink);
+}
+.news-filter select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.news-filter .nf-reset {
+  font: inherit; font-size: 11.5px; padding: 5px 10px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--ink);
+}
+.news-filter .nf-reset:hover { border-color: var(--accent); color: var(--accent); }
