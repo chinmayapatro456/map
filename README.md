@@ -15,6 +15,9 @@ This is an independent personal study project, not affiliated with that site.
 | Feature | Where it lives |
 |---|---|
 | Full-screen map, pan/zoom, scale bar, zoom readout | `index.html`, `assets/js/app.js` |
+| **A base map the atlas owns**: sea background, land fill and coast from the 241 countries already in `data/world/`, with neighbour-country and sea names drawn when the tile host is unreachable — so a basemap outage degrades to a real map instead of a cream wireframe | `assets/js/basemap.js` |
+| **Header breadcrumb** naming the map actually painted (`India › Maps+ › Population density`), refreshed by a `bm:activemap` event rather than by polling | `assets/js/app.js`, `assets/js/layers.js` |
+| **Era scrubber** in History & Art: `‹` and `›` walk the six collections in the order they happened, oldest first | `assets/js/app.js`, `data/history/sites.json` |
 | 36 state/UT polygons, hover highlight, one label per state | `data/india-states.geojson`, `assets/js/layers.js` |
 | Click a state → zoom, breadcrumb, districts, study panel | `assets/js/study-panel.js` |
 | 787 districts in 36 per-state files, loaded only when clicked, with a boundary-vintage badge | `data/districts/*.geojson` |
@@ -46,6 +49,7 @@ This is an independent personal study project, not affiliated with that site.
 | **Urban areas**: 671 built-up footprints with the source's own area in km² — a physical footprint, not a municipal boundary | `data/themes/urban-areas.geojson` |
 | **Coalfields**: 62 basinal areas, coloured by the age the source records (Gondwana or Tertiary) | `data/themes/coalfields.geojson` |
 | **Coal blocks**: 1,060 blocks with coalfield, exploration status, resource and allotted company in the popup | `data/themes/coal-blocks.geojson` |
+| **Commodity families**: 27 switches that narrow the mining layers — 14 mineral families (Iron ore 78, Copper 104, Bauxite 50 …), 8 critical-mineral families and the 5 coal-block categories. One source, one layer, one filter: the parent row means everything, a family means only that | `assets/js/commodity-groups.js`, `assets/js/layers.js` |
 | **Mineral deposits**: 476 deposits coloured by commodity, with metallogenic belt, reserve and grade | `data/themes/mineral-deposits.geojson` |
 | **Oil & gas blocks**: 810 blocks and fields — auction rounds, nomination, PEL/PML and producing — coloured onland against offshore, with basin and operator | `data/themes/hydrocarbon-blocks.geojson` |
 | **Critical minerals**: 590 recorded localities for lithium, rare earths, copper and the rest of the GSI list | `data/themes/critical-minerals.geojson` |

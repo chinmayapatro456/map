@@ -15,7 +15,12 @@ import { initTools, toggleMeasure, toggleNotes, notesCanvas, toggleBlankMap, pee
 import * as sources from './sources.js';   /* PHASE-3: data & sources modal */
 import * as legend from './legend.js';     /* one legend card for every series */
 import * as tour from './tour.js';         /* the 3-step first-run tour */
-import { initQuizUI } from './quiz-ui.js';
+import * as basemap from './basemap.js';    /* the sea and land the atlas owns */
+import { MINERAL_GROUPS, CRITICAL_GROUPS, COAL_GROUPS } from './commodity-groups.js';
+/* quiz-ui.js wires itself on import and publishes `app.quiz`; it has no named
+   exports, so this must be a side-effect import. Importing a name that does not
+   exist throws at module-evaluation time and takes the whole app down with it. */
+import './quiz-ui.js';
 import { initPWA, rememberLayer } from './pwa.js';
 import { initA11y } from './a11y.js';
 
@@ -110,9 +115,9 @@ const BASEMAP_FALLBACK = {
 };
 
 const FALLBACK_BG = {
-  light: '#eef2f7',
-  atlas: '#efe4cf',
-  dark: '#080d15',
+  light: '#d9e7f4',
+  atlas: '#cfe1f2',
+  dark: '#0b1520',
 };
 
 function fallbackStyle(theme) {
@@ -242,9 +247,12 @@ async function bootOnce() {
 
   map.on('load', async () => {
     app.mapLoaded = true;
+    /* the sea and the land go on before anything else, so the atlas always
+       stands on a map rather than on a blank rectangle — see basemap.js */
+    await basemap.addBase(map, app.theme, { degraded: app.basemapDegraded });
     if (app.basemapDegraded) {
       /* the map works; say what is missing rather than pretending it is fine */
-      setStatus('Basemap unavailable — showing the atlas on a plain background.');
+      setStatus('Basemap unavailable — drawing the atlas from its own boundaries.');
       setTimeout(() => setStatus(''), 6000);
     }
     try {
@@ -546,11 +554,24 @@ async function setMode(mode, opts = {}) {
       thematic.clearSites();
       layers.setNumeric('none', null);
       thematic.renderActiveBar();
+      thematic.resetMapInfo();
     }
     if (thematicMode) renderThematicPanel(mode);
     layers.applyVisibility();
     if (changed && !opts.keepCamera) {
       app.map.fitBounds(INDIA_BOUNDS, { padding: layers.fitPadding(20), duration: 700 });
+    }
+  }
+
+  /* The draft opens Maps+ on a painted map. So does this — after the block
+     above has cleared the previous mode's paint, or it would clear this too:
+     the first catalogue map of the mode, applied only when nothing is painted,
+     so a reader who has already chosen a map keeps it. */
+  if (mode === 'mapsplus' && !app.activeMap && app.ready) {
+    const first = (app.catalog.maps || []).find((m) => m.mode === 'mapsplus' && m.kind !== 'unavailable');
+    if (first) {
+      thematic.applyMap(first);
+      if (app.hooks.refreshHash) app.hooks.refreshHash();
     }
   }
 
@@ -560,6 +581,7 @@ async function setMode(mode, opts = {}) {
   syncFreshDots();
   setTitle(null);
   syncModeMarker(mode);
+  syncEraBar(mode);
   /* the fit is animated, so describe the view once it has landed */
   if (!opts.silent) setTimeout(() => writeHash({ push: true }), 950);
 }
@@ -642,8 +664,10 @@ async function setTheme(name) {
   const reachable = await probeStyle(wanted);
   app.basemapDegraded = !reachable;
   app.map.setStyle(reachable ? wanted : fallbackStyle(name));
+  /* a style swap throws away every source, so the base goes back on */
+  await basemap.reapply(app.map, name, { degraded: !reachable });
   if (!reachable) {
-    setStatus('Basemap unavailable — the atlas is running on a plain background.');
+    setStatus('Basemap unavailable — drawing the atlas from its own boundaries.');
     setTimeout(() => setStatus(''), 5000);
   }
 }
@@ -951,6 +975,13 @@ const ENSURERS = {
   'climate-zones': () => layers.ensureClimateZones(),
   'power-plants': () => layers.ensurePowerPlants(),
 };
+
+/* A commodity family has no file of its own: it filters its parent's source,
+   so ticking "Copper" fetches mineral-deposits.geojson once, exactly as ticking
+   the parent would. */
+MINERAL_GROUPS.forEach((g) => { ENSURERS[g.key] = () => layers.ensureMineralDeposits(); });
+CRITICAL_GROUPS.forEach((g) => { ENSURERS[g.key] = () => layers.ensureCriticalMinerals(); });
+COAL_GROUPS.forEach((g) => { ENSURERS[g.key] = () => layers.ensureCoalBlocks(); });
 
 async function ensureFor(keys) {
   const jobs = [];
@@ -1540,23 +1571,102 @@ function wireFeedback() {
 /* Four destinations, and the reader should always be able to say which one
    they are in without looking for a highlighted tab. */
 const MODE_MARK = {
-  explore: ['National atlas', 'States, districts and every layer'],
-  mapsplus: ['Maps+', 'Physical and thematic maps of India'],
-  economy: ['Economy', 'Crops, minerals, power and people'],
-  history: ['History & Art', 'Sites, eras and heritage collections'],
-  world: ['World atlas', '242 countries, twelve blocs'],
+  explore: 'Explore',
+  mapsplus: 'Maps+',
+  economy: 'Economy',
+  history: 'History & Art',
+  world: 'World atlas',
 };
 
+/* The header answers "where am I, and what am I looking at?" with a path, not a
+   caption: India › Maps+ › Population density. The last segment is the map that
+   is actually painted, so the header can never describe a map the reader is not
+   looking at — layers.js fires bm:activemap on every change of shade. */
 function syncModeMarker(mode) {
   const el = document.getElementById('mode-marker');
   if (!el) return;
-  const t = MODE_MARK[mode];
-  if (!t) {
+  const where = MODE_MARK[mode];
+  if (!where) {
     el.hidden = true;
     return;
   }
-  el.innerHTML = '<b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span>';
+  const parts = ['India', where];
+  const map = app.activeMap;
+  const thematicMode = mode === 'mapsplus' || mode === 'economy' || mode === 'history';
+  if (thematicMode && map && map.title) parts.push(map.title);
+
+  el.innerHTML = parts
+    .map((p, i) => {
+      const last = i === parts.length - 1;
+      return '<span class="crumb' + (last ? ' is-current' : '') + '">' + esc(p) + '</span>';
+    })
+    .join('<span class="sep" aria-hidden="true">›</span>');
+  el.setAttribute('aria-label', 'You are here: ' + parts.join(' › '));
   el.hidden = false;
+}
+
+document.addEventListener('bm:activemap', () => syncModeMarker(app.mode));
+
+/* ---------------------------------------------------------- the era scrubber */
+/* The draft walks History & Art by century, not by checkbox. Six collections in
+   the order they happened, one step at a time; each step draws that collection
+   and says what it is, so "which came first?" is answered by the control rather
+   than by reading six era strings. */
+const eraState = { i: -1 };
+
+function renderEraBar() {
+  const bar = document.getElementById('era-bar');
+  if (!bar || bar.hidden) return;
+  const eras = thematic.historyEras();
+  const name = document.getElementById('era-name');
+  const years = document.getElementById('era-years');
+  const prev = document.getElementById('era-prev');
+  const next = document.getElementById('era-next');
+  const cur = eras[eraState.i];
+  if (!name || !years) return;
+  if (!cur) {
+    name.textContent = 'Walk the eras';
+    years.textContent = eras.length ? eras.length + ' collections, oldest first' : '';
+  } else {
+    name.textContent = cur.title;
+    years.textContent = cur.era + ' · ' + cur.count + ' sites';
+  }
+  if (prev) prev.disabled = eraState.i <= 0;
+  if (next) next.disabled = eraState.i >= eras.length - 1;
+}
+
+function stepEra(delta) {
+  const eras = thematic.historyEras();
+  if (!eras.length) return;
+  const from = eraState.i < 0 ? (delta > 0 ? -1 : eras.length) : eraState.i;
+  const i = Math.min(eras.length - 1, Math.max(0, from + delta));
+  if (i === eraState.i) return;
+  eraState.i = i;
+  thematic.setSiteCollections([eras[i].key]);
+  thematic.refreshHistoryPanel();
+  renderEraBar();
+  if (app.hooks.refreshHash) app.hooks.refreshHash();
+}
+
+function wireEraBar() {
+  document.getElementById('era-prev')?.addEventListener('click', () => stepEra(-1));
+  document.getElementById('era-next')?.addEventListener('click', () => stepEra(1));
+  renderEraBar();
+}
+
+/* the bar belongs to History & Art, and it must not claim an era the drawer has
+   since switched off */
+function syncEraBar(mode) {
+  const bar = document.getElementById('era-bar');
+  if (!bar) return;
+  const inHistory = mode === 'history';
+  bar.hidden = !inHistory;
+  if (!inHistory) return;
+  const active = app.sitesActive || [];
+  const eras = thematic.historyEras();
+  const only = active.length === 1 ? eras.findIndex((e) => e.key === active[0]) : -1;
+  eraState.i = only;
+  renderEraBar();
 }
 
 /* --------------------------------------------------- the Thematic Atlas menu */
@@ -2127,6 +2237,7 @@ function wireUI() {
   on('opt-relief', () => document.getElementById('relief-toggle')?.click());
   on('opt-blank', () => setBlankMap(!app.blank));
   wireFeedback();
+  wireEraBar();
 
   /* layer counts are visual only in the markup; announce them (WCAG 1.3.1) */
   document.querySelectorAll('#layers .group').forEach((g) => {
@@ -2145,6 +2256,7 @@ function wireUI() {
   setTitle(null);
   syncLayerSummary();
   syncModeMarker(app.mode);
+  syncEraBar(app.mode);
 
   /* geographical relief */
   const relief = document.getElementById('relief-toggle');
