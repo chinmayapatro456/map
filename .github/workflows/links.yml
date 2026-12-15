@@ -1,0 +1,28 @@
+name: Source links
+
+# Link rot is the quiet way an atlas stops being trustworthy: the layer still
+# draws, but the source it cites has gone. This checks every URL in the data,
+# the page and the docs.
+#
+# Weekly rather than per-PR on purpose: a ministry site having a bad afternoon
+# should not block a data fix. Run it by hand before a release.
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Check cited source URLs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check every source URL
+        run: node scripts/check-links.mjs --strict

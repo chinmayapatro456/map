@@ -1,0 +1,15 @@
+# CODEOWNERS — who has to review what.
+# Phase 8 owns the gate; the data files are the ones a wrong edit does real damage in.
+
+*                                   @chinmayapatro456
+
+# data and the gate that protects it
+/schemas/                           @chinmayapatro456
+/scripts/validate.mjs               @chinmayapatro456
+/data/                              @chinmayapatro456
+/.github/workflows/                 @chinmayapatro456
+
+# shared files: small additive edits only, so they get a second look
+/index.html                         @chinmayapatro456
+/assets/js/state.js                 @chinmayapatro456
+/assets/js/layers.js                @chinmayapatro456

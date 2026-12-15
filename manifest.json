@@ -1,0 +1,57 @@
+{
+  "name": "Bharat Map — UPSC Atlas",
+  "short_name": "Bharat Map",
+  "description": "India educational atlas for UPSC CSE: 28 states and 8 union territories, 787 districts, rivers, ranges, glaciers, parks, Ramsar wetlands, world atlas and revision notes — offline capable.",
+  "id": "/map/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "browser"
+  ],
+  "orientation": "any",
+  "background_color": "#eef2f7",
+  "theme_color": "#0f766e",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "reference",
+    "navigation"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Practice",
+      "short_name": "Practice",
+      "description": "Open Practice mode and drill map questions",
+      "url": "./#/practice"
+    },
+    {
+      "name": "World atlas",
+      "short_name": "World",
+      "description": "242 countries, 12 blocs and reference lines",
+      "url": "./#/world"
+    }
+  ]
+}
