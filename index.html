@@ -240,6 +240,7 @@
       <button class="chip" data-preset="political" data-desc="States, union territories, districts, capitals and the 100 largest cities — the administrative frame.">Political</button>
       <button class="chip" data-preset="ecology" data-desc="Rivers, national parks and wildlife sanctuaries, Ramsar wetlands and biosphere reserves — environment and biodiversity.">Ecology</button>
       <button class="chip" data-preset="wetlands" data-desc="Ramsar wetlands and the UNESCO World Heritage sites, the two lists most often asked as 'how many and where'.">Wetlands &amp; UNESCO</button>
+      <button class="chip" data-preset="minerals" data-desc="Coalfields, mineral deposits and oil and gas blocks — the geology the Economy maps count the output of.">Coal &amp; minerals</button>
       <button class="chip" data-preset="borders" data-desc="National Highways, the international border with each neighbour, and the coastline — movement and the edge of the territory.">Roads &amp; borders</button>
       <button class="chip" data-preset="upsc" data-desc="Passes, dams, tiger reserves, biosphere reserves, UNESCO sites, ports and places in news.">UPSC high-yield</button>
       <button class="chip" data-preset="grids" data-desc="Tropic of Cancer, the IST meridian and the graticule — latitude and longitude practice.">Grids</button>
@@ -361,6 +362,30 @@
     </section>
 
 
+    <section class="group" data-group="mining">
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-mining">
+          <svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg>
+          <span class="group-title">Coal, minerals &amp; oil</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <label class="group-all" title="Turn every layer in this group on or off">
+          <input type="checkbox" data-all="mining" aria-label="All layers in Coal, minerals and oil" />
+          <span>All</span>
+        </label>
+      </div>
+      <div class="group-rows" id="grp-mining">
+        <label class="row"><input type="checkbox" data-layer="coalfields" /><i class="sw sw-special" aria-hidden="true"></i><span class="row-name">Coalfields (basinal areas)</span><span class="tag">62</span></label>
+        <label class="row"><input type="checkbox" data-layer="coal-blocks" /><i class="sw sw-line" aria-hidden="true"></i><span class="row-name">Coal blocks</span><span class="tag">1,060</span></label>
+        <label class="row"><input type="checkbox" data-layer="mineral-deposits" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Mineral deposits</span><span class="tag">476</span></label>
+        <label class="row"><input type="checkbox" data-layer="hydrocarbon-blocks" /><i class="sw sw-area" aria-hidden="true"></i><span class="row-name">Oil &amp; gas blocks</span><span class="tag">810</span></label>
+        <label class="row"><input type="checkbox" data-layer="critical-minerals" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Critical minerals</span><span class="tag">590</span></label>
+        <p class="layer-note">Geological Survey of India data from the National Geoscience Data Repository, redistributed CC0. Coalfields are coloured by the age the source gives them — Gondwana (Permian) or Tertiary. Hover any feature for its coalfield, commodity, reserve or basin.</p>
+        <p class="layer-note"><b>Where the seam is, not how much is mined.</b> These are the source's own block and deposit records, not a production series: for production by state use the <strong>Economy</strong> mode.</p>
+      </div>
+    </section>
+
     <section class="group" data-group="borders">
       <div class="group-head">
         <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-borders">
@@ -480,7 +505,7 @@
     <p class="foot-note">Shading numbers are computed from the boundary file itself.</p>
     <p class="foot-note" id="vintage-badge">Districts: <b>787</b> mapped · Local Government Directory listed 790 on 13 Dec 2026 · boundaries 2026 vintage, OSM-derived. <button class="linkish" data-open-sources>Data &amp; sources</button></p>
     <footer class="drawer-foot">
-      <span id="build-stamp">Updated 15 Dec 2026 · build 9</span>
+      <span id="build-stamp">Updated 15 Dec 2026 · build 10</span>
       <button class="linkish" id="drawer-feedback">Report a mistake</button>
     </footer>
   </div>

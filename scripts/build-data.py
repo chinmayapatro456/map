@@ -332,6 +332,41 @@ def search_index(root):
             }
         )
 
+    # --- the NGDR layers: coalfields, deposits and critical minerals -------
+    # Coal blocks and oil and gas blocks are left out on purpose: their names are
+    # block codes ("CB-ONHP-2017/7", "GK-DW-1"), which no reader searches for, and
+    # 1,870 of them would double the size of a file fetched at boot.
+    for key, group, label, file, extra in [
+        ("coalfields", "coalfield", "Coalfield", "coalfields", ("origin",)),
+        ("mineral-deposits", "mineral", "Mineral deposit", "mineral-deposits", ("commodity", "state")),
+        ("critical-minerals", "critical", "Critical mineral", "critical-minerals", ("commodity", "state")),
+    ]:
+        geo = load_json("data/themes/" + file + ".geojson") or {"features": []}
+        for f in geo["features"]:
+            p = f["properties"] or {}
+            name = (p.get("name") or "").strip()
+            if not name:
+                continue
+            g = f.get("geometry") or {}
+            bits = [label] + [p.get(k) for k in extra]
+            entry = {
+                "name": name,
+                "type": "layer-feature",
+                "group": group,
+                "sub": " · ".join([x for x in bits if x]),
+                "layer": key,
+            }
+            if g.get("type") == "Point":
+                lon, lat = g["coordinates"][:2]
+                entry["center"] = [round(lon, 4), round(lat, 4)]
+            else:
+                bb = bbox_any(g)
+                if not bb:
+                    continue
+                entry["bbox"] = bb
+                entry["center"] = centre_of(bb)
+            entries.append(entry)
+
     # --- the Sprint-2 Explore layers --------------------------------------
     for key, group, label, file in [
         ("cities", "city", "Major city", "major-cities"),
@@ -444,7 +479,8 @@ def write_search_index(root):
     for e in entries:
         counts[e["group"]] = counts.get(e["group"], 0) + 1
     order = ["state", "district", "river", "range", "park", "ramsar", "history", "world",
-             "city", "peak", "zone", "sea", "pass", "dam", "port", "news", "airport"]
+             "city", "peak", "zone", "sea", "pass", "dam", "port", "news", "airport",
+             "coalfield", "mineral", "critical"]
     print("search-index.json:", len(entries), "entries —",
           ", ".join(f"{counts.get(k, 0)} {k}" for k in order))
     print("  size:", round(os.path.getsize("data/meta/search-index.json") / 1024), "KB")

@@ -434,7 +434,8 @@
     "Districts per state counts the districts in this atlas, which is 3 fewer than the LGD total overall (Haryana, Ladakh).",
     "The thematic series are dated 2011-2025 depending on the field; the year is shown per map in the drawer, not in this file.",
     "A boundary rebuild updates `districts` and `area_km2` only — the other fields are carried over untouched by design.",
-    "forest_cover_km2 and forest_cover_pct now carry ISFR 2023 (published Dec 2024); rainfall_mm is new in this build."
+    "forest_cover_km2 and forest_cover_pct now carry ISFR 2023 (published Dec 2024); rainfall_mm is new in this build.",
+    "The seismic-zone series in data/meta/categories.json is the highest zone present in each state/UT, not a state-wide zone; its basis is recorded in that file’s _meta."
    ],
    "status": "live"
   },
@@ -886,6 +887,117 @@
     "No names: the polygons are unnamed in the source, so the Major cities layer is what names a place."
    ],
    "retrieved": "2026-12-15",
+   "status": "live"
+  },
+  "coalfields": {
+   "name": "Coalfields (basinal areas)",
+   "files": [
+    "data/themes/coalfields.geojson"
+   ],
+   "kind": "polygon",
+   "count": 62,
+   "count_basis": "Coalfield areas the source maps, each with the coalfield name and the age group it records (Gondwana or Tertiary)",
+   "source": "NGDR / Geological Survey of India coalfield basinal areas, rebuilt by scripts/build-ngdr-layers.py",
+   "vintage": "NGDR snapshot 2025-02, as redistributed",
+   "limitations": [
+    "The outline is the basinal area the source maps, not the lease boundary and not the extent of every seam inside it.",
+    "The source spells the field name in its own column (`coalfiled`), which is kept as published apart from capitalisation.",
+    "Areas are the source’s own figures; they are not a reserve and not a production figure."
+   ],
+   "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
+   "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "retrieved": "2026-12-15",
+   "as_of": "2026",
+   "status": "live"
+  },
+  "coal-blocks": {
+   "name": "Coal blocks",
+   "files": [
+    "data/themes/coal-blocks.geojson"
+   ],
+   "kind": "polygon",
+   "count": 1060,
+   "count_basis": "Coal blocks the source lists, with coalfield, category, exploration status, area, resource and allotted company",
+   "source": "NGDR / Geological Survey of India coal blocks, rebuilt by scripts/build-ngdr-layers.py",
+   "vintage": "NGDR snapshot 2025-02, as redistributed",
+   "limitations": [
+    "A block is an administrative exploration or mining unit, not a geological body: two blocks in one coalfield can carry very different resources.",
+    "The resource field is the source’s own number where it has one; a blank resource means the source is blank, not that the block holds nothing.",
+    "Block boundaries are generalised to about 400 m for the web."
+   ],
+   "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
+   "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "retrieved": "2026-12-15",
+   "as_of": "2026",
+   "status": "live"
+  },
+  "mineral-deposits": {
+   "name": "Mineral deposits",
+   "files": [
+    "data/themes/mineral-deposits.geojson"
+   ],
+   "kind": "point",
+   "count": 476,
+   "count_basis": "Deposits the source lists, each with a metallogenic belt, commodity, reserve, grade and host rock",
+   "source": "NGDR / Geological Survey of India mineral deposits, rebuilt by scripts/build-ngdr-layers.py",
+   "vintage": "NGDR snapshot 2025-02, as redistributed",
+   "limitations": [
+    "A point marks a deposit locality, not the extent of the ore body.",
+    "The commodity is the source’s chemical symbol or code; the popup shows both the name and the code so the two never drift.",
+    "Reserve and grade are copied as text from the source, including its own abbreviations (MT, g/t, %)."
+   ],
+   "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
+   "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "retrieved": "2026-12-15",
+   "as_of": "2026",
+   "status": "live"
+  },
+  "hydrocarbon-blocks": {
+   "name": "Oil & gas blocks",
+   "files": [
+    "data/themes/hydrocarbon-blocks.geojson"
+   ],
+   "kind": "polygon",
+   "count": 810,
+   "count_basis": "Oil and gas blocks and fields the source lists: auction rounds (NELP, OALP, HELP), nomination blocks, PEL and PML areas and producing fields",
+   "source": "NGDR / Directorate General of Hydrocarbons blocks, rebuilt by scripts/build-ngdr-layers.py",
+   "vintage": "NGDR snapshot 2025-02, as redistributed",
+   "limitations": [
+    "Blocks of different vintages are drawn together: a nomination block from the 1990s and an OALP block from 2019 sit in the same layer.",
+    "The source names its blocks in one of two columns; both are read, and a block with neither is named after its basin rather than dropped.",
+    "Basin names are the source’s abbreviations (\"Aa & Aafb\", \"Kg\"), kept as published.",
+    "A block boundary is a licence area, not a field outline or a reserve."
+   ],
+   "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
+   "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "retrieved": "2026-12-15",
+   "as_of": "2026",
+   "status": "live"
+  },
+  "critical-minerals": {
+   "name": "Critical minerals",
+   "files": [
+    "data/themes/critical-minerals.geojson"
+   ],
+   "kind": "point",
+   "count": 590,
+   "count_basis": "Critical-mineral localities the source lists, with commodity, resource, grade, host rock and age",
+   "source": "NGDR / Geological Survey of India critical mineral occurrences, rebuilt by scripts/build-ngdr-layers.py",
+   "vintage": "NGDR snapshot 2025-02, as redistributed",
+   "limitations": [
+    "An occurrence is a recorded locality, not a mine and not a reserve: most entries are prospects and indications.",
+    "The list follows the source’s own idea of \"critical\", which is the GSI list and not necessarily the Government of India’s 2023 list of 30 critical minerals.",
+    "Resource and grade are copied as text from the source, including its own qualifiers."
+   ],
+   "source_url": "https://github.com/ramSeraph/indian_land_features/releases/tag/mining",
+   "licence": "CC0-1.0 (NGDR / GSI), redistributed by DataMeet",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "retrieved": "2026-12-15",
+   "as_of": "2026",
    "status": "live"
   }
  }

@@ -1,7 +1,121 @@
 {
  "_meta": {
-  "note": "Categorical series, keyed by Census st_code, for maps that are classes rather than numbers (soil order, forest type, climate region). Empty today: no verifiable state-level table was found for the maps the report asks for, so nothing is filled in rather than guessed.",
-  "shape": { "23": { "soil_order": "Alfisols", "forest_type": "Tropical dry deciduous" } },
-  "add_one": "Put the classes here, add {id, mode, group, title, kind: 'category', key: 'soil_order', classes: [{label: 'Alfisols'}, ...]} to data/meta/catalog.json, and the drawer, the paint and the legend all follow."
+  "note": "Categorical series, keyed by Census st_code, for maps that are classes rather than numbers (seismic zone, soil order, forest type, climate region). `seismic_zone` is filled in; the rest stay empty rather than guessed.",
+  "shape": {
+   "23": {
+    "seismic_zone": "III",
+    "soil_order": "Alfisols"
+   }
+  },
+  "add_one": "Put the classes here, add {id, mode, group, title, kind: 'category', key: 'soil_order', classes: [{label: 'Alfisols'}, ...]} to data/meta/catalog.json, and the drawer, the paint and the legend all follow.",
+  "seismic_zone_note": "The HIGHEST seismic zone (IS 1893) that any part of the state or UT falls in, not the zone of the whole state: most large states span two or three zones. Basis: Press Information Bureau release of 5 February 2021 (PRID 1695612) giving the state- and area-wise breakdown of Zones II-V, read against the BIS zonation map. Where that release names a city rather than a state (Chandigarh), the city's zone is used; where it names neither (Puducherry, Dadra and Nagar Haveli and Daman and Diu), the zone of the state or coast that surrounds it is used and the map note says so. No state or UT has Zone II as its highest zone: the peninsular states that are largely Zone II all carry a Zone III patch."
+ },
+ "01": {
+  "seismic_zone": "V"
+ },
+ "02": {
+  "seismic_zone": "V"
+ },
+ "03": {
+  "seismic_zone": "IV"
+ },
+ "04": {
+  "seismic_zone": "IV"
+ },
+ "05": {
+  "seismic_zone": "V"
+ },
+ "06": {
+  "seismic_zone": "IV"
+ },
+ "07": {
+  "seismic_zone": "IV"
+ },
+ "08": {
+  "seismic_zone": "IV"
+ },
+ "09": {
+  "seismic_zone": "IV"
+ },
+ "10": {
+  "seismic_zone": "V"
+ },
+ "11": {
+  "seismic_zone": "IV"
+ },
+ "12": {
+  "seismic_zone": "V"
+ },
+ "13": {
+  "seismic_zone": "V"
+ },
+ "14": {
+  "seismic_zone": "V"
+ },
+ "15": {
+  "seismic_zone": "V"
+ },
+ "16": {
+  "seismic_zone": "V"
+ },
+ "17": {
+  "seismic_zone": "V"
+ },
+ "18": {
+  "seismic_zone": "V"
+ },
+ "19": {
+  "seismic_zone": "IV"
+ },
+ "20": {
+  "seismic_zone": "III"
+ },
+ "21": {
+  "seismic_zone": "III"
+ },
+ "22": {
+  "seismic_zone": "III"
+ },
+ "23": {
+  "seismic_zone": "III"
+ },
+ "24": {
+  "seismic_zone": "V"
+ },
+ "26": {
+  "seismic_zone": "III"
+ },
+ "27": {
+  "seismic_zone": "IV"
+ },
+ "29": {
+  "seismic_zone": "III"
+ },
+ "30": {
+  "seismic_zone": "III"
+ },
+ "31": {
+  "seismic_zone": "III"
+ },
+ "32": {
+  "seismic_zone": "III"
+ },
+ "33": {
+  "seismic_zone": "III"
+ },
+ "34": {
+  "seismic_zone": "III"
+ },
+ "35": {
+  "seismic_zone": "V"
+ },
+ "36": {
+  "seismic_zone": "III"
+ },
+ "37": {
+  "seismic_zone": "III"
+ },
+ "38": {
+  "seismic_zone": "IV"
  }
 }

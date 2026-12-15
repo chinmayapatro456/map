@@ -492,6 +492,14 @@ export function applyVisibility() {
   set('airport-label', app.layers.airports);
   set('urban-fill', app.layers['urban-areas']);
   set('urban-line', app.layers['urban-areas']);
+  set('coalfield-fill', app.layers.coalfields);
+  set('coalfield-line', app.layers.coalfields);
+  set('coalblock-line', app.layers['coal-blocks']);
+  set('mineral-dot', app.layers['mineral-deposits']);
+  set('mineral-label', app.layers['mineral-deposits']);
+  set('hydrocarbon-fill', app.layers['hydrocarbon-blocks']);
+  set('hydrocarbon-line', app.layers['hydrocarbon-blocks']);
+  set('critical-dot', app.layers['critical-minerals']);
   parksFilter();
 }
 
@@ -817,6 +825,49 @@ function overlayGroups() {
       title: 'Urban areas',
       classes: [{ color: P.special, label: 'Built-up area polygon' }],
       source: 'Natural Earth 1:10m urban areas',
+    });
+  }
+  if (on('coalfields')) {
+    g.push({
+      title: 'Coalfields',
+      classes: [
+        { color: P.special, label: 'Gondwana coalfield (Permian)' },
+        { color: P.rangeFill, label: 'Tertiary coalfield or lignite' },
+      ],
+      source: 'NGDR / GSI coalfield areas',
+      note: '62 coalfield areas; the age is the source\u2019s own `origin` field.',
+    });
+  }
+  if (on('coal-blocks')) {
+    g.push({
+      title: 'Coal blocks',
+      classes: [{ color: P.special, label: 'Exploration or mining block boundary' }],
+      source: 'NGDR / GSI coal blocks',
+      note: '1,060 blocks, each with its coalfield, status and resource in the popup.',
+    });
+  }
+  if (on('mineral-deposits')) {
+    g.push({
+      title: 'Mineral deposits',
+      classes: [{ color: P.range, label: 'Deposit, coloured by commodity group' }],
+      source: 'NGDR / GSI mineral deposits',
+    });
+  }
+  if (on('hydrocarbon-blocks')) {
+    g.push({
+      title: 'Oil & gas blocks',
+      classes: [
+        { color: P.river, label: 'Onland block' },
+        { color: P.glacier, label: 'Offshore or deepwater block' },
+      ],
+      source: 'NGDR / DGH hydrocarbon blocks',
+    });
+  }
+  if (on('critical-minerals')) {
+    g.push({
+      title: 'Critical minerals',
+      classes: [{ color: P.park, label: 'Lithium, rare earths, copper and other critical minerals' }],
+      source: 'NGDR / GSI critical mineral occurrences',
     });
   }
   if (on('intl-borders')) {
@@ -1601,6 +1652,180 @@ export async function ensureUrbanAreas() {
   applyVisibility();
 }
 
+
+/* --------------------------------------- coal, minerals, oil and criticals */
+/* Five layers from NGDR (Geological Survey of India), redistributed CC0 by
+   ramSeraph/indian_land_features and rebuilt by scripts/build-ngdr-layers.py.
+   They answer the question the Economy mode can only count: not how much a
+   state produces, but where the seam, the block and the deposit actually are. */
+
+/* coalfield areas, coloured by the age the source gives them */
+export async function ensureCoalfields() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('coalfields', '/themes/coalfields.geojson');
+  const P = pal();
+  newOverlay(m, 'coalfields', data);
+  const before = m.getLayer('states-fill') ? 'states-fill' : undefined;
+  if (!m.getLayer('coalfield-fill')) {
+    m.addLayer({
+      id: 'coalfield-fill', type: 'fill', source: 'coalfields',
+      paint: {
+        'fill-color': ['case', ['==', ['get', 'origin'], 'Gondwana'], P.special, P.rangeFill],
+        'fill-opacity': 0.3,
+      },
+    }, before);
+  }
+  if (!m.getLayer('coalfield-line')) {
+    m.addLayer({
+      id: 'coalfield-line', type: 'line', source: 'coalfields',
+      paint: { 'line-color': P.special, 'line-width': 1, 'line-opacity': 0.75 },
+    }, before);
+  }
+  bindHover(m, 'coalfield-fill', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' +
+    [esc(p.origin), p.area_km2 ? Number(p.area_km2).toLocaleString('en-IN') + ' km²' : '']
+      .filter(Boolean).join(' · ') + '</span>');
+  applyVisibility();
+}
+
+/* coal blocks: the boundaries the blocks were carved on, not the coalfield */
+export async function ensureCoalBlocks() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('coalBlocks', '/themes/coal-blocks.geojson');
+  const P = pal();
+  newOverlay(m, 'coal-blocks', data);
+  const before = m.getLayer('states-fill') ? 'states-fill' : undefined;
+  if (!m.getLayer('coalblock-line')) {
+    m.addLayer({
+      id: 'coalblock-line', type: 'line', source: 'coal-blocks',
+      paint: {
+        'line-color': P.special,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.5, 8, 1.2],
+        'line-opacity': 0.85,
+      },
+    }, before);
+  }
+  bindHover(m, 'coalblock-line', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' +
+    [esc(p.coalfield), esc(p.status), p.resources_mt ? Number(p.resources_mt).toLocaleString('en-IN') + ' MT' : '', esc(p.company)]
+      .filter(Boolean).join(' · ') + '</span>');
+  applyVisibility();
+}
+
+/* one colour per commodity family, so the map reads as belts rather than dots */
+function commodityColorExpr(P) {
+  return ['match', ['get', 'commodity'],
+    'Iron ore', '#b91c1c',
+    'Manganese', '#7c3aed',
+    'Copper', '#c2410c',
+    'Bauxite', '#a16207',
+    'Gold', '#ca8a04',
+    'Chromite', '#4f46e5',
+    'Lead', '#475569',
+    'Zinc', '#64748b',
+    'Lead-zinc', '#475569',
+    'Diamond', '#0f766e',
+    'Graphite', '#1f2937',
+    'Limestone', '#0ea5e9',
+    'Uranium', '#15803d',
+    'Lithium', '#be185d',
+    'Rare earths', '#9333ea',
+    P.range];
+}
+
+export async function ensureMineralDeposits() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('mineralDeposits', '/themes/mineral-deposits.geojson');
+  const P = pal();
+  newOverlay(m, 'mineral-deposits', data);
+  const before = beforeFirstSymbol(m);
+  if (!m.getLayer('mineral-dot')) {
+    m.addLayer({
+      id: 'mineral-dot', type: 'circle', source: 'mineral-deposits',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 2.4, 6, 3.8, 9, 5.4],
+        'circle-color': commodityColorExpr(P),
+        'circle-stroke-color': P.halo,
+        'circle-stroke-width': 1,
+      },
+    }, before);
+  }
+  if (!m.getLayer('mineral-label')) {
+    m.addLayer({
+      id: 'mineral-label', type: 'symbol', source: 'mineral-deposits',
+      minzoom: 6,
+      layout: {
+        'text-field': ['get', 'commodity'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 6, 9 * app.labelScale, 9, 11 * app.labelScale],
+        'text-font': LABEL_FONT,
+        'text-offset': [0, 0.8],
+        'text-anchor': 'top',
+        'text-allow-overlap': false,
+        'symbol-sort-key': 6,
+      },
+      paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 1.3 },
+    }, before);
+  }
+  bindHover(m, 'mineral-dot', (p) =>
+    '<strong>' + esc(p.name) + ' — ' + esc(p.commodity) + '</strong><br><span style="opacity:.7">' +
+    [esc(p.belt), esc(p.state), p.reserve ? 'Reserve ' + esc(p.reserve) : '', p.grade ? esc(p.grade) : '']
+      .filter(Boolean).join(' · ') + '</span>');
+  applyVisibility();
+}
+
+export async function ensureHydrocarbonBlocks() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('hydrocarbon', '/themes/hydrocarbon-blocks.geojson');
+  const P = pal();
+  newOverlay(m, 'hydrocarbon-blocks', data);
+  const before = m.getLayer('states-fill') ? 'states-fill' : undefined;
+  const offshore = ['any', ['==', ['get', 'where'], 'OFFSHORE'], ['==', ['get', 'where'], 'DEEPWATER'], ['==', ['get', 'where'], 'ULTRA DEEP']];
+  if (!m.getLayer('hydrocarbon-fill')) {
+    m.addLayer({
+      id: 'hydrocarbon-fill', type: 'fill', source: 'hydrocarbon-blocks',
+      paint: { 'fill-color': ['case', offshore, P.glacier, P.river], 'fill-opacity': 0.16 },
+    }, before);
+  }
+  if (!m.getLayer('hydrocarbon-line')) {
+    m.addLayer({
+      id: 'hydrocarbon-line', type: 'line', source: 'hydrocarbon-blocks',
+      paint: { 'line-color': ['case', offshore, P.glacier, P.river], 'line-width': 0.9, 'line-opacity': 0.7 },
+    }, before);
+  }
+  bindHover(m, 'hydrocarbon-fill', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' +
+    [esc(p.basin), esc(p.where), esc(p.operator), esc(p.round)].filter(Boolean).join(' · ') + '</span>');
+  applyVisibility();
+}
+
+export async function ensureCriticalMinerals() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('criticalMinerals', '/themes/critical-minerals.geojson');
+  const P = pal();
+  newOverlay(m, 'critical-minerals', data);
+  const before = beforeFirstSymbol(m);
+  if (!m.getLayer('critical-dot')) {
+    m.addLayer({
+      id: 'critical-dot', type: 'circle', source: 'critical-minerals',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 2.6, 6, 4, 9, 5.8],
+        'circle-color': commodityColorExpr(P),
+        'circle-stroke-color': P.halo,
+        'circle-stroke-width': 1,
+      },
+    }, before);
+  }
+  bindHover(m, 'critical-dot', (p) =>
+    '<strong>' + esc(p.name) + ' — ' + esc(p.commodity) + '</strong><br><span style="opacity:.7">' +
+    [esc(p.state), esc(p.age), esc(p.hostrock)].filter(Boolean).join(' · ') + '</span>');
+  applyVisibility();
+}
+
 /* --------------------------------------------------- geographical relief */
 /* AWS Terrain Tiles (terrarium PNGs, no key) feed a hillshade plus real 3D
    terrain. Rivers come on with it: hypsometry alone is hard to read. */
@@ -1665,7 +1890,9 @@ export async function setRelief(on) {
 export function clearModeLayers() {
   const keys = ['capitals', 'rivers', 'highways', 'ranges', 'glaciers', 'parks', 'ramsar',
     'national-parks', 'sanctuaries', 'cities', 'peaks', 'physiography', 'maritime',
-    'intl-borders', 'coastline', 'railways', 'airports', 'urban-areas', 'tropic', 'ist', 'graticule'];
+    'intl-borders', 'coastline', 'railways', 'airports', 'urban-areas',
+    'coalfields', 'coal-blocks', 'mineral-deposits', 'hydrocarbon-blocks',
+    'critical-minerals', 'tropic', 'ist', 'graticule'];
   keys.forEach((k) => {
     app.layers[k] = false;
     const box = document.querySelector('[data-layer="' + k + '"]');
@@ -1702,6 +1929,11 @@ export function rebuild() {
   if (app.railways) ensureRailways().catch(() => {});
   if (app.airports) ensureAirports().catch(() => {});
   if (app.urbanAreas) ensureUrbanAreas().catch(() => {});
+  if (app.coalfields) ensureCoalfields().catch(() => {});
+  if (app.coalBlocks) ensureCoalBlocks().catch(() => {});
+  if (app.mineralDeposits) ensureMineralDeposits().catch(() => {});
+  if (app.hydrocarbon) ensureHydrocarbonBlocks().catch(() => {});
+  if (app.criticalMinerals) ensureCriticalMinerals().catch(() => {});
   if (app.relief) setRelief(true).catch(() => {});
   if (app.gridGeo) ensureGrid();
   if (app.selectedId !== null) {

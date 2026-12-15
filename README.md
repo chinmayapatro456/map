@@ -25,8 +25,8 @@ This is an independent personal study project, not affiliated with that site.
 | **UPSC overlays**: passes, dams, tiger reserves, biosphere reserves (UNESCO MAB shaded separately), UNESCO sites, ports and waterways, places in news, and world physical — each with an exam note on hover and a per-row loading state | `assets/js/upsc-layers.js`, `data/themes/` |
 | State-PSC deep-dive packs for Odisha, Uttar Pradesh, Bihar, Maharashtra and Rajasthan | `data/notes/state-psc/<st_code>.json` |
 | **Data & sources modal**: per-layer source, licence, retrieval date, vintage, count basis and limitations | `data/meta/provenance.json`, `assets/js/sources.js` |
-| **Maps+ / Economy / History & Art modes**: 18 thematic maps generated from sourced tables (including annual rainfall normals and ISFR 2023 forest cover), plus 126 heritage pins in six collections. Each map has its own info tab — a breadcrumb, a two-or-three sentence blurb with an exam hook, a legend you can show or hide, and a drill on its topic | `data/meta/catalog.json`, `data/history/sites.json`, `assets/js/thematic.js` |
-| Instant search over 2,443 entries — states, districts, rivers, ranges, parks, Ramsar sites, heritage pins, countries, blocs, cities, peaks, physiographic zones, seas, passes, dams, ports and places in news — with filter chips and match counts | `assets/js/search.js` |
+| **Maps+ / Economy / History & Art modes**: 19 thematic maps (including a seismic-zone map and annual rainfall normals) generated from sourced tables (including annual rainfall normals and ISFR 2023 forest cover), plus 126 heritage pins in six collections. Each map has its own info tab — a breadcrumb, a two-or-three sentence blurb with an exam hook, a legend you can show or hide, and a drill on its topic | `data/meta/catalog.json`, `data/history/sites.json`, `assets/js/thematic.js` |
+| Instant search over 3,571 entries — states, districts, rivers, ranges, parks, Ramsar sites, heritage pins, countries, blocs, cities, peaks, physiographic zones, seas, passes, dams, ports and places in news — with filter chips and match counts | `assets/js/search.js` |
 | Data shading: districts per state, mapped area (choropleth + legend) | `data/meta/indicators.json` |
 | Capitals layer (42 points, including second/winter capitals) | `data/meta/capitals.json` |
 | Rivers layer: 40 rivers as one merged line per name, labels at two zoom bands, hover shows length inside India | `data/themes/rivers.geojson` |
@@ -43,10 +43,15 @@ This is an independent personal study project, not affiliated with that site.
 | **Rail network**: 461 mapped segments, drawn dashed, with the source's electrified and multiple-track flags in the popup — no line names, because the source has none | `data/themes/railways.geojson` |
 | **Airports**: 51 with an IATA or GPS code, labelled by code and searchable by name or code | `data/themes/airports.geojson` |
 | **Urban areas**: 671 built-up footprints with the source's own area in km² — a physical footprint, not a municipal boundary | `data/themes/urban-areas.geojson` |
+| **Coalfields**: 62 basinal areas, coloured by the age the source records (Gondwana or Tertiary) | `data/themes/coalfields.geojson` |
+| **Coal blocks**: 1,060 blocks with coalfield, exploration status, resource and allotted company in the popup | `data/themes/coal-blocks.geojson` |
+| **Mineral deposits**: 476 deposits coloured by commodity, with metallogenic belt, reserve and grade | `data/themes/mineral-deposits.geojson` |
+| **Oil & gas blocks**: 810 blocks and fields — auction rounds, nomination, PEL/PML and producing — coloured onland against offshore, with basin and operator | `data/themes/hydrocarbon-blocks.geojson` |
+| **Critical minerals**: 590 recorded localities for lithium, rare earths, copper and the rest of the GSI list | `data/themes/critical-minerals.geojson` |
 | **Reference overlays strip** inside the Maps+, Economy and History drawers: states, rivers, capitals, the Tropic, the IST meridian and the graticule, without leaving the drawer | `assets/js/thematic.js` |
 | **Geographical** relief toggle: hillshade + 3D terrain from AWS Terrain Tiles, with an elevation key and rivers | `assets/js/layers.js` |
 | On-map controls: zoom in/out, pan lock, reset to India, and a live scale + context bar (`1.0× · 250 km · National overview`) | `assets/js/app.js` |
-| Layer drawer on the right with a `Filter layers…` box, **collapsible groups** (each with a master *All* switch and a live `on/total` count), **Expand/Collapse all**, and eight presets — 30 layer switches in all | `index.html`, `assets/js/app.js` |
+| Layer drawer on the right with a `Filter layers…` box, **collapsible groups** (each with a master *All* switch and a live `on/total` count), **Expand/Collapse all**, and nine presets — 35 layer switches in all | `index.html`, `assets/js/app.js` |
 | Options menu (theme, label size, user guide, copy link) and a boot banner that names the actual failure — module, basemap, container or data — with a Retry that rebuilds only what failed and falls back to a plain background when the basemap host is down | `index.html`, `assets/js/app.js` |
 | Tropic of Cancer 23.5°N, IST meridian 82.5°E, lat/lon graticule | generated in `assets/js/layers.js` |
 | Three themes (Light / Atlas / Dark), label sizes A / A+ / A++ | `assets/css/style.css`, `assets/js/app.js` |
@@ -120,6 +125,8 @@ map/
     ├── build-parity-layers.py    cities, peaks, physiographic and maritime zones,
     │                             international borders, coastline, railways,
     │                             airports, urban areas (Natural Earth)
+    ├── build-ngdr-layers.py      coalfields, coal blocks, mineral deposits,
+    │                             oil and gas blocks, critical minerals (NGDR/GSI)
     ├── build-world.py            countries + bloc membership for the World mode
     ├── build-feature-ids.py      stable fids for rivers, ranges, parks, wetlands, capitals
     ├── build-questions.py        the question bank, with derived answers

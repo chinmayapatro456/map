@@ -927,6 +927,11 @@ const ENSURERS = {
   railways: () => layers.ensureRailways(),
   airports: () => layers.ensureAirports(),
   'urban-areas': () => layers.ensureUrbanAreas(),
+  coalfields: () => layers.ensureCoalfields(),
+  'coal-blocks': () => layers.ensureCoalBlocks(),
+  'mineral-deposits': () => layers.ensureMineralDeposits(),
+  'hydrocarbon-blocks': () => layers.ensureHydrocarbonBlocks(),
+  'critical-minerals': () => layers.ensureCriticalMinerals(),
 };
 
 async function ensureFor(keys) {
@@ -1798,7 +1803,8 @@ function wireUI() {
     glaciers: false, peaks: false, physiography: false, maritime: false,
     parks: false, 'national-parks': false, sanctuaries: false, ramsar: false,
     'intl-borders': false, coastline: false, railways: false, airports: false,
-    'urban-areas': false,
+    'urban-areas': false, coalfields: false, 'coal-blocks': false,
+    'mineral-deposits': false, 'hydrocarbon-blocks': false, 'critical-minerals': false,
     tropic: false, ist: false, graticule: false,
   };
   const BASE = { states: true, 'state-labels': true, districts: true };
@@ -1807,6 +1813,7 @@ function wireUI() {
     physical: { ...BASE, ...OFF, ranges: true, glaciers: true, peaks: true, physiography: true, rivers: true, tropic: true },
     ecology: { ...BASE, ...OFF, rivers: true, parks: true, 'national-parks': true, sanctuaries: true, ramsar: true },
     wetlands: { ...BASE, ...OFF, ramsar: true },
+    minerals: { ...BASE, ...OFF, coalfields: true, 'mineral-deposits': true, 'hydrocarbon-blocks': true },
     borders: { ...BASE, ...OFF, highways: true, railways: true, airports: true, 'intl-borders': true, coastline: true },
     grids: { ...BASE, ...OFF, tropic: true, ist: true, graticule: true },
     clear: { ...BASE, ...OFF, 'state-labels': false },

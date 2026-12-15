@@ -53,6 +53,40 @@
    "practice_topic": "monsoon"
   },
   {
+   "id": "seismic_zone",
+   "mode": "mapsplus",
+   "group": "Hazards",
+   "title": "Seismic zone",
+   "kind": "category",
+   "key": "seismic_zone",
+   "year": "IS 1893",
+   "source": "Bureau of Indian Standards seismic zonation (IS 1893), as broken down state- and area-wise in the Press Information Bureau release of 5 February 2021",
+   "source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1695612",
+   "coverage": "36 of 36 states/UTs",
+   "note": "The highest zone any part of the state or UT falls in, not the zone of the whole state: most large states span two or three zones, and West Bengal, Uttar Pradesh, Gujarat and Maharashtra each carry three. Zone V is the highest hazard class, Zone II the lowest. About 59% of India’s land area is in Zones III to V. Puducherry and Dadra and Nagar Haveli and Daman and Diu are not named in the source breakdown; they are assigned the zone of the state or coast around them.",
+   "blurb": "The earthquake hazard class each state and UT reaches, from the BIS zonation that IS 1893 uses for design. Zone V — the highest — reaches the Kashmir valley, western Himachal, eastern Uttarakhand, Kutch, northern Bihar, every north-eastern state and the Andaman and Nicobar Islands; Delhi, Sikkim, Ladakh, the Punjab and Haryana plains and northern West Bengal are Zone IV. Exam hook: a state can hold three zones at once, and the two earthquakes that redrew this map — Koyna (1967) and Latur (1993) — are why peninsular India is no longer treated as aseismic.",
+   "legend_note": "One colour per class, ordered by hazard. The zone named is the highest one present in that state or UT.",
+   "practice_topic": "disaster-management",
+   "classes": [
+    {
+     "label": "Zone V — very high damage risk",
+     "color": "#b91c1c"
+    },
+    {
+     "label": "Zone IV — high damage risk",
+     "color": "#ea580c"
+    },
+    {
+     "label": "Zone III — moderate damage risk",
+     "color": "#eab308"
+    },
+    {
+     "label": "Zone II — low damage risk",
+     "color": "#86efac"
+    }
+   ]
+  },
+  {
    "id": "forest_cover_pct",
    "mode": "mapsplus",
    "group": "Soils, Forests & Vegetation",

@@ -40,6 +40,12 @@ LAYERS = {
     "railways": ("data/themes/railways.geojson", "features"),
     "airports": ("data/themes/airports.geojson", "features"),
     "urban-areas": ("data/themes/urban-areas.geojson", "features"),
+    # Build 10
+    "coalfields": ("data/themes/coalfields.geojson", "features"),
+    "coal-blocks": ("data/themes/coal-blocks.geojson", "features"),
+    "mineral-deposits": ("data/themes/mineral-deposits.geojson", "features"),
+    "hydrocarbon-blocks": ("data/themes/hydrocarbon-blocks.geojson", "features"),
+    "critical-minerals": ("data/themes/critical-minerals.geojson", "features"),
 }
 
 fails, passes = [], []
@@ -68,7 +74,7 @@ def main():
         tag = re.search(r'<span class="tag[^"]*">([^<]+)</span>', row)
         if not tag:
             continue  # a row may legitimately show a source instead of a count
-        shown = tag.group(1).strip()
+        shown = tag.group(1).strip().replace(",", "")
         if shown.isdigit():
             if int(shown) != actual:
                 fails.append(f'{key}: panel shows {shown}, data holds {actual}')
