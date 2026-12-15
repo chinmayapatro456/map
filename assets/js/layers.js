@@ -4,6 +4,7 @@
 
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
 import { DATA, PALETTE, LABEL_FONT, INDIA_BOUNDS } from './config.js';
+import { MINERAL_GROUPS, CRITICAL_GROUPS, COAL_GROUPS } from './commodity-groups.js';
 import { app, getJSON, bboxOf, setStatus } from './state.js';
 import * as legend from './legend.js';
 import { showDistrictHover } from './study-panel.js';
@@ -545,13 +546,14 @@ export function applyVisibility() {
   set('urban-line', app.layers['urban-areas']);
   set('coalfield-fill', app.layers.coalfields);
   set('coalfield-line', app.layers.coalfields);
-  set('coalblock-line', app.layers['coal-blocks']);
-  set('mineral-dot', app.layers['mineral-deposits']);
-  set('mineral-label', app.layers['mineral-deposits']);
+  set('coalblock-line', app.layers['coal-blocks'] || anyFamily(COAL_GROUPS));
+  set('mineral-dot', app.layers['mineral-deposits'] || anyFamily(MINERAL_GROUPS));
+  set('mineral-label', app.layers['mineral-deposits'] || anyFamily(MINERAL_GROUPS));
   set('hydrocarbon-fill', app.layers['hydrocarbon-blocks']);
   set('hydrocarbon-line', app.layers['hydrocarbon-blocks']);
-  set('critical-dot', app.layers['critical-minerals']);
+  set('critical-dot', app.layers['critical-minerals'] || anyFamily(CRITICAL_GROUPS));
   parksFilter();
+  commodityFilters();
   /* World mode's physical layers are the inverse of these: they show only in World */
   if (app.hooks.worldPhysicalVisibility) app.hooks.worldPhysicalVisibility();
 }
@@ -583,6 +585,43 @@ function highwaysFilter() {
     } catch (err) {
       console.warn('highways filter', err);
     }
+  });
+}
+
+/* ------------------------------------------- one row per commodity family */
+/* The reference site splits its Minerals drawer into named families; this does
+   the same with the `commodity` string the source already carries. The parent
+   row means "everything", a family row means "only this", so ticking a family
+   while the parent is on still shows everything — the parent is the wider
+   claim. Nothing is fetched twice: one source, one layer, one filter. */
+const FAMILIES = [
+  { parent: 'mineral-deposits', groups: MINERAL_GROUPS, layers: ['mineral-dot', 'mineral-label'] },
+  { parent: 'critical-minerals', groups: CRITICAL_GROUPS, layers: ['critical-dot'] },
+  { parent: 'coal-blocks', groups: COAL_GROUPS, layers: ['coalblock-line'], prop: 'category' },
+];
+
+function anyFamily(groups) {
+  return groups.some((g) => app.layers[g.key]);
+}
+
+function commodityFilters() {
+  const m = app.map;
+  if (!m) return;
+  FAMILIES.forEach((f) => {
+    const chosen = f.groups.filter((g) => app.layers[g.key]);
+    let filter = null;
+    if (!app.layers[f.parent] && chosen.length) {
+      const values = [...new Set(chosen.flatMap((g) => g.match))];
+      filter = ['in', ['get', f.prop || 'commodity'], ['literal', values]];
+    }
+    f.layers.forEach((id) => {
+      if (!m.getLayer(id)) return;
+      try {
+        m.setFilter(id, filter);
+      } catch (err) {
+        console.warn('commodity filter', id, err);
+      }
+    });
   });
 }
 
@@ -2373,7 +2412,9 @@ export function clearModeLayers() {
     'cities', 'peaks', 'physiography', 'maritime',
     'intl-borders', 'coastline', 'railways', 'airports', 'urban-areas',
     'coalfields', 'coal-blocks', 'mineral-deposits', 'hydrocarbon-blocks',
-    'critical-minerals', 'soils', 'climate-zones', 'power-plants', 'tropic', 'ist', 'graticule'];
+    'critical-minerals', 'soils', 'climate-zones', 'power-plants', 'tropic', 'ist', 'graticule',
+    ...COAL_GROUPS.map((g) => g.key), ...MINERAL_GROUPS.map((g) => g.key),
+    ...CRITICAL_GROUPS.map((g) => g.key)];
   keys.forEach((k) => {
     app.layers[k] = false;
     const box = document.querySelector('[data-layer="' + k + '"]');

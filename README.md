@@ -49,6 +49,7 @@ This is an independent personal study project, not affiliated with that site.
 | **Urban areas**: 671 built-up footprints with the source's own area in km² — a physical footprint, not a municipal boundary | `data/themes/urban-areas.geojson` |
 | **Coalfields**: 62 basinal areas, coloured by the age the source records (Gondwana or Tertiary) | `data/themes/coalfields.geojson` |
 | **Coal blocks**: 1,060 blocks with coalfield, exploration status, resource and allotted company in the popup | `data/themes/coal-blocks.geojson` |
+| **Commodity families**: 27 switches that narrow the mining layers — 14 mineral families (Iron ore 78, Copper 104, Bauxite 50 …), 8 critical-mineral families and the 5 coal-block categories. One source, one layer, one filter: the parent row means everything, a family means only that | `assets/js/commodity-groups.js`, `assets/js/layers.js` |
 | **Mineral deposits**: 476 deposits coloured by commodity, with metallogenic belt, reserve and grade | `data/themes/mineral-deposits.geojson` |
 | **Oil & gas blocks**: 810 blocks and fields — auction rounds, nomination, PEL/PML and producing — coloured onland against offshore, with basin and operator | `data/themes/hydrocarbon-blocks.geojson` |
 | **Critical minerals**: 590 recorded localities for lithium, rare earths, copper and the rest of the GSI list | `data/themes/critical-minerals.geojson` |

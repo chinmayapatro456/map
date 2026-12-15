@@ -16,6 +16,7 @@ import * as sources from './sources.js';   /* PHASE-3: data & sources modal */
 import * as legend from './legend.js';     /* one legend card for every series */
 import * as tour from './tour.js';         /* the 3-step first-run tour */
 import * as basemap from './basemap.js';    /* the sea and land the atlas owns */
+import { MINERAL_GROUPS, CRITICAL_GROUPS, COAL_GROUPS } from './commodity-groups.js';
 /* quiz-ui.js wires itself on import and publishes `app.quiz`; it has no named
    exports, so this must be a side-effect import. Importing a name that does not
    exist throws at module-evaluation time and takes the whole app down with it. */
@@ -974,6 +975,13 @@ const ENSURERS = {
   'climate-zones': () => layers.ensureClimateZones(),
   'power-plants': () => layers.ensurePowerPlants(),
 };
+
+/* A commodity family has no file of its own: it filters its parent's source,
+   so ticking "Copper" fetches mineral-deposits.geojson once, exactly as ticking
+   the parent would. */
+MINERAL_GROUPS.forEach((g) => { ENSURERS[g.key] = () => layers.ensureMineralDeposits(); });
+CRITICAL_GROUPS.forEach((g) => { ENSURERS[g.key] = () => layers.ensureCriticalMinerals(); });
+COAL_GROUPS.forEach((g) => { ENSURERS[g.key] = () => layers.ensureCoalBlocks(); });
 
 async function ensureFor(keys) {
   const jobs = [];

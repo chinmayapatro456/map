@@ -19,7 +19,7 @@ screenshot or the command named beside it.
 | 3 | Cool, bright atlas: white panels, blue sea, indigo accent, high-contrast active state | Warm sepia parchment throughout — panels, borders, accent and background all in one brown family, so the active tab and the map compete for attention | Fixed |
 | 4 | A path at the top: `India › More Maps › Political` | A label, not a path: `National atlas · States, districts and every layer`, which never names the map that is actually painted | Fixed |
 | 5 | A time scrubber at the bottom of History & Art — `‹ Indus (IVC) · 2600–1900 BCE ›` | Six collection checkboxes and an era string inside each row, with no way to walk the eras in order | Fixed |
-| 6 | Minerals split into six metallic and six non-metallic toggles, atomic and strategic as its own group | 476 deposits and 590 critical-mineral localities drawn as two undifferentiated layers | Planned — `docs/REFERENCE-SITE-GAP.md` §7 already ranks the split first by value per hour; the `commodity` property is present in both files, so it is a filter and two checkboxes, not new data |
+| 6 | Minerals split into named metallic, non-metallic and atomic groups, coal blocks by category | 476 deposits and 590 critical-mineral localities drawn as two undifferentiated layers | Done |
 
 Two things were checked before writing code and are **not** gaps:
 
@@ -81,14 +81,26 @@ draft's behaviour. Ordered and dated from the `era` string each collection
 already carries; `from` / `to` (signed years, BCE negative) are added to
 `data/history/sites.json` so the order is data, not a constant in the code.
 
-### 6. Split minerals by commodity (planned, not in this pass)
+### 6. Commodity families behind the mining group (done)
 
-The one item that needs no new data at all: `mineral-deposits.geojson` (476
-features, 93 commodities) and `critical-minerals.geojson` (590, 15) become
-per-commodity filters behind the existing group, the way the four highway
-classes and the parks/sanctuaries pair already work. Left out of this pass to
-keep the visual changes reviewable in one sitting; it is the first thing to do
-next.
+`mineral-deposits.geojson` holds 476 deposits across 93 different `commodity`
+strings — `Cu`, `Cu(Pb,Zn,Sb,Py)`, `Fe(Hematite)`, `AI (Bauxite)` (a typo in the
+source). Drawn as one layer, a reader who wants copper has to hover 476 points
+to find it.
+
+`assets/js/commodity-groups.js` is the mapping, written out explicitly: 14
+mineral families (metallic, non-metallic, atomic and strategic), 8 critical
+mineral families, and the 5 coal-block categories. Each deposit is filed under
+the commodity its own string names *first* — `Cu(Pb,Zn)` is copper with lead and
+zinc, not three deposits — so the families add up to 476 and nothing is counted
+twice. The strings are copied from the data, not guessed; the one record whose
+code matches nothing (`Ma`, Kerala) is left unfiled and appears only under the
+parent layer.
+
+The drawer shows them as sub-headed rows under the existing parent, and the
+mechanism is the one the four highway classes already use: one source, one
+layer, one MapLibre filter, no second fetch. The parent row means "everything";
+ticking a family narrows to it. 27 new switches, 62 in all.
 
 ---
 
@@ -99,13 +111,13 @@ next.
 | The page throws nothing on load | headless Chromium, `pageerror` / `console.error` collected |
 | Every mode renders | screenshots of Explore, Maps+, Economy, History & Art, World |
 | Named imports all resolve | a static scan of every `import { … }` against every module's exports |
-| Data still valid | `node scripts/validate.mjs` |
+| Data still valid, and every new switch wired in both `index.html` and `state.js` | `node scripts/validate.mjs` |
 | Nothing regressed in the suite | `npx playwright test` where the browser is available |
 
 ## What this pass deliberately did not touch
 
-- **Data.** No figure, boundary or note was changed. Item 6 is the only planned
-  item that touches layer wiring, and it is not in this pass.
+- **Data.** No figure, boundary or note was changed. Item 6 adds no data: it
+  reads the `commodity` and `category` strings the sources already carry.
 - **The layer taxonomy.** The draft's nested sub-cards are prettier than the
   current flat rows, but the current rows already carry `n/m` counters, a master
   toggle and a filter box; restyling them is polish, not parity.

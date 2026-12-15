@@ -303,6 +303,14 @@ a { color: var(--accent); }
 .row input { accent-color: var(--accent); margin: 0; cursor: pointer; }
 .row.is-off { opacity: .48; cursor: default; }
 .row.radio { font-size: 12.5px; }
+/* A family heading inside a group. The commodity rows are not eleven more peers
+   of "Mineral deposits" — they narrow it — so they get their own label and a
+   quieter weight than the parent rows above them. */
+.row-sub {
+  margin: 9px 0 2px; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+.row-sub + .row { padding-top: 2px; }
 .tag {
   margin-left: auto; font-size: 11px; color: var(--muted);
   background: var(--accent-soft); border-radius: 999px; padding: 1px 7px;
