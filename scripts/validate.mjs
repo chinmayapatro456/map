@@ -15,9 +15,9 @@
      node scripts/validate.mjs --strict     # warnings fail too (used by CI)
      node scripts/validate.mjs --quiet      # summary only
 
-   A file that belongs to a phase not merged yet (questions.json from Phase 2,
-   provenance.json from Phase 3, pins.json from Phase 6) is a *warning*, never
-   an error: main must stay green while the phases land one by one.
+   A file that belongs to a phase not merged yet (provenance.json from Phase 3)
+   is a *warning*, never an error: main must stay green while the phases land
+   one by one.
    ========================================================================== */
 
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
@@ -88,7 +88,6 @@ const SCHEMAS = [
   { schema: 'districts-index.schema.json', file: 'data/districts/_index.json', required: true },
   { schema: 'search-index.schema.json', file: 'data/meta/search-index.json', required: true },
   { schema: 'blocs.schema.json', file: 'data/world/blocs.json', required: true },
-  { schema: 'questions.schema.json', file: 'data/meta/questions.json', required: false, phase: 2 },
   { schema: 'provenance.schema.json', file: 'data/meta/provenance.json', required: false, phase: 3 },
 ];
 
@@ -194,41 +193,8 @@ function checkDuplicates() {
   const blocs = load('data/world/blocs.json');
   if (blocs) dupes(blocs.blocs.map((b) => b.id), 'bloc id');
 
-  const questions = load('data/meta/questions.json')?.questions;
-  if (questions) dupes(questions.map((q) => q.id), 'question id');
 
   report('duplicates · ids and keys', { errors, notes });
-}
-
-/* Answers must be keyed on a code, never on the answer's own name. */
-function checkNameKeyedAnswers() {
-  const questions = load('data/meta/questions.json')?.questions;
-  if (!questions) {
-    report('answers · no name-keyed answers', { pending: ['data/meta/questions.json not present yet (Phase 2)'] });
-    return;
-  }
-  const names = new Set();
-  const add = (n) => { if (typeof n === 'string' && n.trim()) names.add(n.trim().toLowerCase()); };
-
-  const geo = load('data/india-states.geojson');
-  if (geo) geo.features.forEach((f) => add(f.properties.st_nm));
-  const index = load('data/districts/_index.json') || [];
-  index.forEach((e) => add(e.name));
-  const search = load('data/meta/search-index.json') || [];
-  search.forEach((e) => add(e.name));
-  const countries = load('data/world/countries.geojson');
-  if (countries) countries.features.forEach((f) => add(f.properties.name));
-
-  const errors = [];
-  for (const q of questions) {
-    if (names.has(String(q.answer_code).trim().toLowerCase())) {
-      errors.push(`${q.id}: answer_code "${q.answer_code}" is a name, not a code`);
-    }
-    if (!/^([0-9]{2}|[A-Za-z]{3}|[A-Za-z]{2,6}:[A-Za-z0-9_-]+|[A-Za-z0-9_-]+)$/.test(String(q.answer_code))) {
-      errors.push(`${q.id}: answer_code "${q.answer_code}" is not a st_code, dt_code or iso3`);
-    }
-  }
-  report('answers · no name-keyed answers', { errors, notes: [`${questions.length} questions checked`] });
 }
 
 /* ------------------------------------------------------------ GeoJSON pass */
@@ -567,7 +533,6 @@ validateSchemas();
 checkJSONParses();
 checkCoverage();
 checkDuplicates();
-checkNameKeyedAnswers();
 checkDistrictCounts();
 checkGeoJSON();
 checkLayerKeys();

@@ -42,12 +42,6 @@
   ],
   "shortcuts": [
     {
-      "name": "Practice",
-      "short_name": "Practice",
-      "description": "Open Practice mode and drill map questions",
-      "url": "./#/practice"
-    },
-    {
       "name": "World atlas",
       "short_name": "World",
       "description": "242 countries, 12 blocs and reference lines",

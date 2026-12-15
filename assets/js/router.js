@@ -3,13 +3,11 @@
  *   #/explore?layers=states,state-labels,districts,rivers&shade=area_km2
  *             &theme=atlas&label=1.25&s=kerala&z=4.7&c=78.4,21.2
  *   #/world?metric=pop&bloc=brics&ref=cancer,equator&iso=IND&z=2.1&c=20,10
- *   #/practice?topic=rivers&type=map-click
  *
  * and a real path, which is what a shared link should look like:
  *
  *   /economy/rice-production        → #/economy?map=rice_production
  *   /explore/kerala                 → #/explore?s=kerala
- *   /practice/rivers                → #/practice?topic=rivers
  *
  * GitHub Pages cannot route, so 404.html stores the requested path and
  * forwards to index.html; fromPath() turns it back into a hash. Nothing else
@@ -23,7 +21,7 @@
  * The hash stays the source of truth: MapLibre's own `hash: true` is off,
  * because two things cannot own the same fragment. */
 
-const MODES = ['explore', 'mapsplus', 'economy', 'history', 'practice', 'world'];
+const MODES = ['explore', 'mapsplus', 'economy', 'history', 'world'];
 
 /* `history.replaceState` keeps the address bar in step without filling the
    back button with every pan and zoom. */
@@ -102,10 +100,6 @@ export function fromPath(pathname = location.pathname) {
   const tail = rest.join('/');
   if (!tail) return { mode: head, params };
 
-  if (head === 'practice') {
-    params.set('topic', tail);
-    return { mode: head, params };
-  }
   if (head === 'explore') {
     const entry = STATE_SLUGS().find((e) => e.slug === tail);
     if (entry) {
@@ -122,10 +116,6 @@ export function fromPath(pathname = location.pathname) {
 
 /* the pretty path for a view, used by the share sheet and the stub pages */
 export function toPath(mode, params = {}) {
-  if (mode === 'practice') {
-    const topic = params.topic || params.type;
-    return '/practice/' + (topic ? String(topic).toLowerCase() : '');
-  }
   if (params.map) return '/' + mode + '/' + slugify(params.map);
   if (mode === 'explore' && params.s) return '/explore/' + params.s;
   return '/' + mode + '/';

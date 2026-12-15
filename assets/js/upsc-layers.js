@@ -342,8 +342,8 @@ function bindHover(key) {
     m.on('click', layer, (e) => {
       const f = e.features && e.features[0];
       if (!f) return;
-      /* a click is the hook a practice engine needs: quiz.js can listen for
-         this instead of duplicating the layer plumbing */
+      /* a click is broadcast so a panel can react without duplicating the
+         layer plumbing */
       document.dispatchEvent(
         new CustomEvent('bm:upsc-feature', {
           detail: { layer: key, properties: f.properties || {}, lngLat: e.lngLat },

@@ -1,5 +1,5 @@
 {
- "note": "One entry per map the drawer offers. Every numeric series is a key in data/meta/indicators.json; every entry carries the source and year it came from. Every entry also carries `blurb` (two or three sentences: what the map shows, the year, the pattern to notice and one exam hook) and, where a question-bank topic matches, `practice_topic`.",
+ "note": "One entry per map the drawer offers. Every numeric series is a key in data/meta/indicators.json; every entry carries the source and year it came from. Every entry also carries `blurb` (two or three sentences: what the map shows, the year, the pattern to notice and one exam hook).",
  "maps": [
   {
    "id": "density_2011",
@@ -15,8 +15,7 @@
    "coverage": "32 of 36 states/UTs",
    "note": "32 of 36 states/UTs. All-India density 382 per km2. Omitted: Dadra and Nagar Haveli and Daman and Diu (published as two UTs; a combined density would have to be recomputed and is not in the source), Telangana and Ladakh (see population_2011 note). Manipur is omitted because the published density (115) is inconsistent with the population this table lists for Manipur (28,55,794 over 22,327 km2 = 128). Jammu and Kashmir's published density of 124 uses the area excluding areas claimed by India but controlled by Pakistan and China.",
    "blurb": "Persons per square kilometre, Census 2011, on the 32 states and UTs this source publishes. The pattern to notice is the gap between the small, dense union territories — Delhi at 11,320 per km², Chandigarh at 9,258, Puducherry at 2,547 — and the Himalayan and island states, with Arunachal Pradesh at 17. Exam hook: density questions are usually about the distance between a state's rank by population and its rank by density, and those two lists barely resemble each other.",
-   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
-   "practice_topic": "polity"
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "population_2011",
@@ -32,8 +31,7 @@
    "coverage": "34 of 36 states/UTs",
    "note": "34 of 36 states/UTs. Figures sum to 1,21,08,54,977, the published Census 2011 all-India total. Andhra Pradesh is the pre-2014 combined figure (8,45,80,777, area 2,75,045 km2) because this source has no separate Telangana row; Telangana is therefore omitted rather than split by guesswork. 'Jammu and Kashmir' is the pre-2019 J&K (1,25,41,302) and includes the Ladakh region, so Ladakh is omitted. Dadra and Nagar Haveli (3,43,709) and Daman and Diu (2,43,247) are published separately and have been added to give the merged UT (5,86,956).",
    "blurb": "Total population, Census 2011, on 34 states and UTs, summing to the published all-India total of 121.09 crore. Uttar Pradesh alone holds 19.98 crore people, and the four largest states — Uttar Pradesh, Maharashtra, Bihar and West Bengal — hold a little over two-fifths of the country. Exam hook: the ranking by population is stable across censuses, and it is not the ranking by area.",
-   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
-   "practice_topic": "polity"
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "rainfall_normals",
@@ -49,8 +47,7 @@
    "coverage": "35 of 36 states/UTs",
    "note": "35 of 36 states/UTs; the compilation does not list Ladakh. This is a secondary compilation of IMD normals: the averaging period is not stated in it, and IMD replaced its 1951–2000 normals with the 1971–2020 series in 2022, so read these as long-term normals rather than as a figure for any single year. IMD’s own national annual normal for 1971–2020 is 1,160.1 mm.",
    "blurb": "Average annual rainfall in millimetres. The gradient to notice runs from the Khasi and Jaintia hills and the windward Western Ghats — Meghalaya at 3,837 mm, Goa at 3,267 mm, Kerala at 2,924 mm — down the Deccan rain shadow to Rajasthan at 464 mm. Exam hook: rainfall follows relief and the monsoon track, not latitude, which is why coastal Karnataka gets several times the rain of the interior at the same latitude.",
-   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
-   "practice_topic": "monsoon"
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "seismic_zone",
@@ -66,7 +63,6 @@
    "note": "The highest zone any part of the state or UT falls in, not the zone of the whole state: most large states span two or three zones, and West Bengal, Uttar Pradesh, Gujarat and Maharashtra each carry three. Zone V is the highest hazard class, Zone II the lowest. About 59% of India’s land area is in Zones III to V. Puducherry and Dadra and Nagar Haveli and Daman and Diu are not named in the source breakdown; they are assigned the zone of the state or coast around them.",
    "blurb": "The earthquake hazard class each state and UT reaches, from the BIS zonation that IS 1893 uses for design. Zone V — the highest — reaches the Kashmir valley, western Himachal, eastern Uttarakhand, Kutch, northern Bihar, every north-eastern state and the Andaman and Nicobar Islands; Delhi, Sikkim, Ladakh, the Punjab and Haryana plains and northern West Bengal are Zone IV. Exam hook: a state can hold three zones at once, and the two earthquakes that redrew this map — Koyna (1967) and Latur (1993) — are why peninsular India is no longer treated as aseismic.",
    "legend_note": "One colour per class, ordered by hazard. The zone named is the highest one present in that state or UT.",
-   "practice_topic": "disaster-management",
    "classes": [
     {
      "label": "Zone V — very high damage risk",
@@ -100,8 +96,7 @@
    "coverage": "36 of 36 states/UTs",
    "note": "36 of 36 states/UTs. ISFR 2023 forest cover over the geographical area printed in the same table, so the percentages are computed here rather than copied. The table prints one area for Jammu and Kashmir and Ladakh together, so those two use the areas ISFR applies to them (1,07,149 and 1,68,055 km²), which are the areas implied by the ISFR 2021 annexure’s own percentages. National figure 21.76%.",
    "blurb": "Forest cover as a share of each state’s geographical area, ISFR 2023, for all 36 states and UTs. Share and absolute area tell opposite stories: Lakshadweep (91.3%), Mizoram (85.3%) and the Andaman and Nicobar Islands (81.6%) lead by percentage, while Madhya Pradesh, Arunachal Pradesh and Chhattisgarh lead by square kilometres. Exam hook: the national figure is 21.76% of geographical area, and ‘forest cover’ includes plantations and orchards, which is the distinction most questions turn on.",
-   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
-   "practice_topic": "ecology"
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "forest_cover_km2",
@@ -117,8 +112,7 @@
    "coverage": "36 of 36 states/UTs",
    "note": "36 of 36 states/UTs. ISFR 2023 figures. The state values sum to 7,15,342.61 km², the published national total. Ladakh is reported separately from ISFR 2019 onwards; Dadra and Nagar Haveli and Daman and Diu are one UT in this assessment.",
    "blurb": "Forest cover in square kilometres, ISFR 2023, summing to the published national total of 7,15,342.61 km². Madhya Pradesh (77,073 km²) holds the largest absolute area and Lakshadweep the smallest, at 27.06 km². Exam hook: absolute area follows state size, so read this map together with the percentage map before concluding anything about forest health.",
-   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
-   "practice_topic": "ecology"
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
    "id": "rice_production",

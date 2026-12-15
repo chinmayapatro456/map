@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet" />
 <link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet" />
-<link href="./assets/css/style.css?v=11" rel="stylesheet" />
+<link href="./assets/css/style.css?v=12" rel="stylesheet" />
 </head>
 <body>
 
@@ -109,9 +109,6 @@
       </div>
     </div>
 
-    <button class="mode" data-mode="practice">
-      <svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Practice</span><span class="fresh" data-fresh="practice" hidden></span>
-    </button>
     <button class="mode" data-mode="world">
       <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span>World</span><span class="fresh" data-fresh="world" hidden></span>
     </button>
@@ -556,15 +553,10 @@
       <div id="history-panel"></div>
     </div>
 
-    <!-- Practice: mounted by assets/js/practice.js -->
-    <div class="mode-panel" data-mode-panel="practice" hidden>
-      <div id="practice-panel" class="practice-panel"></div>
-    </div>
-
     <p class="foot-note">Shading numbers are computed from the boundary file itself.</p>
     <p class="foot-note" id="vintage-badge">Districts: <b>787</b> mapped · Local Government Directory listed 790 on 13 Dec 2026 · boundaries 2026 vintage, OSM-derived. <button class="linkish" data-open-sources>Data &amp; sources</button></p>
     <footer class="drawer-foot">
-      <span id="build-stamp">Updated 15 Dec 2026 · build 16</span>
+      <span id="build-stamp">Updated 15 Dec 2026 · build 17</span>
       <button class="linkish" id="drawer-feedback">Report a mistake</button>
     </footer>
   </div>
@@ -853,10 +845,6 @@
           <svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>
           <span>Explore the map<small>Pick a state, read its notes</small></span>
         </button>
-        <button class="welcome-btn" data-welcome="practice">
-          <svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg>
-          <span>Practise locations<small>337 map drills, scored</small></span>
-        </button>
         <button class="welcome-btn" data-welcome="thematic">
           <svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>
           <span>Browse thematic maps<small>18 topic maps</small></span>
@@ -893,7 +881,6 @@
         <li><b>One topic per pass.</b> Shade by districts per state, then by mapped area, and read the legend before you compare anything.</li>
         <li><b>Physical first.</b> Turn on <b>Geographical</b>, then rivers and ranges — the same relief a paper atlas shows for physiography.</li>
         <li><b>Ecology pass.</b> Preset <b>Ecology</b> gives rivers, parks and Ramsar wetlands together; hover any park for its area and notification year.</li>
-        <li><b>Drill, then revise.</b> <b>Practice</b> scores every answer and keeps a wrong-answer queue with a 1 / 3 / 7-day schedule.</li>
         <li><b>Write while you revise.</b> Notes mode keeps your sketch on the map and exports a PNG for your notebook.</li>
         <li><b>Keep the link.</b> Every view has its own address — copy it into your notes and come back to the exact layers and zoom.</li>
       </ol>
@@ -913,7 +900,6 @@
       <p class="guide-lede">Shortcuts stay out of the way while you type: they are ignored inside any text box or search field.</p>
       <dl class="key-table">
         <div><dt><kbd>/</kbd></dt><dd>Jump to universal search and start typing.</dd></div>
-        <div><dt><kbd>Q</kbd></dt><dd>Open <b>Practice</b> mode.</dd></div>
         <div><dt><kbd>?</kbd></dt><dd>Open this guide.</dd></div>
         <div><dt><kbd>B</kbd></dt><dd>Blank map — hide every label for a blind recall pass. Press again to restore.</dd></div>
         <div><dt><kbd>R</kbd></dt><dd>Reset the view: India in Explore, the world in World mode.</dd></div>
@@ -1117,6 +1103,6 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bharatmap@0.2.0/dist/bharatmap.iife.js"></script>
-<script type="module" src="./assets/js/app.js?v=11"></script>
+<script type="module" src="./assets/js/app.js?v=12"></script>
 </body>
 </html>

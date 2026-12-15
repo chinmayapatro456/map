@@ -125,39 +125,6 @@ async function fillPscTab(code, host) {
   }
 }
 
-/* The call to action for the drill engine. It used to dispatch a custom event
-   that nothing listened for, so the button did nothing; it now asks the shell
-   for a drill on this state through the same hook every other mode switch
-   uses (assets/js/app.js → practice.js startForState). */
-function quizCta(code, name) {
-  return `
-    <div class="study-actions" style="margin:0 0 10px">
-      <button id="quiz-this-state" class="primary" data-quiz="${esc(code)}">
-        <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Quiz this State
-      </button>
-    </div>`;
-}
-
-function wireQuiz(code, name) {
-  const btn = document.getElementById('quiz-this-state');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
-    if (app.hooks.quizState) {
-      app.hooks.quizState(String(code));
-      return;
-    }
-    /* a shell without the practice hook: say so rather than look broken */
-    const el = document.getElementById('status');
-    if (el) {
-      el.textContent = 'Practice is not available in this build, so there is no drill to start.';
-      el.hidden = false;
-      setTimeout(() => {
-        el.hidden = true;
-      }, 4200);
-    }
-  });
-}
-
 /* ------------------------------------------------------------- border states */
 /* data/meta/borders.json already carries the shared length of every state pair,
    computed from this atlas's own boundary file. It was used only by the Border
@@ -270,11 +237,8 @@ function wireTabs() {
    own collapsible card with a heading, an optional exam tag, and — where the
    question bank has a matching topic — its own drill. */
 function studyCard(opts) {
-  const { title, icon, tag, body, open, topic } = opts;
+  const { title, icon, tag, body, open } = opts;
   if (!body) return '';
-  const practice = topic
-    ? '<button class="linkish" data-practise="' + esc(topic) + '">Practise this topic</button>'
-    : '';
   return (
     '<details class="study-card"' + (open ? ' open' : '') + '>' +
     '<summary>' +
@@ -282,18 +246,9 @@ function studyCard(opts) {
     esc(title) +
     (tag ? '<span class="exam-tag">' + esc(tag) + '</span>' : '') +
     '</summary>' +
-    '<div class="study-card-body">' + body + (practice ? '<p class="foot-note">' + practice + '</p>' : '') + '</div>' +
+    '<div class="study-card-body">' + body + '</div>' +
     '</details>'
   );
-}
-
-/* wire the in-card drill buttons once per render */
-function wirePractise() {
-  body().querySelectorAll('[data-practise]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (app.hooks.setMode) app.hooks.setMode('practice', { topic: btn.dataset.practise });
-    });
-  });
 }
 
 /* --------------------------------------------------------- shared fragments */
@@ -432,7 +387,6 @@ export function openState(props) {
     .sort((a, b) => a.localeCompare(b));
 
   const overview = `
-    ${quizCta(code, name)}
     <div class="stats">
       <div class="stat"><dt>Capital</dt><dd>${esc(note.capital || '—')}</dd></div>
       <div class="stat"><dt>Districts</dt><dd>${fmt(ind.districts ?? entry.districts ?? districts.length)}</dd></div>
@@ -458,7 +412,6 @@ export function openState(props) {
       title: 'Physical setting',
       icon: 'i-mountain',
       tag: 'GS I — Geography',
-      topic: 'physiography',
       open: true,
       body: note.zone
         ? `<p>${esc(note.zone)}</p>`
@@ -469,7 +422,6 @@ export function openState(props) {
       title: 'Drainage',
       icon: 'i-lines',
       tag: 'GS I — Geography',
-      topic: 'drainage',
       body: note.drainage
         ? `<p>${esc(note.drainage)}</p>`
         : '<p>No drainage note for this state yet.</p>',
@@ -479,7 +431,6 @@ export function openState(props) {
       title: 'Environment & vegetation',
       icon: 'i-shapes',
       tag: 'GS III — Environment',
-      topic: 'ecology',
       body: note.forest
         ? `<p>${esc(note.forest)}</p>`
         : '<p>No forest note for this state yet.</p>',
@@ -534,8 +485,6 @@ export function openState(props) {
 
   wireTabs();
   wireGoto();
-  wirePractise();
-  wireQuiz(code, name);
   if (hasPsc) fillPscTab(code, body().querySelector('[data-psc-body]'));
 
   body().querySelectorAll('[data-district]').forEach((btn) => {

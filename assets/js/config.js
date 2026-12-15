@@ -169,7 +169,7 @@ export const BUILD = {
   version: 14,
   date: '2026-12-15',
   label: 'Updated 15 Dec 2026',
-  stats: '787 districts · 36 layer switches · 7 world physical · 337 questions',
+  stats: '787 districts · 36 layer switches · 7 world physical',
 };
 
 /* Where "Report a mistake" goes. Change this one line to move the feedback
@@ -177,4 +177,4 @@ export const BUILD = {
 export const FEEDBACK_EMAIL = 'patrochinmaya65@gmail.com';
 
 /* Modes that carry freshness dots, in header order. */
-export const MODES = ['explore', 'mapsplus', 'economy', 'history', 'practice', 'world'];
+export const MODES = ['explore', 'mapsplus', 'economy', 'history', 'world'];

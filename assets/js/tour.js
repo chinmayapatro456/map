@@ -69,7 +69,6 @@ export function finish(markDone = true) {
   if (box) box.hidden = true;
   clearHighlight();
   if (onStateClickRef && onStateClickRef.hook) {
-    onStateClickRef.hook.practiceTour = null;
     onStateClickRef = null;
   }
   if (markDone) {

@@ -14,12 +14,17 @@ import { initSearch } from './search.js';
 import { initTools, toggleMeasure, toggleNotes, notesCanvas, toggleBlankMap, peekBlank } from './tools.js';
 import * as sources from './sources.js';   /* PHASE-3: data & sources modal */
 import * as legend from './legend.js';     /* one legend card for every series */
-/* the drill engine is imported the first time Practice opens: a reader who
-   never drills should not download the engine, the question bank or the
-   attempt store */
-let practice = null;
-import * as progress from './progress.js'; /* attempts, accuracy, seen markers */
 import * as tour from './tour.js';         /* the 3-step first-run tour */
+
+/* The freshness dots: which mode the reader has opened since this build. Two
+   lines of localStorage, kept here because nothing else needs them. */
+const seenKey = (mode) => 'bm-seen-' + mode;
+function markSeen(mode, buildDate) {
+  try { localStorage.setItem(seenKey(mode), buildDate); } catch (err) { /* the dot simply stays */ }
+}
+function seenOn(mode) {
+  try { return localStorage.getItem(seenKey(mode)); } catch (err) { return null; }
+}
 
 /* ------------------------------------------------------------------ theme */
 const savedTheme = localStorage.getItem('bm-theme');
@@ -442,7 +447,7 @@ function collapseLayers(collapsed) {
 /* One switch, one place: the drawers, the India layers, the breadcrumb and the
    world reference pills all follow app.mode. */
 async function setMode(mode, opts = {}) {
-  const modes = ['explore', 'mapsplus', 'economy', 'history', 'practice', 'world'];
+  const modes = ['explore', 'mapsplus', 'economy', 'history', 'world'];
   if (!modes.includes(mode)) mode = 'explore';
 
   const changed = app.mode !== mode;
@@ -477,13 +482,12 @@ async function setMode(mode, opts = {}) {
   const layersEl = document.getElementById('layers');
   const worldEl = document.getElementById('world');
   const thematicMode = mode === 'mapsplus' || mode === 'economy' || mode === 'history';
-  const isPractice = mode === 'practice';
   const crumbs = document.getElementById('crumbs');
   const pills = document.getElementById('world-pills');
   const isWorld = mode === 'world';
 
   if (layersEl) layersEl.hidden = isWorld;
-  const panelMode = thematicMode || isPractice ? mode : 'explore';
+  const panelMode = thematicMode ? mode : 'explore';
   document.querySelectorAll('[data-mode-panel]').forEach((el) => {
     el.hidden = el.dataset.modePanel !== panelMode;
   });
@@ -494,7 +498,6 @@ async function setMode(mode, opts = {}) {
     mapsplus: ['Maps+', 'Physical and thematic maps of India.'],
     economy: ['Economy', 'Crops, minerals, power and people.'],
     history: ['History & Art', 'Sites, eras and heritage collections.'],
-    practice: ['Practice', 'Map drills, name-it items and blind recall.'],
   };
   const text = MODE_TEXT[mode];
   if (drawerTitle && text) drawerTitle.textContent = text[0];
@@ -544,16 +547,8 @@ async function setMode(mode, opts = {}) {
   }
 
   if (window.innerWidth <= 700) collapseDrawer(isWorld ? 'world' : 'layers', true);
-  /* Practice lives in the layer drawer, so it has to be open to be useful */
-  if (isPractice) {
-    collapseDrawer('layers', false);
-    await mountPractice(practiceParams);
-  } else if (changed && practice) {
-    /* leaving Practice hands the map back to the atlas */
-    practice.stop();
-  }
   /* the freshness dot clears once a mode has been opened in this build */
-  progress.markSeen(mode, BUILD.date);
+  markSeen(mode, BUILD.date);
   syncFreshDots();
   setTitle(null);
   syncModeMarker(mode);
@@ -691,10 +686,7 @@ function shareParams() {
   if (app.theme !== 'atlas') p.theme = app.theme;
   if (app.labelScale !== 1) p.label = app.labelScale;
 
-  if (app.mode === 'practice') {
-    if (practiceParams.topic) p.topic = practiceParams.topic;
-    if (practiceParams.type) p.type = practiceParams.type;
-  } else if (app.mode === 'world') {
+  if (app.mode === 'world') {
     const w = app.world;
     if (w.metric && w.metric !== 'none') p.metric = w.metric;
     if (w.bloc) p.bloc = w.bloc;
@@ -789,9 +781,6 @@ async function applyHash(parsed, opts = {}) {
       const f = app.world.geo.features.find((x) => x.properties.iso3 === q.get('iso'));
       if (f) study.openCountry(f.properties);
     }
-  } else if (parsed.mode === 'practice') {
-    practiceParams = { topic: q.get('topic') || '', type: q.get('type') || '' };
-    await setMode('practice', { keepCamera: true, silent: true });
   } else if (parsed.mode !== 'explore') {
     await setMode(parsed.mode, { keepCamera: true, silent: true });
     const mapId = q.get('map');
@@ -889,8 +878,7 @@ function wireGuide() {
     btn.addEventListener('click', () => {
       close();
       const what = btn.dataset.welcome;
-      if (what === 'practice') setMode('practice');
-      else if (what === 'thematic') setMode('mapsplus');
+      if (what === 'thematic') setMode('mapsplus');
       else if (app.map) resetView();
     });
   });
@@ -965,11 +953,11 @@ async function ensureFor(keys) {
 /* ==========================================================================
    Phase 5 — the shell pass: motion safety, visible focus, keyboard shortcuts,
    phone bottom sheets, dialog focus management, offline support, and the
-   mounting points for Practice mode and the UPSC overlays.
+   mounting points for the UPSC overlays.
 
-   Nothing in this block draws data. Practice and the new overlays arrive as
-   their own modules and are mounted through the hooks below, so this file
-   keeps its single job: the application shell.
+   Nothing in this block draws data. The overlays arrive as their own module
+   and are mounted through the hooks below, so this file keeps its single job:
+   the application shell.
    ========================================================================== */
 
 const esc = (s) =>
@@ -1102,11 +1090,6 @@ function wireShortcuts() {
         }
         break;
       }
-      case 'q':
-      case 'Q':
-        e.preventDefault();
-        setMode('practice');
-        break;
       case 'b':
       case 'B':
         e.preventDefault();
@@ -1299,27 +1282,6 @@ function registerServiceWorker() {
   });
 }
 
-/* ------------------------------------------------------------ practice mode */
-/* The drill engine is assets/js/practice.js. The shell owns the tab, the hash
-   route and this mounting point; the engine owns the questions, the scoring
-   and the map clicks while a session is running. */
-let practiceParams = { topic: '', type: '' };
-
-async function mountPractice(params = {}) {
-  const panel = document.getElementById('practice-panel');
-  if (!panel) return;
-  try {
-    if (!practice) practice = await import('./practice.js');
-    await practice.mount(panel, params || {});
-  } catch (err) {
-    console.error('practice: mount failed', err);
-    panel.innerHTML =
-      '<div class="practice-card"><p class="eyebrow">Practice</p>' +
-      '<h3>The question bank could not be read</h3>' +
-      '<p>data/meta/questions.json did not load. Check your connection and reload.</p></div>';
-  }
-}
-
 /* ---------------------------------------------------------- UPSC overlays */
 /* Seven India layers and one world layer, drawn by assets/js/upsc-layers.js.
    This block owns only the rows:
@@ -1490,9 +1452,6 @@ function setTitle(place) {
   if (app.mode === 'world') {
     title = 'World atlas — ' + BASE_TITLE;
     desc = '242 countries, twelve geopolitical blocs, five global choropleths and a dossier for every country.';
-  } else if (app.mode === 'practice') {
-    title = 'Practice — ' + BASE_TITLE;
-    desc = 'Map drills from the atlas\u2019s own data: click the state, choose one of four, or name the feature.';
   } else if (map && place === null) {
     title = map.title + ' — ' + BASE_TITLE;
     desc = (map.blurb || '').slice(0, 180) || (map.source || '');
@@ -1512,7 +1471,7 @@ function setTitle(place) {
 function syncFreshDots() {
   document.querySelectorAll('[data-fresh]').forEach((dot) => {
     const mode = dot.dataset.fresh;
-    const seen = progress.seenOn(mode);
+    const seen = seenOn(mode);
     dot.hidden = !!seen && seen >= BUILD.date;
   });
 }
@@ -1571,7 +1530,6 @@ const MODE_MARK = {
   mapsplus: ['Maps+', 'Physical and thematic maps of India'],
   economy: ['Economy', 'Crops, minerals, power and people'],
   history: ['History & Art', 'Sites, eras and heritage collections'],
-  practice: ['Practice', 'Map drills, name-it items and blind recall'],
   world: ['World atlas', '242 countries, twelve blocs'],
 };
 
@@ -2285,13 +2243,10 @@ function wireUI() {
   app.hooks.focusDistrict = layers.focusDistrict;
   app.hooks.selectState = (name, opts) => selectState(name, opts);
   app.hooks.clickState = (props) => {
-    /* a running drill gets the click first, and consumes it */
-    if (practice && practice.onStateClick(props)) return;
     if (app.measure && app.measure.active) return;
     selectState(props.st_nm);
   };
   app.hooks.clickDistrict = (props) => {
-    if (practice && practice.onDistrictClick(props)) return;
     app.lastDossier = { kind: 'district', props };
     study.openDistrict(props);
     renderCrumbs('district', { state: props.st_nm, district: props.district });
@@ -2323,23 +2278,11 @@ function wireUI() {
     if (app.map) writeHash({ push: true });
     setTitle(null);
   };
-  app.hooks.setMode = (mode, opts = {}) => {
-    if (opts.topic) practiceParams = { topic: opts.topic, type: '' };
-    if (opts.state) practiceParams = { state: String(opts.state) };
-    return setMode(mode);
-  };
+  app.hooks.setMode = (mode) => setMode(mode);
   app.hooks.refreshLayerCounts = () => refreshGroupCounts();
   app.hooks.worldPhysicalVisibility = () => worldPhysical.applyVisibility();
   app.hooks.worldLegend = () => world.renderLegend();
   app.hooks.ensureLayer = (keys) => ensureFor(keys);
-  app.hooks.quizState = (code) => {
-    if (!code) return;
-    /* the panel is inside the Layers drawer, so close it before the drill
-       takes the map, or the reader practises behind an open panel */
-    collapseDrawer('layers', true);
-    study.close();
-    app.hooks.setMode('practice', { state: String(code) });
-  };
   app.hooks.link = () => { writeHash(); return router.link(); };
   app.hooks.hashChanged = writeHash;
   app.hooks.worldReset = worldReset;

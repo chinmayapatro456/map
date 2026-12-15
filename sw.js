@@ -18,7 +18,7 @@
  * Bump VERSION on every release. Old caches are dropped in `activate`.
  */
 
-const VERSION = 'v16';
+const VERSION = 'v17';
 const SHELL = 'bm-shell-' + VERSION;
 const DATA = 'bm-data-' + VERSION;
 const KEEP = [SHELL, DATA];
@@ -46,13 +46,10 @@ const SHELL_FILES = [
   './assets/js/tools.js',
   './assets/js/sources.js',
   './assets/js/legend.js',
-  './assets/js/practice.js',
-  './assets/js/progress.js',
   './assets/js/tour.js',
   './assets/js/upsc-layers.js',
   './data/meta/district-codes.json',
   './data/meta/feature-ids.json',
-  './data/meta/questions.json',
   './data/meta/catalog.json',
   './data/meta/indicators.json',
   './data/meta/categories.json',

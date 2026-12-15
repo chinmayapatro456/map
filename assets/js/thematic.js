@@ -34,16 +34,14 @@ async function optionalJSON(url) {
 }
 
 export async function initCatalog() {
-  const [catalog, categories, sites, questions] = await Promise.all([
+  const [catalog, categories, sites] = await Promise.all([
     optionalJSON(DATA + '/meta/catalog.json'),
     optionalJSON(DATA + '/meta/categories.json'),
     optionalJSON(DATA + '/history/sites.json'),
-    optionalJSON(DATA + '/meta/questions.json'),
   ]);
   app.catalog = catalog || { maps: [] };
   app.categories = categories || {};
   app.siteData = sites || { collections: {} };
-  app.questionBank = (questions && questions.questions) || [];
 
   /* a category series may carry its class list in the catalog; if it does not,
      derive it from the data so the legend can never drift from the paint */
@@ -117,9 +115,6 @@ export function renderMapInfo(map) {
   }
 
   const modeLabel = { mapsplus: 'Maps+', economy: 'Economy', history: 'History & Art' }[map.mode] || map.mode;
-  const questions = (app.questionBank || []).filter(
-    (q) => map.practice_topic && (q.tags || []).includes(map.practice_topic)
-  ).length;
 
   el.hidden = false;
   el.innerHTML =
@@ -132,10 +127,6 @@ export function renderMapInfo(map) {
     '<button class="chip" id="map-legend-toggle">' +
     (legend.isCollapsed() ? 'Show legend' : 'Hide legend') +
     '</button>' +
-    (questions
-      ? '<a class="chip" href="#/practice?topic=' + esc(map.practice_topic) + '" id="map-practice">' +
-        'Practise this (' + questions + ')</a>'
-      : '') +
     '</div>' +
     (map.legend_note ? '<p class="foot-note">' + esc(map.legend_note) + '</p>' : '');
 
@@ -144,13 +135,6 @@ export function renderMapInfo(map) {
     toggle.addEventListener('click', () => {
       legend.setCollapsed(!legend.isCollapsed());
       toggle.textContent = legend.isCollapsed() ? 'Show legend' : 'Hide legend';
-    });
-  }
-  const drill = document.getElementById('map-practice');
-  if (drill) {
-    drill.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (app.hooks.setMode) app.hooks.setMode('practice', { topic: map.practice_topic });
     });
   }
 }
