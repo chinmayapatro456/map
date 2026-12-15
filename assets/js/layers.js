@@ -456,6 +456,9 @@ export function applyVisibility() {
   set('rivers-hit', app.layers.rivers);
   set('rivers-label', app.layers.rivers);
   set('rivers-label-pt', app.layers.rivers);
+  set('lakes-fill', app.layers.lakes);
+  set('lakes-line', app.layers.lakes);
+  set('lakes-label', app.layers.lakes);
   set('capitals-dot', app.layers.capitals);
   set('capitals-label', app.layers.capitals);
   set('grid-tropic', app.layers.tropic);
@@ -501,6 +504,8 @@ export function applyVisibility() {
   set('hydrocarbon-line', app.layers['hydrocarbon-blocks']);
   set('critical-dot', app.layers['critical-minerals']);
   parksFilter();
+  /* World mode's physical layers are the inverse of these: they show only in World */
+  if (app.hooks.worldPhysicalVisibility) app.hooks.worldPhysicalVisibility();
 }
 
 /* the category split: 'parks' is the whole source, the two newer keys are halves
@@ -719,9 +724,19 @@ function overlayGroups() {
   const g = [];
   if (on('rivers')) {
     g.push({
-      title: 'Rivers & lakes',
+      title: 'Rivers',
       classes: [{ color: P.river, label: 'Major river or lake centreline' }],
-      source: 'Natural Earth 1:10m',
+      source: 'Natural Earth 1:10m, clipped to the subcontinent',
+    });
+  }
+  if (on('lakes')) {
+    g.push({
+      title: 'Lakes & reservoirs',
+      classes: [
+        { color: P.ramsar, label: 'Lake polygon (Natural Earth)' },
+        { color: P.river, label: 'Named lake, point (published location)' },
+      ],
+      source: 'Natural Earth 1:10m; curated lake locations',
     });
   }
   if (on('ranges')) {
@@ -1316,6 +1331,69 @@ export async function ensureRamsar() {
 }
 
 
+
+/* Lakes of the subcontinent: the larger water bodies Natural Earth carries, plus
+   the lakes a syllabus names, which it does not carry, as points. */
+export async function ensureLakes() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('lakes', '/themes/lakes.geojson');
+  const P = pal();
+  if (!m.getSource('lakes')) m.addSource('lakes', { type: 'geojson', data });
+  const before = m.getLayer('states-label') ? 'states-label' : undefined;
+  if (!m.getLayer('lakes-fill')) {
+    m.addLayer({
+      id: 'lakes-fill', type: 'fill', source: 'lakes',
+      filter: ['==', ['geometry-type'], 'Polygon'],
+      paint: { 'fill-color': P.ramsar, 'fill-opacity': 0.5 },
+    }, before);
+  }
+  if (!m.getLayer('lakes-line')) {
+    m.addLayer({
+      id: 'lakes-line', type: 'line', source: 'lakes',
+      filter: ['==', ['geometry-type'], 'Polygon'],
+      paint: { 'line-color': P.ramsar, 'line-width': 0.8, 'line-opacity': 0.85 },
+    }, before);
+  }
+  /* the curated lakes are points: they get a dot and a name, not a fill */
+  if (!m.getLayer('lakes-point')) {
+    m.addLayer({
+      id: 'lakes-point', type: 'circle', source: 'lakes',
+      filter: ['==', ['geometry-type'], 'Point'],
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 2.4, 6, 3.6, 9, 5],
+        'circle-color': P.river,
+        'circle-stroke-color': P.halo,
+        'circle-stroke-width': 1,
+      },
+    }, before);
+  }
+  if (!m.getLayer('lakes-label')) {
+    m.addLayer({
+      id: 'lakes-label', type: 'symbol', source: 'lakes',
+      minzoom: 4.6,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 4.6, 9 * app.labelScale, 8, 11.5 * app.labelScale],
+        'text-font': LABEL_FONT,
+        'text-offset': [0, 0.7],
+        'text-anchor': 'top',
+        'text-max-width': 7,
+        'text-allow-overlap': false,
+        'symbol-sort-key': 5,
+      },
+      paint: { 'text-color': P.riverLabel, 'text-halo-color': P.halo, 'text-halo-width': 1.3 },
+    }, before);
+  }
+  const lakeHtml = (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' +
+    [p.state ? esc(p.state) : '', p.approx ? 'lake location (point)' : 'Natural Earth 1:10m']
+      .filter(Boolean).join(' · ') + '</span>';
+  bindHover(m, 'lakes-fill', lakeHtml);
+  bindHover(m, 'lakes-point', lakeHtml);
+  applyVisibility();
+}
+
 /* ------------------------------------------------- cities, peaks, zones */
 /* Six more overlays, all from open data and all lazy: data/themes/
    major-cities, peaks, physiography-zones, maritime-zones,
@@ -1888,7 +1966,7 @@ export async function setRelief(on) {
 
 /* Leaving Explore must not leave its overlays on the map under another mode. */
 export function clearModeLayers() {
-  const keys = ['capitals', 'rivers', 'highways', 'ranges', 'glaciers', 'parks', 'ramsar',
+  const keys = ['capitals', 'rivers', 'lakes', 'highways', 'ranges', 'glaciers', 'parks', 'ramsar',
     'national-parks', 'sanctuaries', 'cities', 'peaks', 'physiography', 'maritime',
     'intl-borders', 'coastline', 'railways', 'airports', 'urban-areas',
     'coalfields', 'coal-blocks', 'mineral-deposits', 'hydrocarbon-blocks',
@@ -1934,6 +2012,7 @@ export function rebuild() {
   if (app.mineralDeposits) ensureMineralDeposits().catch(() => {});
   if (app.hydrocarbon) ensureHydrocarbonBlocks().catch(() => {});
   if (app.criticalMinerals) ensureCriticalMinerals().catch(() => {});
+  if (app.lakes) ensureLakes().catch(() => {});
   if (app.relief) setRelief(true).catch(() => {});
   if (app.gridGeo) ensureGrid();
   if (app.selectedId !== null) {

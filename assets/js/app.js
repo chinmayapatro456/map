@@ -6,6 +6,7 @@ import { app, getJSON, setStatus, DEFAULT_LAYERS } from './state.js';
 import * as layers from './layers.js';
 import * as study from './study-panel.js';
 import * as world from './world.js';
+import * as worldPhysical from './world-physical.js';
 import * as thematic from './thematic.js';
 import * as router from './router.js';
 import { initSearch } from './search.js';
@@ -277,6 +278,7 @@ async function bootOnce() {
     if (!app.ready) return;
     layers.rebuild();
     world.rebuild();
+    worldPhysical.rebuild();
     /* a theme change swaps the style, which brings every label back. tools.js
        listens for the same event and re-hides after this rebuild, so nothing is
        re-applied twice from here. */
@@ -289,6 +291,8 @@ async function bootOnce() {
     world.bindPanel();
     wireGuide();
     initTools();
+    worldPhysical.bindRows();
+    worldPhysical.applyVisibility();
     updateScalebar();
     await initSearch();
   }
@@ -924,6 +928,7 @@ const ENSURERS = {
   maritime: () => layers.ensureMaritime(),
   'intl-borders': () => layers.ensureIntlBorders(),
   coastline: () => layers.ensureCoastline(),
+  lakes: () => layers.ensureLakes(),
   railways: () => layers.ensureRailways(),
   airports: () => layers.ensureAirports(),
   'urban-areas': () => layers.ensureUrbanAreas(),
@@ -1801,6 +1806,7 @@ function wireUI() {
   const OFF = {
     capitals: false, cities: false, highways: false, rivers: false, ranges: false,
     glaciers: false, peaks: false, physiography: false, maritime: false,
+    lakes: false,
     parks: false, 'national-parks': false, sanctuaries: false, ramsar: false,
     'intl-borders': false, coastline: false, railways: false, airports: false,
     'urban-areas': false, coalfields: false, 'coal-blocks': false,
@@ -1810,7 +1816,7 @@ function wireUI() {
   const BASE = { states: true, 'state-labels': true, districts: true };
   const PRESETS = {
     political: { ...BASE, ...OFF, capitals: true, cities: true, 'urban-areas': true },
-    physical: { ...BASE, ...OFF, ranges: true, glaciers: true, peaks: true, physiography: true, rivers: true, tropic: true },
+    physical: { ...BASE, ...OFF, ranges: true, glaciers: true, peaks: true, physiography: true, rivers: true, lakes: true, tropic: true },
     ecology: { ...BASE, ...OFF, rivers: true, parks: true, 'national-parks': true, sanctuaries: true, ramsar: true },
     wetlands: { ...BASE, ...OFF, ramsar: true },
     minerals: { ...BASE, ...OFF, coalfields: true, 'mineral-deposits': true, 'hydrocarbon-blocks': true },
@@ -2084,6 +2090,8 @@ function wireUI() {
     return setMode(mode);
   };
   app.hooks.refreshLayerCounts = () => refreshGroupCounts();
+  app.hooks.worldPhysicalVisibility = () => worldPhysical.applyVisibility();
+  app.hooks.worldLegend = () => world.renderLegend();
   app.hooks.ensureLayer = (keys) => ensureFor(keys);
   app.hooks.quizState = (code) => {
     if (!code) return;

@@ -18,7 +18,7 @@
  * Bump VERSION on every release. Old caches are dropped in `activate`.
  */
 
-const VERSION = 'v10';
+const VERSION = 'v11';
 const SHELL = 'bm-shell-' + VERSION;
 const DATA = 'bm-data-' + VERSION;
 const KEEP = [SHELL, DATA];
@@ -39,6 +39,7 @@ const SHELL_FILES = [
   './assets/js/layers.js',
   './assets/js/study-panel.js',
   './assets/js/world.js',
+  './assets/js/world-physical.js',
   './assets/js/thematic.js',
   './assets/js/search.js',
   './assets/js/tools.js',

@@ -309,6 +309,9 @@ def main():
     # overlay rows, which carry data-upsc-layer instead
     layer_keys = set(re.findall(r'data-layer="([a-z-]+)"', html))
     layer_keys |= set(re.findall(r'data-upsc-layer="([a-z-]+)"', html))
+    # the World drawer's physical layers are data-world-layer, and the search index
+    # names them with a w- prefix so the two spaces cannot collide
+    layer_keys |= {'w-' + k for k in re.findall(r'data-world-layer="([a-z-]+)"', html)}
     # the UPSC rows are generated at runtime from the module's own catalog, so
     # its keys count as switches even though index.html does not carry them
     upsc_src = open(os.path.join(ROOT, "assets/js/upsc-layers.js"), encoding="utf-8").read()

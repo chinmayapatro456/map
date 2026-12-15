@@ -332,6 +332,80 @@ def search_index(root):
             }
         )
 
+    # --- lakes of the subcontinent ----------------------------------------
+    lakes = load_json("data/themes/lakes.geojson") or {"features": []}
+    for f in lakes["features"]:
+        p = f["properties"] or {}
+        name = (p.get("name") or "").strip()
+        if not name:
+            continue
+        g = f.get("geometry") or {}
+        bb = bbox_any(g) if g else None
+        if not bb:
+            continue
+        entries.append(
+            {
+                "name": name,
+                "type": "layer-feature",
+                "group": "lake",
+                "sub": " · ".join([x for x in ("Lake", p.get("state")) if x]),
+                "layer": "lakes",
+                "bbox": bb,
+                "center": centre_of(bb),
+            }
+        )
+
+    # --- the world's physical features ------------------------------------
+    # Volcanoes and peaks are the two the exam asks about by name: Fujisan,
+    # Vesuvius, Krakatau, Aconcagua. Seas and straits are added too, because a
+    # strait is a place: "Strait of Hormuz" should find the strait.
+    for file, group, label, key, fields in [
+        ("data/world/volcanoes.geojson", "volcano", "Volcano", "w-volcanoes",
+         ("country", "type")),
+    ]:
+        geo = load_json(file) or {"features": []}
+        for f in geo["features"]:
+            p = f["properties"] or {}
+            name = (p.get("name") or "").strip()
+            if not name or not f.get("geometry"):
+                continue
+            lon, lat = f["geometry"]["coordinates"][:2]
+            bits = [label] + [p.get(k) for k in fields]
+            if p.get("elev_m"):
+                bits.append("{:,} m".format(int(p["elev_m"])))
+            entries.append(
+                {
+                    "name": name,
+                    "type": "world-feature",
+                    "group": group,
+                    "sub": " · ".join([x for x in bits if x]),
+                    "layer": key,
+                    "center": [round(lon, 4), round(lat, 4)],
+                }
+            )
+
+    for file, group, label in [
+        ("data/world/seas.geojson", "sea-world", "Sea or gulf"),
+        ("data/world/straits.geojson", "strait", "Strait or channel"),
+    ]:
+        geo = load_json(file) or {"features": []}
+        for f in geo["features"]:
+            p = f["properties"] or {}
+            name = (p.get("name") or "").strip()
+            bb = bbox_any(f["geometry"]) if f.get("geometry") else None
+            if not name or not bb:
+                continue
+            entries.append(
+                {
+                    "name": name,
+                    "type": "world-feature",
+                    "group": group,
+                    "sub": label + " · " + (p.get("kind") or ""),
+                    "layer": "w-seas" if group == "sea-world" else "w-straits",
+                    "center": centre_of(bb),
+                }
+            )
+
     # --- the NGDR layers: coalfields, deposits and critical minerals -------
     # Coal blocks and oil and gas blocks are left out on purpose: their names are
     # block codes ("CB-ONHP-2017/7", "GK-DW-1"), which no reader searches for, and
@@ -480,7 +554,8 @@ def write_search_index(root):
         counts[e["group"]] = counts.get(e["group"], 0) + 1
     order = ["state", "district", "river", "range", "park", "ramsar", "history", "world",
              "city", "peak", "zone", "sea", "pass", "dam", "port", "news", "airport",
-             "coalfield", "mineral", "critical"]
+             "coalfield", "mineral", "critical", "lake",
+             "volcano", "sea-world", "strait"]
     print("search-index.json:", len(entries), "entries —",
           ", ".join(f"{counts.get(k, 0)} {k}" for k in order))
     print("  size:", round(os.path.getsize("data/meta/search-index.json") / 1024), "KB")

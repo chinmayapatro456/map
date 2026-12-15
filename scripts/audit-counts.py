@@ -46,6 +46,8 @@ LAYERS = {
     "mineral-deposits": ("data/themes/mineral-deposits.geojson", "features"),
     "hydrocarbon-blocks": ("data/themes/hydrocarbon-blocks.geojson", "features"),
     "critical-minerals": ("data/themes/critical-minerals.geojson", "features"),
+    # Build 11
+    "lakes": ("data/themes/lakes.geojson", "features"),
 }
 
 fails, passes = [], []

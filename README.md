@@ -26,18 +26,19 @@ This is an independent personal study project, not affiliated with that site.
 | State-PSC deep-dive packs for Odisha, Uttar Pradesh, Bihar, Maharashtra and Rajasthan | `data/notes/state-psc/<st_code>.json` |
 | **Data & sources modal**: per-layer source, licence, retrieval date, vintage, count basis and limitations | `data/meta/provenance.json`, `assets/js/sources.js` |
 | **Maps+ / Economy / History & Art modes**: 19 thematic maps (including a seismic-zone map and annual rainfall normals) generated from sourced tables (including annual rainfall normals and ISFR 2023 forest cover), plus 126 heritage pins in six collections. Each map has its own info tab — a breadcrumb, a two-or-three sentence blurb with an exam hook, a legend you can show or hide, and a drill on its topic | `data/meta/catalog.json`, `data/history/sites.json`, `assets/js/thematic.js` |
-| Instant search over 3,571 entries — states, districts, rivers, ranges, parks, Ramsar sites, heritage pins, countries, blocs, cities, peaks, physiographic zones, seas, passes, dams, ports and places in news — with filter chips and match counts | `assets/js/search.js` |
+| Instant search over 5,205 entries — states, districts, rivers, ranges, parks, Ramsar sites, heritage pins, countries, blocs, cities, peaks, physiographic zones, seas, passes, dams, ports and places in news — with filter chips and match counts | `assets/js/search.js` |
 | Data shading: districts per state, mapped area (choropleth + legend) | `data/meta/indicators.json` |
 | Capitals layer (42 points, including second/winter capitals) | `data/meta/capitals.json` |
-| Rivers layer: 40 rivers as one merged line per name, labels at two zoom bands, hover shows length inside India | `data/themes/rivers.geojson` |
+| Rivers layer: 89 rivers as one merged line per name, drawn across the **South Asian subcontinent** so the Indus, Ganga and Brahmaputra run from their sources, labels at two zoom bands, hover shows length inside the window | `data/themes/rivers.geojson` |
 | National Highways layer: 8,105 MoRTH segments, hover shows name, state and length | `data/themes/highways.geojson` |
-| Ranges & plateaus (17 named), glaciers and icefields (131), hover for names | `data/themes/ranges.geojson`, `glaciers.geojson` |
+| Ranges & plateaus (29 named, Himalaya to the Tibetan plateau), glaciers and icefields (344) | `data/themes/ranges.geojson`, `glaciers.geojson` |
 | National parks and wildlife sanctuaries (615 MoEFCC polygons of the 683 the ministry counts) behind **two switches**, one per category, so either half can be drawn on its own — hover for area and year notified | `data/themes/parks.geojson` |
 | Ramsar wetlands (99 mapped sites of the 103 designated on 15 Oct 2026), hover for district and state | `data/themes/ramsar.geojson` |
 | **Major cities**: the 100 largest Indian urban places in Natural Earth 1:10m, hover for state and the agglomeration estimate | `data/themes/major-cities.geojson` |
-| **Peaks**: 49 summits inside this atlas's outline with a published elevation, hover for elevation, range and state | `data/themes/peaks.geojson` |
-| **Physiographic zones**: 10 named plains, plateaus, deserts, deltas, coasts, valleys and wetlands | `data/themes/physiography-zones.geojson` |
-| **Seas, gulfs & straits**: 10 named marine areas around India, drawn under the land layers | `data/themes/maritime-zones.geojson` |
+| **Peaks**: 88 summits across the subcontinent with a published elevation — Everest, K2, Kangchenjunga, Nanga Parbat, Namcha Barwa — hover for elevation, range and state | `data/themes/peaks.geojson` |
+| **Lakes & reservoirs**: 56, the larger water bodies of the subcontinent and Tibet plus the named lakes a syllabus asks about (Wular, Chilika, Sambhar, Loktak, Vembanad…) | `data/themes/lakes.geojson` |
+| **Physiographic zones**: 12 South Asian plains, plateaus, deserts, deltas, coasts, valleys and wetlands | `data/themes/physiography-zones.geojson` |
+| **Seas, gulfs & straits**: 11 named marine areas around the subcontinent, from the Gulf of Oman to the Strait of Malacca, drawn under the land layers | `data/themes/maritime-zones.geojson` |
 | **International borders**: one line per neighbour, coloured by country, with the mapped length in km in the popup | `data/themes/international-borders.geojson` |
 | **Coastline**: India's coast from Natural Earth 1:10m | `data/themes/coastline.geojson` |
 | **Rail network**: 461 mapped segments, drawn dashed, with the source's electrified and multiple-track flags in the popup — no line names, because the source has none | `data/themes/railways.geojson` |
@@ -56,6 +57,7 @@ This is an independent personal study project, not affiliated with that site.
 | Tropic of Cancer 23.5°N, IST meridian 82.5°E, lat/lon graticule | generated in `assets/js/layers.js` |
 | Three themes (Light / Atlas / Dark), label sizes A / A+ / A++ | `assets/css/style.css`, `assets/js/app.js` |
 | Measure distance (great-circle, multi-point) and freehand notes (pen, highlighter, eraser, undo, save PNG) | `assets/js/tools.js` |
+| **World physical features**: seven layers — rivers (1:50m), lakes (420 largest), peaks (644), **volcanoes** (1,215, Smithsonian GVP), seas and gulfs (199), straits and channels (73) and ocean deeps below 7,000 m (59) | `assets/js/world-physical.js`, `data/world/` |
 | **World atlas**: 242 countries, choropleths (population, GDP, GDP per person, income group, continent), 12 geopolitical blocs, the five latitude/longitude reference lines, per-country dossiers and a searchable country list | `assets/js/world.js`, `data/world/` |
 | Shareable views: `#/explore?layers=…&s=kerala&z=5.4` and `#/world?metric=pop&bloc=brics`, plus a **share** button and *Copy link to this view*. The back button walks views (modes, maps, states) because discrete changes are pushed to history; camera moves are not | `assets/js/router.js`, `assets/js/app.js` |
 | **Real paths**: `/economy/rice-production` and `/explore/kerala` are generated stub pages with their own title, description and canonical link, so a shared link is readable and indexable. `404.html` routes anything without a stub back into the atlas | `scripts/build-routes.py`, `404.html`, `assets/js/router.js` |
@@ -127,6 +129,8 @@ map/
     │                             airports, urban areas (Natural Earth)
     ├── build-ngdr-layers.py      coalfields, coal blocks, mineral deposits,
     │                             oil and gas blocks, critical minerals (NGDR/GSI)
+    ├── build-world-physical.py   world rivers, lakes, peaks, volcanoes, seas,
+    │                             straits, ocean deeps + subcontinent lakes
     ├── build-world.py            countries + bloc membership for the World mode
     ├── build-feature-ids.py      stable fids for rivers, ranges, parks, wetlands, capitals
     ├── build-questions.py        the question bank, with derived answers

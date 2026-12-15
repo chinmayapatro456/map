@@ -16,6 +16,7 @@ import * as world from './world.js';
 import * as layers from './layers.js';
 import * as thematic from './thematic.js';
 import * as study from './study-panel.js';
+import * as worldPhysical from './world-physical.js';
 
 let index = [];
 let filter = 'all';
@@ -201,12 +202,18 @@ function labelOf(h) {
   if (h.type === 'park') return 'Protected area';
   if (h.type === 'ramsar') return 'Ramsar site';
   if (h.type === 'history') return 'Heritage site';
+  if (h.type === 'world-feature') {
+    const byGroup = {
+      volcano: 'Volcano', 'sea-world': 'Sea or gulf', strait: 'Strait or channel',
+    };
+    return byGroup[h.group] || 'World feature';
+  }
   if (h.type === 'layer-feature') {
     const byGroup = {
       city: 'City', peak: 'Peak', zone: 'Physiographic zone', sea: 'Sea, gulf or strait',
       pass: 'Mountain pass', dam: 'Dam or hydel project', port: 'Port or waterway',
       airport: 'Airport',
-      news: 'Place in the news',
+      news: 'Place in the news', lake: 'Lake',
     };
     return byGroup[h.group] || 'Layer feature';
   }
@@ -386,6 +393,20 @@ async function goTo(hit) {
     if (app.hooks.focusDistrict) app.hooks.focusDistrict(hit.name);
     if (app.hooks.crumbs) app.hooks.crumbs('district', { state: hit.state, district: hit.name });
     if (found && app.hooks.clickDistrict) app.hooks.clickDistrict(found.properties);
+    return;
+  }
+
+  /* --- a world physical feature: World mode owns those layers ------------ */
+  if (hit.layer && hit.layer.startsWith('w-')) {
+    const key = hit.layer.slice(2);
+    await ensureWorld();
+    await worldPhysical.toggle(key, true);
+    const box = document.querySelector('[data-world-layer="' + key + '"]');
+    if (box) box.checked = true;
+    if (hit.center && app.map) {
+      app.map.flyTo({ center: hit.center, zoom: Math.max(app.map.getZoom(), 3.4), duration: 800 });
+    }
+    showPopup(hit);
     return;
   }
 

@@ -293,10 +293,10 @@
         </label>
       </div>
       <div class="group-rows" id="grp-physical">
-        <label class="row"><input type="checkbox" data-layer="ranges" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Ranges &amp; plateaus</span><span class="tag">17</span></label>
-        <label class="row"><input type="checkbox" data-layer="glaciers" /><i class="sw sw-glacier" aria-hidden="true"></i><span class="row-name">Glaciers &amp; icefields</span><span class="tag">131</span></label>
-        <label class="row"><input type="checkbox" data-layer="peaks" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Peaks with an elevation</span><span class="tag">49</span></label>
-        <p class="layer-note">Named ranges, plateaus and glaciated areas from Natural Earth 1:10m. Peaks carry a published elevation and the range they belong to. For elevation shading use <strong>Geographical</strong> at the bottom left.</p>      </div>
+        <label class="row"><input type="checkbox" data-layer="ranges" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Ranges &amp; plateaus</span><span class="tag">29</span></label>
+        <label class="row"><input type="checkbox" data-layer="glaciers" /><i class="sw sw-glacier" aria-hidden="true"></i><span class="row-name">Glaciers &amp; icefields</span><span class="tag">344</span></label>
+        <label class="row"><input type="checkbox" data-layer="peaks" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Peaks with an elevation</span><span class="tag">88</span></label>
+        <p class="layer-note">Named ranges, plateaus, peaks and glaciated areas from Natural Earth 1:10m, drawn across the <b>subcontinent</b>: the Himalaya, Karakoram, Pamir, Hindu Kush and Tibetan plateau are whole, and Everest, K2, Kangchenjunga, Nanga Parbat and Namcha Barwa are in the peak layer. For elevation shading use <strong>Geographical</strong> at the bottom left.</p>      </div>
     </section>
 
 
@@ -314,9 +314,9 @@
         </label>
       </div>
       <div class="group-rows" id="grp-relief">
-        <label class="row"><input type="checkbox" data-layer="physiography" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Physiographic zones</span><span class="tag">10</span></label>
-        <label class="row"><input type="checkbox" data-layer="maritime" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Seas, gulfs &amp; straits</span><span class="tag">10</span></label>
-        <p class="layer-note">Plains, plateaus, deserts, deltas, coasts, valleys and wetlands as named regions in Natural Earth 1:10m, plus the marine areas that carry India’s maritime questions. Drawn as published, not as a surveyed boundary.</p>      </div>
+        <label class="row"><input type="checkbox" data-layer="physiography" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Physiographic zones</span><span class="tag">12</span></label>
+        <label class="row"><input type="checkbox" data-layer="maritime" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Seas, gulfs &amp; straits</span><span class="tag">11</span></label>
+        <p class="layer-note">Plains, plateaus, deserts, deltas, coasts, valleys and wetlands as named regions in Natural Earth 1:10m across the subcontinent — the Thar, the Ganga plain, the Indus and Ganga deltas, the Deccan and Chota Nagpur plateaus, Balochistan’s Rigestan — plus the seas, gulfs and straits that carry the maritime questions, from the Gulf of Oman to the Strait of Malacca. Drawn as published, not as a surveyed boundary.</p>      </div>
     </section>
 
 
@@ -334,9 +334,11 @@
         </label>
       </div>
       <div class="group-rows" id="grp-water">
-        <label class="row"><input type="checkbox" data-layer="rivers" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Rivers &amp; lake centrelines</span><span class="tag">43</span></label>
+        <label class="row"><input type="checkbox" data-layer="rivers" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Rivers &amp; lake centrelines</span><span class="tag">89</span></label>
+        <label class="row"><input type="checkbox" data-layer="lakes" /><i class="sw sw-wet" aria-hidden="true"></i><span class="row-name">Lakes &amp; reservoirs</span><span class="tag">56</span></label>
         <label class="row"><input type="checkbox" data-layer="ramsar" /><i class="sw sw-wet" aria-hidden="true"></i><span class="row-name">Ramsar wetlands</span><span class="tag">99</span></label>
-        <p class="layer-note">Major rivers from Natural Earth 1:10m; wetlands of international importance from Bharatmaps. Hover one for its name and district.</p>
+        <p class="layer-note">Major rivers and lakes from Natural Earth 1:10m, clipped to the <b>South Asian subcontinent</b> — so the Indus and the Sutlej run from their sources, and the Ganga and Brahmaputra enter from Tibet and Nepal. Wetlands of international importance come from Bharatmaps. Hover one for its name and district.</p>
+        <p class="layer-note"><b>56 lakes:</b> the larger water bodies Natural Earth carries (Tibet included), plus the lakes a syllabus names — Wular, Dal, Chilika, Sambhar, Pulicat, Kolleru, Loktak, Vembanad, Tso Moriri, Nainital, Rara, Phewa — as points from their published locations. A point marks the lake, not its shore.</p>
         <p class="layer-note"><b>99 mapped of 103 designated.</b> India had 103 sites on 15 Oct 2026 (PIB); this layer is a snapshot at 99 and is four designations behind.</p>      </div>
     </section>
 
@@ -505,7 +507,7 @@
     <p class="foot-note">Shading numbers are computed from the boundary file itself.</p>
     <p class="foot-note" id="vintage-badge">Districts: <b>787</b> mapped · Local Government Directory listed 790 on 13 Dec 2026 · boundaries 2026 vintage, OSM-derived. <button class="linkish" data-open-sources>Data &amp; sources</button></p>
     <footer class="drawer-foot">
-      <span id="build-stamp">Updated 15 Dec 2026 · build 10</span>
+      <span id="build-stamp">Updated 15 Dec 2026 · build 11</span>
       <button class="linkish" id="drawer-feedback">Report a mistake</button>
     </footer>
   </div>
@@ -557,6 +559,19 @@
       <h3><span class="dot"></span>World physical <span class="count"></span></h3>
       <div id="upsc-world-rows"></div>
       <p class="layer-note">Straits, seas, deserts and ocean currents. Warm currents are drawn warm, cold currents cool.</p>
+    </section>
+
+    <section class="group" id="world-physical-group">
+      <h3><span class="dot"></span>Physical features <span class="count">7</span></h3>
+      <label class="row"><input type="checkbox" data-world-layer="rivers" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Rivers</span><span class="tag">449</span></label>
+      <label class="row"><input type="checkbox" data-world-layer="lakes" /><i class="sw sw-wet" aria-hidden="true"></i><span class="row-name">Lakes</span><span class="tag">420</span></label>
+      <label class="row"><input type="checkbox" data-world-layer="peaks" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Peaks</span><span class="tag">644</span></label>
+      <label class="row"><input type="checkbox" data-world-layer="volcanoes" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Volcanoes</span><span class="tag">1,215</span></label>
+      <label class="row"><input type="checkbox" data-world-layer="seas" /><i class="sw sw-area" aria-hidden="true"></i><span class="row-name">Seas, gulfs &amp; bays</span><span class="tag">199</span></label>
+      <label class="row"><input type="checkbox" data-world-layer="straits" /><i class="sw sw-line" aria-hidden="true"></i><span class="row-name">Straits &amp; channels</span><span class="tag">73</span></label>
+      <label class="row"><input type="checkbox" data-world-layer="deeps" /><i class="sw sw-area" aria-hidden="true"></i><span class="row-name">Ocean deeps (7,000 m+)</span><span class="tag">59</span></label>
+      <p class="layer-note">The physical world, layer by layer: rivers at 1:50m, lakes, peaks and marine areas at 1:10m, and every volcano the Smithsonian lists as active in the last 12,000 years. Natural Earth does not name trenches, so the deepest layer is bathymetry — everything below 7,000 m, which is where the Mariana, Tonga and Java trenches lie.</p>
+      <p class="layer-note">These layers appear in World mode only, and each one is fetched the first time you tick it.</p>
     </section>
 
     <section class="group" data-group="countries">

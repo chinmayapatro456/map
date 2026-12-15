@@ -9,6 +9,7 @@ import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-
 import { DATA } from './config.js';
 import { app, getJSON, fmt, setStatus } from './state.js';
 import * as legend from './legend.js';
+import * as worldPhysical from './world-physical.js';
 
 export const WORLD_BOUNDS = [[-168, -56], [178, 79]];
 export const WORLD_CENTER = [16, 12];
@@ -327,7 +328,14 @@ export function renderLegend() {
   const kind = app.world.metric;
   const def = METRICS[kind] || METRICS.none;
   const C = colors();
-  if (kind === 'none') { legend.clearLegend(); return; }
+  /* the physical layers are on the same card: a reader who ticks rivers and seas
+     still needs their key, and a second legend would fight this one for a corner */
+  const phys = worldPhysical.legendGroups();
+  if (kind === 'none') {
+    if (phys.length) legend.setLegend({ title: 'Map key', groups: phys });
+    else legend.clearLegend();
+    return;
+  }
 
   if (def.categorical) {
     const cat = CATEGORIES[def.categorical];
@@ -350,13 +358,14 @@ export function renderLegend() {
     if (n >= 1e3) return (n / 1e3).toFixed(1) + ' k';
     return n.toFixed(0);
   };
-  legend.setLegend({
+  const spec = {
     title: def.label,
     ramp: C.ramp,
     ticks: [short(b[1]), short(b[3]), short(b[5])],
     note: 'Five equal-count steps: each colour holds about a fifth of the world\u2019s countries.',
     source: 'Natural Earth 2019 estimates, 242 countries',
-  });
+  };
+  legend.setLegend(phys.length ? { ...spec, groups: [{ ...spec, title: def.label }, ...phys] } : spec);
 }
 
 function renderCountryList() {

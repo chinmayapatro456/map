@@ -52,6 +52,8 @@ STATES = os.path.join(HERE, 'data', 'india-states.geojson')
 WORLD = os.path.join(HERE, 'data', 'world', 'countries.geojson')
 
 WINDOW = box(66.0, 5.0, 98.5, 38.5)
+# the South Asian subcontinent, with the Indus basin and Tibet inside it
+SUBCONTINENT = box(60.0, 5.0, 99.0, 40.0)
 ND = 4
 
 
@@ -230,7 +232,8 @@ def key_of(name):
     return k.replace('kangchen', 'kanchen').replace('kanchenjunga', 'kanchenjunga')
 
 
-def build_peaks(src, land):
+def build_peaks(src, land, clip=None):
+    clip = clip or land
     geo = load(os.path.join(src, 'ne_10m_geography_regions_elevation_points.geojson'))
     feats = []
     seen = set()
@@ -241,7 +244,7 @@ def build_peaks(src, land):
         if not name or not isinstance(elev, (int, float)):
             continue
         pt = shape(f['geometry'])
-        if not land.contains(pt):
+        if not clip.contains(pt):
             continue
         lon, lat = f['geometry']['coordinates'][:2]
         feats.append({
@@ -295,6 +298,17 @@ PHYSIO_SKIP = {
     'PLATEAU OF TIBET',     # outside India
 }
 MIN_ZONE_AREA = 0.05        # deg2: drops slivers where a zone only clips a corner
+# For the subcontinent extent the window also reaches Central Asia, Myanmar and the
+# Malay peninsula; these are the zones that belong to South Asia, kept by name so a
+# zone is never included because its bounding box happened to overlap.
+PHYSIO_SUBCONTINENT = {
+    'Chota Nägpur Plateau', 'Coromandel Coast', 'DECCAN PLATEAU', 'GANGES PLAIN',
+    'Ganges Delta', 'Indus Delta', 'Kathiawar Pen.', 'Malabar Coast', 'Rigestan',
+    'Sundarbans', 'THAR DESERT', 'Vale of Kashmir',
+}
+
+
+SUBCONTINENT_MODE = False
 
 
 def build_physiography(src, land):
@@ -305,6 +319,8 @@ def build_physiography(src, land):
         name = (p.get('NAME') or '').strip()
         kind = PHYSIO_KINDS.get(p.get('FEATURECLA'))
         if not name or not kind or name in PHYSIO_SKIP or not f.get('geometry'):
+            continue
+        if SUBCONTINENT_MODE and name not in PHYSIO_SUBCONTINENT:
             continue
         geom = shape(f['geometry'])
         if not geom.intersects(WINDOW):
@@ -332,13 +348,16 @@ MARINE_KEEP = {
     'Bay of Bengal', 'Arabian Sea', 'Andaman Sea', 'Laccadive Sea',
     'Gulf of Mannar', 'Gulf of Kutch', 'Gulf of Khambhät', 'Palk Strait',
     'INDIAN OCEAN', 'Strait of Malacca',
+    # added for the subcontinent extent: the waters on its western flank
+    'Gulf of Aden', 'Gulf of Oman', 'Persian Gulf', 'Red Sea',
 }
 
 
 MARINE_LABEL = {'Gulf of Khambhät': 'Gulf of Khambhat'}
 
 
-def build_maritime(src, land):
+def build_maritime(src, land, window=None):
+    window = window or WINDOW
     geo = load(os.path.join(src, 'ne_10m_geography_marine_polys.geojson'))
     feats = []
     for f in geo['features']:
@@ -347,9 +366,9 @@ def build_maritime(src, land):
         if name not in MARINE_KEEP or not f.get('geometry'):
             continue
         geom = shape(f['geometry'])
-        if not geom.intersects(WINDOW):
+        if not geom.intersects(window):
             continue
-        clipped = keep_geom(geom, WINDOW, 0.02)
+        clipped = keep_geom(geom, window, 0.02)
         if not clipped:
             continue
         feats.append({
@@ -414,7 +433,7 @@ def build_airports(src, land):
         if not name:
             continue
         pt = shape(f['geometry'])
-        if not land.contains(pt):
+        if not clip.contains(pt):
             continue
         lon, lat = f['geometry']['coordinates'][:2]
         feats.append({
@@ -554,15 +573,22 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--src', default='/scratch/work/ne')
     ap.add_argument('--only', default='')
+    ap.add_argument('--extent', default='india', choices=['india', 'subcontinent'],
+                    help='clip for peaks, physiographic zones and maritime areas')
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     land = outline()
+    # the subcontinent extent swaps India's outline for a window, so Everest, K2,
+    # the Tibetan plateau and the Gulf of Aden are inside the same layer
+    wide = SUBCONTINENT if args.extent == 'subcontinent' else land
+    global SUBCONTINENT_MODE
+    SUBCONTINENT_MODE = args.extent == 'subcontinent'
     want = set(x.strip() for x in args.only.split(',') if x.strip())
     steps = [
         ('cities', lambda: build_cities(args.src, land)),
-        ('peaks', lambda: build_peaks(args.src, land)),
-        ('physiography', lambda: build_physiography(args.src, land)),
-        ('maritime', lambda: build_maritime(args.src, land)),
+        ('peaks', lambda: build_peaks(args.src, wide)),
+        ('physiography', lambda: build_physiography(args.src, wide)),
+        ('maritime', lambda: build_maritime(args.src, land, SUBCONTINENT if args.extent == 'subcontinent' else WINDOW)),
         ('borders', lambda: build_borders(land)),
         ('coastline', lambda: build_coastline(args.src, land)),
         ('railways', lambda: build_railways(args.src, land)),

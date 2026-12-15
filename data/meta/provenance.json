@@ -114,9 +114,9 @@
     "data/themes/rivers.geojson"
    ],
    "kind": "line",
-   "count": 43,
-   "count_basis": "Major rivers kept after clipping to India and simplifying; not a full drainage network",
-   "source": "Natural Earth 1:10m rivers and lake centrelines, clipped and simplified by scripts/build-rivers.py",
+   "count": 89,
+   "count_basis": "Named river centrelines in the subcontinent window, one feature per river after merging the segments Natural Earth splits them into",
+   "source": "Natural Earth 1:10m rivers and lake centrelines, clipped to the subcontinent window (60-99E, 5-40N) by scripts/build-rivers.py",
    "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
    "licence": "Public domain (CC0)",
    "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
@@ -124,8 +124,9 @@
    "vintage": "Natural Earth 1:10m, 5.x series",
    "as_of": "2026",
    "limitations": [
-    "1:10m is a national-overview scale: tributary alignment is coarse and unsuitable for questions about a specific confluence.",
-    "No discharge, basin area or length attributes beyond a computed in-India length."
+    "Clipped to a window, not to a coastline: the Indus, the Ganga and the Brahmaputra appear from their sources in Tibet and Nepal, and so do the Irrawaddy and Salween inside the eastern edge.",
+    "length_km is the length of the drawn line inside the window, not the length of the whole river.",
+    "Natural Earth carries the major rivers only; a peninsular river below its top rank is not in it."
    ],
    "status": "live"
   },
@@ -135,9 +136,9 @@
     "data/themes/ranges.geojson"
    ],
    "kind": "polygon",
-   "count": 17,
-   "count_basis": "Named ranges and plateaus with a UPSC-relevant identity; drawn as polygons, not ridgelines",
-   "source": "Natural Earth 1:10m physical vectors, curated and clipped by scripts/build-extra-layers.py",
+   "count": 29,
+   "count_basis": "Named ranges and plateaus intersecting the subcontinent window",
+   "source": "Natural Earth 1:10m geography regions, clipped to the subcontinent window by scripts/build-extra-layers.py --extent subcontinent",
    "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
    "licence": "Public domain (CC0)",
    "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
@@ -145,8 +146,8 @@
    "vintage": "Natural Earth 1:10m, 5.x series",
    "as_of": "2026",
    "limitations": [
-    "Extents are a location aid, not a landform survey; where a range ends is contested in the literature.",
-    "Elevation is not carried here — use the Geographical relief toggle for that."
+    "A generalised region outline, not a surveyed boundary: the Himalaya polygon is one shape, not the range’s crest.",
+    "Plateaus and ranges are drawn from the same file, so the Tibetan plateau sits beside the Karakoram."
    ],
    "status": "live"
   },
@@ -156,9 +157,9 @@
     "data/themes/glaciers.geojson"
    ],
    "kind": "polygon",
-   "count": 131,
-   "count_basis": "Glaciated polygons, mostly unnamed in the source",
-   "source": "Natural Earth 1:10m glaciated areas, clipped by scripts/build-extra-layers.py",
+   "count": 344,
+   "count_basis": "Glaciated polygons intersecting the subcontinent window",
+   "source": "Natural Earth 1:10m glaciated areas, clipped to the subcontinent window by scripts/build-extra-layers.py --extent subcontinent",
    "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
    "licence": "Public domain (CC0)",
    "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
@@ -166,8 +167,9 @@
    "vintage": "Natural Earth 1:10m, 5.x series",
    "as_of": "2026",
    "limitations": [
-    "Not a glacier inventory: Siachen, Gangotri and similar named glaciers are not individually identified.",
-    "Extents are not current — glacier retreat is not reflected."
+    "Not a glacier inventory: Siachen, Gangotri and the rest are not individually named in the source.",
+    "Extents are not current — glacier retreat is not reflected.",
+    "The window reaches the Tibetan and Karakoram ice fields, so the count is larger than the India-only build’s 131."
    ],
    "status": "live"
   },
@@ -721,18 +723,18 @@
     "data/themes/peaks.geojson"
    ],
    "kind": "point",
-   "count": 49,
-   "count_basis": "Summits inside this atlas’s own India outline that carry a published elevation: 10 from Natural Earth 1:10m elevation points, 39 from the Wikipedia summit table",
-   "source": "Natural Earth 1:10m geography regions elevation points; Wikipedia, \"List of mountains in India\" (table of highest major summits), read 15 Dec 2026",
+   "count": 88,
+   "count_basis": "Summits inside the subcontinent window with a published elevation: 49 from Natural Earth 1:10m elevation points, 39 from the Wikipedia summit table",
+   "source": "Natural Earth 1:10m elevation points; Wikipedia, \"List of mountains in India\" (highest major summits), read 15 Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_in_India",
    "licence": "Public domain (Natural Earth); CC BY-SA 4.0 (Wikipedia table)",
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "vintage": "Elevations as published by the two sources; several differ by a few metres between them",
    "as_of": "2026",
    "limitations": [
-    "K2 and other summits in Pakistan-administered territory fall outside this atlas’s outline, which follows the Government of India depiction up to the line the boundary file draws, so they are not drawn.",
-    "One row of the Wikipedia table (Nanda Devi East) carries Karakoram coordinates and was dropped rather than corrected here.",
-    "The peninsular peaks are those Natural Earth carries; a state’s highest point may be absent if no source in this list has it."
+    "A peak is a point at the summit, not a mountain’s extent.",
+    "The window now reaches Everest, K2, Dhaulagiri, Nanga Parbat and Namcha Barwa, so the layer is no longer an India list.",
+    "One row of the Wikipedia table (Nanda Devi East) carries Karakoram coordinates and was dropped rather than corrected."
    ],
    "retrieved": "2026-12-15",
    "status": "live"
@@ -743,17 +745,17 @@
     "data/themes/physiography-zones.geojson"
    ],
    "kind": "polygon",
-   "count": 10,
-   "count_basis": "Named plains, plateaus, deserts, deltas, coasts, valleys and wetlands in Natural Earth, clipped to India",
-   "source": "Natural Earth 1:10m geography regions, clipped by scripts/build-parity-layers.py",
+   "count": 12,
+   "count_basis": "Named South Asian plains, plateaus, deserts, deltas, coasts, valleys and wetlands in Natural Earth",
+   "source": "Natural Earth 1:10m geography regions, clipped to the subcontinent window and restricted to South Asian zones by scripts/build-parity-layers.py",
    "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
    "licence": "Public domain (CC0)",
    "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
    "vintage": "Natural Earth 1:10m, 5.x series",
    "as_of": "2026",
    "limitations": [
-    "These are Natural Earth’s generalised regions, not a surveyed physiographic division. The NCERT divisions (Bhabar, Terai, Bhangar, Khadar, the Deccan trap country) are finer than any polygon here.",
-    "A zone is drawn only where it falls inside the atlas outline, so a region that straddles the border is cut at it."
+    "A whitelist keeps the layer on South Asia: the window also reaches the Taklimakan, the Malay peninsula and the Turan lowland, and none of those is drawn here.",
+    "These are Natural Earth’s generalised regions, not a surveyed physiographic division."
    ],
    "retrieved": "2026-12-15",
    "status": "live"
@@ -764,8 +766,8 @@
     "data/themes/maritime-zones.geojson"
    ],
    "kind": "polygon",
-   "count": 10,
-   "count_basis": "Named marine areas around India: two seas, four gulfs, two straits, the Bay of Bengal and the Indian Ocean window",
+   "count": 11,
+   "count_basis": "Named marine areas around the subcontinent: two seas, five gulfs, two straits, the Bay of Bengal, the Gulf of Oman and the Indian Ocean window",
    "source": "Natural Earth 1:10m marine polygons, cut to a 66-98.5E / 5-38.5N window by scripts/build-parity-layers.py",
    "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
    "licence": "Public domain (CC0)",
@@ -773,8 +775,8 @@
    "vintage": "Natural Earth 1:10m, 5.x series",
    "as_of": "2026",
    "limitations": [
-    "Not a maritime-boundary layer: no territorial sea, contiguous zone, EEZ or continental shelf is drawn, and no median line is implied.",
-    "The Indian Ocean polygon is cut to the window, so its edge is the window, not the ocean."
+    "Not a maritime-boundary layer: no territorial sea, EEZ or continental shelf is drawn.",
+    "The window stops at 60E, so the Persian Gulf and the Red Sea are outside it."
    ],
    "retrieved": "2026-12-15",
    "status": "live"
@@ -999,6 +1001,174 @@
    "retrieved": "2026-12-15",
    "as_of": "2026",
    "status": "live"
+  },
+  "lakes": {
+   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+   "licence": "Public domain (CC0)",
+   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "retrieved": "2026-12-15",
+   "status": "live",
+   "as_of": "2026",
+   "name": "Lakes & reservoirs (subcontinent)",
+   "files": [
+    "data/themes/lakes.geojson"
+   ],
+   "kind": "polygon and point",
+   "count": 56,
+   "count_basis": "32 lake polygons Natural Earth carries in the subcontinent window, plus 24 named lakes a syllabus asks about, added as points from their published locations",
+   "source": "Natural Earth 1:10m lakes, clipped to the subcontinent window by scripts/build-world-physical.py, plus a curated list of published lake locations",
+   "vintage": "Natural Earth 1:10m, 5.x series; curated locations as published",
+   "limitations": [
+    "Natural Earth carries only the larger water bodies, and it does not carry Wular, Chilika, Sambhar, Loktak or Vembanad at all — which is why those are points.",
+    "A point marks the lake, not its shore: the curated entries are `approx` and the popup says so.",
+    "The window also reaches Thailand, so lakes east of 95E are excluded by centroid."
+   ]
+  },
+  "world-rivers": {
+   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+   "licence": "Public domain (CC0)",
+   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "retrieved": "2026-12-15",
+   "status": "live",
+   "as_of": "2026",
+   "name": "World rivers",
+   "files": [
+    "data/world/rivers.geojson"
+   ],
+   "kind": "line",
+   "count": 449,
+   "count_basis": "Named river centrelines of rank 1-8 in Natural Earth 1:50m",
+   "source": "Natural Earth 1:50m rivers and lake centrelines, simplified by scripts/build-world-physical.py",
+   "vintage": "As published by the source",
+   "limitations": [
+    "1:50m, so a national-scale tributary is not in it.",
+    "Simplified to about 6 km for country-scale drawing."
+   ]
+  },
+  "world-lakes": {
+   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+   "licence": "Public domain (CC0)",
+   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "retrieved": "2026-12-15",
+   "status": "live",
+   "as_of": "2026",
+   "name": "World lakes",
+   "files": [
+    "data/world/lakes.geojson"
+   ],
+   "kind": "polygon",
+   "count": 420,
+   "count_basis": "The 420 largest named lakes by polygon area",
+   "source": "Natural Earth 1:10m lakes, the 420 largest named ones, by scripts/build-world-physical.py",
+   "vintage": "As published by the source",
+   "limitations": [
+    "A cut by area, so a long narrow lake can be smaller in area than a round one of the same length.",
+    "Names are Natural Earth’s transliterations."
+   ]
+  },
+  "world-peaks": {
+   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+   "licence": "Public domain (CC0)",
+   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "retrieved": "2026-12-15",
+   "status": "live",
+   "as_of": "2026",
+   "name": "World peaks",
+   "files": [
+    "data/world/peaks.geojson"
+   ],
+   "kind": "polygon",
+   "count": 644,
+   "count_basis": "Named summits with a published elevation",
+   "source": "Natural Earth 1:10m geography regions elevation points, by scripts/build-world-physical.py",
+   "vintage": "As published by the source",
+   "limitations": [
+    "The label layer draws only summits above 6,000 m, so the map is not a wall of names.",
+    "Heights are the source’s; Everest is listed at 8,848 m, not the 2020 remeasured 8,848.86 m."
+   ]
+  },
+  "world-volcanoes": {
+   "source_url": "https://github.com/Jtrouern/Kazan",
+   "licence": "Smithsonian GVP data, free to use with attribution",
+   "licence_url": "https://volcano.si.edu/",
+   "retrieved": "2026-12-15",
+   "status": "live",
+   "as_of": "2026",
+   "name": "World volcanoes",
+   "files": [
+    "data/world/volcanoes.geojson"
+   ],
+   "kind": "polygon",
+   "count": 1215,
+   "count_basis": "Every volcano the Smithsonian lists as active in the last 12,000 years (Holocene)",
+   "source": "Smithsonian Institution, Global Volcanism Program, Volcanoes of the World (snapshot of 3 May 2026), via the snapshot in github.com/Jtrouern/Kazan",
+   "vintage": "As published by the source",
+   "limitations": [
+    "An entry in the catalogue is not evidence of current activity.",
+    "A negative last-eruption year is BCE; the popup prints it that way.",
+    "Pleistocene volcanoes are not included."
+   ]
+  },
+  "world-seas": {
+   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+   "licence": "Public domain (CC0)",
+   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "retrieved": "2026-12-15",
+   "status": "live",
+   "as_of": "2026",
+   "name": "Seas, gulfs & bays",
+   "files": [
+    "data/world/seas.geojson"
+   ],
+   "kind": "polygon",
+   "count": 199,
+   "count_basis": "Named oceans, seas, gulfs and bays",
+   "source": "Natural Earth 1:10m marine polygons, by scripts/build-world-physical.py",
+   "vintage": "As published by the source",
+   "limitations": [
+    "Not a maritime-boundary layer: no territorial sea, EEZ or median line is drawn."
+   ]
+  },
+  "world-straits": {
+   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+   "licence": "Public domain (CC0)",
+   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "retrieved": "2026-12-15",
+   "status": "live",
+   "as_of": "2026",
+   "name": "Straits & channels",
+   "files": [
+    "data/world/straits.geojson"
+   ],
+   "kind": "polygon",
+   "count": 73,
+   "count_basis": "Named straits, channels and sounds",
+   "source": "Natural Earth 1:10m marine polygons, by scripts/build-world-physical.py",
+   "vintage": "As published by the source",
+   "limitations": [
+    "The named chokepoints are here; a strait too small to draw at 1:10m is not."
+   ]
+  },
+  "world-deeps": {
+   "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+   "licence": "Public domain (CC0)",
+   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "retrieved": "2026-12-15",
+   "status": "live",
+   "as_of": "2026",
+   "name": "Ocean deeps (7,000 m+)",
+   "files": [
+    "data/world/deeps.geojson"
+   ],
+   "kind": "polygon",
+   "count": 59,
+   "count_basis": "Bathymetric areas deeper than 7,000 m",
+   "source": "Natural Earth 1:10m bathymetry, the 7,000 m band, by scripts/build-world-physical.py",
+   "vintage": "As published by the source",
+   "limitations": [
+    "Natural Earth does not name trenches, so this is a depth band, not a list of trenches: the Mariana, Tonga, Kermadec, Puerto Rico and Java trenches lie inside it.",
+    "A depth contour is not a trench boundary."
+   ]
   }
  }
 }
