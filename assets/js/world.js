@@ -46,12 +46,15 @@ const CATEGORIES = {
   continent: {
     label: 'Continent',
     order: ['Asia', 'Africa', 'Europe', 'North America', 'South America', 'Oceania', 'Antarctica', 'Seven seas (open ocean)'],
-    colors: ['#c2410c', '#b45309', '#0f766e', '#1d4ed8', '#7c3aed', '#0891b2', '#94a3b8', '#64748b'],
+    /* Okabe-Ito: eight hues that stay distinct for deuteranopia, protanopia
+       and tritanopia, so a reader can name a continent without a key */
+    colors: ['#0072B2', '#E69F00', '#009E73', '#CC79A7', '#56B4E9', '#D55E00', '#F0E442', '#999999'],
   },
   income: {
     label: 'Income group (World Bank)',
     order: ['High income (OECD)', 'High income (non-OECD)', 'Upper middle income', 'Lower middle income', 'Low income'],
-    colors: ['#0f766e', '#0891b2', '#d97706', '#b45309', '#7f1d1d'],
+    /* an ordered scale, so the hues run cool to warm along the same order */
+    colors: ['#0072B2', '#56B4E9', '#009E73', '#E69F00', '#D55E00'],
   },
 };
 

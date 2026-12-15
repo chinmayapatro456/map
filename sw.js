@@ -18,7 +18,7 @@
  * Bump VERSION on every release. Old caches are dropped in `activate`.
  */
 
-const VERSION = 'v12';
+const VERSION = 'v14';
 const SHELL = 'bm-shell-' + VERSION;
 const DATA = 'bm-data-' + VERSION;
 const KEEP = [SHELL, DATA];
