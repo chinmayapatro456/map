@@ -60,6 +60,9 @@ BLOCS = [
         'id': 'brics',
         'name': 'BRICS+',
         'full': 'BRICS and partner countries',
+        'founded': '2009 (first summit, Yekaterinburg); the acronym dates from 2001',
+        'hq': 'No secretariat — the New Development Bank sits in Shanghai',
+        'india': 'Founding member. Chaired the group in 2016 and hosted the 2026 summit in New Delhi.',
         'members': ['BRA', 'RUS', 'IND', 'CHN', 'ZAF', 'EGY', 'ETH', 'IRN',
                     'SAU', 'ARE', 'IDN'],
         'partners': ['BLR', 'BOL', 'CUB', 'KAZ', 'MYS', 'NGA', 'THA', 'UGA',
@@ -72,6 +75,9 @@ BLOCS = [
         'id': 'quad',
         'name': 'QUAD',
         'full': 'Quadrilateral Security Dialogue',
+        'founded': '2007 (formed after the 2004 Indian Ocean tsunami); revived 2017',
+        'hq': 'No secretariat, no treaty',
+        'india': 'Member. The grouping is consultative: naval exercises (Malabar) are its most concrete output.',
         'members': ['IND', 'USA', 'JPN', 'AUS'],
         'note': 'Four-member Indo-Pacific grouping; no secretariat, no treaty.',
         'source': 'https://www.mea.gov.in/',
@@ -80,6 +86,9 @@ BLOCS = [
         'id': 'sco',
         'name': 'SCO',
         'full': 'Shanghai Cooperation Organisation',
+        'founded': '2001 (from the Shanghai Five of 1996)',
+        'hq': 'Secretariat in Beijing; Regional Anti-Terrorist Structure in Tashkent',
+        'india': 'Joined with Pakistan in 2017. India has pressed for connectivity and counter-terrorism language.',
         'members': ['CHN', 'RUS', 'KAZ', 'KGZ', 'TJK', 'UZB', 'IND', 'PAK',
                     'IRN', 'BLR'],
         'partners': ['AFG', 'MNG'],
@@ -90,6 +99,9 @@ BLOCS = [
         'id': 'bimstec',
         'name': 'BIMSTEC',
         'full': 'Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation',
+        'founded': '1997 (Bangkok Declaration, as BIST-EC)',
+        'hq': 'Permanent secretariat in Dhaka, opened 2014',
+        'india': "Member and the grouping's largest economy; India has pushed BIMSTEC as its Act East vehicle.",
         'members': ['IND', 'BGD', 'BTN', 'NPL', 'LKA', 'MMR', 'THA'],
         'note': 'Seven members around the Bay of Bengal; permanent secretariat in Dhaka.',
         'source': 'https://bimstec.org/',
@@ -98,6 +110,9 @@ BLOCS = [
         'id': 'asean',
         'name': 'ASEAN',
         'full': 'Association of Southeast Asian Nations',
+        'founded': '1967 (Bangkok Declaration)',
+        'hq': 'Secretariat in Jakarta',
+        'india': 'Full dialogue partner since 1995, summit-level since 2002; the ASEAN-India FTA covers goods and services.',
         'members': ['BRN', 'KHM', 'IDN', 'LAO', 'MYS', 'PHL', 'SGP', 'THA',
                     'VNM', 'MMR'],
         'note': 'Ten members; Timor-Leste is an observer pending accession.',
@@ -107,6 +122,9 @@ BLOCS = [
         'id': 'g7',
         'name': 'G7',
         'full': 'Group of Seven',
+        'founded': '1975 (Rambouillet summit)',
+        'hq': 'No secretariat; the presidency rotates annually',
+        'india': 'Not a member. Invited as a guest at several summits, including the 2023 Hiroshima summit.',
         'members': ['USA', 'GBR', 'FRA', 'DEU', 'ITA', 'JPN', 'CAN'],
         'note': 'Seven members; the European Union attends as a full participant.',
         'source': 'https://www.g7uk.org/',
@@ -115,6 +133,9 @@ BLOCS = [
         'id': 'g20',
         'name': 'G20',
         'full': 'Group of Twenty',
+        'founded': "1999 at finance-minister level; leaders' summit since 2008",
+        'hq': 'No permanent secretariat; a rotating troika manages the agenda',
+        'india': 'Member. Hosted the 2023 New Delhi summit, where the African Union was admitted.',
         'members': ['ARG', 'AUS', 'BRA', 'CAN', 'CHN', 'FRA', 'DEU', 'IND',
                     'IDN', 'ITA', 'JPN', 'MEX', 'RUS', 'SAU', 'ZAF', 'KOR',
                     'TUR', 'GBR', 'USA'],
@@ -126,6 +147,9 @@ BLOCS = [
         'id': 'eu',
         'name': 'EU-27',
         'full': 'European Union',
+        'founded': '1993 (Maastricht Treaty in force); the Communities date from 1951-57',
+        'hq': 'Brussels (Commission), Strasbourg (Parliament), Luxembourg (Court)',
+        'india': "Strategic partnership since 2004; the EU is one of India's largest trading partners.",
         'members': EU27,
         'note': '27 member states after the United Kingdom left in 2020.',
         'source': 'https://european-union.europa.eu/',
@@ -134,6 +158,9 @@ BLOCS = [
         'id': 'nato',
         'name': 'NATO',
         'full': 'North Atlantic Treaty Organization',
+        'founded': '1949 (North Atlantic Treaty, Washington)',
+        'hq': 'Brussels',
+        'india': 'Not a member and not a partner; India works with NATO states bilaterally.',
         'members': NATO32,
         'note': '32 members after Finland (2023) and Sweden (2024) joined.',
         'source': 'https://www.nato.int/',
@@ -142,6 +169,9 @@ BLOCS = [
         'id': 'opecplus',
         'name': 'OPEC+',
         'full': 'OPEC and non-OPEC producing countries',
+        'founded': 'OPEC 1960 (Baghdad); OPEC+ cooperation from 2016',
+        'hq': 'OPEC secretariat in Vienna',
+        'india': 'Not a member. India is the third-largest oil consumer and imports most of its crude.',
         'members': ['DZA', 'COG', 'GNQ', 'GAB', 'IRN', 'IRQ', 'KWT', 'LBY',
                     'NGA', 'SAU', 'VEN'],
         'partners': ['AZE', 'BHR', 'BRN', 'KAZ', 'MYS', 'MEX', 'OMN', 'RUS',
@@ -155,6 +185,9 @@ BLOCS = [
         'id': 'mercosur',
         'name': 'Mercosur',
         'full': 'Southern Common Market',
+        'founded': '1991 (Treaty of Asuncion)',
+        'hq': 'Montevideo',
+        'india': 'Preferential Trade Agreement in force since 2009, covering about 450 tariff lines.',
         'members': ['ARG', 'BRA', 'PRY', 'URY', 'BOL'],
         'note': ('Five states parties; Bolivia is in a four-year transition. '
                  'Venezuela is suspended.'),
@@ -164,6 +197,9 @@ BLOCS = [
         'id': 'au',
         'name': 'African Union',
         'full': 'African Union',
+        'founded': '2002, replacing the OAU (1963)',
+        'hq': 'Addis Ababa',
+        'india': "Strategic partner; India backed the AU's permanent seat in the G20, granted in 2023.",
         'members': [],          # filled from the country list: every African state
         'note': ('Every African state in this geometry set, including Western '
                  'Sahara; Somaliland is not a member. The AU lists 55 members — '
@@ -224,10 +260,43 @@ def simplify(geom):
     return MultiPolygon(kept)
 
 
+def write_blocs(feats, codes):
+    """Serialise the BLOCS table, dropping members the geometry set does not carry."""
+    blocs = []
+    for b in BLOCS:
+        entry = dict(b)
+        entry.setdefault('as_of', 'December 2026')
+        if entry['id'] == 'au':
+            entry['members'] = [f['properties']['iso3'] for f in feats
+                                if f['properties']['continent'] == 'Africa'
+                                and f['properties']['iso3'] != 'SOL']
+        entry['members'] = [c for c in entry['members'] if c in codes]
+        entry['partners'] = [c for c in entry.get('partners', []) if c in codes]
+        missing = [c for c in b['members'] if c not in codes]
+        if missing:
+            log('  %-9s not in this geometry set: %s' % (b['id'], ', '.join(missing)))
+        blocs.append(entry)
+    with open(os.path.join(OUT, 'blocs.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'built': str(date.today()), 'as_of': 'December 2026',
+                   'blocs': blocs}, fh, indent=1)
+    log('wrote %d blocs' % len(blocs))
+    return blocs
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', help='local Natural Earth countries GeoJSON')
+    ap.add_argument('--blocs-only', action='store_true',
+                    help='rebuild blocs.json from the BLOCS table, reusing the '
+                         'country geometry already in data/world/countries.geojson')
     args = ap.parse_args()
+
+    if args.blocs_only:
+        with open(os.path.join(OUT, 'countries.geojson'), encoding='utf-8') as fh:
+            raw = json.load(fh)
+        codes = [f['properties']['iso3'] for f in raw['features']]
+        write_blocs(raw['features'], codes)
+        return
 
     raw = load(args.src)
     feats = []
@@ -271,19 +340,7 @@ def main():
     feats.sort(key=lambda f: f['properties']['name'])
     codes = [f['properties']['iso3'] for f in feats]
 
-    blocs = []
-    for b in BLOCS:
-        entry = dict(b)
-        if entry['id'] == 'au':
-            entry['members'] = [f['properties']['iso3'] for f in feats
-                                if f['properties']['continent'] == 'Africa'
-                                and f['properties']['iso3'] != 'SOL']
-        entry['members'] = [c for c in entry['members'] if c in codes]
-        entry['partners'] = [c for c in entry.get('partners', []) if c in codes]
-        missing = [c for c in b['members'] if c not in codes]
-        if missing:
-            log('  %-9s not in this geometry set: %s' % (b['id'], ', '.join(missing)))
-        blocs.append(entry)
+    blocs = write_blocs(feats, codes)
 
     os.makedirs(OUT, exist_ok=True)
     countries = {'type': 'FeatureCollection', 'features': feats}
