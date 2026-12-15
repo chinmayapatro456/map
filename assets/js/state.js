@@ -76,6 +76,13 @@ export const app = {
     iso: null,
     breaks: null,
   },
+  /* PHASE-1 / PHASE-6: set by quiz-ui.js and study.js. Kept on `app` so the
+     panel modules and the hooks in app.js can reach each other without an
+     import cycle. */
+  quiz: null,
+  studio: null,
+  /* feature flags: a phase can be merged dark and switched on here */
+  features: { quiz: true, study: true, news: true },
   /* filled in by app.js so layers.js and the panel can talk without importing
      each other */
   hooks: {},

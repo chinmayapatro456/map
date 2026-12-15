@@ -1,0 +1,344 @@
+/* study.css — PHASE-6: the study-tools drawer and the print sheet.
+   Uses the theme variables from style.css; defines no colours of its own
+   except the mastery ramp, which has to be readable in all three themes. */
+
+#studio {
+  top: calc(var(--hdr) + 12px);
+  left: 12px;
+  width: 396px;
+  max-height: calc(100% - var(--hdr) - 76px);
+  z-index: 24;
+}
+
+#studio .drawer-body { padding: 0 14px 14px; }
+
+.studio-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 14px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.studio-tabs::-webkit-scrollbar { display: none; }
+
+.studio-tab {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.studio-tab:hover { background: var(--accent-soft); color: var(--ink); }
+.studio-tab.is-active { background: var(--accent); color: #fff; font-weight: 600; }
+
+#studio .studio-h {
+  margin: 14px 0 6px;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#studio .studio-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+#studio .studio-stat {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 9px;
+  background: var(--panel-solid);
+}
+
+#studio .studio-stat b { display: block; font-size: 16px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+#studio .studio-stat span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+#studio .studio-controls,
+#studio .studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+#studio .chip.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+#studio .studio-label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#studio .studio-note,
+#studio .studio-empty {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+#studio .studio-empty {
+  padding: 10px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
+#studio .studio-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+
+#studio .studio-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#studio .studio-list li:hover { background: var(--accent-soft); filter: brightness(1.06); }
+#studio .studio-list li:not(.is-linked):not(:has(.studio-x)) { cursor: default; }
+#studio .studio-row-main { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#studio .studio-row-num { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+#studio .studio-meter {
+  width: 54px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.25);
+  overflow: hidden;
+  flex: none;
+}
+
+#studio .studio-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dc2626, #f59e0b, #059669);
+}
+
+#studio .studio-x {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+#studio .studio-x:hover { color: var(--accent-warn); }
+
+#studio .studio-textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-solid);
+  color: var(--ink);
+  font: 13px/1.5 var(--font);
+  resize: vertical;
+}
+
+#studio .studio-textarea:focus { outline: none; border-color: var(--accent); }
+
+#studio .studio-select {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-solid);
+  color: var(--ink);
+  font-size: 11.5px;
+}
+
+/* ------------------------------------------------------------- flashcards */
+.flashcard {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  text-align: center;
+}
+
+.flashcard.is-flipped { border-color: var(--accent); background: var(--accent-soft); }
+
+.flashcard-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- the news */
+.news-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.news-pin {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.news-pin.is-linked { cursor: pointer; }
+.news-pin.is-linked:hover { border-color: var(--accent); }
+.news-date { margin: 0; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.news-place { margin: 2px 0 2px; font-weight: 600; }
+.news-fact { margin: 0; color: var(--ink); }
+.news-source { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
+.news-source a { color: var(--accent); }
+
+/* the star that saves the open feature, in the study panel header */
+#study-mark {
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  line-height: 1;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#study-mark:hover { color: var(--accent); border-color: var(--accent); }
+#study-mark.is-on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+/* --------------------------------------------------------- the print sheet */
+#print-sheet {
+  display: none;
+  padding: 0;
+  color: #16202e;
+  background: #ffffff;
+}
+
+#print-sheet .sheet-head h1 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+#print-sheet .sheet-head p {
+  margin: 2px 0 10px;
+  font-size: 12px;
+  color: #5f6b7a;
+}
+
+#print-sheet .sheet-map img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #dde4ec;
+}
+
+#print-sheet .sheet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 10px;
+  color: #5f6b7a;
+}
+
+#print-sheet .sheet-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 10px;
+  font-size: 10px;
+}
+
+#print-sheet .sheet-key i {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+
+  html, body { height: auto; overflow: visible; background: #fff; }
+
+  body.is-printing > *:not(#print-sheet) { display: none !important; }
+  body.is-printing #print-sheet { display: block !important; }
+  body.is-printing #print-sheet .sheet-map img { max-height: 210mm; object-fit: contain; }
+}
+
+@media (max-width: 700px) {
+  #studio {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    top: auto;
+    bottom: 52px;
+    max-height: 72%;
+    z-index: 27;
+  }
+  .news-list { max-height: 200px; }
+}
+
+/* the star and close sit together in the study panel header */
+.study-head-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Practice / Study are in the header nav on a desktop and beside the search
+   box on a phone, where #modes is hidden */
+.study-seg { display: none; }
+.study-seg button { font-size: 11.5px; padding: 4px 8px; }
+.study-seg button.is-active { background: var(--accent); color: #fff; font-weight: 600; }
+
+@media (max-width: 700px) {
+  .study-seg { display: flex; }
+}

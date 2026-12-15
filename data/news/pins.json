@@ -1,0 +1,107 @@
+{
+  "_meta": {
+    "name": "Bharat Map — 'In the News' pins (Phase 6)",
+    "schema": "id, place, st_code | iso3, date (YYYY-MM-DD), fact, source, source_url, tags[]",
+    "rule": "One line per pin, one official source per pin. Only add a pin when the fact can be read on the government or organisation page it cites — a coaching site's summary is not a source. Phase 5 owns world pins; this file is India's.",
+    "written": "2026-12-15",
+    "checked": "2026-12-15",
+    "sources": "Press Information Bureau (pib.gov.in), National Tiger Conservation Authority (ntca.gov.in), Ramsar Sites Information Service"
+  },
+  "pins": [
+    {
+      "id": "pin-2026-01-31-chhari-dhand",
+      "place": "Chhari-Dhand wetland, Kutch",
+      "st_code": "24",
+      "date": "2026-01-31",
+      "fact": "Chhari-Dhand in Kutch and Patna Bird Sanctuary in Etah were added to India's Ramsar list, announced ahead of World Wetlands Day 2026.",
+      "source": "PIB, 31 January 2026",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221114",
+      "tags": [
+        "ecology",
+        "wetlands"
+      ]
+    },
+    {
+      "id": "pin-2026-01-31-patna-bird-sanctuary",
+      "place": "Patna Bird Sanctuary, Etah",
+      "st_code": "09",
+      "date": "2026-01-31",
+      "fact": "Patna Bird Sanctuary in Etah district became a Ramsar site — a small wetland that hosts large wintering waterbird flocks.",
+      "source": "PIB, 31 January 2026",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221114",
+      "tags": [
+        "ecology",
+        "wetlands"
+      ]
+    },
+    {
+      "id": "pin-2026-06-05-surha-tal",
+      "place": "Surha Tal (Jai Prakash Narayan Bird Sanctuary), Ballia",
+      "st_code": "09",
+      "date": "2026-06-05",
+      "fact": "Surha Tal in Ballia became India's 100th Ramsar site, announced on World Environment Day 2026.",
+      "source": "PIB backgrounder, 25 October 2026",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2328132",
+      "tags": [
+        "ecology",
+        "wetlands",
+        "milestone"
+      ]
+    },
+    {
+      "id": "pin-2026-08-03-glaw-lake",
+      "place": "Glaw Lake, Lohit (Kamlang Tiger Reserve)",
+      "st_code": "12",
+      "date": "2026-08-03",
+      "fact": "Glaw Lake inside Kamlang Tiger Reserve became Arunachal Pradesh's first Ramsar site, India's 101st.",
+      "source": "PIB backgrounder, 25 October 2026",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2328132",
+      "tags": [
+        "ecology",
+        "wetlands",
+        "protected-areas"
+      ]
+    },
+    {
+      "id": "pin-2026-10-15-sukhna",
+      "place": "Sukhna Wetland, Chandigarh",
+      "st_code": "04",
+      "date": "2026-10-15",
+      "fact": "Sukhna Wetland, the 1958 reservoir at the foot of the Shivaliks, became Chandigarh's first Ramsar site and India's 102nd.",
+      "source": "PIB, 15 October 2026",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2324120",
+      "tags": [
+        "ecology",
+        "wetlands"
+      ]
+    },
+    {
+      "id": "pin-2026-10-15-sauj-jheel",
+      "place": "Sauj Jheel, Mainpuri",
+      "st_code": "09",
+      "date": "2026-10-15",
+      "fact": "Sauj Jheel in Mainpuri became India's 103rd Ramsar site, taking the national tally from 26 in 2014 to 103.",
+      "source": "PIB, 15 October 2026",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2324120",
+      "tags": [
+        "ecology",
+        "wetlands",
+        "milestone"
+      ]
+    },
+    {
+      "id": "pin-2026-12-14-tiger-reserves-58",
+      "place": "Madhav Tiger Reserve, Shivpuri",
+      "st_code": "23",
+      "date": "2026-12-14",
+      "fact": "With Madhav notified in Madhya Pradesh, India has 58 tiger reserves under Project Tiger, the National Tiger Conservation Authority's list shows.",
+      "source": "NTCA tiger reserve list, as of 14 December 2026",
+      "source_url": "https://ntca.gov.in/tiger-reserves/",
+      "tags": [
+        "ecology",
+        "protected-areas",
+        "milestone"
+      ]
+    }
+  ]
+}
