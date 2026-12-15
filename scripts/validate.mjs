@@ -187,12 +187,12 @@ function checkDuplicates() {
   const search = load('data/meta/search-index.json') || [];
   /* a district name may repeat across states (Aurangabad is in Maharashtra and
      Bihar), so the key is type + state + name, not name alone */
-  dupes(search.map((e) => e.type + ':' + e.state + ':' + e.name), 'search-index name+state+type');
+  dupes(search.map((e) => e.type + ':' + (e.state || e.group || '') + ':' + e.name), 'search-index name+state+type');
 
   const blocs = load('data/world/blocs.json');
   if (blocs) dupes(blocs.blocs.map((b) => b.id), 'bloc id');
 
-  const questions = load('data/meta/questions.json');
+  const questions = load('data/meta/questions.json')?.questions;
   if (questions) dupes(questions.map((q) => q.id), 'question id');
 
   report('duplicates · ids and keys', { errors, notes });
@@ -200,7 +200,7 @@ function checkDuplicates() {
 
 /* Answers must be keyed on a code, never on the answer's own name. */
 function checkNameKeyedAnswers() {
-  const questions = load('data/meta/questions.json');
+  const questions = load('data/meta/questions.json')?.questions;
   if (!questions) {
     report('answers · no name-keyed answers', { pending: ['data/meta/questions.json not present yet (Phase 2)'] });
     return;
@@ -222,7 +222,7 @@ function checkNameKeyedAnswers() {
     if (names.has(String(q.answer_code).trim().toLowerCase())) {
       errors.push(`${q.id}: answer_code "${q.answer_code}" is a name, not a code`);
     }
-    if (!/^([0-9]{2}|[A-Za-z]{3}|[A-Za-z0-9_-]+)$/.test(String(q.answer_code))) {
+    if (!/^([0-9]{2}|[A-Za-z]{3}|[A-Za-z]{2,6}:[A-Za-z0-9_-]+|[A-Za-z0-9_-]+)$/.test(String(q.answer_code))) {
       errors.push(`${q.id}: answer_code "${q.answer_code}" is not a st_code, dt_code or iso3`);
     }
   }
