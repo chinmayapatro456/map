@@ -13,13 +13,13 @@ the structural half of this document automatically.
 
 | Item | Before | After | Basis |
 |---|---|---|---|
-| District boundaries | 724 districts, Census-2011-era, Andhra Pradesh still at 13 | **787 districts**, 2026 boundary set | Rebuilt from an OSM-derived, GoI-aligned source; see §2 |
+| District boundaries | 724 districts, Census-2011-era, Andhra Pradesh still at 13 | **788 districts**, 2026 boundary set | Rebuilt from an OSM-derived, GoI-aligned source; see §2 |
 | District vintage label | none | badge in the layer panel, plus per-layer provenance | §2 |
 | "36 National Highways" | wrong: the file held 8,105 road segments | relabelled "8,105 mapped road segments" | §3.2 |
 | "99 Ramsar wetlands" | bare count | "99 mapped of 103 designated (15 Oct 2026)" | §3.3 |
 | "615 national parks & sanctuaries" | presented as the national total | "615 mapped of 683 in MoEFCC's 2024-25 count" | §3.4 |
 | Provenance | one long footer line | `data/meta/provenance.json` + a Data & sources modal | §4 |
-| District id collisions | 11 codes used twice, one code `0` | 787 unique codes, registry in `data/meta/district-codes.json` | §2.3 |
+| District id collisions | 11 codes used twice, one code `0` | 788 unique codes, registry in `data/meta/district-codes.json` | §2.3 |
 
 ---
 
@@ -34,7 +34,7 @@ vintage** — worse than uniformly old, because no single label was true.
 
 ### 2.2 What replaced it, and why
 
-The source is `vardhan-maps` 0.21.0 (npm), 787 districts across 36 states/UTs, derived
+The source is `vardhan-maps` 0.21.0 (npm), 788 districts across 36 states/UTs, derived
 from OpenStreetMap with editorial patches toward the Government of India depiction
 (the package documents J&K including PoK, Ladakh including Gilgit-Baltistan and Aksai
 Chin). Licence: MIT for the code, **ODbL 1.0 for the data**, which requires the
@@ -65,14 +65,14 @@ Ministry of Panchayati Raj with the Office of the Registrar General of India (MH
 
 | State/UT | LGD | Atlas | Verdict |
 |---|---|---|---|
-| **Total** | **790** | **787** | 3 short, itemised below |
+| **Total** | **790** | **788** | 2 short, itemised below |
 | Andhra Pradesh | 28 | 28 | match (was 13 before the rebuild) |
 | Arunachal Pradesh | 27 | 27 | match |
 | Assam | 35 | 35 | match |
 | Bihar | 38 | 38 | match |
 | Chhattisgarh | 33 | 33 | match |
 | Delhi | 13 | 13 | match |
-| Goa | 3 | 3 | match |
+| Goa | 2 | 2 | match (the phantom `Kushavati` district was removed on 2026-12-15) |
 | Gujarat | 34 | 34 | match |
 | **Haryana** | **23** | **22** | **1 missing** |
 | Himachal Pradesh | 12 | 12 | match |
@@ -88,7 +88,7 @@ Ministry of Panchayati Raj with the Office of the Registrar General of India (MH
 | Mizoram | 11 | 11 | match |
 | Nagaland | 17 | 17 | match |
 | Odisha | 30 | 30 | match |
-| Puducherry | 2 | 2 | match (LGD's Mahe and Yanam are Census, not administrative, districts) |
+| Puducherry | 4 | 4 | match (four separate polygons since 2026-12-15: Puducherry, Karaikal, Mahe, Yanam) |
 | Punjab | 23 | 23 | match |
 | Rajasthan | 41 | 41 | match |
 | Sikkim | 6 | 6 | match |
@@ -110,7 +110,7 @@ because LGD is the Government of India's own directory and is what other governm
 systems key on. Both numbers are defensible; the atlas quotes LGD and says so.
 
 **The gap is displayed, not hidden.** The layer panel carries the badge
-`Districts: 787 mapped · LGD listed 790 on 13 Dec 2026`.
+`Districts: 788 mapped · LGD listed 790 on 13 Dec 2026`.
 
 ---
 
@@ -230,7 +230,7 @@ from this atlas's own geometry, so the source is the file itself.
 | # | Fact | Atlas value | Source | Result |
 |---|---|---|---|---|
 | 1 | States + UTs | 36 | LGD (13 Dec 2026) | match |
-| 2 | Total districts | 787 | LGD: 790 | 3 short, itemised §2.4 |
+| 2 | Total districts | 788 | LGD: 790 | 2 short, itemised §2.4 |
 | 3 | Andhra Pradesh districts | 28 | LGD | match |
 | 4 | Arunachal Pradesh districts | 27 | LGD | match |
 | 5 | Assam districts | 35 | LGD | match |
@@ -253,7 +253,7 @@ from this atlas's own geometry, so the source is the file itself.
 | 22 | Mizoram districts | 11 | LGD | match |
 | 23 | Nagaland districts | 17 | LGD | match |
 | 24 | Odisha districts | 30 | LGD | match |
-| 25 | Puducherry districts | 2 | LGD | match |
+| 25 | Puducherry districts | 4 | LGD | match |
 | 26 | Punjab districts | 23 | LGD | match |
 | 27 | Rajasthan districts | 41 | LGD | match |
 | 28 | Sikkim districts | 6 | LGD | match |
@@ -279,7 +279,7 @@ from this atlas's own geometry, so the source is the file itself.
 | 48 | Rivers in layer | 43 features | Natural Earth 1:10m | major rivers only |
 | 49 | Ranges & plateaus | 17 | Natural Earth 1:10m, curated | location aid only |
 | 50 | Glaciated polygons | 131 | Natural Earth 1:10m | not a glacier inventory |
-| 51 | District codes unique | 787/787 | computed | 11 old collisions re-minted |
+| 51 | District codes unique | 788/788 | computed | 11 old collisions re-minted |
 | 52 | GeoJSON size budget | < 2 MB per file | computed | largest state file 137 KB |
 | 53 | Geometry validity | all rings repaired | computed | 1 invalid ring fixed in A&N |
 

@@ -2649,8 +2649,23 @@
   "st_nm": "Tamil Nadu",
   "st_code": "33"
  },
+ "634": {
+  "district": "Yanam",
+  "st_nm": "Puducherry",
+  "st_code": "34"
+ },
  "635": {
   "district": "Puducherry",
+  "st_nm": "Puducherry",
+  "st_code": "34"
+ },
+ "636": {
+  "district": "Mahe",
+  "st_nm": "Puducherry",
+  "st_code": "34"
+ },
+ "637": {
+  "district": "Karaikal",
   "st_nm": "Puducherry",
   "st_code": "34"
  },
@@ -3729,11 +3744,6 @@
   "st_nm": "Karnataka",
   "st_code": "29"
  },
- "9139": {
-  "district": "Kushavati",
-  "st_nm": "Goa",
-  "st_code": "30"
- },
  "9140": {
   "district": "Chengalpattu",
   "st_nm": "Tamil Nadu",
@@ -3783,11 +3793,6 @@
   "district": "Tirupattur",
   "st_nm": "Tamil Nadu",
   "st_code": "33"
- },
- "9150": {
-  "district": "Karaikal District",
-  "st_nm": "Puducherry",
-  "st_code": "34"
  },
  "9151": {
   "district": "Nicobar",

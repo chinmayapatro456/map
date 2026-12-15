@@ -9,10 +9,11 @@ This file tracks every boundary gap, post-Census-2011 administrative change not 
 - **`data/themes/international-borders.geojson`:** Add the 106 km India–Afghanistan border (Wakhan Corridor) once the Survey of India Ladakh/Gilgit-Baltistan boundary is integrated.
 
 ## 2. Post-Census-2011 District Changes & LGD Gaps
-The atlas ships **787 districts** across **28 states and 8 UTs** (incorporating major post-2011 reorganizations such as Telangana's 33 districts, Andhra Pradesh's 28 districts, Rajasthan's 41 districts, Madhya Pradesh's 55 districts, Tamil Nadu's 38 districts, Arunachal Pradesh's 27 districts, and merged DNH & DD). Against the **Local Government Directory (LGD, 13 Dec 2026: 790 districts)**, the following gaps remain:
+The atlas ships **788 districts** across **28 states and 8 UTs** (incorporating major post-2011 reorganizations such as Telangana's 33 districts, Andhra Pradesh's 28 districts, Rajasthan's 41 districts, Madhya Pradesh's 55 districts, Tamil Nadu's 38 districts, Arunachal Pradesh's 27 districts, and merged DNH & DD). Against the **Local Government Directory (LGD, 13 Dec 2026: 790 districts)**, the following gaps remain:
 - **Haryana (22 mapped vs 23 LGD):** 1 newly notified district missing from geometry. Verify official LGD boundary and add polygon.
 - **Ladakh (6 mapped vs 8 LGD):** Currently mapped: `Drass`, `Kargil district`, `Leh district`, `Nubra`, `Sham`, `Zanskar`. Missing 2 districts notified in LGD (including `Changthang` and `Sankoo`). Verify official revenue boundaries from UT Ladakh / LGD.
-- **Puducherry (2 mapped vs 4 Census districts):** Mahe and Yanam are tracked as Census districts rather than administrative districts in LGD; verify whether separate clickable polygons should be split for exam practice.
+- **Puducherry (4 mapped vs 4 Census districts):** fixed 2026-12-15 — `Puducherry`, `Karaikal`, `Mahe` and `Yanam` are now four separate polygons (`scripts/patch-five-uts.py`). LGD lists 4 districts for the UT, so the count now agrees; verify the Mahe and Yanam rings against Survey of India sheets before treating them as authoritative.
+- **Goa (2 mapped vs 2 LGD):** fixed 2026-12-15 — the phantom district `Kushavati` (dt_code 9139) was removed and its notes moved to South Goa; North and South Goa now come from `udit-001/india-maps-data`.
 - **Census-2011 vs Current Demographic Indicators:** `data/meta/indicators.json` demographic series (`population_2011`, `density_2011`, `literacy_2011`, `sex_ratio_2011`, `sc_pct_2011`, `st_pct_2011`) remain Census 2011 vintage until the next decennial Census release.
 
 ## 3. Datasets Marked `UNVERIFIED`

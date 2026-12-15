@@ -11,7 +11,7 @@
  *   { type: 'CACHE_DATA', url }   — proactively cache an enabled thematic layer
  */
 
-const VERSION = 'v27';
+const VERSION = 'v28';
 const SHELL = 'bm-shell-' + VERSION;
 const DATA = 'bm-data-' + VERSION;
 const KEEP = [SHELL, DATA];

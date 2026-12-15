@@ -1,7 +1,7 @@
 {
   "name": "Bharat Map — Educational Atlas",
   "short_name": "Bharat Map",
-  "description": "Offline-capable interactive India and World atlas for UPSC & State PSC map practice: 28 states and 8 UTs, 787 districts, rivers, peaks, passes, parks, Ramsar wetlands, soils, climate zones, power plants, study notes, and spaced-repetition map drills.",
+  "description": "Offline-capable interactive India and World atlas for UPSC & State PSC map practice: 28 states and 8 UTs, 788 districts, rivers, peaks, passes, parks, Ramsar wetlands, soils, climate zones, power plants, study notes, and spaced-repetition map drills.",
   "id": "/map/",
   "start_url": "./",
   "scope": "./",

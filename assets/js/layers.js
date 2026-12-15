@@ -183,6 +183,32 @@ function districtLabelPoints() {
   };
 }
 
+/* A district part smaller than this is a few pixels wide at the zoom its state
+   is framed at — Lakshadweep's islands, the islets off Gujarat and Odisha — and
+   a fill that small is not a mark a reader can see. Each one gets a dot at its
+   own centre, drawn from the shipped geometry, so the archipelago reads as a
+   chain of islands instead of an empty sea. */
+const DOT_SPAN = 0.06; /* degrees: about 6.5 km */
+
+function districtDotPoints() {
+  const geo = app.districtGeo || { features: [] };
+  const features = [];
+  geo.features.forEach((f) => {
+    if (!f.geometry) return;
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    polys.forEach((poly) => {
+      const box = bboxOf({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: poly } });
+      if (Math.max(box[1][0] - box[0][0], box[1][1] - box[0][1]) > DOT_SPAN) return;
+      features.push({
+        type: 'Feature',
+        properties: { district: f.properties.district, dt_code: f.properties.dt_code },
+        geometry: { type: 'Point', coordinates: labelPoint({ type: 'Polygon', coordinates: poly }) },
+      });
+    });
+  });
+  return { type: 'FeatureCollection', features };
+}
+
 function labelLayout() {
   const s = app.labelScale;
   return {
@@ -328,6 +354,23 @@ function addDistrictLayers() {
   if (!m.getSource('district-label-pts')) {
     m.addSource('district-label-pts', { type: 'geojson', data: districtLabelPoints() });
   }
+  if (!m.getSource('district-dot-pts')) {
+    m.addSource('district-dot-pts', { type: 'geojson', data: districtDotPoints() });
+  }
+  if (!m.getLayer('district-dots')) {
+    m.addLayer({
+      id: 'district-dots',
+      type: 'circle',
+      source: 'district-dot-pts',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 1.8, 9, 3.4],
+        'circle-color': P.districtLine,
+        'circle-opacity': 0.95,
+        'circle-stroke-color': P.halo,
+        'circle-stroke-width': 0.8,
+      },
+    });
+  }
   if (!m.getLayer('districts-label')) {
     m.addLayer({
       id: 'districts-label',
@@ -391,11 +434,12 @@ export function clearDistricts() {
   app.districtGeo = null;
   app.districtState = null;
   if (!m) return;
-  ['districts-label', 'districts-line', 'districts-fill'].forEach((id) => {
+  ['districts-label', 'districts-line', 'districts-fill', 'district-dots'].forEach((id) => {
     if (m.getLayer(id)) m.removeLayer(id);
   });
   if (m.getSource('districts')) m.removeSource('districts');
   if (m.getSource('district-label-pts')) m.removeSource('district-label-pts');
+  if (m.getSource('district-dot-pts')) m.removeSource('district-dot-pts');
 }
 
 export async function loadDistricts(name) {
@@ -419,17 +463,98 @@ export async function loadDistricts(name) {
 
 function clearDistrictLayerOnly() {
   const m = app.map;
-  ['districts-label', 'districts-line', 'districts-fill'].forEach((id) => {
+  ['districts-label', 'districts-line', 'districts-fill', 'district-dots'].forEach((id) => {
     if (m.getLayer(id)) m.removeLayer(id);
   });
   if (m.getSource('districts')) m.removeSource('districts');
   if (m.getSource('district-label-pts')) m.removeSource('district-label-pts');
+  if (m.getSource('district-dot-pts')) m.removeSource('district-dot-pts');
 }
 
 export function idOfState(name) {
   if (!app.statesGeo) return null;
   const i = app.statesGeo.features.findIndex((f) => f.properties.st_nm === name);
   return i < 0 ? null : i;
+}
+
+/* One box per district, so a state made of pieces can be measured district by
+   district. Used only by fitBoxOf below. */
+function districtBoxes(geo) {
+  const out = [];
+  (geo.features || []).forEach((f) => {
+    if (!f.geometry) return;
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, area = 0;
+    polys.forEach((poly) => {
+      const ring = poly[0] || [];
+      let twice = 0;
+      for (let i = 0; i < ring.length; i++) {
+        const [x, y] = ring[i];
+        const [nx, ny] = ring[(i + 1) % ring.length];
+        if (x < x0) x0 = x;
+        if (y < y0) y0 = y;
+        if (x > x1) x1 = x;
+        if (y > y1) y1 = y;
+        twice += x * ny - nx * y;
+      }
+      area += Math.abs(twice / 2);
+    });
+    if (x0 === Infinity) return;
+    out.push({ box: [x0, y0, x1, y1], area, span: Math.max(x1 - x0, y1 - y0) });
+  });
+  return out;
+}
+
+/* A state whose districts are flung far apart — Puducherry's four pieces, the
+   three pieces of Dadra and Nagar Haveli and Daman and Diu — fits its whole
+   bounding box into a frame hundreds of kilometres wide, and every piece lands
+   as a few pixels: the map reads as an empty sea even though the geometry is
+   right.
+
+   When one district dominates the state's own extent, fit the cluster around
+   that district instead, and let the breadcrumb and the study panel carry the
+   rest. A cluster only wins if it holds a quarter of the state's mapped area;
+   otherwise the whole extent is the honest frame — Lakshadweep, where the one
+   district is the whole archipelago, and its islands are drawn as dots instead.
+
+   Ordinary states are untouched: their largest district is a large share of the
+   state's extent, so the full box comes back. */
+function fitBoxOf(geo) {
+  const whole = bboxOf(geo);
+  const boxes = districtBoxes(geo);
+  if (boxes.length < 2) return whole;
+
+  const box = [whole[0][0], whole[0][1], whole[1][0], whole[1][1]];
+  const wholeSpan = Math.max(box[2] - box[0], box[3] - box[1]);
+  const totalArea = boxes.reduce((sum, b) => sum + b.area, 0);
+  const main = boxes.reduce((a, b) => (b.area > a.area ? b : a));
+  if (!main.span || main.span / wholeSpan >= 0.15) return whole;
+
+  let cluster = main.box.slice();
+  let clusterArea = main.area;
+  const margin = main.span;
+  for (let pass = 0; pass < 4; pass++) {
+    let grew = false;
+    boxes.forEach((b) => {
+      const cx = (b.box[0] + b.box[2]) / 2;
+      const cy = (b.box[1] + b.box[3]) / 2;
+      const inside = cx >= cluster[0] - margin && cx <= cluster[2] + margin
+        && cy >= cluster[1] - margin && cy <= cluster[3] + margin;
+      if (!inside) return;
+      const next = [
+        Math.min(cluster[0], b.box[0]), Math.min(cluster[1], b.box[1]),
+        Math.max(cluster[2], b.box[2]), Math.max(cluster[3], b.box[3]),
+      ];
+      if (next.some((v, i) => v !== cluster[i])) {
+        cluster = next;
+        clusterArea += b.area;
+        grew = true;
+      }
+    });
+    if (!grew) break;
+  }
+  if (totalArea > 0 && clusterArea / totalArea < 0.25) return whole;
+  return [[cluster[0], cluster[1]], [cluster[2], cluster[3]]];
 }
 
 export async function selectState(name, opts = {}) {
@@ -444,7 +569,7 @@ export async function selectState(name, opts = {}) {
 
   const geo = await loadDistricts(name);
   if (geo && opts.fit !== false) {
-    m.fitBounds(bboxOf(geo), { padding: fitPadding(), duration: 850, maxZoom: 9.4 });
+    m.fitBounds(fitBoxOf(geo), { padding: fitPadding(), duration: 850, maxZoom: 9.4 });
   }
   return geo;
 }
@@ -489,6 +614,7 @@ export function applyVisibility() {
   set('districts-fill', app.layers.districts);
   set('districts-line', app.layers.districts);
   set('districts-label', app.layers.districts);
+  set('district-dots', app.layers.districts);
   set('rivers-line', app.layers.rivers);
   set('rivers-hit', app.layers.rivers);
   set('rivers-label', app.layers.rivers);
@@ -726,6 +852,10 @@ export function applyPaints() {
   if (m.getLayer('districts-line')) m.setPaintProperty('districts-line', 'line-color', P.districtLine);
   if (m.getLayer('districts-fill')) m.setPaintProperty('districts-fill', 'fill-color', P.districtFill);
   if (m.getLayer('districts-label')) m.setPaintProperty('districts-label', 'text-color', P.districtLabel);
+  if (m.getLayer('district-dots')) {
+    m.setPaintProperty('district-dots', 'circle-color', P.districtLine);
+    m.setPaintProperty('district-dots', 'circle-stroke-color', P.halo);
+  }
   if (m.getLayer('rivers-line')) m.setPaintProperty('rivers-line', 'line-color', P.river);
   ['rivers-label', 'rivers-label-pt'].forEach((id) => {
     if (m.getLayer(id)) m.setPaintProperty(id, 'text-color', P.riverLabel);

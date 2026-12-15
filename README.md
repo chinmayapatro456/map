@@ -20,7 +20,7 @@ This is an independent personal study project, not affiliated with that site.
 | **Era scrubber** in History & Art: `‹` and `›` walk the six collections in the order they happened, oldest first | `assets/js/app.js`, `data/history/sites.json` |
 | 36 state/UT polygons, hover highlight, one label per state | `data/india-states.geojson`, `assets/js/layers.js` |
 | Click a state → zoom, breadcrumb, districts, study panel | `assets/js/study-panel.js` |
-| 787 districts in 36 per-state files, loaded only when clicked, with a boundary-vintage badge | `data/districts/*.geojson` |
+| 788 districts in 36 per-state files, loaded only when clicked, with a boundary-vintage badge | `data/districts/*.geojson` |
 | Study panel: capital, districts, mapped area, **border states** (derived from the boundary file, with shared lengths), physiographic zone, drainage, forest, exam notes, heritage sites | `data/notes/states-notes.json` |
 | District study panel: notes keyed by `dt_code` for the 150 districts that host a capital, Ramsar site, park, UNESCO site, dam or GI product | `data/notes/districts-notes.json` |
 | **Question bank: 443 map-practice questions** (map-click, identify-highlighted, name-it, north–south / west–east ordering, and UPSC "how many pairs" items marked +2 / −0.66) in the `HOW-TO-EXTEND` §7 schema, every answer keyed on a code | `data/meta/questions.json` |
@@ -103,10 +103,10 @@ map/
 │       ├── tools.js              measure + notes canvas
 │       └── app.js                boot, modes, theme, breadcrumbs, deep links, wiring
 ├── data/
-│   ├── india-states.geojson      36 dissolved state/UT polygons (860 KB)
+│   ├── india-states.geojson      36 dissolved state/UT polygons (304 KB)
 │   ├── districts/
 │   │   ├── _index.json           name → slug → file → districts → bbox
-│   │   └── <slug>.geojson        36 files, 1,459 KB in total (787 districts)
+│   │   └── <slug>.geojson        36 files, 1,462 KB in total (788 districts)
 │   ├── notes/
 │   │   ├── states-notes.json     study notes keyed by Census st_code
 │   │   ├── districts-notes.json  district notes keyed by dt_code (150 districts)
@@ -114,10 +114,10 @@ map/
 │   ├── meta/
 │   │   ├── indicators.json       districts + mapped area, computed from geometry
 │   │   ├── capitals.json         42 capital points
-│   │   ├── search-index.json     823 search rows (36 states + 787 districts)
+│   │   ├── search-index.json     824 search rows (36 states + 788 districts)
 │   │   ├── questions.json        443 questions, answers keyed on codes
 │   │   ├── feature-ids.json      780 stable ids for rivers, ranges, parks, wetlands, capitals
-│   │   ├── district-codes.json   the dt_code registry (787 entries)
+│   │   ├── district-codes.json   the dt_code registry (788 entries)
 │   │   └── provenance.json       per-layer source, licence, vintage, count basis, limitations
 │   ├── world/
 │   │   ├── countries.geojson     241 countries and territories + population, GDP, income group (0.6 MB)
@@ -125,7 +125,7 @@ map/
 │   │   └── meta.json             counts, years, source for the panel footer
 │   ├── themes/
 │   │   └── rivers.geojson        40 rivers, clipped to India (97 KB)
-│   └── raw/india-districts.geojson   the one download everything derives from (787 districts)
+│   └── raw/india-districts.geojson   the one download everything derives from (788 districts)
 └── scripts/
     ├── rebuild-boundaries.py     per-state GeoJSON → national file + dt_code registry
     ├── build-data.py             the boundary + notes data layer, in one command
@@ -186,7 +186,7 @@ districts that are genuinely new, and it never hands out a code twice.
 
 The script:
 
-1. groups the 787 district features by `st_nm` and writes one minified file per state;
+1. groups the 788 district features by `st_nm` and writes one minified file per state;
 2. merges districts that arrive as several polygons (and drops nameless features),
    so the district count in the panel matches the polygons on the map;
 3. dissolves each state's districts into a single outline — the state border is
@@ -382,12 +382,16 @@ its own source note — a soil map without its classification is decoration.
 
 ## Data sources and attribution
 
-- **Boundaries** — 36 states/UTs and 787 districts from
+- **Boundaries** — 36 states/UTs and 788 districts from
   [vardhan-maps](https://www.npmjs.com/package/vardhan-maps) 0.21.0: OSM-derived, with
   editorial patches toward the Government of India depiction. Code MIT, **data ODbL
   1.0**, which is why every page carries "© OpenStreetMap contributors". Rebuilt and
-  re-coded by `scripts/rebuild-boundaries.py`; see `docs/DATA-AUDIT.md` for the district
-  counts against the Local Government Directory and the three-district gap.
+  re-coded by `scripts/rebuild-boundaries.py`.
+- **Goa, Puducherry, Lakshadweep, Chandigarh and DNH & DD district boundaries** —
+  [udit-001/india-maps-data](https://github.com/udit-001/india-maps-data) (ODbL data),
+  swapped in by `scripts/patch-five-uts.py` because the vardhan-maps geometry for those
+  five did not draw as a map. See `docs/DATA-AUDIT.md` for the district counts against
+  the Local Government Directory and the two-district gap.
 - **Basemap** — [OpenFreeMap](https://openfreemap.org), styles from OpenMapTiles, data
   © OpenStreetMap contributors. No API key, no request limit.
 - **Border depiction** — corrected in the browser by

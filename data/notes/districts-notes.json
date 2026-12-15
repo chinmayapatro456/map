@@ -173,20 +173,6 @@
   ],
   "source": "Government of India state profiles"
  },
- "9139": {
-  "name": "Kushavati",
-  "st_nm": "Goa",
-  "st_code": "30",
-  "notes": [
-   "Ramsar site: Nanda (wetland of international importance).",
-   "Sanctuary: Netravali Wildlife Sanctuary (notified 1999).",
-   "Sanctuary: Bhagwan Mahavir Wildlife Sanctuary (notified 1967).",
-   "National Park: Bhagwan Mahavir National Park (notified 1992).",
-   "Sanctuary: Cotigaon Wildlife Sanctuary (notified 1968).",
-   "Sanctuary: Bondla Wildlife Sanctuary (notified 1969)."
-  ],
-  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
- },
  "585": {
   "name": "North Goa",
   "st_nm": "Goa",
@@ -1625,6 +1611,20 @@
    "Sanctuary: Chintamani Kar Bird Sanctuary (notified 1982)."
   ],
   "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti; UNESCO World Heritage List, whc.unesco.org"
+ },
+ "586": {
+  "name": "South Goa",
+  "st_nm": "Goa",
+  "st_code": "30",
+  "notes": [
+   "Ramsar site: Nanda (wetland of international importance).",
+   "Sanctuary: Netravali Wildlife Sanctuary (notified 1999).",
+   "Sanctuary: Bhagwan Mahavir Wildlife Sanctuary (notified 1967).",
+   "National Park: Bhagwan Mahavir National Park (notified 1992).",
+   "Sanctuary: Cotigaon Wildlife Sanctuary (notified 1968).",
+   "Sanctuary: Bondla Wildlife Sanctuary (notified 1969)."
+  ],
+  "source": "Bharatmaps / Parivesh Ramsar layer; MoEFCC protected areas via PM GatiShakti"
  },
  "_meta": {
   "keyed_by": "dt_code (see data/meta/district-codes.json)",

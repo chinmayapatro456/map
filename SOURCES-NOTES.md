@@ -50,7 +50,7 @@ temporary Maha Kumbh Mela district, and excludes the Itanagar Capital Complex. L
 the Government of India's own directory and is what other government systems key on, so
 the atlas follows LGD and says so in the UI badge.
 
-The atlas's own boundary set holds **787** — Haryana is 1 short and Ladakh 2 short
+The atlas's own boundary set holds **788** — Haryana is 1 short and Ladakh 2 short
 (Nubra, Changthang). Both are named in `docs/DATA-AUDIT.md` §2.4 rather than papered
 over with a rounded figure.
 
