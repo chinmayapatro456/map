@@ -17,7 +17,6 @@
 
 import { app, setStatus } from './state.js';
 import * as quiz from './quiz.js';
-import * as news from './news.js';
 import * as exporter from './export.js';
 
 const KEYS = {
@@ -26,7 +25,7 @@ const KEYS = {
   prefs: 'bharatmap.study.v1',
 };
 
-const TABS = ['progress', 'saved', 'notes', 'cards', 'plan', 'news', 'print', 'data'];
+const TABS = ['progress', 'saved', 'notes', 'cards', 'plan', 'print', 'data'];
 
 const state = {
   open: false,
@@ -315,7 +314,6 @@ function renderTab() {
   else if (state.tab === 'notes') renderNotes();
   else if (state.tab === 'cards') renderCards();
   else if (state.tab === 'plan') renderPlan();
-  else if (state.tab === 'news') renderNews();
   else if (state.tab === 'print') renderPrint();
   else if (state.tab === 'data') renderData();
 }
@@ -326,7 +324,6 @@ const TAB_TITLES = {
   notes: 'My notes',
   cards: 'Flashcards',
   plan: 'Revision plan',
-  news: 'In the news',
   print: 'Print & export',
   data: 'My data',
 };
@@ -794,24 +791,6 @@ function renderPlan() {
   box.appendChild(ul);
 }
 
-/* ---------------------------------------------------------------------- news */
-function renderNews() {
-  const box = $('studio-news');
-  if (!box) return;
-  news.render(box);
-  const actions = document.createElement('div');
-  actions.className = 'studio-actions';
-  const practise = document.createElement('button');
-  practise.type = 'button';
-  practise.className = 'chip';
-  practise.textContent = 'Practise wetlands in the news';
-  practise.addEventListener('click', () => {
-    if (app.quiz) app.quiz.start({ mode: 'click', levels: ['ramsar'] });
-  });
-  actions.appendChild(practise);
-  box.appendChild(actions);
-}
-
 /* --------------------------------------------------------------------- print */
 function renderPrint() {
   const box = $('studio-print');
@@ -1059,7 +1038,6 @@ function bindMap() {
       ensureHeatLayer();
       applyHeat();
     }
-    news.rebuild();
   });
   mapBound = true;
 }
@@ -1108,7 +1086,6 @@ app.studio = {
   _sample: sampleProgress,
 };
 
-news.load();
 wire();
 /* the dashboard and the planner read the question bank even if Practice was
    never opened, so load it quietly in the background */

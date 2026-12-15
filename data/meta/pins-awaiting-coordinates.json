@@ -1,0 +1,49 @@
+{
+  "_meta": {
+    "note": "Pins from the retired data/news/pins.json that could not be merged into data/themes/places-in-news.json because no verified coordinate exists for them in this repository or its sources. They are not rendered and not counted. To place one: find a citable coordinate, add lat/lon and a coord_note, and move it into places-in-news.json.",
+    "written": "2026-12-15"
+  },
+  "pins": [
+    {
+      "id": "pin-2026-01-31-chhari-dhand",
+      "place": "Chhari-Dhand wetland, Kutch",
+      "st_code": "24",
+      "date": "2026-01-31",
+      "fact": "Chhari-Dhand in Kutch and Patna Bird Sanctuary in Etah were added to India's Ramsar list, announced ahead of World Wetlands Day 2026.",
+      "source": "PIB, 31 January 2026",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221114",
+      "tags": [
+        "ecology",
+        "wetlands"
+      ]
+    },
+    {
+      "id": "pin-2026-08-03-glaw-lake",
+      "place": "Glaw Lake, Lohit (Kamlang Tiger Reserve)",
+      "st_code": "12",
+      "date": "2026-08-03",
+      "fact": "Glaw Lake inside Kamlang Tiger Reserve became Arunachal Pradesh's first Ramsar site, India's 101st.",
+      "source": "PIB backgrounder, 25 October 2026",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2328132",
+      "tags": [
+        "ecology",
+        "wetlands",
+        "protected-areas"
+      ]
+    },
+    {
+      "id": "pin-2026-10-15-sauj-jheel",
+      "place": "Sauj Jheel, Mainpuri",
+      "st_code": "09",
+      "date": "2026-10-15",
+      "fact": "Sauj Jheel in Mainpuri became India's 103rd Ramsar site, taking the national tally from 26 in 2014 to 103.",
+      "source": "PIB, 15 October 2026",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2324120",
+      "tags": [
+        "ecology",
+        "wetlands",
+        "milestone"
+      ]
+    }
+  ]
+}

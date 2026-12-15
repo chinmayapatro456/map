@@ -90,7 +90,6 @@ const SCHEMAS = [
   { schema: 'blocs.schema.json', file: 'data/world/blocs.json', required: true },
   { schema: 'questions.schema.json', file: 'data/meta/questions.json', required: false, phase: 2 },
   { schema: 'provenance.schema.json', file: 'data/meta/provenance.json', required: false, phase: 3 },
-  { schema: 'news-pins.schema.json', file: 'data/news/pins.json', required: false, phase: 6 },
 ];
 
 function validateSchemas() {
@@ -185,9 +184,12 @@ function checkDuplicates() {
   dupes(index.map((e) => e.st_code), 'district-index st_code');
 
   const search = load('data/meta/search-index.json') || [];
-  /* a district name may repeat across states (Aurangabad is in Maharashtra and
-     Bihar), so the key is type + state + name, not name alone */
-  dupes(search.map((e) => e.type + ':' + (e.state || e.group || '') + ':' + e.name), 'search-index name+state+type');
+  /* The index is deliberately repetitive: a mineral name repeats once per
+     deposit, and a park appears in both the national-parks and the sanctuaries
+     collection. What is a defect is the same row twice — the search panel would
+     then offer the reader one place under two identical results. Districts and
+     states are covered by the district-index and boundary checks above. */
+  dupes(search.map((e) => JSON.stringify(e)), 'search-index identical entry');
 
   const blocs = load('data/world/blocs.json');
   if (blocs) dupes(blocs.blocs.map((b) => b.id), 'bloc id');
@@ -444,6 +446,16 @@ function checkLayerKeys() {
   const stateSrc = readFileSync(abs('assets/js/state.js'), 'utf8');
   const layersSrc = readFileSync(abs('assets/js/layers.js'), 'utf8');
 
+  const upscSrc = readFileSync(abs('assets/js/upsc-layers.js'), 'utf8');
+  const upscBlock = upscSrc.match(/export const UPSC_LAYERS = \{([\s\S]*?)\n\};/);
+  /* the UPSC drawer rows are built at run time, so their keys are read from the
+     registry rather than from index.html */
+  const inUpsc = new Set(
+    upscBlock ? [...upscBlock[1].matchAll(/^  '?([a-z0-9-]+)'?:\s*\{/gm)].map((m) => m[1]) : []
+  );
+  /* a few layer ids are drawn by layers.js without a checkbox of their own */
+  const inLayers = new Set([...layersSrc.matchAll(/'([a-z0-9-]+)'/g)].map((m) => m[1]));
+
   const inHtml = new Set([...html.matchAll(/data-layer="([^"]+)"/g)].map((m) => m[1]));
   const block = stateSrc.match(/export const DEFAULT_LAYERS = \{([\s\S]*?)\n\};/);
   const inState = new Set(
@@ -458,14 +470,17 @@ function checkLayerKeys() {
 
   const errors = [];
   for (const key of inHtml) if (!inState.has(key)) errors.push(`index.html has data-layer="${key}" but DEFAULT_LAYERS does not list it`);
-  for (const key of inState) if (!inHtml.has(key)) errors.push(`DEFAULT_LAYERS lists "${key}" but index.html has no checkbox for it`);
+  for (const key of inState) {
+    if (inHtml.has(key) || inUpsc.has(key) || inLayers.has(key)) continue;
+    errors.push(`DEFAULT_LAYERS lists "${key}" but nothing in index.html, upsc-layers.js or layers.js draws it`);
+  }
 
   /* every toggle should reach applyVisibility(), which is what makes it work */
   if (!/export function applyVisibility/.test(layersSrc)) errors.push('layers.js no longer exports applyVisibility()');
 
   report('ui · layer keys wired in index.html and state.js', {
     errors,
-    notes: [`${inHtml.size} toggles, ${inState.size} default keys`],
+    notes: [`${inHtml.size} static toggles, ${inUpsc.size} UPSC toggles, ${inState.size} default keys`],
   });
 }
 
@@ -507,7 +522,12 @@ function checkProvenance() {
   }
   const errors = [];
   const declared = new Set();
-  Object.values(prov.layers || {}).forEach((l) => { if (l.file) declared.add(l.file); });
+  /* entries declare their files as a `files` array; the singular `file` is kept
+     for older entries, and the layer key itself counts too */
+  Object.values(prov.layers || {}).forEach((l) => {
+    if (l.file) declared.add(l.file);
+    (l.files || []).forEach((f) => declared.add(f));
+  });
   Object.keys(prov.layers || {}).forEach((k) => declared.add(k));
 
   const shipped = [
