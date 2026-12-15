@@ -11,6 +11,11 @@ const PORT = 4173;
 
 export default defineConfig({
   testDir: './tests',
+  /* tests/engine.test.mjs is a node:test file with its own harness — run it with
+     `node --test tests/engine.test.mjs`. Playwright's default testMatch picks up
+     any *.test.mjs, which imports the harness and reports its failures as if
+     they were browser tests, so it is excluded here. */
+  testIgnore: ['**/engine.test.mjs'],
   timeout: 60_000,
   expect: { timeout: 15_000 },
   fullyParallel: true,

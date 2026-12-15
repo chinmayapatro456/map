@@ -166,7 +166,7 @@ export const LABEL_FONT_BOLD = ['Noto Sans Bold'];
    BUILD.date on every real change: the "New" dot on a mode tab compares this
    date with the date this reader last opened that mode. */
 export const BUILD = {
-  version: 14,
+  version: 15,
   date: '2026-12-15',
   label: 'Updated 15 Dec 2026',
   stats: '787 districts · 36 layer switches · 7 world physical',
@@ -177,4 +177,4 @@ export const BUILD = {
 export const FEEDBACK_EMAIL = 'patrochinmaya65@gmail.com';
 
 /* Modes that carry freshness dots, in header order. */
-export const MODES = ['explore', 'mapsplus', 'economy', 'history', 'world'];
+export const MODES = ['explore', 'mapsplus', 'economy', 'history', 'quiz', 'world'];

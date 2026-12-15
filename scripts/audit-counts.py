@@ -28,7 +28,13 @@ LAYERS = {
     "national-parks": ("data/themes/parks.geojson", "features"),
     "ranges": ("data/themes/ranges.geojson", "features"),
     "glaciers": ("data/themes/glaciers.geojson", "features"),
-    "highways": ("data/themes/highways.geojson", "features"),
+    "highways": ("data/themes/highways.geojson", "type:National Highway"),
+    "highways-expressway": ("data/themes/highways.geojson", "type:State Expressway"),
+    "highways-sh": ("data/themes/highways.geojson", "type:State Highway"),
+    "highways-other": ("data/themes/highways.geojson", "type:Other Major Road"),
+    "soils": ("data/themes/soils.geojson", "features"),
+    "climate-zones": ("data/themes/climate-zones.geojson", "features"),
+    "power-plants": ("data/themes/power-plants.geojson", "features"),
     "capitals": ("data/meta/capitals.json", "capitals"),
     # Sprint 2
     "cities": ("data/themes/major-cities.geojson", "features"),
@@ -59,6 +65,9 @@ def count(kind, rel):
         data = json.load(fh)
     if kind == "features":
         return len(data["features"])
+    if kind.startswith("type:"):
+        want = kind.split(":", 1)[1]
+        return sum(1 for ft in data["features"] if (ft.get("properties") or {}).get("type") == want)
     return sum(len(v) for k, v in data.items() if k != "_meta")
 
 

@@ -525,6 +525,14 @@ export function applyVisibility() {
   set('physio-fill', app.layers.physiography);
   set('physio-line', app.layers.physiography);
   set('physio-label', app.layers.physiography);
+  set('soils-fill', app.layers.soils);
+  set('soils-line', app.layers.soils);
+  set('soils-label', app.layers.soils);
+  set('climate-fill', app.layers['climate-zones']);
+  set('climate-line', app.layers['climate-zones']);
+  set('climate-label', app.layers['climate-zones']);
+  set('power-plants-dot', app.layers['power-plants']);
+  set('power-plants-label', app.layers['power-plants']);
   set('maritime-fill', app.layers.maritime);
   set('maritime-line', app.layers.maritime);
   set('maritime-label', app.layers.maritime);
@@ -2220,6 +2228,135 @@ export async function setRelief(on) {
   }
 }
 
+
+export async function ensureSoils() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('soils', '/themes/soils.geojson');
+  newOverlay(m, 'soils', data);
+  if (!m.getLayer('soils-fill')) {
+    m.addLayer({
+      id: 'soils-fill', type: 'fill', source: 'soils',
+      paint: {
+        'fill-color': ['coalesce', ['get', 'color'], '#c2593f'],
+        'fill-opacity': 0.36,
+      },
+    });
+  }
+  if (!m.getLayer('soils-line')) {
+    m.addLayer({
+      id: 'soils-line', type: 'line', source: 'soils',
+      paint: { 'line-color': ['coalesce', ['get', 'color'], '#8a4b1f'], 'line-width': 1.2, 'line-opacity': 0.75 },
+    });
+  }
+  if (!m.getLayer('soils-label')) {
+    m.addLayer({
+      id: 'soils-label', type: 'symbol', source: 'soils', minzoom: 4,
+      layout: { 'text-field': ['get', 'name'], 'text-font': LABEL_FONT, 'text-size': 11, 'text-max-width': 10 },
+      paint: { 'text-color': PALETTE[app.theme].label, 'text-halo-color': PALETTE[app.theme].halo, 'text-halo-width': 1.4 },
+    });
+  }
+  bindHover(m, 'soils-fill', (p) => '<b>' + esc(p.name) + '</b> <span class="badge-unverified">UNVERIFIED</span><br>' + esc(p.region || ''));
+  m.on('click', 'soils-fill', (e) => {
+    const p = e.features && e.features[0] && e.features[0].properties;
+    if (!p) return;
+    featureCard.show({
+      title: p.name,
+      kicker: 'Soil group (schematic)',
+      facts: [['Region', p.region], ['Key traits', p.notes]],
+      point: e.lngLat,
+      source: p.source,
+      unverified: true,
+    });
+  });
+  applyVisibility();
+  renderLegend();
+}
+
+export async function ensureClimateZones() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('climateZones', '/themes/climate-zones.geojson');
+  newOverlay(m, 'climate-zones', data);
+  if (!m.getLayer('climate-fill')) {
+    m.addLayer({
+      id: 'climate-fill', type: 'fill', source: 'climate-zones',
+      paint: {
+        'fill-color': ['coalesce', ['get', 'color'], '#0891b2'],
+        'fill-opacity': 0.32,
+      },
+    });
+  }
+  if (!m.getLayer('climate-line')) {
+    m.addLayer({
+      id: 'climate-line', type: 'line', source: 'climate-zones',
+      paint: { 'line-color': ['coalesce', ['get', 'color'], '#0891b2'], 'line-width': 1.2, 'line-opacity': 0.75 },
+    });
+  }
+  if (!m.getLayer('climate-label')) {
+    m.addLayer({
+      id: 'climate-label', type: 'symbol', source: 'climate-zones', minzoom: 4,
+      layout: { 'text-field': ['get', 'code'], 'text-font': LABEL_FONT, 'text-size': 12 },
+      paint: { 'text-color': PALETTE[app.theme].label, 'text-halo-color': PALETTE[app.theme].halo, 'text-halo-width': 1.6 },
+    });
+  }
+  bindHover(m, 'climate-fill', (p) => '<b>' + esc(p.name) + '</b> <span class="badge-unverified">UNVERIFIED</span><br>' + esc(p.region || ''));
+  m.on('click', 'climate-fill', (e) => {
+    const p = e.features && e.features[0] && e.features[0].properties;
+    if (!p) return;
+    featureCard.show({
+      title: p.name,
+      kicker: 'Köppen climate zone (schematic)',
+      facts: [['Code', p.code], ['Region', p.region], ['Characteristics', p.notes]],
+      point: e.lngLat,
+      source: p.source,
+      unverified: true,
+    });
+  });
+  applyVisibility();
+  renderLegend();
+}
+
+export async function ensurePowerPlants() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('powerPlants', '/themes/power-plants.geojson');
+  newOverlay(m, 'power-plants', data);
+  if (!m.getLayer('power-plants-dot')) {
+    m.addLayer({
+      id: 'power-plants-dot', type: 'circle', source: 'power-plants',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 4.5, 8, 7.5],
+        'circle-color': ['match', ['get', 'type'], 'Nuclear', '#dc2626', 'Hydro', '#2563eb', '#d97706'],
+        'circle-stroke-color': '#ffffff',
+        'circle-stroke-width': 1.5,
+      },
+    });
+  }
+  if (!m.getLayer('power-plants-label')) {
+    m.addLayer({
+      id: 'power-plants-label', type: 'symbol', source: 'power-plants', minzoom: 5.2,
+      layout: { 'text-field': ['get', 'name'], 'text-font': LABEL_FONT, 'text-size': 10.5, 'text-offset': [0, 1.15], 'text-anchor': 'top', 'text-max-width': 11 },
+      paint: { 'text-color': PALETTE[app.theme].label, 'text-halo-color': PALETTE[app.theme].halo, 'text-halo-width': 1.4 },
+    });
+  }
+  bindHover(m, 'power-plants-dot', (p) => '<b>' + esc(p.name) + '</b> (' + esc(p.type) + ') <span class="badge-unverified">UNVERIFIED</span><br>' + esc(p.state || ''));
+  m.on('click', 'power-plants-dot', (e) => {
+    const p = e.features && e.features[0] && e.features[0].properties;
+    if (!p) return;
+    featureCard.show({
+      title: p.name,
+      kicker: (p.type || 'Power') + ' power plant',
+      facts: [['State', p.state], ['Operator', p.operator], ['Notes', p.notes]],
+      point: e.lngLat,
+      source: p.source,
+      unverified: true,
+    });
+  });
+  applyVisibility();
+  renderLegend();
+}
+
 /* Leaving Explore must not leave its overlays on the map under another mode. */
 export function clearModeLayers() {
   const keys = ['capitals', 'rivers', 'lakes', 'highways', 'ranges', 'glaciers', 'parks', 'ramsar',
@@ -2227,7 +2364,7 @@ export function clearModeLayers() {
     'cities', 'peaks', 'physiography', 'maritime',
     'intl-borders', 'coastline', 'railways', 'airports', 'urban-areas',
     'coalfields', 'coal-blocks', 'mineral-deposits', 'hydrocarbon-blocks',
-    'critical-minerals', 'tropic', 'ist', 'graticule'];
+    'critical-minerals', 'soils', 'climate-zones', 'power-plants', 'tropic', 'ist', 'graticule'];
   keys.forEach((k) => {
     app.layers[k] = false;
     const box = document.querySelector('[data-layer="' + k + '"]');
@@ -2270,6 +2407,9 @@ export function rebuild() {
   if (app.hydrocarbon) ensureHydrocarbonBlocks().catch(() => {});
   if (app.criticalMinerals) ensureCriticalMinerals().catch(() => {});
   if (app.lakes) ensureLakes().catch(() => {});
+  if (app.soils) ensureSoils().catch(() => {});
+  if (app.climateZones) ensureClimateZones().catch(() => {});
+  if (app.powerPlants) ensurePowerPlants().catch(() => {});
   if (app.relief) setRelief(true).catch(() => {});
   if (app.gridGeo) ensureGrid();
   if (app.selectedId !== null) {

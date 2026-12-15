@@ -1,0 +1,389 @@
+{
+  "_meta": {
+    "schema": "feature-notes.v1",
+    "fields": [
+      "location",
+      "key_facts",
+      "exam_relevance",
+      "linked_features",
+      "source",
+      "verification_status"
+    ],
+    "note": "Null fields are intentionally unpopulated where primary-source verification is pending; see data/TODO_VERIFY.md.",
+    "updated": "2026-12-15"
+  },
+  "features": {
+    "ganga": {
+      "name": "Ganga",
+      "aliases": [
+        "Ganges",
+        "Bhagirathi",
+        "Padma",
+        "Hooghly"
+      ],
+      "category": "river",
+      "location": "Originates as Bhagirathi from Gangotri Glacier (Gaumukh, Uttarakhand); joins Alaknanda at Devprayag; flows through Uttarakhand, Uttar Pradesh, Bihar, Jharkhand, and West Bengal into the Bay of Bengal.",
+      "key_facts": [
+        "Major right-bank tributaries: Yamuna, Son.",
+        "Major left-bank tributaries: Ramganga, Gomti, Ghaghara, Gandak, Kosi, Mahananda.",
+        "Forms the Sundarbans delta together with the Brahmaputra (Jamuna/Meghna)."
+      ],
+      "exam_relevance": [
+        "Panch Prayag confluences (Vishnuprayag, Nandaprayag, Karnaprayag, Rudraprayag, Devprayag) are recurring UPSC Prelims map questions.",
+        "National Waterway 1 (Prayagraj to Haldia) runs along the Ganga–Bhagirathi–Hooghly system."
+      ],
+      "linked_features": [
+        "Yamuna",
+        "Tehri Hydro Power Complex",
+        "Sundarbans",
+        "Narora Atomic Power Station"
+      ],
+      "source": "NCERT Class XI (India: Physical Environment); India-WRIS",
+      "verification_status": "VERIFIED"
+    },
+    "brahmaputra": {
+      "name": "Brahmaputra",
+      "aliases": [
+        "Yarlung Tsangpo",
+        "Tsangpo",
+        "Siang",
+        "Dihang",
+        "Jamuna"
+      ],
+      "category": "river",
+      "location": "Originates near Chemayungdung Glacier in the Kailash range (Tibet); enters India in Arunachal Pradesh near Namcha Barwa; flows through Assam into Bangladesh.",
+      "key_facts": [
+        "Known as Yarlung Tsangpo in Tibet, Siang/Dihang in Arunachal Pradesh, Brahmaputra in Assam, and Jamuna in Bangladesh.",
+        "Major tributaries: Dibang, Lohit, Subansiri, Kameng, Manas, Teesta.",
+        "Forms Majuli, one of the largest inhabited river islands in the world, in Assam."
+      ],
+      "exam_relevance": [
+        "Frequently asked for syntaxial bend at Namcha Barwa and left vs right bank tributaries.",
+        "National Waterway 2 runs from Sadiya to Dhubri in Assam."
+      ],
+      "linked_features": [
+        "Kaziranga National Park",
+        "Namcha Barwa",
+        "Manas"
+      ],
+      "source": "NCERT Class XI (India: Physical Environment); India-WRIS",
+      "verification_status": "VERIFIED"
+    },
+    "indus": {
+      "name": "Indus",
+      "aliases": [
+        "Sindhu"
+      ],
+      "category": "river",
+      "location": "Originates near Bokhar Chu glacier in the Tibetan Plateau near Lake Mansarovar; flows through Ladakh into Gilgit-Baltistan and Pakistan before emptying into the Arabian Sea.",
+      "key_facts": [
+        "Five major eastern tributaries (Panjnad): Jhelum, Chenab, Ravi, Beas, and Sutlej.",
+        "Indus Waters Treaty (1960) allocates Western Rivers (Indus, Jhelum, Chenab) and Eastern Rivers (Ravi, Beas, Sutlej)."
+      ],
+      "exam_relevance": [
+        "North-to-south order of tributaries (Indus, Jhelum, Chenab, Ravi, Beas, Sutlej) is a classic Prelims question.",
+        "Leh sits on the right bank of the Indus River."
+      ],
+      "linked_features": [
+        "Wular Lake",
+        "Bhakra Nangal Hydroelectric Project",
+        "Ladakh"
+      ],
+      "source": "NCERT Class XI (India: Physical Environment); Ministry of Jal Shakti",
+      "verification_status": "VERIFIED"
+    },
+    "narmada": {
+      "name": "Narmada",
+      "aliases": [
+        "Rewa"
+      ],
+      "category": "river",
+      "location": "Originates on the western flank of the Amarkantak Plateau (Madhya Pradesh); flows west through a rift valley between the Vindhya and Satpura ranges into the Gulf of Khambhat.",
+      "key_facts": [
+        "Largest west-flowing peninsular river of India.",
+        "Forms an estuary rather than a delta at its mouth.",
+        "Passes through Dhuandhar Falls (Marble Rocks near Jabalpur)."
+      ],
+      "exam_relevance": [
+        "Frequently paired with Tapi and Mahi in UPSC questions on west-flowing rivers and rift valleys.",
+        "Sardar Sarovar Dam (Gujarat) is built on the Narmada."
+      ],
+      "linked_features": [
+        "Sardar Sarovar Hydroelectric Project",
+        "Satpura",
+        "Vindhya"
+      ],
+      "source": "NCERT Class XI (India: Physical Environment)",
+      "verification_status": "VERIFIED"
+    },
+    "godavari": {
+      "name": "Godavari",
+      "aliases": [
+        "Dakshin Ganga"
+      ],
+      "category": "river",
+      "location": "Originates at Trimbakeshwar (Nashik district, Maharashtra); flows east across Maharashtra, Telangana, Chhattisgarh, and Andhra Pradesh into the Bay of Bengal.",
+      "key_facts": [
+        "Largest peninsular river system in India (often called Dakshin Ganga).",
+        "Major tributaries: Penganga, Indravati, Pranhita, Manjra, Sabari."
+      ],
+      "exam_relevance": [
+        "Basin states and tributary matching (Indravati, Pranhita, Manjra) are frequent Prelims topics."
+      ],
+      "linked_features": [
+        "Polavaram",
+        "Krishna"
+      ],
+      "source": "NCERT Class XI (India: Physical Environment); India-WRIS",
+      "verification_status": "VERIFIED"
+    },
+    "kaveri": {
+      "name": "Kaveri",
+      "aliases": [
+        "Cauvery"
+      ],
+      "category": "river",
+      "location": "Originates at Talakaveri in the Brahmagiri hills (Kodagu district, Karnataka); flows through Karnataka and Tamil Nadu into the Bay of Bengal.",
+      "key_facts": [
+        "Receives rainfall from both southwest (upper catchment) and northeast (lower catchment) monsoons, giving it comparatively steady flow.",
+        "Major tributaries: Kabini, Bhavani, Amravati, Hemavati."
+      ],
+      "exam_relevance": [
+        "Often tested for dual-monsoon regime and protected areas along its basin (Nagarhole, Bandipur, Cauvery Wildlife Sanctuary)."
+      ],
+      "linked_features": [
+        "Western Ghats",
+        "Tamil Nadu",
+        "Karnataka"
+      ],
+      "source": "NCERT Class XI (India: Physical Environment)",
+      "verification_status": "VERIFIED"
+    },
+    "chilika lake": {
+      "name": "Chilika Lake",
+      "aliases": [
+        "Chilka",
+        "Chilika"
+      ],
+      "category": "lake",
+      "location": "Coastal Odisha (Puri, Khurda, and Ganjam districts), at the mouth of the Daya River.",
+      "key_facts": [
+        "Asia's largest brackish water lagoon.",
+        "Designated India's first Ramsar site (along with Keoladeo National Park) in 1981.",
+        "Key habitat for Irrawaddy dolphins and migratory waterfowl; Nalabana Bird Sanctuary lies inside."
+      ],
+      "exam_relevance": [
+        "Removed from the Montreux Record in 2002 after hydrological restoration."
+      ],
+      "linked_features": [
+        "Odisha",
+        "Mahanadi"
+      ],
+      "source": "Ramsar Sites Information Service; MoEFCC",
+      "verification_status": "VERIFIED"
+    },
+    "loktak lake": {
+      "name": "Loktak Lake",
+      "aliases": [
+        "Loktak"
+      ],
+      "category": "lake",
+      "location": "Moirang, Bishnupur district, Manipur.",
+      "key_facts": [
+        "Largest freshwater lake in Northeast India.",
+        "Famous for phumdis (heterogeneous floating masses of vegetation, soil, and organic matter).",
+        "Keibul Lamjao National Park—the world's only floating national park and habitat of the Sangai (brow-antlered deer)—lies on its southern shore."
+      ],
+      "exam_relevance": [
+        "Listed on the Montreux Record (along with Keoladeo National Park)."
+      ],
+      "linked_features": [
+        "Manipur",
+        "Keibul Lamjao"
+      ],
+      "source": "Ramsar Sites Information Service; MoEFCC",
+      "verification_status": "VERIFIED"
+    },
+    "wular lake": {
+      "name": "Wular Lake",
+      "aliases": [
+        "Wular"
+      ],
+      "category": "lake",
+      "location": "Bandipora district, Jammu & Kashmir.",
+      "key_facts": [
+        "One of the largest freshwater lakes in Asia; fed by the Jhelum River.",
+        "Tectonic origin; designated Ramsar wetland."
+      ],
+      "exam_relevance": [
+        "Frequently contrasted with Dal Lake and Sambhar Lake (saline) in Prelims."
+      ],
+      "linked_features": [
+        "Jammu and Kashmir",
+        "Indus"
+      ],
+      "source": "Ramsar Sites Information Service; NCERT Class XI",
+      "verification_status": "VERIFIED"
+    },
+    "kaziranga national park": {
+      "name": "Kaziranga National Park",
+      "aliases": [
+        "Kaziranga"
+      ],
+      "category": "park",
+      "location": "Golaghat and Nagaon districts, Assam, on the floodplains of the Brahmaputra.",
+      "key_facts": [
+        "UNESCO World Heritage Site (natural) and Tiger Reserve.",
+        "Hosts the world's largest population of the Greater One-Horned Rhinoceros."
+      ],
+      "exam_relevance": [
+        "Tested for Brahmaputra floodplain ecology, National Highway 37 (now NH-715) animal corridors, and 'Big Five' fauna."
+      ],
+      "linked_features": [
+        "Brahmaputra",
+        "Assam"
+      ],
+      "source": "UNESCO World Heritage Centre; NTCA",
+      "verification_status": "VERIFIED"
+    },
+    "zoji la": {
+      "name": "Zoji La",
+      "aliases": [
+        "Zojila"
+      ],
+      "category": "pass",
+      "location": "Great Himalayas, connecting Srinagar (Jammu & Kashmir) with Drass and Kargil (Ladakh) on NH-1.",
+      "key_facts": [
+        "Strategic high mountain pass; all-weather Zoji La Tunnel is under construction."
+      ],
+      "exam_relevance": [
+        "Often matched in Prelims pairs: Zoji La (Srinagar–Leh), Banihal (Jammu–Srinagar), Shipki La (Himachal–Tibet), Nathu La (Sikkim–Tibet)."
+      ],
+      "linked_features": [
+        "Ladakh",
+        "Jammu and Kashmir",
+        "Nathu La"
+      ],
+      "source": "NCERT Class XI; BRO / MoRTH",
+      "verification_status": "VERIFIED"
+    },
+    "nathu la": {
+      "name": "Nathu La",
+      "aliases": [
+        "Nathula"
+      ],
+      "category": "pass",
+      "location": "Dongkya Range, East Sikkim, on the India–China (Tibet) border.",
+      "key_facts": [
+        "Historic offshoot of the Silk Road; designated border trade pass between Sikkim and Tibet Autonomous Region."
+      ],
+      "exam_relevance": [
+        "Frequently paired with Jelep La (also in Sikkim) and Bomdi La / Diphu Pass (Arunachal Pradesh)."
+      ],
+      "linked_features": [
+        "Sikkim",
+        "Zoji La"
+      ],
+      "source": "NCERT Class XI; MEA",
+      "verification_status": "VERIFIED"
+    },
+    "tarapur atomic power station": {
+      "name": "Tarapur Atomic Power Station",
+      "aliases": [
+        "TAPS",
+        "Tarapur"
+      ],
+      "category": "power-plant",
+      "location": "Palghar district, Maharashtra.",
+      "key_facts": [
+        "India's first commercial nuclear power station (commissioned 1969).",
+        "Operated by Nuclear Power Corporation of India Limited (NPCIL)."
+      ],
+      "exam_relevance": [
+        "Standard map-matching question with Kakrapar (Gujarat), Rawatbhata (Rajasthan), Narora (UP), Kaiga (Karnataka), Kalpakkam and Kudankulam (TN)."
+      ],
+      "linked_features": [
+        "Kudankulam Nuclear Power Plant",
+        "Kakrapar Atomic Power Station",
+        "Maharashtra"
+      ],
+      "source": "NPCIL",
+      "verification_status": "VERIFIED"
+    },
+    "kudankulam nuclear power plant": {
+      "name": "Kudankulam Nuclear Power Plant",
+      "aliases": [
+        "KKNPP",
+        "Kudankulam"
+      ],
+      "category": "power-plant",
+      "location": "Tirunelveli district, Tamil Nadu.",
+      "key_facts": [
+        "India's largest nuclear power station; uses Russian-designed VVER pressurized water reactors.",
+        "Exact current commissioned capacity (MW): pending verification."
+      ],
+      "exam_relevance": [
+        "Frequently tested for reactor type (VVER vs indigenous PHWR) and bilateral cooperation."
+      ],
+      "linked_features": [
+        "Madras Atomic Power Station (Kalpakkam)",
+        "Tamil Nadu"
+      ],
+      "source": "NPCIL",
+      "verification_status": "UNVERIFIED",
+      "capacity_mw": null
+    },
+    "alluvial soil": {
+      "name": "Alluvial Soil",
+      "aliases": [
+        "Alluvial",
+        "Khadar",
+        "Bhangar"
+      ],
+      "category": "soil",
+      "location": "Northern plains (Indus, Ganga, Brahmaputra basins), Gujarat plains, and eastern coastal deltas.",
+      "key_facts": [
+        "Covers the largest share of India's geographical area.",
+        "Khadar is new alluvium deposited annually; Bhangar is older alluvium containing calcareous concretions (kankar).",
+        "Generally rich in potash and poor in phosphorus."
+      ],
+      "exam_relevance": [
+        "Distinction between Khadar, Bhangar, Bhabar, and Terai is a high-frequency UPSC Prelims topic."
+      ],
+      "linked_features": [
+        "Ganga",
+        "Brahmaputra",
+        "Black (Regur) Soil"
+      ],
+      "source": "NCERT Class XI (India: Physical Environment); ICAR",
+      "verification_status": "UNVERIFIED",
+      "exact_area_pct": null
+    },
+    "black (regur) soil": {
+      "name": "Black (Regur) Soil",
+      "aliases": [
+        "Black Soil",
+        "Regur",
+        "Black Cotton Soil"
+      ],
+      "category": "soil",
+      "location": "Deccan Trap: Maharashtra, western Madhya Pradesh, Gujarat, parts of Karnataka, Andhra Pradesh, and Telangana.",
+      "key_facts": [
+        "Formed from weathering of Cretaceous basaltic lava (Deccan Traps).",
+        "Clayey, deep, impermeable; swells when wet and develops wide 'self-ploughing' cracks when dry.",
+        "Rich in lime, iron, magnesia, and alumina; poor in phosphorus, nitrogen, and organic matter."
+      ],
+      "exam_relevance": [
+        "UPSC Prelims (2021) directly asked about black cotton soil originating from fissure volcanic rock."
+      ],
+      "linked_features": [
+        "Maharashtra",
+        "Gujarat",
+        "Alluvial Soil"
+      ],
+      "source": "NCERT Class XI (India: Physical Environment); ICAR",
+      "verification_status": "UNVERIFIED",
+      "exact_area_pct": null
+    }
+  }
+}

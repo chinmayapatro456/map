@@ -23,7 +23,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet" />
 <link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet" />
-<link href="./assets/css/style.css?v=12" rel="stylesheet" />
+<link href="./assets/css/style.css?v=15" rel="stylesheet" />
+<link href="./assets/css/quiz.css?v=15" rel="stylesheet" />
+<link href="./assets/css/study.css?v=15" rel="stylesheet" />
+<link href="./assets/css/mobile.css?v=15" rel="stylesheet" />
 </head>
 <body>
 
@@ -109,6 +112,10 @@
       </div>
     </div>
 
+    <button class="mode" data-mode="quiz">
+      <svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Practice</span><span class="fresh" data-fresh="quiz" hidden></span>
+    </button>
+
     <button class="mode" data-mode="world">
       <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span>World</span><span class="fresh" data-fresh="world" hidden></span>
     </button>
@@ -167,6 +174,7 @@
         <button class="menu-item" id="opt-link" role="menuitem">Copy link to this view</button>
         <button class="menu-item" id="opt-feedback" role="menuitem">Report a mistake</button>
         <a class="menu-item" href="./docs/HOW-TO-EXTEND.md" role="menuitem">How to extend the atlas</a>
+        <button class="menu-item" id="opt-install" role="menuitem" hidden>Install app (offline)</button>
         <button class="menu-item" id="opt-sources" role="menuitem" data-open-sources>Data sources &amp; licences</button>
       </div>
     </div>
@@ -331,6 +339,8 @@
       </div>
       <div class="group-rows" id="grp-relief">
         <label class="row"><input type="checkbox" data-layer="physiography" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Physiographic zones</span><span class="tag">12</span></label>
+        <label class="row"><input type="checkbox" data-layer="soils" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Soils (schematic) <span class="badge-unverified">UNVERIFIED</span></span><span class="tag">6</span></label>
+        <label class="row"><input type="checkbox" data-layer="climate-zones" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Climate zones (Köppen) <span class="badge-unverified">UNVERIFIED</span></span><span class="tag">8</span></label>
         <label class="row"><input type="checkbox" data-layer="maritime" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Seas, gulfs &amp; straits</span><span class="tag">11</span></label>
         <div class="group-notes" id="notes-relief" hidden>
           <p class="layer-note">Plains, plateaus, deserts, deltas, coasts, valleys and wetlands as named regions in Natural Earth 1:10m across the subcontinent — the Thar, the Ganga plain, the Indus and Ganga deltas, the Deccan and Chota Nagpur plateaus, Balochistan’s Rigestan — plus the seas, gulfs and straits that carry the maritime questions, from the Gulf of Oman to the Strait of Malacca. Drawn as published, not as a surveyed boundary.</p>
@@ -417,6 +427,7 @@
         <label class="row"><input type="checkbox" data-layer="mineral-deposits" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Mineral deposits</span><span class="tag">476</span></label>
         <label class="row"><input type="checkbox" data-layer="hydrocarbon-blocks" /><i class="sw sw-area" aria-hidden="true"></i><span class="row-name">Oil &amp; gas blocks</span><span class="tag">810</span></label>
         <label class="row"><input type="checkbox" data-layer="critical-minerals" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Critical minerals</span><span class="tag">590</span></label>
+        <label class="row"><input type="checkbox" data-layer="power-plants" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Power plants <span class="badge-unverified">UNVERIFIED</span></span><span class="tag">22</span></label>
         <div class="group-notes" id="notes-mining" hidden>
           <p class="layer-note">Geological Survey of India data from the National Geoscience Data Repository, redistributed CC0. Coalfields are coloured by the age the source gives them — Gondwana (Permian) or Tertiary. Hover any feature for its coalfield, commodity, reserve or basin.</p>
           <p class="layer-note"><b>Where the seam is, not how much is mined.</b> These are the source's own block and deposit records, not a production series: for production by state use the <strong>Economy</strong> mode.</p>
@@ -787,6 +798,95 @@
 <div id="district-hover" hidden aria-live="polite"></div>
 
 <!-- what a click on a feature opens: its facts, and a way to read more -->
+
+<!-- ─────────────────────  practice / quiz panel  ───────────────────── -->
+<aside id="quiz" class="panel quiz-panel" hidden aria-label="Map Practice">
+  <header class="quiz-head">
+    <div>
+      <h2 id="quiz-title">Map Practice</h2>
+      <p id="quiz-blurb" class="quiz-blurb">Click the answer on the map.</p>
+    </div>
+    <button id="quiz-close" class="ghost icon-only" type="button" aria-label="Close practice panel">
+      <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </header>
+
+  <section id="quiz-setup" class="quiz-body">
+    <div class="quiz-group">
+      <label class="quiz-label">Mode</label>
+      <div id="quiz-modes" class="chips"></div>
+    </div>
+    <div class="quiz-group">
+      <label class="quiz-label">Theme / Layer</label>
+      <div id="quiz-levels" class="chips"></div>
+    </div>
+    <div class="quiz-group">
+      <label class="quiz-label">Region</label>
+      <div id="quiz-regions" class="chips"></div>
+    </div>
+    <div class="quiz-group">
+      <label class="quiz-label">Difficulty</label>
+      <div id="quiz-difficulty" class="chips"></div>
+    </div>
+    <div class="quiz-group quiz-row-2">
+      <div>
+        <label class="quiz-label">Questions</label>
+        <div id="quiz-qcount" class="chips"></div>
+      </div>
+      <div>
+        <label class="quiz-label">Timer</label>
+        <div id="quiz-timer-opt" class="chips"></div>
+      </div>
+    </div>
+    <label class="row quiz-opt-row"><input id="quiz-hidelabels" type="checkbox" checked /><span>Hide map labels during round</span></label>
+    <div class="quiz-actions">
+      <button id="quiz-start" type="button" class="chip primary">Start practice</button>
+    </div>
+    <p id="quiz-progress-note" class="quiz-progress-note"></p>
+    <div id="quiz-weak-areas" class="quiz-weak-areas"></div>
+    <div class="quiz-storage-actions">
+      <button id="quiz-export" type="button" class="chip">Export JSON</button>
+      <button id="quiz-import" type="button" class="chip">Import JSON</button>
+      <input id="quiz-import-file" type="file" accept="application/json" hidden />
+      <button id="quiz-reset" type="button" class="chip">Reset progress</button>
+    </div>
+  </section>
+
+  <section id="quiz-play" class="quiz-body" hidden>
+    <div class="quiz-meta">
+      <span id="quiz-count">1 / 10</span>
+      <span id="quiz-score">0 correct</span>
+      <span id="quiz-streak" class="quiz-streak" hidden></span>
+    </div>
+    <div class="quiz-bar"><div id="quiz-bar-fill"></div></div>
+    <div id="quiz-card" class="quiz-card">
+      <p id="quiz-question" class="quiz-question"></p>
+      <div id="quiz-answer" class="quiz-answer"></div>
+      <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+    </div>
+    <div class="quiz-nav">
+      <button id="quiz-skip" type="button" class="chip">Skip</button>
+      <button id="quiz-next" type="button" class="chip primary" hidden>Next</button>
+      <button id="quiz-end" type="button" class="chip">Finish</button>
+    </div>
+  </section>
+
+  <section id="quiz-review" class="quiz-body" hidden>
+    <div id="quiz-scorecard" class="quiz-scorecard"></div>
+    <div class="quiz-actions">
+      <button id="quiz-retry" type="button" class="chip primary">Retry missed</button>
+      <button id="quiz-again" type="button" class="chip">New round</button>
+      <button id="quiz-share" type="button" class="chip">Copy challenge link</button>
+    </div>
+  </section>
+</aside>
+
+<div id="update-bar" class="update-bar panel" hidden role="status">
+  <span>A new version of Bharat Map is ready.</span>
+  <button type="button" class="chip primary" data-update-apply>Reload</button>
+  <button type="button" class="chip" data-update-dismiss>Later</button>
+</div>
+
 <aside id="feature-card" class="panel feature-card" hidden aria-label="Feature details"></aside>
 
 <div id="hud-br" class="ctrl-stack" role="group" aria-label="Map controls">

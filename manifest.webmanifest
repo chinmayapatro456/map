@@ -1,7 +1,7 @@
 {
   "name": "Bharat Map — Educational Atlas",
   "short_name": "Bharat Map",
-  "description": "An interactive atlas of India for exam revision: 28 states and 8 union territories with district drill-down, rivers, ranges, glaciers, national parks, Ramsar wetlands, study notes, distance measurement, and a world atlas of 242 countries with twelve geopolitical blocs.",
+  "description": "Offline-capable interactive India and World atlas for UPSC & State PSC map practice: 28 states and 8 UTs, 787 districts, rivers, peaks, passes, parks, Ramsar wetlands, soils, climate zones, power plants, study notes, and spaced-repetition map drills.",
   "id": "/map/",
   "start_url": "./",
   "scope": "./",
@@ -47,25 +47,24 @@
       "purpose": "any"
     }
   ],
-  "screenshots": [],
   "shortcuts": [
     {
-      "name": "World atlas",
+      "name": "Map Practice",
+      "short_name": "Practice",
+      "description": "Locate, identify, and label features with spaced repetition",
+      "url": "./#/quiz"
+    },
+    {
+      "name": "World Atlas",
       "short_name": "World",
-      "description": "242 countries, twelve blocs, five reference lines",
+      "description": "241 countries, twelve geopolitical blocs, physical layers",
       "url": "./#/world"
     },
     {
-      "name": "Ecology layers",
+      "name": "Ecology Layers",
       "short_name": "Ecology",
-      "description": "Rivers, national parks and Ramsar wetlands together",
-      "url": "./#/explore?layers=states,state-labels,districts,rivers,parks,ramsar"
-    },
-    {
-      "name": "Physical layers",
-      "short_name": "Physical",
-      "description": "Rivers, ranges, glaciers and the Tropic of Cancer",
-      "url": "./#/explore?layers=states,state-labels,districts,rivers,ranges,glaciers,tropic"
+      "description": "Rivers, national parks, and Ramsar wetlands",
+      "url": "./#/explore?layers=states,state-labels,districts,rivers,national-parks,sanctuaries,ramsar"
     }
   ]
 }

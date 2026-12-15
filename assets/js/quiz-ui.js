@@ -38,7 +38,7 @@ const state = {
   timer: null,
   askedAt: 0,
   markedAnswer: false,
-  setup: { mode: 'click', levels: ['state'], region: 'all', hideLabels: true },
+  setup: { mode: 'click', levels: ['state'], region: 'all', difficulty: 'all', count: 10, timed: 0, hideLabels: true },
   prefs: null,
   questionsAsked: false,
 };
@@ -292,6 +292,49 @@ function renderSetup() {
   const hide = $('quiz-hidelabels');
   if (hide) hide.checked = state.setup.hideLabels;
 
+  const diffWrap = $('quiz-difficulty');
+  if (diffWrap) {
+    diffWrap.innerHTML = '';
+    [['all', 'All'], [1, 'Easy'], [2, 'Medium'], [3, 'Hard']].forEach(([val, lbl]) => {
+      diffWrap.appendChild(chip(lbl, state.setup.difficulty === val, () => {
+        state.setup.difficulty = val;
+        renderSetup();
+      }));
+    });
+  }
+  const countWrap = $('quiz-qcount');
+  if (countWrap) {
+    countWrap.innerHTML = '';
+    [[5, '5'], [10, '10'], [15, '15'], [20, '20'], [0, 'All']].forEach(([val, lbl]) => {
+      countWrap.appendChild(chip(lbl, state.setup.count === val, () => {
+        state.setup.count = val;
+        renderSetup();
+      }));
+    });
+  }
+  const timerWrap = $('quiz-timer-opt');
+  if (timerWrap) {
+    timerWrap.innerHTML = '';
+    [[0, 'Untimed'], [60, '60s'], [120, '2m']].forEach(([val, lbl]) => {
+      timerWrap.appendChild(chip(lbl, state.setup.timed === val, () => {
+        state.setup.timed = val;
+        renderSetup();
+      }));
+    });
+  }
+  const weakWrap = $('quiz-weak-areas');
+  if (weakWrap) {
+    const weak = quiz.weakAreas(5);
+    const st = quiz.readStreak();
+    weakWrap.innerHTML =
+      '<p class="quiz-streak-line">Daily streak: <b>' + st.current + 'd</b> (best ' + st.best + 'd)</p>' +
+      (weak.length
+        ? '<p class="quiz-weak-title">Weak areas (due for review)</p><ul class="quiz-weak-list">' +
+          weak.map((w) => '<li><span>' + w.name + '</span><span>' + w.accuracy + '% (' + w.correct + '/' + w.seen + ')</span></li>').join('') +
+          '</ul>'
+        : '');
+  }
+
   const blurb = quiz.MODES[state.setup.mode];
   $('quiz-blurb').textContent = blurb ? blurb.blurb : '';
   $('quiz-progress-note').textContent = progressNote();
@@ -410,6 +453,61 @@ function renderPlay() {
     wrap.appendChild(dl);
     answer.appendChild(wrap);
     setTimeout(() => input.focus(), 60);
+  } else if (item.type === 'label-map') {
+    markFeature(q.level, q.answer_code, 'ask');
+    const opts = quiz.optionsFor(q, quiz.seededRandom(Date.now()));
+    const box = document.createElement('div');
+    box.className = 'quiz-dnd';
+    const target = document.createElement('div');
+    target.className = 'quiz-dropzone';
+    target.setAttribute('role', 'region');
+    target.setAttribute('aria-label', 'Drop the matching feature name here');
+    target.textContent = 'Drag & drop the matching label here (or tap a label below)';
+    const tray = document.createElement('div');
+    tray.className = 'quiz-drag-tray';
+    let selectedCode = null;
+    const place = (code, labelText) => {
+      if (!state.awaiting) return;
+      target.textContent = labelText;
+      target.classList.add('is-filled');
+      tray.querySelectorAll('button').forEach((x) => { x.disabled = true; x.draggable = false; });
+      submit({ code });
+    };
+    target.addEventListener('dragover', (e) => { e.preventDefault(); target.classList.add('is-over'); });
+    target.addEventListener('dragleave', () => target.classList.remove('is-over'));
+    target.addEventListener('drop', (e) => {
+      e.preventDefault();
+      target.classList.remove('is-over');
+      const code = e.dataTransfer.getData('text/plain');
+      const found = opts.find((x) => x.code === code);
+      if (found) place(found.code, found.name);
+    });
+    target.addEventListener('click', () => {
+      if (selectedCode) {
+        const found = opts.find((x) => x.code === selectedCode);
+        if (found) place(found.code, found.name);
+      }
+    });
+    opts.forEach((o) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quiz-drag-chip';
+      b.draggable = true;
+      b.textContent = o.name;
+      b.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', o.code);
+        b.classList.add('is-dragging');
+      });
+      b.addEventListener('dragend', () => b.classList.remove('is-dragging'));
+      b.addEventListener('click', () => {
+        selectedCode = o.code;
+        place(o.code, o.name);
+      });
+      tray.appendChild(b);
+    });
+    box.appendChild(target);
+    box.appendChild(tray);
+    answer.appendChild(box);
   } else if (item.type === 'blank-outline') {
     answer.appendChild(hint('Mark the place on the map from memory. Nothing is labelled.'));
     clearMark();
@@ -427,7 +525,7 @@ function renderPlay() {
     answer.appendChild(reveal);
   }
 
-  if (round.mode === 'timed') startTimer();
+  if (round.mode === 'timed' || round.endsAt > 0) startTimer();
 }
 
 /* Mixed decks (Daily 10, timed) can move between the India atlas and the world

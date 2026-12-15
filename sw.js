@@ -1,37 +1,31 @@
-/* sw.js — offline support for Bharat Map.
+/* sw.js — offline support for Bharat Map (v20).
  *
- * The atlas is a static GitHub Pages site, so everything it needs is already a
- * file on disk. Two strategies, chosen by what the file is:
+ * Strategies:
+ *   data/**   cache-first            — boundaries, notes, questions, and district
+ *                                      files load instantly offline after first visit.
+ *   shell     stale-while-revalidate — HTML/CSS/JS open immediately from cache and
+ *                                      update quietly in the background.
  *
- *   data/**   cache-first            — boundaries, notes, questions and the
- *                                      district files never change within a
- *                                      build, and a revision session must not
- *                                      wait for the network to redraw a layer.
- *   everything else (HTML/CSS/JS)    stale-while-revalidate — the page opens
- *                                      instantly from cache and quietly picks
- *                                      up the new build on the next visit.
- *
- * Anything from another origin (MapLibre, Google Fonts, the basemap tiles) is
- * left alone: those hosts have their own caching, and a tile cache of India's
- * 3D relief would not fit in a phone's storage quota.
- *
- * Bump VERSION on every release. Old caches are dropped in `activate`.
+ * Supports messages from pwa.js:
+ *   'SKIP_WAITING'                — activate waiting worker immediately
+ *   { type: 'CACHE_DATA', url }   — proactively cache an enabled thematic layer
  */
 
-const VERSION = 'v19';
+const VERSION = 'v20';
 const SHELL = 'bm-shell-' + VERSION;
 const DATA = 'bm-data-' + VERSION;
 const KEEP = [SHELL, DATA];
 
-/* The shell is small and known: fetch it at install so the very first offline
-   visit still opens the atlas. Each file is cached on its own, so one missing
-   file cannot fail the whole install. */
 const SHELL_FILES = [
   './',
   './index.html',
+  './offline.html',
   './manifest.json',
   './404.html',
   './assets/css/style.css',
+  './assets/css/quiz.css',
+  './assets/css/study.css',
+  './assets/css/mobile.css',
   './assets/js/app.js',
   './assets/js/router.js',
   './assets/js/config.js',
@@ -48,6 +42,11 @@ const SHELL_FILES = [
   './assets/js/legend.js',
   './assets/js/tour.js',
   './assets/js/upsc-layers.js',
+  './assets/js/quiz.js',
+  './assets/js/quiz-ui.js',
+  './assets/js/pwa.js',
+  './assets/js/a11y.js',
+  './assets/js/i18n.js',
   './data/meta/district-codes.json',
   './data/meta/feature-ids.json',
   './data/meta/catalog.json',
@@ -56,8 +55,10 @@ const SHELL_FILES = [
   './data/meta/search-index.json',
   './data/meta/capitals.json',
   './data/meta/provenance.json',
-  './data/notes/states-notes.json',
+  './data/meta/questions.json',
   './data/meta/borders.json',
+  './data/notes/states-notes.json',
+  './data/notes/features-notes.json',
   './data/india-states.geojson',
   './data/districts/_index.json',
   './assets/icons/icon-192.png',
@@ -74,7 +75,6 @@ self.addEventListener('install', (event) => {
             const res = await fetch(url, { cache: 'reload' });
             if (res && res.ok) await cache.put(url, res.clone());
           } catch (err) {
-            /* a file that is not there yet must not fail the install */
             console.warn('sw: could not precache', url, err);
           }
         })
@@ -96,7 +96,21 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-/* data files are immutable within a build: serve from cache, fetch once */
+self.addEventListener('message', (event) => {
+  const msg = event.data;
+  if (msg === 'SKIP_WAITING') {
+    self.skipWaiting();
+    return;
+  }
+  if (msg && msg.type === 'CACHE_DATA' && msg.url) {
+    event.waitUntil(
+      caches.open(DATA).then((cache) =>
+        fetch(msg.url).then((res) => (res && res.ok ? cache.put(msg.url, res) : null)).catch(() => null)
+      )
+    );
+  }
+});
+
 async function cacheFirst(event, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(event.request, { ignoreSearch: true });
@@ -107,8 +121,6 @@ async function cacheFirst(event, cacheName) {
   return res;
 }
 
-/* the shell changes with every build: answer from cache, refresh in the
-   background so the next visit is current */
 async function staleWhileRevalidate(event) {
   const cache = await caches.open(SHELL);
   const cached = await cache.match(event.request, { ignoreSearch: true });
@@ -128,10 +140,11 @@ async function staleWhileRevalidate(event) {
   const fresh = await network;
   if (fresh) return fresh;
 
-  /* offline and never cached: a navigation still gets the shell, so the atlas
-     opens and says what is missing instead of showing the browser's error page */
   if (event.request.mode === 'navigate') {
-    const shell = (await cache.match('./index.html')) || (await cache.match('./'));
+    const shell =
+      (await cache.match('./index.html')) ||
+      (await cache.match('./')) ||
+      (await cache.match('./offline.html'));
     if (shell) return shell;
   }
   return Response.error();
@@ -142,7 +155,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; /* CDN + tiles: leave alone */
+  if (url.origin !== self.location.origin) return;
 
   if (url.pathname.includes('/data/')) {
     event.respondWith(cacheFirst(event, DATA));

@@ -355,6 +355,52 @@ def search_index(root):
             }
         )
 
+    # --- schematic physical layers and the power-plant register -----------
+    # Soils and Köppen zones are drawn polygons, so each result carries a bbox;
+    # a power plant is a point. All three are badged UNVERIFIED in provenance,
+    # and the search result says so in its own sub line.
+    for file, group, label, key, sub_fields in [
+        ("data/themes/soils.geojson", "soil", "Soil", "soils", ("region",)),
+        ("data/themes/climate-zones.geojson", "zone", "Climate zone", "climate-zones", ("region",)),
+    ]:
+        geo = load_json(file) or {"features": []}
+        for f in geo["features"]:
+            p = f["properties"] or {}
+            name = (p.get("name") or "").strip()
+            g = f.get("geometry") or {}
+            bb = bbox_any(g) if g else None
+            if not name or not bb:
+                continue
+            entries.append(
+                {
+                    "name": name,
+                    "type": "layer-feature",
+                    "group": group,
+                    "sub": " · ".join([label] + [p.get(k) for k in sub_fields if p.get(k)]),
+                    "layer": key,
+                    "bbox": bb,
+                    "center": centre_of(bb),
+                }
+            )
+
+    plants = load_json("data/themes/power-plants.geojson") or {"features": []}
+    for f in plants["features"]:
+        p = f["properties"] or {}
+        name = (p.get("name") or "").strip()
+        if not name or not f.get("geometry"):
+            continue
+        lon, lat = f["geometry"]["coordinates"][:2]
+        entries.append(
+            {
+                "name": name,
+                "type": "layer-feature",
+                "group": "plant",
+                "sub": " · ".join([x for x in ("Power plant", p.get("type"), p.get("state")) if x]),
+                "layer": "power-plants",
+                "center": [round(lon, 4), round(lat, 4)],
+            }
+        )
+
     # --- the world's physical features ------------------------------------
     # Volcanoes and peaks are the two the exam asks about by name: Fujisan,
     # Vesuvius, Krakatau, Aconcagua. Seas and straits are added too, because a

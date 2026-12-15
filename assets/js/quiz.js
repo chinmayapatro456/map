@@ -43,6 +43,7 @@ export const MODES = {
   name: { label: 'Name it', type: 'name-it', blurb: 'A feature is highlighted — type its name.' },
   timed: { label: 'Timed 60s', type: null, blurb: 'As many as you can in 60 seconds.' },
   daily: { label: 'Daily 10', type: null, blurb: 'Ten questions, the same for everyone today.' },
+  label: { label: 'Label the map', type: 'label-map', blurb: 'Drag and drop names onto highlighted map features.' },
   sketch: { label: 'Blank outline', type: 'blank-outline', blurb: 'Mark each place from memory, then reveal.' },
 };
 
@@ -155,6 +156,128 @@ export function resetProgress() {
   }
 }
 
+
+export const STREAK_KEY = 'bharatmap.streak.v1';
+
+/* Alternate spellings and common exam aliases for fuzzy typed-answer matching */
+export const ALIASES = {
+  ganges: 'ganga',
+  bhagirathi: 'ganga',
+  jumna: 'yamuna',
+  tsangpo: 'brahmaputra',
+  'yarlung tsangpo': 'brahmaputra',
+  dihang: 'brahmaputra',
+  siang: 'brahmaputra',
+  sindhu: 'indus',
+  sutlej: 'satluj',
+  satluj: 'sutlej',
+  cauvery: 'kaveri',
+  kaveri: 'cauvery',
+  'dakshin ganga': 'godavari',
+  orissa: 'odisha',
+  uttaranchal: 'uttarakhand',
+  pondicherry: 'puducherry',
+  chhatisgarh: 'chhattisgarh',
+  'j k': 'jammu and kashmir',
+  'j and k': 'jammu and kashmir',
+  'jammu kashmir': 'jammu and kashmir',
+  dnhdd: 'dadra and nagar haveli and daman and diu',
+  chilka: 'chilika',
+  'chilka lake': 'chilika lake',
+};
+
+export function readStreak() {
+  try {
+    const raw = localStorage.getItem(STREAK_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && typeof parsed === 'object') {
+      return { current: Number(parsed.current) || 0, best: Number(parsed.best) || 0, lastDay: parsed.lastDay || null };
+    }
+  } catch (err) { /* ignore */ }
+  return { current: 0, best: 0, lastDay: null };
+}
+
+export function touchStreak(now = new Date()) {
+  const s = readStreak();
+  const today = now.toISOString().slice(0, 10);
+  if (s.lastDay === today) return s;
+  const y = new Date(now.getTime() - 86400000).toISOString().slice(0, 10);
+  s.current = s.lastDay === y ? s.current + 1 : 1;
+  s.best = Math.max(s.best, s.current);
+  s.lastDay = today;
+  try { localStorage.setItem(STREAK_KEY, JSON.stringify(s)); } catch (err) { /* ignore */ }
+  return s;
+}
+
+export function accuracyByFeature(progress) {
+  const p = progress || readProgress();
+  const map = new Map();
+  Object.entries(p).forEach(([qid, st]) => {
+    const q = questionById(qid);
+    const key = q ? (q.level + ':' + q.answer_code) : qid;
+    const feat = q ? resolveFeature(q.level, q.answer_code) : null;
+    const cur = map.get(key) || {
+      key,
+      level: q ? q.level : 'other',
+      code: q ? q.answer_code : qid,
+      name: (feat && feat.name) || (q && q.answer_name) || qid,
+      seen: 0,
+      correct: 0,
+      box: st.box || 0,
+      lastSeen: st.lastSeen || null,
+    };
+    cur.seen += st.seen || 0;
+    cur.correct += st.correct || 0;
+    cur.box = Math.min(cur.box, st.box || 0);
+    map.set(key, cur);
+  });
+  return Array.from(map.values()).map((r) => ({
+    ...r,
+    accuracy: r.seen ? Math.round((r.correct / r.seen) * 100) : 0,
+  }));
+}
+
+export function weakAreas(limit = 10, progress) {
+  return accuracyByFeature(progress)
+    .filter((r) => r.seen > 0 && (r.accuracy < 80 || r.box <= 1))
+    .sort((a, b) => a.accuracy - b.accuracy || a.box - b.box || b.seen - a.seen)
+    .slice(0, limit);
+}
+
+export function exportProgressJSON() {
+  return JSON.stringify({
+    schema: 'bharatmap.progress.export.v1',
+    exportedAt: new Date().toISOString(),
+    progress: readProgress(),
+    streak: readStreak(),
+  }, null, 2);
+}
+
+export function importProgressJSON(raw, merge = true) {
+  const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+  const incoming = parsed && parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : parsed;
+  if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
+    throw new Error('Invalid progress JSON format.');
+  }
+  const base = merge ? readProgress() : {};
+  let imported = 0;
+  Object.entries(incoming).forEach(([id, st]) => {
+    if (!st || typeof st !== 'object') return;
+    base[id] = {
+      seen: Math.max(0, Number(st.seen) || 0),
+      correct: Math.max(0, Number(st.correct) || 0),
+      lastSeen: st.lastSeen || null,
+      box: Math.max(0, Math.min(MAX_BOX, Number(st.box) || 0)),
+    };
+    imported += 1;
+  });
+  writeProgress(base);
+  if (parsed && parsed.streak && typeof parsed.streak === 'object') {
+    try { localStorage.setItem(STREAK_KEY, JSON.stringify(parsed.streak)); } catch (err) { /* ignore */ }
+  }
+  return { imported, total: Object.keys(base).length };
+}
+
 export function statFor(id, progress) {
   const p = (progress || readProgress())[id];
   return p || { seen: 0, correct: 0, lastSeen: null, box: 0 };
@@ -206,20 +329,48 @@ function asList(payload) {
 
 /* The seed file always loads; data/meta/questions.json (Phase 2) is merged in
    when it exists. A missing or broken extra file never stops a round. */
+const fidToName = new Map();
+
 export async function loadQuestions() {
   if (cache.list) return cache.list;
   if (cache.loading) return cache.loading;
   cache.loading = (async () => {
-    const files = ['/meta/questions.seed.json', '/meta/questions.json'];
+    try {
+      const fids = await getJSON(DATA + '/meta/feature-ids.json');
+      const items = (fids && (fids.features || fids.items || fids)) || {};
+      if (Array.isArray(items)) {
+        items.forEach((it) => { if (it && it.fid && it.name) fidToName.set(String(it.fid), it.name); });
+      } else if (typeof items === 'object') {
+        Object.entries(items).forEach(([k, v]) => {
+          if (typeof v === 'string') fidToName.set(k, v);
+          else if (v && typeof v === 'object') {
+            if (v.fid && v.name) fidToName.set(String(v.fid), v.name);
+            else if (v.name) fidToName.set(k, v.name);
+            else Object.entries(v).forEach(([k2, v2]) => {
+              if (typeof v2 === 'string') fidToName.set(k2, v2);
+              else if (v2 && v2.name) fidToName.set(k2, v2.name);
+            });
+          }
+        });
+      }
+    } catch (err) { /* optional feature-ids */ }
+
+    const files = ['/meta/questions.json', '/meta/questions.seed.json'];
+    const seen = new Set();
     const all = [];
     for (const file of files) {
       try {
         const payload = await getJSON(DATA + file);
-        asList(payload).forEach((q) => {
-          if (q && q.id && q.answer_code !== undefined && q.answer_code !== null) all.push(q);
+        asList(payload).forEach((raw) => {
+          if (!raw || !raw.id || raw.answer_code === undefined || raw.answer_code === null) return;
+          if (seen.has(raw.id)) return;
+          seen.add(raw.id);
+          const normLevel = raw.level === 'country' ? 'world' : raw.level;
+          const normType = raw.type === 'identify-highlighted' ? 'identify' : raw.type;
+          all.push({ ...raw, level: normLevel, type: normType });
         });
       } catch (err) {
-        if (file.includes('seed')) console.error('questions', err);
+        if (file.includes('questions.json') && !all.length) console.warn('questions', err);
       }
     }
     cache.list = all;
@@ -304,7 +455,14 @@ export function featureList(level) {
 export function resolveFeature(level, code) {
   const list = featureList(level);
   const want = norm(code);
-  return list.find((f) => norm(f.code) === want) || null;
+  const direct = list.find((f) => norm(f.code) === want || norm(f.name) === want);
+  if (direct) return direct;
+  const mappedName = fidToName.get(String(code));
+  if (mappedName) {
+    const wn = norm(mappedName);
+    return list.find((f) => norm(f.name) === wn || norm(f.code) === wn) || null;
+  }
+  return null;
 }
 
 export function isLevelReady(level) {
@@ -366,7 +524,8 @@ export function buildDeck(opts = {}) {
       available(q) &&
       inRegion(q, opts.region) &&
       (!opts.tags || !opts.tags.length || (q.tags || []).some((t) => opts.tags.includes(t))) &&
-      (!opts.exams || !opts.exams.length || !q.exam || (q.exam || []).some((e) => opts.exams.includes(e)))
+      (!opts.exams || !opts.exams.length || !q.exam || (q.exam || []).some((e) => opts.exams.includes(e))) &&
+      (!opts.difficulty || opts.difficulty === 'all' || Number(q.difficulty || 1) === Number(opts.difficulty))
   );
 
   /* a mode that forces a type keeps only the questions that can be asked that
@@ -413,7 +572,7 @@ export function newRound(opts = {}) {
     streak: 0,
     best: 0,
     startedAt: now,
-    endsAt: mode === 'timed' ? now + 60000 : 0,
+    endsAt: (mode === 'timed' || opts.timed) ? now + ((Number(opts.timedSeconds) || 60) * 1000) : 0,
   };
 }
 
@@ -431,8 +590,13 @@ export function grade(q, value, type, toleranceKm = 75) {
     const text = (value && (value.text || value)) || '';
     if (!norm(text)) return { correct: false, detail: 'No answer.' };
     const target = resolveFeature(q.level, q.answer_code);
+    const targetName = target ? target.name : String(q.answer_code);
+    const nText = norm(text);
+    const aliasText = ALIASES[nText] ? norm(ALIASES[ALIASES[nText]] || ALIASES[nText]) : nText;
+    const nTarget = norm(targetName);
+    const aliasTarget = ALIASES[nTarget] ? norm(ALIASES[nTarget]) : nTarget;
     const best = closestName(text, featureList(q.level).map((f) => f.name));
-    const ok = best && norm(best) === norm(target ? target.name : q.answer_code);
+    const ok = (best && norm(best) === nTarget) || nText === nTarget || aliasText === nTarget || nText === aliasTarget || aliasText === aliasTarget;
     return { correct: !!ok, detail: ok ? '' : best ? 'Closest was ' + best + '.' : '' };
   }
   if (kind === 'blank-outline') {
@@ -445,10 +609,14 @@ export function grade(q, value, type, toleranceKm = 75) {
       detail: Math.round(km) + ' km from ' + target.name + '.',
     };
   }
-  /* map-click and identify both answer with a code */
+  /* map-click, identify, and label-map answer with a code or resolved feature name */
   const code = value && (value.code !== undefined ? value.code : value);
-  const ok = norm(code) === norm(q.answer_code);
-  return { correct: ok, detail: '' };
+  const target = resolveFeature(q.level, q.answer_code);
+  const nCode = norm(code);
+  const ok =
+    nCode === norm(q.answer_code) ||
+    (target && (nCode === norm(target.code) || nCode === norm(target.name)));
+  return { correct: !!ok, detail: '' };
 }
 
 export function answerQuestion(round, value, ms = 0, toleranceKm = 75) {
@@ -474,7 +642,7 @@ export function answerQuestion(round, value, ms = 0, toleranceKm = 75) {
   }
   /* sketch items are generated on the fly and have no place in the question
      bank, so they never touch the progress store */
-  if (!item.q.ephemeral) recordAnswer(item.q.id, res.correct);
+  if (!item.q.ephemeral) { recordAnswer(item.q.id, res.correct); touchStreak(); }
   round.i += 1;
   return { ...res, item };
 }
@@ -526,8 +694,9 @@ export function levenshtein(a, b) {
 
 /* The name the typed text most likely means, or null when nothing is close. */
 export function closestName(text, names) {
-  const q = norm(text);
-  if (!q || !names || !names.length) return null;
+  const rawQ = norm(text);
+  if (!rawQ || !names || !names.length) return null;
+  const q = ALIASES[rawQ] ? norm(ALIASES[rawQ]) : rawQ;
   let best = null;
   let bestScore = Infinity;
   names.forEach((name) => {

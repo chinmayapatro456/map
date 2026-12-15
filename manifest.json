@@ -1,24 +1,25 @@
 {
-  "name": "Bharat Map — UPSC Atlas",
+  "name": "Bharat Map — Educational Atlas",
   "short_name": "Bharat Map",
-  "description": "India educational atlas for UPSC CSE: 28 states and 8 union territories, 787 districts, rivers, ranges, glaciers, parks, Ramsar wetlands, world atlas and revision notes — offline capable.",
+  "description": "Offline-capable interactive India and World atlas for UPSC & State PSC map practice: 28 states and 8 UTs, 787 districts, rivers, peaks, passes, parks, Ramsar wetlands, soils, climate zones, power plants, study notes, and spaced-repetition map drills.",
   "id": "/map/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": [
     "standalone",
+    "minimal-ui",
     "browser"
   ],
   "orientation": "any",
-  "background_color": "#eef2f7",
-  "theme_color": "#0f766e",
+  "background_color": "#efe4cf",
+  "theme_color": "#9a5b18",
   "lang": "en-IN",
   "dir": "ltr",
   "categories": [
     "education",
     "reference",
-    "navigation"
+    "books"
   ],
   "icons": [
     {
@@ -38,14 +39,32 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
   "shortcuts": [
     {
-      "name": "World atlas",
+      "name": "Map Practice",
+      "short_name": "Practice",
+      "description": "Locate, identify, and label features with spaced repetition",
+      "url": "./#/quiz"
+    },
+    {
+      "name": "World Atlas",
       "short_name": "World",
-      "description": "242 countries, 12 blocs and reference lines",
+      "description": "241 countries, twelve geopolitical blocs, physical layers",
       "url": "./#/world"
+    },
+    {
+      "name": "Ecology Layers",
+      "short_name": "Ecology",
+      "description": "Rivers, national parks, and Ramsar wetlands",
+      "url": "./#/explore?layers=states,state-labels,districts,rivers,national-parks,sanctuaries,ramsar"
     }
   ]
 }

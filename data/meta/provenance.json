@@ -511,7 +511,7 @@
         "data/world/meta.json"
       ],
       "kind": "polygon",
-      "count": 242,
+      "count": 241,
       "count_basis": "Countries and territories in Natural Earth's Admin-0 file, including dependencies; not the 193 UN member states",
       "source": "Natural Earth 1:50m Admin-0 Countries, simplified by scripts/build-world.py",
       "source_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
@@ -523,9 +523,11 @@
       "limitations": [
         "Population and GDP are 2019 estimates, good for a world-scale choropleth and not for citing a current figure.",
         "Boundaries are Natural Earth's world-overview depiction, not a political statement.",
-        "Income groups are the World Bank classification as carried by Natural Earth, not re-fetched."
+        "Income groups are the World Bank classification as carried by Natural Earth, not re-fetched.",
+        "Siachen Glacier merged into India and aligned with india-states.geojson; official Survey of India polygon still required for full PoK/Gilgit-Baltistan/Aksai Chin extent."
       ],
-      "status": "live"
+      "status": "live",
+      "verification_status": "UNVERIFIED"
     },
     "world-blocs": {
       "name": "Geopolitical blocs",
@@ -1299,6 +1301,63 @@
         "The workbook itself is not committed - the atlas republishes derived percentages, not census tables. data/raw/sc-st-share-source.json records the source URL, the workbook's SHA-256 and the all-India totals, so the derivation can be repeated with python3 scripts/build-sc-st-share.py <workbook>."
       ],
       "status": "live"
+    },
+    "soils": {
+      "name": "Soils (schematic)",
+      "status": "live",
+      "verification_status": "UNVERIFIED",
+      "count": 6,
+      "files": [
+        "data/themes/soils.geojson"
+      ],
+      "source": "ICAR / NCERT Class XI (India: Physical Environment) — schematic regional zones",
+      "source_url": "https://ncert.nic.in/textbook.php?kegy1=6-7",
+      "licence": "Educational schematic (UNVERIFIED)",
+      "licence_url": "https://nbsslup.icar.gov.in/",
+      "retrieved": "2026-12-15",
+      "vintage": "NCERT Class XI",
+      "as_of": "2026-12-15",
+      "limitations": [
+        "UNVERIFIED schematic regional polygons for exam revision; official NBSS&LUP/ICAR vector soil shapefile is not openly licensed."
+      ]
+    },
+    "climate-zones": {
+      "name": "Climate zones (Köppen)",
+      "status": "live",
+      "verification_status": "UNVERIFIED",
+      "count": 8,
+      "files": [
+        "data/themes/climate-zones.geojson"
+      ],
+      "source": "Köppen Climate Classification of India (NCERT Class XI / IMD) — schematic regional zones",
+      "source_url": "https://ncert.nic.in/textbook.php?kegy1=4-7",
+      "licence": "Educational schematic (UNVERIFIED)",
+      "licence_url": "https://mausam.imd.gov.in/",
+      "retrieved": "2026-12-15",
+      "vintage": "NCERT Class XI",
+      "as_of": "2026-12-15",
+      "limitations": [
+        "UNVERIFIED schematic regional polygons for exam revision; replace with high-resolution Beck et al. / IMD vector polygons."
+      ]
+    },
+    "power-plants": {
+      "name": "Power plants",
+      "status": "live",
+      "verification_status": "UNVERIFIED",
+      "count": 22,
+      "files": [
+        "data/themes/power-plants.geojson"
+      ],
+      "source": "Central Electricity Authority (CEA) / NPCIL / NTPC public station lists",
+      "source_url": "https://cea.nic.in/",
+      "licence": "Public factual reference (coordinates UNVERIFIED)",
+      "licence_url": "https://cea.nic.in/",
+      "retrieved": "2026-12-15",
+      "vintage": "2026",
+      "as_of": "2026",
+      "limitations": [
+        "UNVERIFIED approximate station coordinates for 22 major nuclear, thermal, and hydroelectric stations; verify coordinates against CEA/OSM."
+      ]
     }
   }
 }

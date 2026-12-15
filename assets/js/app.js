@@ -15,6 +15,9 @@ import { initTools, toggleMeasure, toggleNotes, notesCanvas, toggleBlankMap, pee
 import * as sources from './sources.js';   /* PHASE-3: data & sources modal */
 import * as legend from './legend.js';     /* one legend card for every series */
 import * as tour from './tour.js';         /* the 3-step first-run tour */
+import { initQuizUI } from './quiz-ui.js';
+import { initPWA, rememberLayer } from './pwa.js';
+import { initA11y } from './a11y.js';
 
 /* The freshness dots: which mode the reader has opened since this build. Two
    lines of localStorage, kept here because nothing else needs them. */
@@ -447,6 +450,11 @@ function collapseLayers(collapsed) {
 /* One switch, one place: the drawers, the India layers, the breadcrumb and the
    world reference pills all follow app.mode. */
 async function setMode(mode, opts = {}) {
+  if (mode === 'quiz') {
+    if (app.quiz && app.quiz.open) app.quiz.open();
+  } else if (app.quiz && app.quiz.isOpen && app.quiz.isOpen() && !opts.keepQuiz) {
+    if (app.quiz.close) app.quiz.close();
+  }
   const modes = ['explore', 'mapsplus', 'economy', 'history', 'world'];
   if (!modes.includes(mode)) mode = 'explore';
 
@@ -939,6 +947,9 @@ const ENSURERS = {
   'mineral-deposits': () => layers.ensureMineralDeposits(),
   'hydrocarbon-blocks': () => layers.ensureHydrocarbonBlocks(),
   'critical-minerals': () => layers.ensureCriticalMinerals(),
+  soils: () => layers.ensureSoils(),
+  'climate-zones': () => layers.ensureClimateZones(),
+  'power-plants': () => layers.ensurePowerPlants(),
 };
 
 async function ensureFor(keys) {
@@ -2246,10 +2257,12 @@ function wireUI() {
   app.hooks.focusDistrict = layers.focusDistrict;
   app.hooks.selectState = (name, opts) => selectState(name, opts);
   app.hooks.clickState = (props) => {
+    if (app.quiz && app.quiz.intercept && app.quiz.intercept('state', props.st_code)) return;
     if (app.measure && app.measure.active) return;
     selectState(props.st_nm);
   };
   app.hooks.clickDistrict = (props) => {
+    if (app.quiz && app.quiz.intercept && app.quiz.intercept('district', props.dt_code)) return;
     app.lastDossier = { kind: 'district', props };
     study.openDistrict(props);
     renderCrumbs('district', { state: props.st_nm, district: props.district });
@@ -2291,6 +2304,7 @@ function wireUI() {
   app.hooks.worldReset = worldReset;
   app.hooks.openCountry = (props) => study.openCountry(props);
   app.hooks.clickCountry = (props) => {
+    if (app.quiz && app.quiz.intercept && app.quiz.intercept('world', props.iso3)) return;
     if (!props || !props.iso3) return;
     world.focusCountry(props.iso3);
     writeHash({ push: true });

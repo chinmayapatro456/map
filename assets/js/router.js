@@ -21,7 +21,7 @@
  * The hash stays the source of truth: MapLibre's own `hash: true` is off,
  * because two things cannot own the same fragment. */
 
-const MODES = ['explore', 'mapsplus', 'economy', 'history', 'world'];
+const MODES = ['explore', 'mapsplus', 'economy', 'history', 'quiz', 'world'];
 
 /* `history.replaceState` keeps the address bar in step without filling the
    back button with every pan and zoom. */
@@ -31,7 +31,8 @@ export function parse(hash = location.hash) {
   const raw = String(hash || '').replace(/^#\/?/, '');
   if (!raw) return null;
   const [head, query = ''] = raw.split('?');
-  const mode = MODES.includes(head) ? head : null;
+  const normHead = head === 'practice' ? 'quiz' : head;
+  const mode = MODES.includes(normHead) ? normHead : null;
   if (!mode) return null;
   return { mode, params: new URLSearchParams(query) };
 }
