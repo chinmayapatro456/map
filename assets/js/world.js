@@ -8,8 +8,8 @@
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
 import { DATA } from './config.js';
 import { app, getJSON, fmt, setStatus } from './state.js';
-/* PHASE-5: the world physical layers live in their own module. */
-import * as worldLayers from './world-layers.js';
+import * as legend from './legend.js';
+import * as worldPhysical from './world-physical.js';
 
 export const WORLD_BOUNDS = [[-168, -56], [178, 79]];
 export const WORLD_CENTER = [16, 12];
@@ -46,12 +46,15 @@ const CATEGORIES = {
   continent: {
     label: 'Continent',
     order: ['Asia', 'Africa', 'Europe', 'North America', 'South America', 'Oceania', 'Antarctica', 'Seven seas (open ocean)'],
-    colors: ['#c2410c', '#b45309', '#0f766e', '#1d4ed8', '#7c3aed', '#0891b2', '#94a3b8', '#64748b'],
+    /* Okabe-Ito: eight hues that stay distinct for deuteranopia, protanopia
+       and tritanopia, so a reader can name a continent without a key */
+    colors: ['#0072B2', '#E69F00', '#009E73', '#CC79A7', '#56B4E9', '#D55E00', '#F0E442', '#999999'],
   },
   income: {
     label: 'Income group (World Bank)',
     order: ['High income (OECD)', 'High income (non-OECD)', 'Upper middle income', 'Lower middle income', 'Low income'],
-    colors: ['#0f766e', '#0891b2', '#d97706', '#b45309', '#7f1d1d'],
+    /* an ordered scale, so the hues run cool to warm along the same order */
+    colors: ['#0072B2', '#56B4E9', '#009E73', '#E69F00', '#D55E00'],
   },
 };
 
@@ -62,11 +65,6 @@ const METRICS = {
   gdp_pc: { label: 'GDP per person (US$)', computed: (p) => (p.gdp_md && p.pop ? (p.gdp_md * 1e6) / p.pop : null), unit: 'US$' },
   income: { label: CATEGORIES.income.label, categorical: 'income' },
   continent: { label: CATEGORIES.continent.label, categorical: 'continent' },
-  /* PHASE-5: World Bank 2023 and UNDP HDI, looked up by iso3 in app.world */
-  pop2023: { label: 'Population, 2023 (World Bank)', source: 'ind', field: 'pop' },
-  gdp_pc2023: { label: 'GDP per person, 2023 (World Bank)', source: 'ind', field: 'gdp_pc' },
-  life: { label: 'Life expectancy, 2023 (World Bank)', source: 'ind', field: 'life' },
-  hdi: { label: 'Human Development Index (2025)', source: 'hdi' },
 };
 
 const colors = () => COLORS[app.theme] || COLORS.light;
@@ -113,14 +111,6 @@ function referenceGeoJSON(active) {
 function valueOf(props, metric) {
   const def = METRICS[metric];
   if (!def || def.categorical) return null;
-  if (def.source === 'ind') {
-    const rec = app.world.indicators[props.iso3];
-    return rec && typeof rec[def.field] === 'number' ? rec[def.field] : null;
-  }
-  if (def.source === 'hdi') {
-    const v = app.world.hdi[props.iso3];
-    return typeof v === 'number' ? v : null;
-  }
   if (def.computed) return def.computed(props);
   const v = props[def.field];
   return typeof v === 'number' ? v : null;
@@ -271,8 +261,6 @@ function applyVisibility() {
     .forEach((id) => {
       if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
     });
-  /* PHASE-5 */
-  worldLayers.applyWorldVisibility();
 }
 
 function refreshData() {
@@ -304,20 +292,12 @@ function markBloc() {
 
 /* ------------------------------------------------------------- interaction */
 function popupHTML(p) {
-  const ind = app.world.indicators[p.iso3] || {};
-  const hdi = app.world.hdi[p.iso3];
-  const wb = [];
-  if (typeof ind.pop === 'number') wb.push('pop ' + fmt(ind.pop) + ' (2023)');
-  if (typeof ind.gdp_pc === 'number') wb.push('US$ ' + Math.round(ind.gdp_pc).toLocaleString('en-IN') + '/person');
-  if (typeof ind.life === 'number') wb.push('life ' + ind.life.toFixed(1));
-  if (typeof hdi === 'number') wb.push('HDI ' + hdi.toFixed(3));
   const pop = typeof p.pop === 'number' ? fmt(p.pop) : '—';
   const gdp = typeof p.gdp_md === 'number'
     ? 'US$ ' + (p.gdp_md / 1000).toFixed(p.gdp_md >= 100000 ? 0 : 1) + ' bn'
     : '—';
   return '<b>' + p.name + '</b><br><span style="color:#64748b">Population ' + pop +
-    ' · GDP ' + gdp + '</span>' +
-    (wb.length ? '<br><span style="color:#64748b;font-size:11px">' + wb.join(' · ') + '</span>' : '');
+    ' · GDP ' + gdp + '</span>';
 }
 
 function bindEvents() {
@@ -345,27 +325,33 @@ function bindEvents() {
 }
 
 /* --------------------------------------------------------------- the panel */
+/* The world choropleth describes itself to the shared legend card, so the
+   atlas has one legend with one close button instead of four components. */
 export function renderLegend() {
-  const el = document.getElementById('world-legend');
-  if (!el) return;
   const kind = app.world.metric;
   const def = METRICS[kind] || METRICS.none;
   const C = colors();
-  if (kind === 'none') { el.hidden = true; el.innerHTML = ''; return; }
-  el.hidden = false;
+  /* the physical layers are on the same card: a reader who ticks rivers and seas
+     still needs their key, and a second legend would fight this one for a corner */
+  const phys = worldPhysical.legendGroups();
+  if (kind === 'none') {
+    if (phys.length) legend.setLegend({ title: 'Map key', groups: phys });
+    else legend.clearLegend();
+    return;
+  }
 
   if (def.categorical) {
     const cat = CATEGORIES[def.categorical];
-    el.innerHTML =
-      '<strong>' + cat.label + '</strong>' +
-      '<div class="key-list">' + cat.order.map((name, i) =>
-        '<span class="key-row"><i style="background:' + cat.colors[i] + '"></i>' + name + '</span>'
-      ).join('') + '</div>';
+    legend.setLegend({
+      title: cat.label,
+      classes: cat.order.map((name, i) => ({ label: name, color: cat.colors[i] })),
+      source: 'Natural Earth 1:50m attributes; World Bank income groups',
+    });
     return;
   }
 
   const b = app.world.breaks;
-  if (!b) { el.hidden = true; return; }
+  if (!b) { legend.clearLegend(); return; }
   const short = (v) => {
     const n = Number(v);
     if (!Number.isFinite(n)) return '—';
@@ -373,14 +359,16 @@ export function renderLegend() {
     if (n >= 1e9) return (n / 1e9).toFixed(1) + ' bn';
     if (n >= 1e6) return (n / 1e6).toFixed(1) + ' m';
     if (n >= 1e3) return (n / 1e3).toFixed(1) + ' k';
-    if (Math.abs(n) < 10) return n.toFixed(2);
     return n.toFixed(0);
   };
-  el.innerHTML =
-    '<strong>' + def.label + '</strong>' +
-    '<div class="ramp" style="background:linear-gradient(90deg,' + C.ramp.join(',') + ')"></div>' +
-    '<div class="ticks"><span>' + short(b[1]) + '</span><span>' + short(b[3]) + '</span><span>' + short(b[5]) + '</span></div>' +
-    '<p class="foot-note">Five equal-count steps: each colour holds about a fifth of the world\'s countries.</p>';
+  const spec = {
+    title: def.label,
+    ramp: C.ramp,
+    ticks: [short(b[1]), short(b[3]), short(b[5])],
+    note: 'Five equal-count steps: each colour holds about a fifth of the world\u2019s countries.',
+    source: 'Natural Earth 2019 estimates, 242 countries',
+  };
+  legend.setLegend(phys.length ? { ...spec, groups: [{ ...spec, title: def.label }, ...phys] } : spec);
 }
 
 function renderCountryList() {
@@ -422,10 +410,6 @@ function renderBlocs() {
       ? '<b>' + active.full + '</b> — ' + active.members.length + ' members' +
         (active.partners && active.partners.length ? ' + ' + active.partners.length + ' partners' : '') +
         '. Members are dark, partners lighter. ' + active.note +
-        (active.founded ? '<br><span style="opacity:.75">Founded: ' + active.founded + '</span>' : '') +
-        (active.hq ? '<br><span style="opacity:.75">Seat: ' + active.hq + '</span>' : '') +
-        (active.india ? '<br><span style="opacity:.75">India: ' + active.india + '</span>' : '') +
-        (active.as_of ? '<br><span style="opacity:.6">As of ' + active.as_of + '</span>' : '') +
         ' <a href="' + active.source + '" target="_blank" rel="noopener">Source</a>'
       : 'Pick a bloc to shade its members — dark for members, lighter for partner countries.';
   }
@@ -492,7 +476,6 @@ export async function load() {
 export async function enter() {
   await load();
   if (!app.world.geo) return;
-  await loadIndicators();
   markBloc();
   applyMetric();
   addLayers();
@@ -501,10 +484,6 @@ export async function enter() {
   renderRefPills();
   renderCountryList();
   syncRefInputs();
-  /* PHASE-5: any physical layer ticked before the tab was reopened */
-  worldLayers.ensureWorldLayers(
-    Object.keys(app.world.layers).filter((k) => app.world.layers[k])
-  );
 }
 
 export function leave() {
@@ -515,41 +494,6 @@ export function rebuild() {
   if (!app.world.geo) return;
   addLayers();
   refreshData();
-  worldLayers.rebuildWorldLayers();
-}
-
-/* PHASE-5: tick or untick one physical layer. */
-export function setWorldLayer(key, on) {
-  if (!(key in app.world.layers)) return;
-  app.world.layers[key] = !!on;
-  if (on) {
-    worldLayers.ensureWorldLayer(key).catch((err) => {
-      console.error('world layer ' + key, err);
-      setStatus('Could not load that world layer.', true);
-      setTimeout(() => setStatus(''), 3000);
-    });
-  } else {
-    worldLayers.applyWorldVisibility();
-  }
-  if (app.hooks.hashChanged) app.hooks.hashChanged();
-}
-
-/* PHASE-5: fetch the indicator sets once, when the World tab opens. */
-async function loadIndicators() {
-  if (app.world.__indLoaded) return;
-  app.world.__indLoaded = true;
-  try {
-    app.world.indicators = await getJSON(DATA + '/world/indicators.json');
-  } catch (err) {
-    console.error('world indicators', err);
-    app.world.indicators = {};
-  }
-  try {
-    app.world.hdi = await getJSON(DATA + '/world/hdi.json');
-  } catch (err) {
-    /* HDI is optional: the panel simply keeps its other metrics */
-    app.world.hdi = {};
-  }
 }
 
 export function setMetric(kind) {
@@ -596,10 +540,6 @@ export function clearSelection() {
 
 export function applyState(params) {
   if (params.metric && METRICS[params.metric]) app.world.metric = params.metric;
-  if (params.wl !== undefined) {
-    const wanted = new Set(String(params.wl).split(',').filter(Boolean));
-    Object.keys(app.world.layers).forEach((k) => { app.world.layers[k] = wanted.has(k); });
-  }
   if (params.bloc) app.world.bloc = params.bloc;
   if (params.ref !== undefined) app.world.refs = params.ref ? String(params.ref).split(',') : [];
   if (params.iso) app.world.iso = params.iso;
@@ -620,10 +560,6 @@ export function bindPanel() {
       if (app.hooks.hashChanged) app.hooks.hashChanged();
     });
   });
-  /* PHASE-5 */
-  document.querySelectorAll('[data-wlayer]').forEach((box) => {
-    box.addEventListener('change', () => setWorldLayer(box.dataset.wlayer, box.checked));
-  });
   const filter = document.getElementById('world-filter');
   if (filter) filter.addEventListener('input', renderCountryList);
   const toggle = document.getElementById('world-toggle');
@@ -632,8 +568,11 @@ export function bindPanel() {
       const el = document.getElementById('world');
       const collapsed = !el.classList.contains('is-collapsed');
       el.classList.toggle('is-collapsed', collapsed);
-      toggle.textContent = collapsed ? '+' : '–';
+      toggle.classList.toggle('is-collapsed', collapsed);
       toggle.setAttribute('aria-expanded', String(!collapsed));
+      const label = toggle.querySelector('.sr-only');
+      if (label) label.textContent = (collapsed ? 'Expand' : 'Collapse') + ' the world panel';
+      toggle.title = (collapsed ? 'Expand' : 'Collapse') + ' the world panel';
     });
   }
 }
@@ -641,9 +580,6 @@ export function bindPanel() {
 export function syncControls() {
   document.querySelectorAll('input[name="wmetric"]').forEach((r) => {
     r.checked = r.value === app.world.metric;
-  });
-  document.querySelectorAll('[data-wlayer]').forEach((box) => {
-    box.checked = !!app.world.layers[box.dataset.wlayer];
   });
   syncRefInputs();
   renderBlocs();

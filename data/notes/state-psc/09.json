@@ -1,0 +1,69 @@
+{
+ "_meta": {
+  "schema": "st_code, name, exam[], sections[{title, items[]}], sources[] — see docs/CONTENT-STYLE.md",
+  "generated": "2026-12-15",
+  "note": "State-PSC deep-dive pack. Items are qualitative study pointers; every factual claim is attributed in `sources`."
+ },
+ "st_code": "09",
+ "name": "Uttar Pradesh",
+ "exam": [
+  "uppsc",
+  "upsc"
+ ],
+ "sections": [
+  {
+   "title": "Rivers and drainage",
+   "items": [
+    "The Ganga enters from Uttarakhand at Bijnor and runs the length of the state; the Yamuna joins it at Prayagraj.",
+    "Ghaghara, Gomti, Ramganga, Sharda (Kali), Rapti, Gandak and Burhi Rapti drain the Ganga plain from the north; Chambal, Betwa, Ken and Son come in from the south.",
+    "The Betwa and Ken are the Bundelkhand rivers; both are tributaries of the Yamuna.",
+    "The state has the country's largest share of the Ganga basin."
+   ]
+  },
+  {
+   "title": "Canals and dams",
+   "items": [
+    "Upper Ganga Canal, opened in 1854, is one of the oldest major irrigation canals in the world; the Lower Ganga Canal and Sarda Sahayak canal followed.",
+    "Rihand dam in Sonbhadra impounds the Govind Ballabh Pant Sagar, one of India's largest reservoirs by capacity.",
+    "Matatila on the Betwa, Rajghat on the Betwa and Dukan on the Parbati serve Bundelkhand."
+   ]
+  },
+  {
+   "title": "Minerals and industry",
+   "items": [
+    "Coal from the Singrauli field (Sonbhadra), limestone and dolomite from the Bundelkhand belt, and magnesite and pyrophyllite are the main minerals.",
+    "Kanpur is the leather and textile centre; Noida and Ghaziabad carry electronics and engineering; Aligarh makes locks; Moradabad brassware; Bhadohi carpets; Firozabad glass.",
+    "The state is India's largest producer of sugarcane, wheat and potato."
+   ]
+  },
+  {
+   "title": "Forests and wildlife",
+   "items": [
+    "Dudhwa National Park in Lakhimpur Kheri is a tiger reserve and part of the terai landscape shared with Nepal.",
+    "Kishanpur and Katarniaghat wildlife sanctuaries are the other terai protected areas; Katarniaghat is important for the gharial.",
+    "The state's Ramsar sites are concentrated in the Gangetic plain, among them Upper Ganga (Brijghat-Narora), Nawabganj, Sandi, Samaspur, Parvati Arga and Sur Sarovar."
+   ]
+  },
+  {
+   "title": "Culture and heritage",
+   "items": [
+    "Taj Mahal, Agra Fort and Fatehpur Sikri at Agra, and the Bhimbetka-style rock art of the Vindhyan edge, anchor the state's UNESCO list.",
+    "Sarnath near Varanasi is where the Buddha preached his first sermon; Kushinagar is the Mahaparinirvana site.",
+    "The Kumbh Mela at Prayagraj is on UNESCO's Intangible Cultural Heritage list."
+   ]
+  },
+  {
+   "title": "GI-tagged products",
+   "items": [
+    "Banarasi brocade and saree, Lucknow chikankari, Kannauj perfume (attar), Aligarh locks, Moradabad metal craft, Bhadohi carpets, Firozabad glass, Khurja pottery, Malihabad Dussehri mango and Kalanamak rice carry Geographical Indications."
+   ]
+  }
+ ],
+ "sources": [
+  "NCERT, India Physical Environment",
+  "Central Water Commission, National Register of Large Dams",
+  "Geographical Indications Registry, Chennai (ipindia.gov.in)",
+  "UNESCO World Heritage List",
+  "UP state portal (up.gov.in)"
+ ]
+}

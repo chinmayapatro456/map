@@ -3,6 +3,13 @@
 Short recipes for the things you will actually want to change. Every one of them is a
 data edit, not a code rewrite.
 
+Before you commit, run `npm run validate`. It checks every data file against its schema in
+`schemas/`, and catches the mistakes this document's recipes can cause: an `st_code` present
+in one file and missing in another, a checkbox in `index.html` that `DEFAULT_LAYERS` does not
+know about, a GeoJSON over 2 MB or outside WGS 84, a question answered with a name instead of
+a code. `npm test` then loads the page and clicks through it. Both run in CI on every pull
+request — see `CONTRIBUTING.md`.
+
 ## 1. Edit a state's study notes
 
 Open `data/notes/states-notes.json`. Entries are keyed by Census `st_code` (the same key
@@ -143,13 +150,25 @@ by `assets/js/router.js`. To make a new piece of state shareable:
 2. read it back in `applyHash()` and apply it through the module that owns it;
 3. call `app.hooks.hashChanged()` when the user changes it outside the URL.
 
-`router.write()` uses `history.replaceState`, so panning does not fill the back button,
-and `MapLibre`'s own `hash: true` stays off — two owners of one fragment fight.
+`router.write()` takes a `push` flag: discrete view changes (a mode, a thematic map, a
+selected state, a country dossier) call `writeHash({ push: true })` so the back button
+undoes them, while camera moves replace the current entry so panning does not fill the
+history. `MapLibre`'s own `hash: true` stays off — two owners of one fragment fight.
 
-## 7. Build the quiz mode
+The same view also has a real path: `router.toPath()` builds `/economy/rice-production`,
+`scripts/build-routes.py` writes the stub page that serves it, and `404.html` routes a
+path with no stub back into the atlas. Add a view and you get all three by adding the
+`map`/`s`/`topic` key to `shareParams()`.
 
-The map already emits a click with `st_code` on every state, which is the hard part.
-`data/meta/questions.json` plus a small state machine is the whole feature:
+## 7. Add questions to the drill engine
+
+Practice mode is `assets/js/practice.js` (the session) plus `assets/js/progress.js`
+(scores, accuracy by topic, the 1 / 3 / 7-day ladder). Adding a question is a data
+edit: append it to `data/meta/questions.json` and run `scripts/audit-data.py`, which
+checks the id is unique, the `answer_code` resolves against this build, and no answer
+is keyed on a name.
+
+A question looks like this:
 
 ```json
 { "id": "q001", "type": "map-click",
@@ -159,5 +178,16 @@ The map already emits a click with `st_code` on every state, which is the hard p
   "tags": ["polity", "statehood"], "source": "Andhra Pradesh Reorganisation Act, 2014" }
 ```
 
-Key on `answer_code`, never on a name. Write 30 questions before writing the UI — if you
-cannot write 30, the feature is not ready.
+Key on `answer_code`, never on a name. The engine reads the code and scores it:
+
+| `type` | `level` | How it is asked |
+|---|---|---|
+| `map-click` | `state` | click the state on the map |
+| `map-click` | `district` | the state's districts load, then click the district |
+| `map-click` | `country` | asked as a typed answer — the world atlas is a separate screen |
+| `identify-highlighted` | `state` | four state names from `choices` |
+| `name-it` | `capital` / `river` / `range` | typed, matched against `feature-ids.json` |
+
+`topic` is the first entry of `tags`, which is what the topic filter, the accuracy
+table and the deep link (`#/practice?topic=rivers`) all read. Write 30 questions
+before trusting a new type — if you cannot write 30, the feature is not ready.

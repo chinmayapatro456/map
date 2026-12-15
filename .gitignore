@@ -1,24 +1,13 @@
-# raw shapefiles and archives — keep the derived GeoJSON, not the downloads
-*.shp
-*.shx
-*.dbf
-*.prj
-*.zip
-*.tar.gz
-
-# editor / OS noise
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
-# local scratch
-/tmp/
-*.log
-
-# build-script HTTP cache (scripts/wd.py, data/.cache)
-data/.cache/
-
-# python bytecode from the build scripts
+# Python bytecode from the build and audit scripts
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Local preview servers and editors
+.DS_Store
+*.swp
+node_modules/
+
+# Nothing built by a script belongs in git when the script is here:
+# data/ is tracked on purpose (it is the product), but the mapshaper
+# intermediates are not.
+*.topojson
