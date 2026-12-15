@@ -240,21 +240,82 @@ function bindNotesCanvas() {
   c.__bound = true;
 }
 
-/* the map stops listening while the pen is out */
+/* The map stops listening while the pen is out. What was disabled before Notes
+   was opened is remembered and put back, so leaving Notes cannot switch a
+   control back on that the reader had turned off, and a handler MapLibre has
+   not built yet is skipped instead of throwing. */
+const PAN_HANDLERS = [
+  'dragPan', 'dragRotate', 'pitchWithRotate', 'scrollZoom', 'doubleClickZoom',
+  'touchZoomRotate', 'touchPitch', 'boxZoom', 'keyboard', 'cooperativeGestures',
+];
+let lockedHandlers = null;
+
 function lockMap(lock) {
   const m = app.map;
   if (!m) return;
-  ['dragPan', 'dragRotate', 'scrollZoom', 'doubleClickZoom', 'touchZoomRotate', 'boxZoom', 'keyboard'].forEach(
-    (h) => {
+  if (lock) {
+    lockedHandlers = new Map();
+    PAN_HANDLERS.forEach((h) => {
       const handler = m[h];
       if (!handler) return;
-      if (lock) handler.disable();
-      else handler.enable();
-    }
-  );
-  if (!lock) {
-    m.getCanvas().style.cursor = '';
+      const wasOn = typeof handler.isEnabled === 'function' ? handler.isEnabled() : true;
+      lockedHandlers.set(h, wasOn);
+      try {
+        handler.disable();
+      } catch (err) {
+        /* a handler the style has not built yet */
+      }
+    });
+    return;
   }
+  if (lockedHandlers) {
+    lockedHandlers.forEach((wasOn, h) => {
+      const handler = m[h];
+      if (!handler || !wasOn) return;
+      try {
+        handler.enable();
+      } catch (err) {
+        /* nothing to restore */
+      }
+    });
+    lockedHandlers = null;
+  }
+  if (m.getCanvas()) m.getCanvas().style.cursor = '';
+}
+
+/* The bar carried four fixed sizes and no way to fold it away, so a stylus user
+   who wanted 4 px had 3 or 6, and the bar sat over the drawing. The slider sets
+   any width from 1 to 24 and the chevron folds the bar to a single pill. */
+function wireNotesBar() {
+  const bar = document.getElementById('notes-bar');
+  if (!bar || bar.__wired) return;
+  const slider = document.getElementById('notes-size');
+  const readout = document.getElementById('notes-size-out');
+  const sync = (v) => {
+    const size = Math.max(1, Math.min(24, Number(v) || 3));
+    N.size = size;
+    if (readout) readout.textContent = size + ' px';
+    if (slider) slider.value = String(size);
+    bar.querySelectorAll('[data-size]').forEach((b) => {
+      b.classList.toggle('is-active', Number(b.dataset.size) === size);
+    });
+  };
+  if (slider) slider.addEventListener('input', () => sync(slider.value));
+  bar.querySelectorAll('[data-size]').forEach((b) => {
+    b.addEventListener('click', () => sync(b.dataset.size));
+  });
+  sync(N.size);
+
+  const fold = document.getElementById('notes-fold');
+  if (fold) {
+    fold.addEventListener('click', () => {
+      const folded = bar.classList.toggle('is-folded');
+      fold.setAttribute('aria-expanded', String(!folded));
+      fold.title = folded ? 'Show the pen controls' : 'Hide the pen controls';
+      sizeCanvas();
+    });
+  }
+  bar.__wired = true;
 }
 
 export function toggleNotes(force) {
@@ -272,6 +333,7 @@ export function toggleNotes(force) {
     bar.hidden = false;
     if (pill) pill.hidden = false;
     bindNotesCanvas();
+    wireNotesBar();
     sizeCanvas();
     lockMap(true);
     setStatus('');

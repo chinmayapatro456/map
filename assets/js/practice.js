@@ -50,19 +50,27 @@ async function loadBank() {
   return bank;
 }
 
-async function countryName(iso3) {
-  if (!worldNames) {
+/* Country questions are typed, and the answer code is an ISO3 code. The name has
+   to be in hand before the answer can be marked, so it is loaded with the bank
+   rather than on demand: an unloaded table used to make every country question
+   impossible to answer. */
+async function ensureWorldNames() {
+  if (worldNames) return worldNames;
+  worldNames = {};
+  try {
+    const geo = await getJSON(DATA + '/world/countries.geojson');
+    (geo.features || []).forEach((f) => {
+      const p = f.properties || {};
+      if (p.iso3) worldNames[p.iso3] = p.name || p.admin || p.iso3;
+    });
+  } catch (err) {
     worldNames = {};
-    try {
-      const geo = await getJSON(DATA + '/world/countries.geojson');
-      (geo.features || []).forEach((f) => {
-        const p = f.properties || {};
-        if (p.iso3) worldNames[p.iso3] = p.name || p.admin || p.iso3;
-      });
-    } catch (err) {
-      worldNames = {};
-    }
   }
+  return worldNames;
+}
+
+async function countryName(iso3) {
+  await ensureWorldNames();
   return worldNames[iso3] || iso3;
 }
 
@@ -183,6 +191,17 @@ function shuffle(list) {
   return a;
 }
 
+/* Four-choice questions ship with the right answer first in every one of them, so
+   the order is dealt again per question. The order is stored on the session, not
+   on the question: a retry deals a fresh hand, and the keyboard 1-4 keys follow
+   what is on screen. */
+function dealChoices(q) {
+  if (!q || !q.choices || q.choices.length < 2) return null;
+  /* a plain uniform shuffle: every slot is equally likely, including the first.
+     Pushing the answer out of slot 1 would only trade one pattern for another. */
+  return shuffle(q.choices);
+}
+
 function startSession(params) {
   const pool = filterQuestions(params);
   if (!pool.length) {
@@ -205,13 +224,17 @@ function startSession(params) {
   prepareQuestion();
 }
 
-/* the map has to be in the right shape before the reader can click */
+/* The map has to be in the right shape before the reader can click — and the
+   question has to be drawn whatever its type. A typed or four-choice question
+   used to return here without rendering, so a drill that opened on one of them
+   showed the start screen with a question running behind it. */
 async function prepareQuestion() {
   const q = current();
   if (!q) return;
+  if (session) session.order = dealChoices(q);
   const t = effectiveType(q);
-  if (t !== 'map-click') return;
-  if (q.level === 'district') {
+  if (t === 'name-it' && q.level === 'country') await ensureWorldNames();
+  if (t === 'map-click' && q.level === 'district') {
     const d = dcode && dcode[q.answer_code];
     if (d && d.st_nm && app.districtState !== d.st_nm) {
       try {
@@ -221,7 +244,7 @@ async function prepareQuestion() {
       }
     }
     if (app.hooks.crumbs) app.hooks.crumbs('state', { state: d ? d.st_nm : '' });
-  } else if (q.level === 'state') {
+  } else if (t === 'map-click' && q.level === 'state') {
     if (app.districtGeo) layers.clearDistricts();
     if (app.hooks.crumbs) app.hooks.crumbs('india');
   }
@@ -288,6 +311,38 @@ function retryWrong() {
     feedback: null,
   };
   prepareQuestion();
+}
+
+/* A state's own drill: every question whose answer is that state or one of its
+   districts. This is what the study panel's "Quiz this State" button asks for, so
+   it has to work from a cold start — the bank is loaded first. */
+export async function startForState(code) {
+  const st = String(code || '');
+  await loadBank();
+  const pool = (bank.questions || []).filter((q) => {
+    if (String(q.answer_code) === st) return true;
+    const d = dcode && dcode[q.answer_code];
+    return Boolean(d && String(d.st_code) === st);
+  });
+  if (!pool.length) {
+    session = { stage: 'empty', params: { state: st } };
+    render();
+    return { started: false, count: 0 };
+  }
+  const list = shuffle(pool).slice(0, SESSION_SIZE);
+  session = {
+    stage: 'run',
+    params: { state: st },
+    list,
+    index: 0,
+    answers: [],
+    startedAt: Date.now(),
+    answered: false,
+    picked: null,
+    feedback: null,
+  };
+  prepareQuestion();
+  return { started: true, count: list.length };
 }
 
 /* ------------------------------------------------------------- map clicks */
@@ -418,10 +473,11 @@ function viewRun() {
   const right = session.answers.filter((a) => a.correct).length;
 
   let answerArea = '';
-  if (t === 'identify-highlighted' && q.choices && q.choices.length) {
+  const shown = (session.order && session.order.length ? session.order : q.choices) || [];
+  if (t === 'identify-highlighted' && shown.length) {
     answerArea =
       '<div class="q-choices" role="group" aria-label="Answer choices">' +
-      q.choices
+      shown
         .map((code, k) => {
           const label = labelFor(code, q);
           const isRight = session.answered && code === q.answer_code;
@@ -509,10 +565,16 @@ function render() {
   if (!session || session.stage === 'idle') {
     panelEl.innerHTML = viewIdle();
   } else if (session.stage === 'empty') {
+    const st = (session.params && session.params.state) || '';
+    const stName = st ? stateName(st) || 'this state' : '';
     panelEl.innerHTML =
       '<div class="practice-card"><p class="eyebrow">Practice</p>' +
       '<h3>No questions match that filter</h3>' +
-      '<p>Nothing in the bank carries that topic and type together. Widen the filter and start again.</p>' +
+      '<p>' +
+      (st
+        ? 'The bank carries no question whose answer is in ' + esc(stName) + '. Pick a topic instead.'
+        : 'Nothing in the bank carries that topic and type together. Widen the filter and start again.') +
+      '</p>' +
       '<div class="practice-actions"><button class="chip primary" id="p-new">Back to the filters</button></div></div>';
   } else if (session.stage === 'summary') {
     panelEl.innerHTML = viewSummary();
@@ -543,7 +605,7 @@ function wire() {
   on('p-start', () => startSession(readFilters()));
   on('p-due', () => startSession({ due: true, size: 20 }));
   on('p-new', () => {
-    session = { stage: 'idle', params: (session && session.params) || {} };
+    session = { stage: 'idle', params: { topic: '', type: '' } };
     render();
   });
   on('p-retry', retryWrong);
@@ -582,7 +644,8 @@ function wire() {
       const t = effectiveType(q);
       let ok = false;
       if (q.level === 'country') {
-        ok = namesMatch(answer, labelFor(q.answer_code, q));
+        const name = (worldNames && worldNames[q.answer_code]) || q.answer_code;
+        ok = namesMatch(answer, name);
       } else {
         const f = featureFor(q.answer_code);
         ok = namesMatch(answer, (f && f.name) || labelFor(q.answer_code, q));
@@ -634,6 +697,14 @@ export async function mount(panel, params = {}) {
   if (!panelEl) return;
   await loadBank();
   wireKeys();
+
+  /* the study panel can ask for one state's drill; it must win over a topic
+     request, because it was clicked more recently */
+  if (params.state) {
+    panelEl.dataset.signature = JSON.stringify({ state: params.state });
+    await startForState(params.state);
+    return;
+  }
 
   /* a deep link asks for a specific topic and type: start straight away */
   const asked = { topic: params.topic || '', type: params.type || '', size: SESSION_SIZE };

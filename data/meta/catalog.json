@@ -36,6 +36,23 @@
    "practice_topic": "polity"
   },
   {
+   "id": "rainfall_normals",
+   "mode": "mapsplus",
+   "group": "Climate & Monsoon",
+   "title": "Annual rainfall normals",
+   "kind": "numeric",
+   "key": "rainfall_mm",
+   "unit": "mm",
+   "year": "normals",
+   "source": "India Meteorological Department long-term annual rainfall normals, state/UT level, as compiled by FactoData (accessed 15 Dec 2026)",
+   "source_url": "https://factodata.com/average-rainfall-in-indian-states/",
+   "coverage": "35 of 36 states/UTs",
+   "note": "35 of 36 states/UTs; the compilation does not list Ladakh. This is a secondary compilation of IMD normals: the averaging period is not stated in it, and IMD replaced its 1951–2000 normals with the 1971–2020 series in 2022, so read these as long-term normals rather than as a figure for any single year. IMD’s own national annual normal for 1971–2020 is 1,160.1 mm.",
+   "blurb": "Average annual rainfall in millimetres. The gradient to notice runs from the Khasi and Jaintia hills and the windward Western Ghats — Meghalaya at 3,837 mm, Goa at 3,267 mm, Kerala at 2,924 mm — down the Deccan rain shadow to Rajasthan at 464 mm. Exam hook: rainfall follows relief and the monsoon track, not latitude, which is why coastal Karnataka gets several times the rain of the interior at the same latitude.",
+   "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
+   "practice_topic": "monsoon"
+  },
+  {
    "id": "forest_cover_pct",
    "mode": "mapsplus",
    "group": "Soils, Forests & Vegetation",
@@ -43,12 +60,12 @@
    "kind": "numeric",
    "key": "forest_cover_pct",
    "unit": "%",
-   "year": "2021",
-   "source": "Forest Survey of India, India State of Forest Report (ISFR) 2021; State/UT-wise annexure to Lok Sabha reply, Press Information Bureau (08 Aug 2022)",
-   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1849867&lang=2&reg=3",
+   "year": "2023",
+   "source": "Forest Survey of India, India State of Forest Report (ISFR) 2023; State/UT-wise annexure to Rajya Sabha reply, Press Information Bureau (06 Feb 2025)",
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2100254&lang=2&reg=3",
    "coverage": "36 of 36 states/UTs",
-   "note": "36 of 36 states/UTs. Percentages are as published in the ISFR 2021 annexure (not computed here). National figure 21.71%. Ladakh's 1.35% uses the UT's shape-file area (1,68,055 km2), not the J&K geographical area shown in the same table.",
-   "blurb": "Forest cover as a share of each state's geographical area, India State of Forest Report 2021, for all 36 states and UTs. Share and absolute area tell opposite stories: Lakshadweep (90.3%), Mizoram (84.5%) and the Andaman and Nicobar Islands (81.8%) lead by percentage, while Madhya Pradesh, Arunachal Pradesh and Chhattisgarh lead by square kilometres. Exam hook: the national figure is 21.71%, and 'forest cover' includes plantations and orchards, which is the distinction most questions turn on.",
+   "note": "36 of 36 states/UTs. ISFR 2023 forest cover over the geographical area printed in the same table, so the percentages are computed here rather than copied. The table prints one area for Jammu and Kashmir and Ladakh together, so those two use the areas ISFR applies to them (1,07,149 and 1,68,055 km²), which are the areas implied by the ISFR 2021 annexure’s own percentages. National figure 21.76%.",
+   "blurb": "Forest cover as a share of each state’s geographical area, ISFR 2023, for all 36 states and UTs. Share and absolute area tell opposite stories: Lakshadweep (91.3%), Mizoram (85.3%) and the Andaman and Nicobar Islands (81.6%) lead by percentage, while Madhya Pradesh, Arunachal Pradesh and Chhattisgarh lead by square kilometres. Exam hook: the national figure is 21.76% of geographical area, and ‘forest cover’ includes plantations and orchards, which is the distinction most questions turn on.",
    "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
    "practice_topic": "ecology"
   },
@@ -60,12 +77,12 @@
    "kind": "numeric",
    "key": "forest_cover_km2",
    "unit": "km²",
-   "year": "2021",
-   "source": "Forest Survey of India, India State of Forest Report (ISFR) 2021; State/UT-wise annexure to Lok Sabha reply, Press Information Bureau (08 Aug 2022)",
-   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1849867&lang=2&reg=3",
+   "year": "2023",
+   "source": "Forest Survey of India, India State of Forest Report (ISFR) 2023; State/UT-wise annexure to Rajya Sabha reply, Press Information Bureau (06 Feb 2025)",
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2100254&lang=2&reg=3",
    "coverage": "36 of 36 states/UTs",
-   "note": "36 of 36 states/UTs. ISFR 2021 figures. State values sum to 7,13,789 km2, matching the published national total (21.71% of geographical area). Jammu and Kashmir = 21,387 km2 as published in this annexure (a later PIB release of Dec 2024 shows 21,287). Ladakh is reported separately from ISFR 2019 onwards. Dadra and Nagar Haveli and Daman and Diu already reported as one UT in ISFR 2021.",
-   "blurb": "Forest cover in square kilometres, ISFR 2021, summing to the published national total of 7,13,789 km². Madhya Pradesh (77,493 km²) holds the largest absolute area and Chandigarh the smallest, at 22.9 km². Exam hook: absolute area follows state size, so read this map together with the percentage map before concluding anything about forest health.",
+   "note": "36 of 36 states/UTs. ISFR 2023 figures. The state values sum to 7,15,342.61 km², the published national total. Ladakh is reported separately from ISFR 2019 onwards; Dadra and Nagar Haveli and Daman and Diu are one UT in this assessment.",
+   "blurb": "Forest cover in square kilometres, ISFR 2023, summing to the published national total of 7,15,342.61 km². Madhya Pradesh (77,073 km²) holds the largest absolute area and Lakshadweep the smallest, at 27.06 km². Exam hook: absolute area follows state size, so read this map together with the percentage map before concluding anything about forest health.",
    "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers.",
    "practice_topic": "ecology"
   },
@@ -198,21 +215,12 @@
    "legend_note": "Four quantile classes, so each colour holds about a quarter of the states and UTs; the ticks are the class boundaries, not round numbers."
   },
   {
-   "id": "mapsplus-rainfall",
-   "mode": "mapsplus",
-   "group": "Climate & Monsoon",
-   "title": "Rainfall distribution",
-   "kind": "unavailable",
-   "note": "No state-wise rainfall table could be verified from a machine-readable source; IMD publishes district normals as PDFs. Add a series to indicators.json and a row to scripts/build-catalog.py to switch this on.",
-   "blurb": "Average annual rainfall, district and state averages, planned as a Maps+ layer. Not bundled yet: the source has to be a single series with a stated normal period, and the atlas will not publish a rainfall map it cannot date."
-  },
-  {
    "id": "mapsplus-koppen",
    "mode": "mapsplus",
    "group": "Climate & Monsoon",
    "title": "Köppen climate regions",
    "kind": "unavailable",
-   "note": "A Köppen classification is a climate-region polygon set, not a state-level value, so it cannot be shaded from a state table. It needs its own geometry file in data/themes/.",
+   "note": "Not bundled yet: the Köppen-Geiger polygons (Beck et al. 2023, CC BY 4.0) are a 1 km raster, and the atlas ships no raster-to-polygon build step. Bundling a hand-drawn set of climate polygons would be a guess, so nothing is drawn.",
    "blurb": "Köppen climate regions, planned as a Maps+ layer. Not bundled yet: the classification needs a raster or a polygon set with its station period named, and neither is in the repository."
   },
   {
@@ -221,7 +229,7 @@
    "group": "Soils, Forests & Vegetation",
    "title": "Soil distribution",
    "kind": "unavailable",
-   "note": "Soil order is a polygon layer from NBSS&LUP, not a state-level number. Needs a simplified soil map in data/themes/.",
+   "note": "Not bundled yet: the national soil-order map (NBSS&LUP) is published as a raster and as printed maps, not as an open vector file, so no polygon set can be attributed here. A state-level soil-order table would be a different map and is not in the source.",
    "blurb": "Soil distribution from the National Bureau of Soil Survey, planned as a Maps+ layer. Not bundled yet: the NBSS&LUP polygons are not openly licensed for redistribution, so this waits on a licence."
   },
   {
@@ -230,7 +238,7 @@
    "group": "Soils, Forests & Vegetation",
    "title": "NCERT forest types",
    "kind": "unavailable",
-   "note": "Champion & Seth forest types are mapped as regions; no verifiable state-level table exists, so no series is bundled.",
+   "note": "Not bundled yet: Champion and Seth forest types are mapped as regions; the classification is textual, so the layer needs a hand-built polygon set with a citation per type, and none is bundled rather than guessed.",
    "blurb": "Champion and Seth forest types as NCERT teaches them, planned as a Maps+ layer. Not bundled yet: the classification is textual, so it needs a hand-built polygon set with a citation per type."
   },
   {

@@ -209,6 +209,10 @@
     </div>
     <div class="drawer-head-actions">
       <span id="active-count" class="active-count" hidden>0 on</span>
+      <button id="groups-toggle" class="ghost icon-only" type="button" aria-expanded="true"
+              title="Expand or collapse every layer group" aria-label="Expand or collapse every layer group">
+        <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
       <button id="layers-toggle" class="ghost icon-only" aria-expanded="true" aria-controls="layers-body" title="Collapse the layers panel">
         <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
         <span class="sr-only">Collapse the layers panel</span>
@@ -221,6 +225,7 @@
     <div id="map-info" class="map-info" hidden></div>
 
     <div class="mode-panel" data-mode-panel="explore">
+
     <div class="filter-wrap">
       <input id="layer-filter" type="search" placeholder="Filter layers…" aria-label="Filter layers" autocomplete="off" />
       <button id="layer-filter-clear" class="filter-clear" hidden title="Clear the filter" aria-label="Clear the layer filter">
@@ -231,9 +236,11 @@
     <!-- a preset is a study route, not just four checkboxes: each one says
          what it helps you revise -->
     <div class="presets" role="group" aria-label="Layer presets">
-      <button class="chip" data-preset="political" data-desc="States, union territories, districts and capitals — the administrative frame.">Political</button>
-      <button class="chip" data-preset="physical" data-desc="Ranges, plateaus, glaciers and the Tropic of Cancer — physiography and relief.">Physical</button>
-      <button class="chip" data-preset="ecology" data-desc="Rivers, national parks and Ramsar wetlands together — environment and biodiversity.">Ecology</button>
+      <button class="chip" data-preset="physical" data-desc="Ranges, plateaus, glaciers, peaks, physiographic zones and the Tropic of Cancer — physiography and relief.">Physical</button>
+      <button class="chip" data-preset="political" data-desc="States, union territories, districts, capitals and the 100 largest cities — the administrative frame.">Political</button>
+      <button class="chip" data-preset="ecology" data-desc="Rivers, national parks and wildlife sanctuaries, Ramsar wetlands and biosphere reserves — environment and biodiversity.">Ecology</button>
+      <button class="chip" data-preset="wetlands" data-desc="Ramsar wetlands and the UNESCO World Heritage sites, the two lists most often asked as 'how many and where'.">Wetlands &amp; UNESCO</button>
+      <button class="chip" data-preset="borders" data-desc="National Highways, the international border with each neighbour, and the coastline — movement and the edge of the territory.">Roads &amp; borders</button>
       <button class="chip" data-preset="upsc" data-desc="Passes, dams, tiger reserves, biosphere reserves, UNESCO sites, ports and places in news.">UPSC high-yield</button>
       <button class="chip" data-preset="grids" data-desc="Tropic of Cancer, the IST meridian and the graticule — latitude and longitude practice.">Grids</button>
       <button class="chip quiet" data-preset="clear" data-desc="Everything off except boundaries, state names and districts.">Clear all</button>
@@ -246,63 +253,209 @@
       <div class="active-chips" id="active-chips"></div>
     </div>
 
+
     <section class="group" data-group="political">
-      <h3><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>Political geography <span class="count"></span></h3>
-      <label class="row"><input type="checkbox" data-layer="states" checked /><i class="sw sw-area" aria-hidden="true"></i><span class="row-name">State &amp; UT boundaries</span></label>
-      <label class="row"><input type="checkbox" data-layer="state-labels" checked /><i class="sw sw-label" aria-hidden="true"></i><span class="row-name">State names</span></label>
-      <label class="row"><input type="checkbox" data-layer="districts" checked /><i class="sw sw-line" aria-hidden="true"></i><span class="row-name">Districts (on click)</span></label>
-      <label class="row"><input type="checkbox" data-layer="capitals" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Capitals</span><span class="tag">42</span></label>
-      <p class="layer-note">Second and winter capitals included. Hover a point for the state it belongs to.</p>
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-political">
+          <svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>
+          <span class="group-title">Political geography</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <label class="group-all" title="Turn every layer in this group on or off">
+          <input type="checkbox" data-all="political" aria-label="All layers in Political geography" />
+          <span>All</span>
+        </label>
+      </div>
+      <div class="group-rows" id="grp-political">
+        <label class="row"><input type="checkbox" data-layer="states" checked /><i class="sw sw-area" aria-hidden="true"></i><span class="row-name">State &amp; UT boundaries</span></label>
+        <label class="row"><input type="checkbox" data-layer="state-labels" checked /><i class="sw sw-label" aria-hidden="true"></i><span class="row-name">State names</span></label>
+        <label class="row"><input type="checkbox" data-layer="districts" checked /><i class="sw sw-line" aria-hidden="true"></i><span class="row-name">Districts (on click)</span></label>
+        <label class="row"><input type="checkbox" data-layer="capitals" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Capitals</span><span class="tag">42</span></label>
+        <label class="row"><input type="checkbox" data-layer="cities" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Major cities</span><span class="tag">100</span></label>
+        <p class="layer-note">Capitals include second and winter capitals. Major cities are the 100 largest urban places in Natural Earth 1:10m — an agglomeration estimate, not a Census count.</p>      </div>
     </section>
+
 
     <section class="group" data-group="physical">
-      <h3><svg class="ico" aria-hidden="true"><use href="#i-mountain"/></svg>Physical geography <span class="count"></span></h3>
-      <label class="row"><input type="checkbox" data-layer="ranges" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Ranges &amp; plateaus</span><span class="tag">17</span></label>
-      <label class="row"><input type="checkbox" data-layer="glaciers" /><i class="sw sw-glacier" aria-hidden="true"></i><span class="row-name">Glaciers &amp; icefields</span><span class="tag">131</span></label>
-      <p class="layer-note">Named ranges, plateaus and glaciated areas from Natural Earth. For elevation shading use <strong>Geographical</strong> at the bottom left.</p>
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-physical">
+          <svg class="ico" aria-hidden="true"><use href="#i-mountain"/></svg>
+          <span class="group-title">Physical geography</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <label class="group-all" title="Turn every layer in this group on or off">
+          <input type="checkbox" data-all="physical" aria-label="All layers in Physical geography" />
+          <span>All</span>
+        </label>
+      </div>
+      <div class="group-rows" id="grp-physical">
+        <label class="row"><input type="checkbox" data-layer="ranges" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Ranges &amp; plateaus</span><span class="tag">17</span></label>
+        <label class="row"><input type="checkbox" data-layer="glaciers" /><i class="sw sw-glacier" aria-hidden="true"></i><span class="row-name">Glaciers &amp; icefields</span><span class="tag">131</span></label>
+        <label class="row"><input type="checkbox" data-layer="peaks" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Peaks with an elevation</span><span class="tag">49</span></label>
+        <p class="layer-note">Named ranges, plateaus and glaciated areas from Natural Earth 1:10m. Peaks carry a published elevation and the range they belong to. For elevation shading use <strong>Geographical</strong> at the bottom left.</p>      </div>
     </section>
+
+
+    <section class="group" data-group="relief">
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-relief">
+          <svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg>
+          <span class="group-title">Relief, plains &amp; seas</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <label class="group-all" title="Turn every layer in this group on or off">
+          <input type="checkbox" data-all="relief" aria-label="All layers in Relief, plains &amp; seas" />
+          <span>All</span>
+        </label>
+      </div>
+      <div class="group-rows" id="grp-relief">
+        <label class="row"><input type="checkbox" data-layer="physiography" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Physiographic zones</span><span class="tag">10</span></label>
+        <label class="row"><input type="checkbox" data-layer="maritime" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Seas, gulfs &amp; straits</span><span class="tag">10</span></label>
+        <p class="layer-note">Plains, plateaus, deserts, deltas, coasts, valleys and wetlands as named regions in Natural Earth 1:10m, plus the marine areas that carry India’s maritime questions. Drawn as published, not as a surveyed boundary.</p>      </div>
+    </section>
+
 
     <section class="group" data-group="water">
-      <h3><svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg>Drainage &amp; water bodies <span class="count"></span></h3>
-      <label class="row"><input type="checkbox" data-layer="rivers" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Rivers &amp; lake centrelines</span><span class="tag">40</span></label>
-      <label class="row"><input type="checkbox" data-layer="ramsar" /><i class="sw sw-wet" aria-hidden="true"></i><span class="row-name">Ramsar wetlands</span><span class="tag">99</span></label>
-      <p class="layer-note">Major rivers from Natural Earth 1:10m; wetlands of international importance from Bharatmaps. Hover one for its name and district.</p>
-      <p class="layer-note"><b>99 mapped of 103 designated.</b> India had 103 sites on 15 Oct 2026 (PIB); this layer is a snapshot at 99 and is four designations behind.</p>
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-water">
+          <svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg>
+          <span class="group-title">Drainage &amp; water bodies</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <label class="group-all" title="Turn every layer in this group on or off">
+          <input type="checkbox" data-all="water" aria-label="All layers in Drainage &amp; water bodies" />
+          <span>All</span>
+        </label>
+      </div>
+      <div class="group-rows" id="grp-water">
+        <label class="row"><input type="checkbox" data-layer="rivers" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Rivers &amp; lake centrelines</span><span class="tag">43</span></label>
+        <label class="row"><input type="checkbox" data-layer="ramsar" /><i class="sw sw-wet" aria-hidden="true"></i><span class="row-name">Ramsar wetlands</span><span class="tag">99</span></label>
+        <p class="layer-note">Major rivers from Natural Earth 1:10m; wetlands of international importance from Bharatmaps. Hover one for its name and district.</p>
+        <p class="layer-note"><b>99 mapped of 103 designated.</b> India had 103 sites on 15 Oct 2026 (PIB); this layer is a snapshot at 99 and is four designations behind.</p>      </div>
     </section>
+
 
     <section class="group" data-group="parks">
-      <h3><svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg>Environment &amp; biodiversity <span class="count"></span></h3>
-      <label class="row"><input type="checkbox" data-layer="parks" /><i class="sw sw-park" aria-hidden="true"></i><span class="row-name">National parks &amp; sanctuaries</span><span class="tag">615</span></label>
-      <p class="layer-note">MoEFCC boundaries via PM GatiShakti. Hover a park for its area and the year it was notified.</p>
-      <p class="layer-note"><b>615 mapped</b> of the 683 national parks and sanctuaries in the ministry's 2024-25 count — a subset of the published layer, excluding conservation, community, biosphere and tiger reserves.</p>
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-parks">
+          <svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg>
+          <span class="group-title">Environment &amp; biodiversity</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <label class="group-all" title="Turn every layer in this group on or off">
+          <input type="checkbox" data-all="parks" aria-label="All layers in Environment &amp; biodiversity" />
+          <span>All</span>
+        </label>
+      </div>
+      <div class="group-rows" id="grp-parks">
+        <label class="row"><input type="checkbox" data-layer="national-parks" /><i class="sw sw-park" aria-hidden="true"></i><span class="row-name">National parks</span></label>
+        <label class="row"><input type="checkbox" data-layer="sanctuaries" /><i class="sw sw-park" aria-hidden="true"></i><span class="row-name">Wildlife sanctuaries</span></label>
+        <p class="layer-note">One MoEFCC source, two switches: tick either half or both. Hover a boundary for its area and the year it was notified.</p>
+        <p class="layer-note"><b>615 mapped</b> of the 683 national parks and sanctuaries in the ministry’s 2024-25 count — a subset of the published layer, excluding conservation, community, biosphere and tiger reserves.</p>      </div>
     </section>
+
+
+    <section class="group" data-group="borders">
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-borders">
+          <svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg>
+          <span class="group-title">Borders &amp; coastline</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <label class="group-all" title="Turn every layer in this group on or off">
+          <input type="checkbox" data-all="borders" aria-label="All layers in Borders &amp; coastline" />
+          <span>All</span>
+        </label>
+      </div>
+      <div class="group-rows" id="grp-borders">
+        <label class="row"><input type="checkbox" data-layer="intl-borders" /><i class="sw sw-line" aria-hidden="true"></i><span class="row-name">International borders</span><span class="tag">6</span></label>
+        <label class="row"><input type="checkbox" data-layer="coastline" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Coastline</span></label>
+        <p class="layer-note">Each land border is cut from this atlas’s own outline, and the popup gives the length in km as mapped here — close to the surveyed figure, not equal to it. The coastline is Natural Earth 1:10m.</p>      </div>
+    </section>
+
 
     <section class="group" data-group="infra">
-      <h3><svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg>Infrastructure &amp; trade <span class="count"></span></h3>
-      <label class="row"><input type="checkbox" data-layer="highways" /><i class="sw sw-road" aria-hidden="true"></i><span class="row-name">National Highways</span><span class="tag">MoRTH</span></label>
-      <p class="layer-note"><b>8,105 mapped road segments</b> from the MoRTH layer — not a count of numbered highways. India has several hundred numbered NHs, so treat this as a network map, not an NH count.</p>
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-infra">
+          <svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg>
+          <span class="group-title">Infrastructure &amp; trade</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <label class="group-all" title="Turn every layer in this group on or off">
+          <input type="checkbox" data-all="infra" aria-label="All layers in Infrastructure &amp; trade" />
+          <span>All</span>
+        </label>
+      </div>
+      <div class="group-rows" id="grp-infra">
+        <label class="row"><input type="checkbox" data-layer="highways" /><i class="sw sw-road" aria-hidden="true"></i><span class="row-name">National Highways</span><span class="tag">MoRTH</span></label>
+        <p class="layer-note"><b>8,105 mapped road segments</b> from the MoRTH layer — not a count of numbered highways. India has several hundred numbered NHs, so treat this as a network map, not an NH count.</p>      </div>
     </section>
 
+
     <section class="group" data-group="upsc" id="upsc-group" hidden>
-      <h3><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>UPSC high-yield overlays <span class="count"></span></h3>
-      <div id="upsc-rows"></div>
-      <p class="foot-note" id="upsc-note"></p>
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-upsc">
+          <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+          <span class="group-title">UPSC high-yield overlays</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <label class="group-all" title="Turn every layer in this group on or off">
+          <input type="checkbox" data-all="upsc" aria-label="All UPSC overlays" />
+          <span>All</span>
+        </label>
+      </div>
+      <div class="group-rows" id="grp-upsc">
+        <div id="upsc-rows"></div>
+        <p class="foot-note" id="upsc-note"></p>
+      </div>
     </section>
     <p class="foot-note" id="upsc-pending">High-yield overlays — passes, dams, tiger reserves, biosphere reserves, UNESCO sites, ports and waterways, places in news — load from the provenance register as the atlas starts.</p>
 
+
     <section class="group" data-group="grid">
-      <h3><svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg>Reference lines &amp; grids <span class="count"></span></h3>
-      <label class="row"><input type="checkbox" data-layer="tropic" /><i class="sw sw-special" aria-hidden="true"></i><span class="row-name">Tropic of Cancer 23.5° N</span></label>
-      <label class="row"><input type="checkbox" data-layer="ist" /><i class="sw sw-special" aria-hidden="true"></i><span class="row-name">IST meridian 82.5° E</span></label>
-      <label class="row"><input type="checkbox" data-layer="graticule" /><i class="sw sw-grid" aria-hidden="true"></i><span class="row-name">Lat / lon graticule</span></label>
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-grid">
+          <svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg>
+          <span class="group-title">Reference lines &amp; grids</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <label class="group-all" title="Turn every layer in this group on or off">
+          <input type="checkbox" data-all="grid" aria-label="All layers in Reference lines &amp; grids" />
+          <span>All</span>
+        </label>
+      </div>
+      <div class="group-rows" id="grp-grid">
+        <label class="row"><input type="checkbox" data-layer="tropic" /><i class="sw sw-special" aria-hidden="true"></i><span class="row-name">Tropic of Cancer 23.5° N</span></label>
+        <label class="row"><input type="checkbox" data-layer="ist" /><i class="sw sw-special" aria-hidden="true"></i><span class="row-name">IST meridian 82.5° E</span></label>
+        <label class="row"><input type="checkbox" data-layer="graticule" /><i class="sw sw-grid" aria-hidden="true"></i><span class="row-name">Lat / lon graticule</span></label>
+      </div>
     </section>
 
+
     <section class="group" data-group="shading">
-      <h3><svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg>Data shading <span class="count"></span></h3>
-      <label class="row radio"><input type="radio" name="shade" value="none" checked /><i class="sw sw-none" aria-hidden="true"></i><span class="row-name">No shading</span></label>
-      <label class="row radio"><input type="radio" name="shade" value="districts" /><i class="sw sw-ramp" aria-hidden="true"></i><span class="row-name">Districts per state</span></label>
-      <label class="row radio"><input type="radio" name="shade" value="area_km2" /><i class="sw sw-ramp" aria-hidden="true"></i><span class="row-name">Mapped area (km²)</span></label>
-      <p class="layer-note">Shaded from this atlas's own boundary file. The legend under the map shows the breaks and the unit.</p>
+      <div class="group-head">
+        <button class="group-toggle" type="button" aria-expanded="true" aria-controls="grp-shading">
+          <svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg>
+          <span class="group-title">Data shading</span>
+          <span class="count" data-count></span>
+          <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="group-rows" id="grp-shading">
+        <label class="row radio"><input type="radio" name="shade" value="none" checked /><i class="sw sw-none" aria-hidden="true"></i><span class="row-name">No shading</span></label>
+        <label class="row radio"><input type="radio" name="shade" value="districts" /><i class="sw sw-ramp" aria-hidden="true"></i><span class="row-name">Districts per state</span></label>
+        <label class="row radio"><input type="radio" name="shade" value="area_km2" /><i class="sw sw-ramp" aria-hidden="true"></i><span class="row-name">Mapped area (km²)</span></label>
+        <p class="layer-note">Shaded from this atlas’s own boundary file. The legend under the map shows the breaks and the unit.</p>
+      </div>
     </section>
     </div><!-- /explore -->
 
@@ -323,7 +476,7 @@
     <p class="foot-note">Shading numbers are computed from the boundary file itself.</p>
     <p class="foot-note" id="vintage-badge">Districts: <b>787</b> mapped · Local Government Directory listed 790 on 13 Dec 2026 · boundaries 2026 vintage, OSM-derived. <button class="linkish" data-open-sources>Data &amp; sources</button></p>
     <footer class="drawer-foot">
-      <span id="build-stamp">Updated 15 Dec 2026 · build 6</span>
+      <span id="build-stamp">Updated 15 Dec 2026 · build 8</span>
       <button class="linkish" id="drawer-feedback">Report a mistake</button>
     </footer>
   </div>
@@ -458,6 +611,10 @@
     <span>More</span>
   </button>
 </nav>
+
+<!-- the district under the pointer, named at the bottom right rather than in a
+     popup that covers the neighbouring districts -->
+<div id="district-hover" hidden aria-live="polite"></div>
 
 <div id="hud-br" class="ctrl-stack" role="group" aria-label="Map controls">
   <button data-ctrl="zoom-in" title="Zoom in" aria-label="Zoom in">
@@ -632,6 +789,10 @@
 </div>
 
 <div id="notes-bar" class="panel" hidden>
+  <button id="notes-fold" class="ghost icon-only notes-fold" type="button" aria-expanded="true"
+          title="Hide the pen controls" aria-label="Hide the pen controls">
+    <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
+  </button>
   <span class="label">Notes</span>
   <div class="seg" id="ink-tools" role="group" aria-label="Ink tool">
     <button data-ink="pen" class="is-active" title="Pen">Pen</button>
@@ -640,7 +801,12 @@
   </div>
   <div class="seg swatches" id="ink-swatches" role="group" aria-label="Ink colour"></div>
   <input type="color" id="ink-color" value="#e11d48" title="Custom ink colour" />
-  <div class="seg" id="ink-sizes" role="group" aria-label="Stroke size"></div>
+  <div class="seg" id="ink-sizes" role="group" aria-label="Stroke size preset"></div>
+  <label class="notes-size" title="Stroke width in pixels">
+    <span class="sr-only">Stroke width</span>
+    <input type="range" id="notes-size" min="1" max="24" step="1" value="3" />
+    <output id="notes-size-out">3 px</output>
+  </label>
   <div class="seg" id="ink-patterns" role="group" aria-label="Stroke pattern"></div>
   <button id="ink-undo" class="chip">Undo</button>
   <button id="ink-redo" class="chip">Redo</button>

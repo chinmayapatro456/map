@@ -29,6 +29,8 @@ const CHIPS = [
   { key: 'state', label: 'States' },
   { key: 'district', label: 'Districts' },
   { key: 'river', label: 'Rivers' },
+  { key: 'peak', label: 'Peaks' },
+  { key: 'city', label: 'Cities' },
   { key: 'park', label: 'Parks' },
   { key: 'ramsar', label: 'Ramsar' },
   { key: 'history', label: 'History' },
@@ -50,7 +52,26 @@ const ENSURERS = {
   ramsar: () => layers.ensureRamsar(),
   highways: () => layers.ensureHighways(),
   glaciers: () => layers.ensureGlaciers(),
+  cities: () => layers.ensureCities(),
+  peaks: () => layers.ensurePeaks(),
+  physiography: () => layers.ensurePhysiography(),
+  maritime: () => layers.ensureMaritime(),
+  'intl-borders': () => layers.ensureIntlBorders(),
+  coastline: () => layers.ensureCoastline(),
 };
+
+/* the seven UPSC overlays are switched on by their own checkbox, because that
+   module owns the source, the paint and the legend for them */
+async function ensureUpsc(key) {
+  const box = document.querySelector('[data-upsc-layer="' + key + '"]');
+  if (!box) return false;
+  if (!box.checked) {
+    box.checked = true;
+    box.dispatchEvent(new Event('change'));
+    await new Promise((r) => setTimeout(r, 380));
+  }
+  return true;
+}
 
 export async function initSearch() {
   try {
@@ -176,6 +197,14 @@ function labelOf(h) {
   if (h.type === 'park') return 'Protected area';
   if (h.type === 'ramsar') return 'Ramsar site';
   if (h.type === 'history') return 'Heritage site';
+  if (h.type === 'layer-feature') {
+    const byGroup = {
+      city: 'City', peak: 'Peak', zone: 'Physiographic zone', sea: 'Sea, gulf or strait',
+      pass: 'Mountain pass', dam: 'Dam or hydel project', port: 'Port or waterway',
+      news: 'Place in the news',
+    };
+    return byGroup[h.group] || 'Layer feature';
+  }
   return h.group || 'Result';
 }
 
@@ -212,6 +241,13 @@ function idleHint(pool) {
     ['district', 'districts'],
     ['river', 'rivers'],
     ['range', 'ranges'],
+    ['peak', 'peaks'],
+    ['city', 'cities'],
+    ['zone', 'physiographic zones'],
+    ['sea', 'seas and straits'],
+    ['pass', 'mountain passes'],
+    ['dam', 'dams'],
+    ['port', 'ports and waterways'],
     ['park', 'parks & sanctuaries'],
     ['ramsar', 'Ramsar sites'],
     ['history', 'heritage pins'],
@@ -347,16 +383,26 @@ async function goTo(hit) {
   /* --- a physical layer: switch it on, fly, then name it ------------------ */
   if (hit.layer) {
     if (app.mode !== 'explore' && app.mode !== 'mapsplus') await ensureMode('explore');
-    layers.setVisibility(hit.layer, true);
-    const ensure = ENSURERS[hit.layer];
-    if (ensure) {
-      try {
-        await ensure();
-      } catch (err) {
-        console.error('layer', hit.layer, err);
+    /* an UPSC overlay is not in this module's table: its own checkbox owns it */
+    const viaUpsc = await ensureUpsc(hit.layer);
+    if (!viaUpsc) {
+      layers.setVisibility(hit.layer, true);
+      const ensure = ENSURERS[hit.layer];
+      if (ensure) {
+        try {
+          await ensure();
+        } catch (err) {
+          console.error('layer', hit.layer, err);
+        }
       }
+      const box = document.querySelector('[data-layer="' + hit.layer + '"]');
+      if (box) box.checked = true;
+      if (app.hooks.refreshLayerCounts) app.hooks.refreshLayerCounts();
     }
-    fitBbox(hit.bbox);
+    if (hit.bbox) fitBbox(hit.bbox);
+    else if (hit.center && app.map) {
+      app.map.flyTo({ center: hit.center, zoom: Math.max(app.map.getZoom(), 5.5), duration: 700 });
+    }
     showPopup(hit);
     return;
   }

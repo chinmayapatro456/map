@@ -227,13 +227,15 @@ def search_index(root):
         if not name or not bb:
             continue
         sub = " · ".join([x for x in (p.get("category"), p.get("state")) if x]) or "Protected area"
+        # the drawer offers the two categories as separate switches
+        layer = "national-parks" if p.get("category") == "National Park" else "sanctuaries"
         entries.append(
             {
                 "name": name,
                 "type": "park",
                 "group": "park",
                 "sub": sub,
-                "layer": "parks",
+                "layer": layer,
                 "bbox": bb,
                 "center": centre_of(bb),
             }
@@ -258,6 +260,89 @@ def search_index(root):
                 "center": centre_of(bb),
             }
         )
+
+    # --- the UPSC overlays ------------------------------------------------
+    # Seven point/polygon layers that the drawer offers but the search box did
+    # not know about: a search for "Nathu La", "Hirakud" or "Kaziranga" found
+    # nothing while the layer that carries it was one checkbox away.
+    upsc = [
+        ("passes", "pass", "Mountain pass"),
+        ("dams", "dam", "Dam or hydel project"),
+        ("tiger-reserves", "park", "Tiger reserve"),
+        ("biosphere-reserves", "park", "Biosphere reserve"),
+        ("unesco", "history", "UNESCO World Heritage site"),
+        ("ports-waterways", "port", "Port or national waterway"),
+    ]
+    for key, group, label in upsc:
+        geo = load_json("data/themes/" + key + ".geojson") or {"features": []}
+        for f in geo["features"]:
+            p = f["properties"] or {}
+            name = (p.get("name") or "").strip()
+            if not name:
+                continue
+            bb = bbox_any(f["geometry"]) if f.get("geometry") else None
+            if not bb:
+                continue
+            sub = " · ".join([x for x in (label, p.get("state"), p.get("river")) if x])
+            entries.append(
+                {
+                    "name": name,
+                    "type": "layer-feature",
+                    "group": group,
+                    "sub": sub,
+                    "layer": key,
+                    "bbox": bb,
+                    "center": centre_of(bb),
+                }
+            )
+
+    # the news layer is a JSON list of places, not a GeoJSON file
+    news = load_json("data/themes/places-in-news.json") or {}
+    for place in news.get("places") or []:
+        name = (place.get("name") or "").strip()
+        if not name or not isinstance(place.get("lat"), (int, float)):
+            continue
+        entries.append(
+            {
+                "name": name,
+                "type": "layer-feature",
+                "group": "news",
+                "sub": " · ".join([x for x in ("Place in the news", place.get("state"), place.get("why")) if x]),
+                "layer": "places-in-news",
+                "center": [round(place["lon"], 4), round(place["lat"], 4)],
+            }
+        )
+
+    # --- the Sprint-2 Explore layers --------------------------------------
+    for key, group, label, file in [
+        ("cities", "city", "Major city", "major-cities"),
+        ("peaks", "peak", "Peak", "peaks"),
+        ("physiography", "zone", "Physiographic zone", "physiography-zones"),
+        ("maritime", "sea", "Sea, gulf or strait", "maritime-zones"),
+    ]:
+        geo = load_json("data/themes/" + file + ".geojson") or {"features": []}
+        for f in geo["features"]:
+            p = f["properties"] or {}
+            name = (p.get("name") or "").strip()
+            if not name:
+                continue
+            bb = bbox_any(f["geometry"]) if f.get("geometry") else None
+            if not bb:
+                continue
+            bits = [label, p.get("state"), p.get("kind") or p.get("range")]
+            if p.get("elev_m"):
+                bits.append("{:,} m".format(int(p["elev_m"])))
+            entries.append(
+                {
+                    "name": name,
+                    "type": "layer-feature",
+                    "group": group,
+                    "sub": " · ".join([x for x in bits if x]),
+                    "layer": key,
+                    "bbox": bb,
+                    "center": centre_of(bb),
+                }
+            )
 
     # --- heritage pins (data/history/sites.json) ---------------------------
     sites = load_json("data/history/sites.json") or {"collections": {}}
@@ -339,7 +424,8 @@ def write_search_index(root):
     counts = {}
     for e in entries:
         counts[e["group"]] = counts.get(e["group"], 0) + 1
-    order = ["state", "district", "river", "range", "park", "ramsar", "history", "world"]
+    order = ["state", "district", "river", "range", "park", "ramsar", "history", "world",
+             "city", "peak", "zone", "sea", "pass", "dam", "port", "news"]
     print("search-index.json:", len(entries), "entries —",
           ", ".join(f"{counts.get(k, 0)} {k}" for k in order))
     print("  size:", round(os.path.getsize("data/meta/search-index.json") / 1024), "KB")

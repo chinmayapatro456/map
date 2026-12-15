@@ -23,11 +23,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAYERS = {
     "rivers": ("data/themes/rivers.geojson", "features"),
     "ramsar": ("data/themes/ramsar.geojson", "features"),
-    "parks": ("data/themes/parks.geojson", "features"),
+    # national parks and sanctuaries are one file behind two switches, so the
+    # count is checked against the group note rather than a row tag
+    "national-parks": ("data/themes/parks.geojson", "features"),
     "ranges": ("data/themes/ranges.geojson", "features"),
     "glaciers": ("data/themes/glaciers.geojson", "features"),
     "highways": ("data/themes/highways.geojson", "features"),
     "capitals": ("data/meta/capitals.json", "capitals"),
+    # Sprint 2
+    "cities": ("data/themes/major-cities.geojson", "features"),
+    "peaks": ("data/themes/peaks.geojson", "features"),
+    "physiography": ("data/themes/physiography-zones.geojson", "features"),
+    "maritime": ("data/themes/maritime-zones.geojson", "features"),
+    "intl-borders": ("data/themes/international-borders.geojson", "features"),
 }
 
 fails, passes = [], []
@@ -63,10 +71,21 @@ def main():
             else:
                 passes.append(f"{key}: panel count {shown} matches the data")
 
+    # the parks split: two rows, one file, and a note that must state the total
+    parks = count("features", "data/themes/parks.geojson")
+    for key in ("national-parks", "sanctuaries"):
+        if 'data-layer="%s"' % key not in html:
+            fails.append(f'no checkbox row for data-layer="{key}" in index.html')
+    m = re.search(r"<b>([\d,]+) mapped</b>", html)
+    if not m:
+        fails.append("the parks note no longer states how many protected areas are mapped")
+    elif int(m.group(1).replace(",", "")) != parks:
+        fails.append(f"parks note says {m.group(1)} mapped, data holds {parks}")
+
     # counts quoted in the guide / roadmap / footer text
     quoted = [
         (r"(\d+)\s+Ramsar", "ramsar", "features"),
-        (r"(\d+)\s+(?:national parks|parks)", "parks", "features"),
+        (r"(\d+)\s+(?:national parks|parks)", "national-parks", "features"),
         (r"(\d+)\s+districts", "districts", None),
     ]
     for pattern, label, kind in quoted:

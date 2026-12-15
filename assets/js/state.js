@@ -24,6 +24,8 @@ export const app = {
   notes: {},
   /* PHASE-2: district study notes, keyed by dt_code (data/notes/districts-notes.json) */
   districtNotes: {},
+  /* the state/UT and country border register (data/meta/borders.json) */
+  borders: null,
   indicators: {},
   categories: {},
   catalog: { maps: [] },

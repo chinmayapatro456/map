@@ -2023,3 +2023,111 @@ html[data-theme="dark"] .study-actions .primary:hover { color: #06221f; }
   row-gap: 2px;
   align-content: center;
 }
+
+/* ==========================================================================
+   Sprint 2 — collapsible layer groups, the reference overlay strip, the
+   district hover card, the notes bar's width slider, and the fix that keeps the
+   bottom dock out of Notes mode.
+
+   Everything here is additive: no existing selector is redefined, so a build
+   without these features would still look like itself.
+   ========================================================================== */
+
+/* ------------------------------------------------------- layer group header */
+.group-head {
+  display: flex; align-items: center; gap: 6px; margin: 0 0 4px;
+}
+.group-toggle {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; align-items: center; gap: 6px;
+  margin: 0; padding: 4px 2px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--muted); cursor: pointer;
+  font: inherit; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em; text-align: left;
+}
+.group-toggle:hover { color: var(--ink); background: var(--accent-soft); }
+.group-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.group-toggle .group-title { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.group-toggle .ico { width: 14px; height: 14px; opacity: .75; flex: none; }
+.group-toggle .chev { transition: transform .18s ease; }
+.group.is-closed .group-toggle .chev { transform: rotate(-90deg); }
+.group .count {
+  flex: none; font-size: 10px; font-weight: 600; letter-spacing: 0;
+  text-transform: none; color: var(--accent);
+  background: var(--accent-soft); border-radius: 999px; padding: 1px 6px;
+}
+.group .count:empty { display: none; }
+.group.is-closed .count { opacity: .7; }
+.group-all {
+  flex: none; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; color: var(--muted); cursor: pointer;
+  padding: 2px 4px; border-radius: 8px;
+}
+.group-all:hover { color: var(--ink); }
+.group-all input { accent-color: var(--accent); margin: 0; cursor: pointer; }
+.group-all input:disabled { opacity: .35; cursor: default; }
+.group-rows[hidden] { display: none; }
+.group-rows { padding-bottom: 2px; }
+
+/* the drawer's own expand/collapse-all control */
+#groups-toggle .ico { transform: rotate(90deg); }
+#groups-toggle[aria-expanded="false"] .ico { transform: rotate(-90deg); }
+
+/* --------------------------------------------------- reference overlay strip */
+.ref-overlays {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+  margin: 10px 0 4px; padding-top: 8px; border-top: 1px dashed var(--line);
+}
+.ref-label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--muted); font-weight: 600; margin-right: 2px;
+}
+.chip.tiny { font-size: 10.5px; padding: 3px 8px; }
+
+/* --------------------------------------------------------- district hover card */
+#district-hover {
+  position: fixed; right: 16px; bottom: 92px; z-index: 5;
+  max-width: 260px; display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 11px; border-radius: 12px;
+  background: var(--surface-float); color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgb(15 23 42 / .16);
+  pointer-events: none;
+}
+#district-hover[hidden] { display: none; }
+#district-hover .dh-name { font-size: 13px; font-weight: 650; }
+#district-hover .dh-state { font-size: 11px; color: var(--muted); }
+#district-hover .dh-note {
+  font-size: 11px; color: var(--muted); margin-top: 3px;
+  border-top: 1px solid var(--line); padding-top: 4px;
+}
+body.is-notes-mode #district-hover, body.is-blind-map #district-hover { display: none; }
+
+/* ------------------------------------------------------------ districts grid */
+.district-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 5px;
+}
+.district-grid button {
+  font-size: 11.5px; text-align: left; padding: 5px 8px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--ink); cursor: pointer;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.district-grid button:hover { border-color: var(--accent); color: var(--accent-ink); }
+.study-card .chips .chip .count { font-size: 9.5px; opacity: .65; margin-left: 5px; }
+
+/* --------------------------------------------------------- the notes bar */
+.notes-fold { transform: rotate(90deg); }
+#notes-bar.is-folded .seg,
+#notes-bar.is-folded input[type="color"],
+#notes-bar.is-folded .notes-size,
+#notes-bar.is-folded .chip { display: none; }
+#notes-bar.is-folded .notes-fold { transform: rotate(-90deg); }
+.notes-size { display: inline-flex; align-items: center; gap: 6px; }
+.notes-size input[type="range"] { width: 84px; accent-color: var(--accent); }
+.notes-size output { font-size: 10.5px; color: var(--muted); min-width: 34px; }
+
+/* Notes mode hides the chrome so a stylus draws on the map. The bottom dock was
+   missing from this list, so it sat on top of the pen controls. */
+body.is-notes-mode #dock { display: none !important; }
+body.is-notes-mode #district-hover { display: none; }

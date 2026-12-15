@@ -25,18 +25,25 @@ This is an independent personal study project, not affiliated with that site.
 | **UPSC overlays**: passes, dams, tiger reserves, biosphere reserves (UNESCO MAB shaded separately), UNESCO sites, ports and waterways, places in news, and world physical — each with an exam note on hover and a per-row loading state | `assets/js/upsc-layers.js`, `data/themes/` |
 | State-PSC deep-dive packs for Odisha, Uttar Pradesh, Bihar, Maharashtra and Rajasthan | `data/notes/state-psc/<st_code>.json` |
 | **Data & sources modal**: per-layer source, licence, retrieval date, vintage, count basis and limitations | `data/meta/provenance.json`, `assets/js/sources.js` |
-| **Maps+ / Economy / History & Art modes**: 18 thematic maps generated from sourced tables, plus 126 heritage pins in six collections. Each map has its own info tab — a breadcrumb, a two-or-three sentence blurb with an exam hook, a legend you can show or hide, and a drill on its topic | `data/meta/catalog.json`, `data/history/sites.json`, `assets/js/thematic.js` |
-| Instant search over 36 states and 787 districts, with filter chips and match counts | `assets/js/search.js` |
+| **Maps+ / Economy / History & Art modes**: 18 thematic maps generated from sourced tables (including annual rainfall normals and ISFR 2023 forest cover), plus 126 heritage pins in six collections. Each map has its own info tab — a breadcrumb, a two-or-three sentence blurb with an exam hook, a legend you can show or hide, and a drill on its topic | `data/meta/catalog.json`, `data/history/sites.json`, `assets/js/thematic.js` |
+| Instant search over 2,392 entries — states, districts, rivers, ranges, parks, Ramsar sites, heritage pins, countries, blocs, cities, peaks, physiographic zones, seas, passes, dams, ports and places in news — with filter chips and match counts | `assets/js/search.js` |
 | Data shading: districts per state, mapped area (choropleth + legend) | `data/meta/indicators.json` |
 | Capitals layer (42 points, including second/winter capitals) | `data/meta/capitals.json` |
 | Rivers layer: 40 rivers as one merged line per name, labels at two zoom bands, hover shows length inside India | `data/themes/rivers.geojson` |
 | National Highways layer: 8,105 MoRTH segments, hover shows name, state and length | `data/themes/highways.geojson` |
 | Ranges & plateaus (17 named), glaciers and icefields (131), hover for names | `data/themes/ranges.geojson`, `glaciers.geojson` |
-| National parks & sanctuaries (615 MoEFCC polygons of the 683 the ministry counts), hover for area and year notified | `data/themes/parks.geojson` |
+| National parks and wildlife sanctuaries (615 MoEFCC polygons of the 683 the ministry counts) behind **two switches**, one per category, so either half can be drawn on its own — hover for area and year notified | `data/themes/parks.geojson` |
 | Ramsar wetlands (99 mapped sites of the 103 designated on 15 Oct 2026), hover for district and state | `data/themes/ramsar.geojson` |
+| **Major cities**: the 100 largest Indian urban places in Natural Earth 1:10m, hover for state and the agglomeration estimate | `data/themes/major-cities.geojson` |
+| **Peaks**: 49 summits inside this atlas's outline with a published elevation, hover for elevation, range and state | `data/themes/peaks.geojson` |
+| **Physiographic zones**: 10 named plains, plateaus, deserts, deltas, coasts, valleys and wetlands | `data/themes/physiography-zones.geojson` |
+| **Seas, gulfs & straits**: 10 named marine areas around India, drawn under the land layers | `data/themes/maritime-zones.geojson` |
+| **International borders**: one line per neighbour, coloured by country, with the mapped length in km in the popup | `data/themes/international-borders.geojson` |
+| **Coastline**: India's coast from Natural Earth 1:10m | `data/themes/coastline.geojson` |
+| **Reference overlays strip** inside the Maps+, Economy and History drawers: states, rivers, capitals, the Tropic, the IST meridian and the graticule, without leaving the drawer | `assets/js/thematic.js` |
 | **Geographical** relief toggle: hillshade + 3D terrain from AWS Terrain Tiles, with an elevation key and rivers | `assets/js/layers.js` |
 | On-map controls: zoom in/out, pan lock, reset to India, and a live scale + context bar (`1.0× · 250 km · National overview`) | `assets/js/app.js` |
-| Layer drawer on the right with a `Filter layers…` box, per-group counts and five presets | `index.html`, `assets/js/app.js` |
+| Layer drawer on the right with a `Filter layers…` box, **collapsible groups** (each with a master *All* switch and a live `on/total` count), **Expand/Collapse all**, and eight presets | `index.html`, `assets/js/app.js` |
 | Options menu (theme, label size, user guide, copy link) and a boot banner that names the actual failure — module, basemap, container or data — with a Retry that rebuilds only what failed and falls back to a plain background when the basemap host is down | `index.html`, `assets/js/app.js` |
 | Tropic of Cancer 23.5°N, IST meridian 82.5°E, lat/lon graticule | generated in `assets/js/layers.js` |
 | Three themes (Light / Atlas / Dark), label sizes A / A+ / A++ | `assets/css/style.css`, `assets/js/app.js` |
@@ -107,6 +114,8 @@ map/
     ├── build-data.py             the boundary + notes data layer, in one command
     ├── build-rivers.py           Natural Earth rivers → clipped, merged, simplified
     ├── build-extra-layers.py     highways, parks, Ramsar, ranges, glaciers
+    ├── build-parity-layers.py    cities, peaks, physiographic and maritime zones,
+    │                             international borders, coastline (Natural Earth)
     ├── build-world.py            countries + bloc membership for the World mode
     ├── build-feature-ids.py      stable fids for rivers, ranges, parks, wetlands, capitals
     ├── build-questions.py        the question bank, with derived answers
@@ -204,6 +213,21 @@ curl -sL -o /tmp/ne/ne_10m_geography_regions_polys.json \
   https://cdn.jsdelivr.net/gh/martynafford/natural-earth-geojson/10m/physical/ne_10m_geography_regions_polys.json
 curl -sL -o /tmp/ne/ne_10m_glaciated_areas.json \
   https://cdn.jsdelivr.net/gh/martynafford/natural-earth-geojson/10m/physical/ne_10m_glaciated_areas.json
+
+# Cities, peaks, physiographic and maritime zones, borders and coastline
+# (Natural Earth 1:10m/50m, public domain)
+curl -sL -o /tmp/ne/ne_10m_populated_places_simple.geojson \
+  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson
+curl -sL -o /tmp/ne/ne_10m_geography_regions_elevation_points.geojson \
+  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_regions_elevation_points.geojson
+curl -sL -o /tmp/ne/ne_10m_geography_regions_polys.geojson \
+  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_regions_polys.geojson
+curl -sL -o /tmp/ne/ne_10m_geography_marine_polys.geojson \
+  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson
+curl -sL -o /tmp/ne/ne_10m_coastline.geojson \
+  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_coastline.geojson
+
+python3 scripts/build-parity-layers.py --src /tmp/ne           # all six
 
 python3 scripts/build-extra-layers.py --src /tmp/ne            # all five
 python3 scripts/build-extra-layers.py --src /tmp/ne --only parks,ramsar

@@ -304,7 +304,18 @@ def main():
 
     # an entry with neither a bbox nor a centre cannot be flown to; one with a
     # `layer` that the layer drawer does not have cannot be switched on
-    layer_keys = set(re.findall(r'data-layer="([a-z-]+)"', open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()))
+    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    # a search result may point at an Explore checkbox or at one of the UPSC
+    # overlay rows, which carry data-upsc-layer instead
+    layer_keys = set(re.findall(r'data-layer="([a-z-]+)"', html))
+    layer_keys |= set(re.findall(r'data-upsc-layer="([a-z-]+)"', html))
+    # the UPSC rows are generated at runtime from the module's own catalog, so
+    # its keys count as switches even though index.html does not carry them
+    upsc_src = open(os.path.join(ROOT, "assets/js/upsc-layers.js"), encoding="utf-8").read()
+    catalog = upsc_src.split("export const UPSC_LAYERS = {", 1)
+    if len(catalog) == 2:
+        body = catalog[1].split("\n};", 1)[0]
+        layer_keys |= set(re.findall(r"\n  '?([a-z-]+)'?: \{", body))
     blind = [e for e in search if not e.get("bbox") and not e.get("center")]
     if blind:
         fail(f"{len(blind)} search entries have no bbox and no centre, e.g. {[e['name'] for e in blind[:3]]}")

@@ -121,11 +121,16 @@ async function fillPscTab(code, host) {
   }
 }
 
-/* the call to action the drill engine reads (assets/js/practice.js) */
+/* The call to action for the drill engine. It used to dispatch a custom event
+   that nothing listened for, so the button did nothing; it now asks the shell
+   for a drill on this state through the same hook every other mode switch
+   uses (assets/js/app.js → practice.js startForState). */
 function quizCta(code, name) {
   return `
     <div class="study-actions" style="margin:0 0 10px">
-      <button id="quiz-this-state" data-quiz="${esc(code)}">Quiz this State</button>
+      <button id="quiz-this-state" class="primary" data-quiz="${esc(code)}">
+        <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Quiz this State
+      </button>
     </div>`;
 }
 
@@ -133,28 +138,85 @@ function wireQuiz(code, name) {
   const btn = document.getElementById('quiz-this-state');
   if (!btn) return;
   btn.addEventListener('click', () => {
-    window.dispatchEvent(
-      new CustomEvent('bharatmap:start-quiz', { detail: { st_code: String(code), name } })
-    );
-    /* honest fallback: if no engine is listening on this build, say so instead of
-       leaving the button looking broken */
-    setTimeout(() => {
-      const engine =
-        document.getElementById('practice') ||
-        document.querySelector('[data-practice-panel]') ||
-        window.BharatMapPractice;
-      if (!engine) {
-        const el = document.getElementById('status');
-        if (el) {
-          el.textContent =
-            'The quiz engine is not wired in this build — see docs/patches/agent-4-patch.md.';
-          el.hidden = false;
-          setTimeout(() => {
-            el.hidden = true;
-          }, 4200);
-        }
-      }
-    }, 900);
+    if (app.hooks.quizState) {
+      app.hooks.quizState(String(code));
+      return;
+    }
+    /* a shell without the practice hook: say so rather than look broken */
+    const el = document.getElementById('status');
+    if (el) {
+      el.textContent = 'Practice is not available in this build, so there is no drill to start.';
+      el.hidden = false;
+      setTimeout(() => {
+        el.hidden = true;
+      }, 4200);
+    }
+  });
+}
+
+/* ------------------------------------------------------------- border states */
+/* data/meta/borders.json already carries the shared length of every state pair,
+   computed from this atlas's own boundary file. It was used only by the Border
+   Inspector, so the one fact a state dossier most needs — who it touches, and
+   for how long — was three clicks away. */
+function borderCard(code) {
+  const rec = (app.borders && app.borders.states && app.borders.states[code]) || null;
+  if (!rec) return '';
+  const inner = (rec.neighbours || []).map(
+    (n) =>
+      '<button class="chip plain" data-goto="' + esc(n.name) + '">' + esc(n.name) +
+      '<span class="count">' + Math.round(n.km).toLocaleString('en-IN') + ' km</span></button>'
+  );
+  const countries = (rec.countries || []).map(
+    (c) =>
+      '<span class="chip plain">' + esc(c.name) +
+      '<span class="count">' + Math.round(c.km).toLocaleString('en-IN') + ' km</span></span>'
+  );
+  if (!inner.length && !countries.length) {
+    return studyCard({
+      title: 'Border states',
+      icon: 'i-lines',
+      tag: 'GS I — Geography',
+      body: '<p>No shared land border of 1 km or more with another state or country.</p>',
+    });
+  }
+  return studyCard({
+    title: 'Border states',
+    icon: 'i-lines',
+    tag: 'GS I — Geography',
+    body:
+      (inner.length
+        ? '<p class="layer-note">Shares a border with ' + inner.length +
+          (inner.length === 1 ? ' state or UT' : ' states and UTs') + '.</p>' +
+          '<div class="chips">' + inner.join('') + '</div>'
+        : '<p class="layer-note">No land border with another state or UT.</p>') +
+      (countries.length
+        ? '<p class="layer-note">International border</p><div class="chips">' + countries.join('') + '</div>'
+        : '') +
+      '<p class="foot-note">Lengths are the mapped border in this atlas, not Survey of India figures.</p>',
+  });
+}
+
+/* the constituent districts as an inspectable grid, with the count in the title */
+function districtGrid(name, chips) {
+  if (!chips.length) {
+    return studyCard({
+      title: 'Constituent districts',
+      icon: 'i-map',
+      body: '<p class="tab-note">No district file is listed for this state, so the grid cannot be drawn. ' +
+        'District boundaries live in <code>data/districts/</code>, one file per state.</p>',
+    });
+  }
+  return studyCard({
+    title: 'Constituent districts (' + chips.length + ') · click to inspect',
+    icon: 'i-map',
+    open: false,
+    body:
+      '<div class="district-grid">' +
+      chips.map((d) => '<button data-district="' + esc(d) + '">' + esc(d) + '</button>').join('') +
+      '</div>' +
+      '<p class="foot-note">Clicking a district zooms to it and opens its dossier; hovering one on the map ' +
+      'names it in the card at the bottom right.</p>',
   });
 }
 
@@ -411,16 +473,20 @@ export function openState(props) {
         : '',
     })}
 
-    ${rankingList(5)}
+    ${borderCard(code)}
 
     ${studyCard({
-      title: 'Districts — click to zoom',
-      icon: 'i-map',
-      body: `<div class="chips">${
-        chips.map((d) => `<button data-district="${esc(d)}">${esc(d)}</button>`).join('') ||
-        '<span class="chip plain">No district file listed</span>'
-      }</div>`,
+      title: 'Historical significance',
+      icon: 'i-landmark',
+      tag: 'GS I — History',
+      body: note.history
+        ? `<p>${esc(note.history)}</p>`
+        : '<p class="tab-note">No historical note for this state yet. Notes live in <code>data/notes/states-notes.json</code>.</p>',
     })}
+
+    ${rankingList(5)}
+
+    ${districtGrid(name, chips)}
 
     <div class="study-actions">
       <button id="back-india">Back to India</button>
@@ -533,6 +599,27 @@ export function openDistrict(props) {
     });
   }
   open();
+}
+
+/* --------------------------------------------------------- district hover card */
+/* A small card at the bottom right of the map, so a reader hovering a district
+   can see its name, its state and its code without leaving the pointer where it
+   is. It is built here because this module already owns the district notes. */
+export function showDistrictHover(props) {
+  const card = document.getElementById('district-hover');
+  if (!card) return;
+  if (!props || !props.district) {
+    card.hidden = true;
+    return;
+  }
+  const rec = (app.districtNotes || {})[String(props.dt_code || '')] || null;
+  const first = rec && rec.notes && rec.notes.length ? rec.notes[0] : '';
+  card.innerHTML =
+    '<span class="dh-name">' + esc(props.district) + '</span>' +
+    '<span class="dh-state">' + esc(props.st_nm || app.districtState || '') +
+    (props.dt_code ? ' · code ' + esc(props.dt_code) : '') + '</span>' +
+    (first ? '<span class="dh-note">' + esc(first) + '</span>' : '');
+  card.hidden = false;
 }
 
 /* ------------------------------------------------------------ a heritage pin */

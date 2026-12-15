@@ -6,6 +6,7 @@ import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-
 import { DATA, PALETTE, LABEL_FONT, INDIA_BOUNDS } from './config.js';
 import { app, getJSON, bboxOf, setStatus } from './state.js';
 import * as legend from './legend.js';
+import { showDistrictHover } from './study-panel.js';
 
 const pal = () => PALETTE[app.theme] || PALETTE.light;
 let eventsBound = false;
@@ -330,18 +331,14 @@ function addDistrictLayers() {
         });
       }
       const p = d.properties;
-      hoverPopup
-        .setLngLat(e.lngLat)
-        .setHTML(
-          '<strong>' + (p.district || 'District') + '</strong><br>' +
-          '<span style="opacity:.7">' + (p.st_nm || '') +
-          (p.dt_code ? ' · code ' + p.dt_code : '') + '</span>'
-        )
-        .addTo(m);
+      /* a fixed card at the bottom right rather than a popup under the pointer:
+         the pointer is busy reading the boundary, and a popup covers the
+         neighbouring districts the reader is comparing */
+      showDistrictHover(p);
     });
     m.on('mouseleave', 'districts-fill', () => {
       m.getCanvas().style.cursor = '';
-      if (hoverPopup) hoverPopup.remove();
+      showDistrictHover(null);
     });
     m.on('click', 'districts-fill', (e) => {
       const d = e.features && e.features[0];
@@ -471,10 +468,46 @@ export function applyVisibility() {
   set('ranges-label', app.layers.ranges);
   set('glaciers-fill', app.layers.glaciers);
   set('glaciers-line', app.layers.glaciers);
-  set('parks-fill', app.layers.parks);
-  set('parks-line', app.layers.parks);
+  /* national parks and wildlife sanctuaries share one source and one pair of
+     layers: two checkboxes, two filters, no second download */
+  const parksOn = Boolean(app.layers.parks || app.layers['national-parks'] || app.layers.sanctuaries);
+  set('parks-fill', parksOn);
+  set('parks-line', parksOn);
   set('ramsar-fill', app.layers.ramsar);
   set('ramsar-line', app.layers.ramsar);
+  set('cities-dot', app.layers.cities);
+  set('cities-label', app.layers.cities);
+  set('peaks-dot', app.layers.peaks);
+  set('peaks-label', app.layers.peaks);
+  set('physio-fill', app.layers.physiography);
+  set('physio-line', app.layers.physiography);
+  set('physio-label', app.layers.physiography);
+  set('maritime-fill', app.layers.maritime);
+  set('maritime-line', app.layers.maritime);
+  set('maritime-label', app.layers.maritime);
+  set('intl-border-line', app.layers['intl-borders']);
+  set('coast-line', app.layers.coastline);
+  parksFilter();
+}
+
+/* the category split: 'parks' is the whole source, the two newer keys are halves
+   of it. Nothing is fetched twice. */
+function parksFilter() {
+  const m = app.map;
+  if (!m || !m.getLayer('parks-fill')) return;
+  const np = Boolean(app.layers['national-parks']);
+  const wc = Boolean(app.layers.sanctuaries);
+  let filter = null;
+  if (np && !wc) filter = ['==', ['get', 'category'], 'National Park'];
+  else if (wc && !np) filter = ['!=', ['get', 'category'], 'National Park'];
+  ['parks-fill', 'parks-line'].forEach((id) => {
+    if (!m.getLayer(id)) return;
+    try {
+      m.setFilter(id, filter);
+    } catch (err) {
+      console.warn('parks filter', err);
+    }
+  });
 }
 
 export function setVisibility(key, on) {
@@ -566,6 +599,7 @@ export function applyPaints() {
     m.setPaintProperty('parks-fill', 'fill-color',
       ['case', ['==', ['get', 'category'], 'National Park'], P.parkFill, P.park]);
   }
+  parksFilter();
   if (m.getLayer('parks-line')) m.setPaintProperty('parks-line', 'line-color', P.park);
   if (m.getLayer('ramsar-fill')) m.setPaintProperty('ramsar-fill', 'fill-color', P.ramsar);
   if (m.getLayer('ramsar-line')) m.setPaintProperty('ramsar-line', 'line-color', P.ramsar);
@@ -720,6 +754,53 @@ function overlayGroups() {
       title: 'Capitals',
       classes: [{ color: P.special, label: 'State or UT capital' }],
       source: 'data/meta/capitals.json',
+    });
+  }
+  if (on('cities')) {
+    g.push({
+      title: 'Major cities',
+      classes: [{ color: P.accent, label: 'Urban agglomeration, 1 lakh and above' }],
+      source: 'Natural Earth 1:10m populated places',
+      note: 'The 100 largest Indian urban places in the file.',
+    });
+  }
+  if (on('peaks')) {
+    g.push({
+      title: 'Peaks',
+      classes: [{ color: P.range, label: 'Summit with a published elevation' }],
+      source: 'Natural Earth 1:10m; Wikipedia summit table',
+    });
+  }
+  if (on('physiography')) {
+    g.push({
+      title: 'Physiographic zones',
+      classes: [
+        { color: P.rangeFill, label: 'Plateau' },
+        { color: P.parkFill, label: 'Plain or delta' },
+        { color: P.special, label: 'Desert' },
+      ],
+      source: 'Natural Earth 1:10m geography regions',
+    });
+  }
+  if (on('maritime')) {
+    g.push({
+      title: 'Seas, gulfs & straits',
+      classes: [{ color: P.river, label: 'Named marine area around India' }],
+      source: 'Natural Earth 1:10m marine polygons',
+    });
+  }
+  if (on('intl-borders')) {
+    g.push({
+      title: 'International borders',
+      classes: [{ color: P.line, label: 'Land border, length in the popup' }],
+      source: 'Derived from this atlas’s outline and Natural Earth countries',
+    });
+  }
+  if (on('coastline')) {
+    g.push({
+      title: 'Coastline',
+      classes: [{ color: P.river, label: 'Coast of India' }],
+      source: 'Natural Earth 1:10m coastline',
     });
   }
   if (on('tropic') || on('ist') || on('graticule')) {
@@ -1153,6 +1234,246 @@ export async function ensureRamsar() {
   applyVisibility();
 }
 
+
+/* ------------------------------------------------- cities, peaks, zones */
+/* Six more overlays, all from open data and all lazy: data/themes/
+   major-cities, peaks, physiography-zones, maritime-zones,
+   international-borders and coastline, built by
+   scripts/build-parity-layers.py. Each is fetched the first time its
+   checkbox is ticked and kept for a rebuild after a style change. */
+
+function newOverlay(m, name, data) {
+  if (!m.getSource(name)) m.addSource(name, { type: 'geojson', data });
+}
+
+/* the 100 largest Indian urban places, Natural Earth 1:10m. */
+export async function ensureCities() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('cities', '/themes/major-cities.geojson');
+  const P = pal();
+  newOverlay(m, 'cities', data);
+  const before = beforeFirstSymbol(m);
+  if (!m.getLayer('cities-dot')) {
+    m.addLayer({
+      id: 'cities-dot', type: 'circle', source: 'cities',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 2.2, 6, 3.6, 9, 5.4],
+        'circle-color': P.accent,
+        'circle-stroke-color': P.halo,
+        'circle-stroke-width': 1.2,
+        'circle-opacity': 0.92,
+      },
+    }, before);
+  }
+  if (!m.getLayer('cities-label')) {
+    m.addLayer({
+      id: 'cities-label', type: 'symbol', source: 'cities',
+      minzoom: 4.4,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 4.4, 9.5 * app.labelScale, 8, 12 * app.labelScale],
+        'text-font': LABEL_FONT,
+        'text-offset': [0, 0.7],
+        'text-anchor': 'top',
+        'text-max-width': 7,
+        'text-allow-overlap': false,
+        'symbol-sort-key': 2,
+      },
+      paint: { 'text-color': P.label, 'text-halo-color': P.halo, 'text-halo-width': 1.3 },
+    }, before);
+  }
+  bindHover(m, 'cities-dot', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' +
+    [esc(p.state), p.pop ? Number(p.pop).toLocaleString('en-IN') + ' people (Natural Earth estimate)' : '']
+      .filter(Boolean).join(' · ') + '</span>');
+  applyVisibility();
+}
+
+/* summits with a published elevation. */
+export async function ensurePeaks() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('peaks', '/themes/peaks.geojson');
+  const P = pal();
+  newOverlay(m, 'peaks', data);
+  const before = beforeFirstSymbol(m);
+  if (!m.getLayer('peaks-dot')) {
+    m.addLayer({
+      id: 'peaks-dot', type: 'circle', source: 'peaks',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 2, 6, 3.2, 9, 4.6],
+        'circle-color': P.range,
+        'circle-stroke-color': P.halo,
+        'circle-stroke-width': 1.1,
+      },
+    }, before);
+  }
+  if (!m.getLayer('peaks-label')) {
+    m.addLayer({
+      id: 'peaks-label', type: 'symbol', source: 'peaks',
+      minzoom: 4.8,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 4.8, 9 * app.labelScale, 8, 11.5 * app.labelScale],
+        'text-font': LABEL_FONT,
+        'text-offset': [0, 0.7],
+        'text-anchor': 'top',
+        'text-max-width': 7,
+        'text-allow-overlap': false,
+        'symbol-sort-key': 5,
+      },
+      paint: { 'text-color': P.range, 'text-halo-color': P.halo, 'text-halo-width': 1.3 },
+    }, before);
+  }
+  bindHover(m, 'peaks-dot', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' +
+    [p.elev_m ? Number(p.elev_m).toLocaleString('en-IN') + ' m' : '', esc(p.range), esc(p.state)]
+      .filter(Boolean).join(' · ') + '</span>');
+  applyVisibility();
+}
+
+/* named plains, plateaus, deserts, deltas, coasts, valleys and wetlands. */
+export async function ensurePhysiography() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('physiography', '/themes/physiography-zones.geojson');
+  const P = pal();
+  newOverlay(m, 'physiography', data);
+  const before = m.getLayer('ranges-fill') ? 'ranges-fill' : beforeFirstSymbol(m);
+  if (!m.getLayer('physio-fill')) {
+    m.addLayer({
+      id: 'physio-fill', type: 'fill', source: 'physiography',
+      paint: {
+        'fill-color': ['match', ['get', 'kind'],
+          'plateau', P.rangeFill,
+          'plain', P.parkFill,
+          'delta', P.parkFill,
+          'desert', P.special,
+          'coast', P.ramsar,
+          'wetland', P.park,
+          'valley', P.glacier,
+          P.rangeFill],
+        'fill-opacity': 0.16,
+      },
+    }, before);
+  }
+  if (!m.getLayer('physio-line')) {
+    m.addLayer({
+      id: 'physio-line', type: 'line', source: 'physiography',
+      paint: { 'line-color': P.range, 'line-width': 1, 'line-opacity': 0.5, 'line-dasharray': [4, 2] },
+    }, before);
+  }
+  if (!m.getLayer('physio-label')) {
+    m.addLayer({
+      id: 'physio-label', type: 'symbol', source: 'physiography',
+      minzoom: 4,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 4, 8.5 * app.labelScale, 8, 11 * app.labelScale],
+        'text-font': LABEL_FONT,
+        'text-transform': 'uppercase',
+        'text-letter-spacing': 0.1,
+        'text-padding': 10,
+        'text-allow-overlap': false,
+        'symbol-sort-key': 6,
+      },
+      paint: { 'text-color': P.range, 'text-halo-color': P.halo, 'text-halo-width': 1.5 },
+    }, before);
+  }
+  bindHover(m, 'physio-fill', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' + esc(p.kind) + '</span>');
+  applyVisibility();
+}
+
+/* the seas, gulfs and straits that carry India's maritime questions. */
+export async function ensureMaritime() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('maritime', '/themes/maritime-zones.geojson');
+  const P = pal();
+  newOverlay(m, 'maritime', data);
+  /* under the land layers: a sea polygon must never cover a state */
+  const before = m.getLayer('states-fill') ? 'states-fill' : undefined;
+  if (!m.getLayer('maritime-fill')) {
+    m.addLayer({
+      id: 'maritime-fill', type: 'fill', source: 'maritime',
+      paint: {
+        'fill-color': ['match', ['get', 'kind'], 'strait', P.special, 'gulf', P.ramsar, P.river],
+        'fill-opacity': 0.12,
+      },
+    }, before);
+  }
+  if (!m.getLayer('maritime-line')) {
+    m.addLayer({
+      id: 'maritime-line', type: 'line', source: 'maritime',
+      paint: { 'line-color': P.river, 'line-width': 1, 'line-opacity': 0.55, 'line-dasharray': [5, 3] },
+    }, before);
+  }
+  if (!m.getLayer('maritime-label')) {
+    m.addLayer({
+      id: 'maritime-label', type: 'symbol', source: 'maritime',
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 3, 9 * app.labelScale, 7, 12 * app.labelScale],
+        'text-font': LABEL_FONT,
+        'text-transform': 'uppercase',
+        'text-letter-spacing': 0.14,
+        'text-padding': 12,
+        'text-allow-overlap': false,
+        'symbol-sort-key': 7,
+      },
+      paint: { 'text-color': P.riverLabel, 'text-halo-color': P.halo, 'text-halo-width': 1.6 },
+    }, before);
+  }
+  bindHover(m, 'maritime-fill', (p) =>
+    '<strong>' + esc(p.name) + '</strong><br><span style="opacity:.7">' + esc(p.kind) + '</span>');
+  applyVisibility();
+}
+
+/* the land border with each neighbour, with the mapped length in the popup. */
+export async function ensureIntlBorders() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('intlBorders', '/themes/international-borders.geojson');
+  const P = pal();
+  newOverlay(m, 'intl-borders', data);
+  if (!m.getLayer('intl-border-line')) {
+    m.addLayer({
+      id: 'intl-border-line', type: 'line', source: 'intl-borders',
+      layout: { 'line-cap': 'round' },
+      paint: {
+        'line-color': ['match', ['get', 'iso3'],
+          'PAK', '#b45309', 'CHN', '#b91c1c', 'NPL', '#7c3aed',
+          'BTN', '#15803d', 'BGD', '#0f766e', 'MMR', '#a16207', P.line],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 3, 2, 7, 3.4],
+        'line-opacity': 0.95,
+      },
+    });
+  }
+  bindHover(m, 'intl-border-line', (p) =>
+    '<strong>' + esc(p.neighbour) + ' border</strong><br><span style="opacity:.7">' +
+    (p.km ? Number(p.km).toLocaleString('en-IN') + ' km as mapped here' : '') + '</span>');
+  applyVisibility();
+}
+
+/* India's coastline, Natural Earth 1:10m. */
+export async function ensureCoastline() {
+  const m = app.map;
+  if (!m) return;
+  const data = await overlayData('coastline', '/themes/coastline.geojson');
+  const P = pal();
+  newOverlay(m, 'coast', data);
+  if (!m.getLayer('coast-line')) {
+    m.addLayer({
+      id: 'coast-line', type: 'line', source: 'coast',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': P.river, 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 1.4, 8, 2.6], 'line-opacity': 0.9 },
+    });
+  }
+  applyVisibility();
+}
+
 /* --------------------------------------------------- geographical relief */
 /* AWS Terrain Tiles (terrarium PNGs, no key) feed a hillshade plus real 3D
    terrain. Rivers come on with it: hypsometry alone is hard to read. */
@@ -1215,7 +1536,9 @@ export async function setRelief(on) {
 
 /* Leaving Explore must not leave its overlays on the map under another mode. */
 export function clearModeLayers() {
-  const keys = ['capitals', 'rivers', 'highways', 'ranges', 'glaciers', 'parks', 'ramsar', 'tropic', 'ist', 'graticule'];
+  const keys = ['capitals', 'rivers', 'highways', 'ranges', 'glaciers', 'parks', 'ramsar',
+    'national-parks', 'sanctuaries', 'cities', 'peaks', 'physiography', 'maritime',
+    'intl-borders', 'coastline', 'tropic', 'ist', 'graticule'];
   keys.forEach((k) => {
     app.layers[k] = false;
     const box = document.querySelector('[data-layer="' + k + '"]');
@@ -1243,6 +1566,12 @@ export function rebuild() {
   if (app.glaciers) ensureGlaciers().catch(() => {});
   if (app.parks) ensureParks().catch(() => {});
   if (app.ramsar) ensureRamsar().catch(() => {});
+  if (app.cities) ensureCities().catch(() => {});
+  if (app.peaks) ensurePeaks().catch(() => {});
+  if (app.physiography) ensurePhysiography().catch(() => {});
+  if (app.maritime) ensureMaritime().catch(() => {});
+  if (app.intlBorders) ensureIntlBorders().catch(() => {});
+  if (app.coastline) ensureCoastline().catch(() => {});
   if (app.relief) setRelief(true).catch(() => {});
   if (app.gridGeo) ensureGrid();
   if (app.selectedId !== null) {

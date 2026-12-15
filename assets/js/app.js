@@ -9,7 +9,7 @@ import * as world from './world.js';
 import * as thematic from './thematic.js';
 import * as router from './router.js';
 import { initSearch } from './search.js';
-import { initTools, toggleMeasure, toggleNotes, notesCanvas } from './tools.js';
+import { initTools, toggleMeasure, toggleNotes, notesCanvas, toggleBlankMap } from './tools.js';
 import * as sources from './sources.js';   /* PHASE-3: data & sources modal */
 import * as legend from './legend.js';     /* one legend card for every series */
 /* the drill engine is imported the first time Practice opens: a reader who
@@ -149,6 +149,9 @@ function loadAtlasData() {
     getJSON(DATA + '/india-states.geojson'),
     /* PHASE-2: optional — a missing file must not stop the map booting */
     getJSON(DATA + '/notes/districts-notes.json').catch(() => ({})),
+    /* the state border register: 48 KB, and the state dossier's border card
+       cannot be drawn without it */
+    getJSON(DATA + '/meta/borders.json').catch(() => null),
   ]);
 }
 
@@ -237,10 +240,11 @@ async function bootOnce() {
     try {
       /* the chrome is usable from here; only the boundaries are still coming */
       setStatus('Drawing boundaries…');
-      const [index, notes, indicators, statesGeo, districtNotes] = await dataPromise;
+      const [index, notes, indicators, statesGeo, districtNotes, borders] = await dataPromise;
       app.index = index;
       app.notes = notes;
       app.districtNotes = districtNotes || {};
+      app.borders = borders || null;
       app.indicators = indicators;
       layers.loadStates(statesGeo);
       await thematic.initCatalog();
@@ -273,8 +277,10 @@ async function bootOnce() {
     if (!app.ready) return;
     layers.rebuild();
     world.rebuild();
-    /* a theme change swaps the style, which brings every label back */
-    if (app.blank) applyBlankLabels(true);
+    /* a theme change swaps the style, which brings every label back. tools.js
+       listens for the same event and re-hides after this rebuild, so nothing is
+       re-applied twice from here. */
+    if (app.blank) setTimeout(() => { if (app.blank) toggleBlankMap(app.map, true); }, 0);
   });
 
   if (!wired) {
@@ -909,7 +915,15 @@ const ENSURERS = {
   ranges: () => layers.ensureRanges(),
   glaciers: () => layers.ensureGlaciers(),
   parks: () => layers.ensureParks(),
+  'national-parks': () => layers.ensureParks(),
+  sanctuaries: () => layers.ensureParks(),
   ramsar: () => layers.ensureRamsar(),
+  cities: () => layers.ensureCities(),
+  peaks: () => layers.ensurePeaks(),
+  physiography: () => layers.ensurePhysiography(),
+  maritime: () => layers.ensureMaritime(),
+  'intl-borders': () => layers.ensureIntlBorders(),
+  coastline: () => layers.ensureCoastline(),
 };
 
 async function ensureFor(keys) {
@@ -949,52 +963,26 @@ const esc = (s) =>
    style.css are switched off by the same media query. */
 
 /* ------------------------------------------------------------ blank map (B) */
-/* A blind-map pass needs the boundaries but none of the names. Symbol layers
-   are the only ones that carry text, so hiding them is the whole job — and
-   the ones already hidden by the user are left alone. */
-function applyBlankLabels(on) {
-  const map = app.map;
-  if (!map || typeof map.getStyle !== 'function' || !map.getStyle()) return;
-  const styleLayers = map.getStyle().layers || [];
-
-  if (on) {
-    app.blankHidden = [];
-    styleLayers.forEach((l) => {
-      if (l.type !== 'symbol') return;
-      try {
-        if (map.getLayoutProperty(l.id, 'visibility') === 'none') return;
-        app.blankHidden.push(l.id);
-        map.setLayoutProperty(l.id, 'visibility', 'none');
-      } catch (err) {
-        /* the layer went away between getStyle and setLayoutProperty */
-      }
-    });
-    return;
-  }
-
-  (app.blankHidden || []).forEach((id) => {
-    try {
-      map.setLayoutProperty(id, 'visibility', 'visible');
-    } catch (err) {
-      /* gone with the style it belonged to */
-    }
-  });
-  app.blankHidden = [];
-}
-
+/* A blind-map pass needs the boundaries but none of the names. There used to be
+   two implementations of this — one here that hid only symbol layers, and one in
+   tools.js that also hid every thematic fill — with two different button ids, so
+   the weaker one ran and the map kept its place names in a choropleth. tools.js
+   owns the behaviour now; this function owns the button, the status line and the
+   `app.blank` flag the shortcuts read. */
 function setBlankMap(on) {
-  app.blank = !!on;
-  document.body.classList.toggle('is-blank', app.blank);
-  const btn = document.getElementById('blank-toggle');
-  if (btn) {
-    btn.classList.toggle('is-active', app.blank);
-    btn.setAttribute('aria-pressed', String(app.blank));
-  }
-  applyBlankLabels(app.blank);
+  const now = toggleBlankMap(app.map, !!on);
+  app.blank = now;
+  document.body.classList.toggle('is-blank', now);
+  ['blank-toggle', 'btn-blank-map', 'opt-blank'].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.classList.toggle('is-active', now);
+    btn.setAttribute('aria-pressed', String(now));
+  });
 
   clearTimeout(app.blankTimer);
-  if (app.blank) {
-    setStatus('Blank map — labels hidden. Press B again to restore.');
+  if (now) {
+    setStatus('Blank map — every name and fill is hidden. Press B again to restore.');
     app.blankTimer = setTimeout(() => setStatus(''), 2800);
   } else {
     setStatus('');
@@ -1375,6 +1363,8 @@ async function loadUpscLayers() {
     if (note) note.textContent = 'The overlay module started but could not attach to the map. Reload to try again.';
     return;
   }
+  /* the group header's on/total count was worked out before these rows existed */
+  refreshGroupCounts();
 
   /* belt and braces: a row added after init is bound here. The module binds
      the rows itself, so this only covers rows the module never saw. */
@@ -1540,6 +1530,135 @@ function wireThematicMenu() {
   });
 }
 
+
+/* ------------------------------------------------- collapsible layer groups */
+/* The drawer carries twenty checkboxes across nine groups, which is more than a
+   phone screen and about a screen and a half on a laptop. Every group is now a
+   disclosure with a master switch and a live on/total count, and the choice of
+   which groups are open is remembered per browser — a reader who always wants
+   "Drainage & water bodies" open should not have to open it every visit. */
+const GROUPS_KEY = 'bharatmap.groups.closed';
+
+function closedGroups() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(GROUPS_KEY) || '[]');
+    return new Set(Array.isArray(raw) ? raw : []);
+  } catch (err) {
+    return new Set();
+  }
+}
+
+function saveClosedGroups(set) {
+  try {
+    localStorage.setItem(GROUPS_KEY, JSON.stringify([...set]));
+  } catch (err) {
+    /* private mode: the drawer still works, it just forgets */
+  }
+}
+
+/* every switch that counts as a layer, including the UPSC rows built at runtime */
+function groupBoxes(group) {
+  return [
+    ...group.querySelectorAll(
+      'input[type="checkbox"][data-layer], input[type="checkbox"][data-upsc-layer]'
+    ),
+  ];
+}
+
+function setGroupOpen(group, open, remember) {
+  const toggle = group.querySelector('.group-toggle');
+  const rows = group.querySelector('.group-rows');
+  if (!toggle || !rows) return;
+  group.classList.toggle('is-closed', !open);
+  toggle.setAttribute('aria-expanded', String(open));
+  rows.hidden = !open;
+  const key = group.dataset.group;
+  if (remember && key) {
+    const set = closedGroups();
+    if (open) set.delete(key);
+    else set.add(key);
+    saveClosedGroups(set);
+  }
+}
+
+/* the count is the point of the group header: "3/5" says three of this group's
+   five layers are on, which the group's own rows would take a scroll to work out */
+export function refreshGroupCounts() {
+  document.querySelectorAll('#layers .group').forEach((group) => {
+    const boxes = groupBoxes(group);
+    const count = group.querySelector('[data-count]');
+    const all = group.querySelector('[data-all]');
+    if (!boxes.length) {
+      if (count) count.textContent = '';
+      if (all) {
+        all.checked = false;
+        all.indeterminate = false;
+        all.disabled = true;
+      }
+      return;
+    }
+    const on = boxes.filter((b) => b.checked).length;
+    if (count) count.textContent = on + '/' + boxes.length;
+    if (all) {
+      all.disabled = false;
+      all.checked = on === boxes.length;
+      all.indeterminate = on > 0 && on < boxes.length;
+    }
+  });
+}
+
+function wireGroups() {
+  const closed = closedGroups();
+  document.querySelectorAll('#layers .group').forEach((group) => {
+    const key = group.dataset.group || '';
+    if (!group.querySelector('.group-toggle')) return;
+    setGroupOpen(group, !closed.has(key), false);
+
+    const toggle = group.querySelector('.group-toggle');
+    toggle.addEventListener('click', () => {
+      setGroupOpen(group, group.classList.contains('is-closed'), true);
+    });
+
+    /* the master switch walks the same rows the preset walker does, so a layer
+       that needs a file still gets its file */
+    const all = group.querySelector('[data-all]');
+    if (all) {
+      all.addEventListener('change', async () => {
+        const want = all.checked;
+        all.indeterminate = false;
+        for (const box of groupBoxes(group)) {
+          if (box.checked === want) continue;
+          box.checked = want;
+          box.dispatchEvent(new Event('change'));
+        }
+        refreshGroupCounts();
+      });
+    }
+  });
+
+  const master = document.getElementById('groups-toggle');
+  if (master) {
+    master.addEventListener('click', () => {
+      const anyOpen = [...document.querySelectorAll('#layers .group')].some(
+        (g) => g.querySelector('.group-toggle') && !g.classList.contains('is-closed')
+      );
+      const set = closedGroups();
+      document.querySelectorAll('#layers .group').forEach((group) => {
+        setGroupOpen(group, !anyOpen, false);
+        const key = group.dataset.group;
+        if (!key) return;
+        if (anyOpen) set.add(key);
+        else set.delete(key);
+      });
+      saveClosedGroups(set);
+      master.setAttribute('aria-expanded', String(!anyOpen));
+      master.title = anyOpen ? 'Expand every layer group' : 'Collapse every layer group';
+    });
+  }
+
+  refreshGroupCounts();
+}
+
 /* --------------------------------------------------- what is on right now */
 /* The drawer can carry twenty checkboxes across eight groups. A compact
    "On now" strip means a learner can see the current setup without scrolling,
@@ -1662,16 +1781,31 @@ function wireUI() {
          checkboxes, not only the shading */
       layers.renderLegend();
       syncLayerSummary();
+      refreshGroupCounts();
     });
   });
 
+  wireGroups();
+
   /* presets */
+  /* Every preset names every layer key, on or off, so picking one really does
+     leave the map in a known state rather than layering onto the last one. */
+  const OFF = {
+    capitals: false, cities: false, highways: false, rivers: false, ranges: false,
+    glaciers: false, peaks: false, physiography: false, maritime: false,
+    parks: false, 'national-parks': false, sanctuaries: false, ramsar: false,
+    'intl-borders': false, coastline: false,
+    tropic: false, ist: false, graticule: false,
+  };
+  const BASE = { states: true, 'state-labels': true, districts: true };
   const PRESETS = {
-    political: { states: true, 'state-labels': true, districts: true, capitals: true, highways: true, rivers: false, ranges: false, glaciers: false, parks: false, ramsar: false, tropic: false, ist: false, graticule: false },
-    physical: { states: true, 'state-labels': true, districts: true, capitals: false, highways: false, rivers: true, ranges: true, glaciers: true, parks: false, ramsar: false, tropic: true, ist: false, graticule: false },
-    ecology: { states: true, 'state-labels': true, districts: true, capitals: false, highways: false, rivers: true, ranges: false, glaciers: false, parks: true, ramsar: true, tropic: false, ist: false, graticule: false },
-    grids: { states: true, 'state-labels': true, districts: true, capitals: false, highways: false, rivers: false, ranges: false, glaciers: false, parks: false, ramsar: false, tropic: true, ist: true, graticule: true },
-    clear: { states: true, 'state-labels': false, districts: true, capitals: false, highways: false, rivers: false, ranges: false, glaciers: false, parks: false, ramsar: false, tropic: false, ist: false, graticule: false },
+    political: { ...BASE, ...OFF, capitals: true, cities: true },
+    physical: { ...BASE, ...OFF, ranges: true, glaciers: true, peaks: true, physiography: true, rivers: true, tropic: true },
+    ecology: { ...BASE, ...OFF, rivers: true, parks: true, 'national-parks': true, sanctuaries: true, ramsar: true },
+    wetlands: { ...BASE, ...OFF, ramsar: true },
+    borders: { ...BASE, ...OFF, highways: true, 'intl-borders': true, coastline: true },
+    grids: { ...BASE, ...OFF, tropic: true, ist: true, graticule: true },
+    clear: { ...BASE, ...OFF, 'state-labels': false },
   };
 
   document.querySelectorAll('[data-preset]').forEach((btn) => {
@@ -1692,7 +1826,7 @@ function wireUI() {
       }
       const preset = PRESETS[key];
       if (!preset) return;
-      if (key === 'clear') await toggleEveryUpscRow(false);
+      if (key === 'clear' || key === 'ecology' || key === 'physical') await toggleEveryUpscRow(false);
       await ensureFor(preset);
       if (preset.tropic || preset.ist || preset.graticule) layers.ensureGrid();
       Object.entries(preset).forEach(([k, v]) => {
@@ -1703,6 +1837,7 @@ function wireUI() {
       layers.applyVisibility();
       layers.renderLegend();
       syncLayerSummary();
+      refreshGroupCounts();
     });
   });
 
@@ -1721,8 +1856,9 @@ function wireUI() {
           if (hit) shown += 1;
         });
         group.hidden = shown === 0;
-        const count = group.querySelector('.count');
-        if (count) count.textContent = q ? '' : count.dataset.n || '';
+        /* a filtered group is opened: hiding the row inside a closed disclosure
+           would look like no match at all */
+        if (q && shown) setGroupOpen(group, true, false);
       });
     };
     filter.addEventListener('input', applyFilter);
@@ -1933,7 +2069,18 @@ function wireUI() {
   };
   app.hooks.setMode = (mode, opts = {}) => {
     if (opts.topic) practiceParams = { topic: opts.topic, type: '' };
+    if (opts.state) practiceParams = { state: String(opts.state) };
     return setMode(mode);
+  };
+  app.hooks.refreshLayerCounts = () => refreshGroupCounts();
+  app.hooks.ensureLayer = (keys) => ensureFor(keys);
+  app.hooks.quizState = (code) => {
+    if (!code) return;
+    /* the panel is inside the Layers drawer, so close it before the drill
+       takes the map, or the reader practises behind an open panel */
+    collapseDrawer('layers', true);
+    study.close();
+    app.hooks.setMode('practice', { state: String(code) });
   };
   app.hooks.link = () => { writeHash(); return router.link(); };
   app.hooks.hashChanged = writeHash;

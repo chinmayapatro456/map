@@ -295,6 +295,64 @@ function mapRow(m) {
 }
 
 /* one catalog panel: a filter box, then one accordion per group */
+
+/* ------------------------------------------------------- reference overlays */
+/* Maps+, Economy and History all paint over the same India layers, and a reader
+   comparing a choropleth with the rivers or the Tropic of Cancer had to leave
+   the drawer and open the Explore panel to switch them on. This strip does it
+   from inside whichever drawer is open. */
+const REF_OVERLAYS = [
+  { key: 'states', label: 'States', grid: false },
+  { key: 'rivers', label: 'Rivers', grid: false },
+  { key: 'capitals', label: 'Capitals', grid: false },
+  { key: 'tropic', label: 'Tropic 23.5° N', grid: true },
+  { key: 'ist', label: 'IST 82.5° E', grid: true },
+  { key: 'graticule', label: 'Lat/lon grid', grid: true },
+];
+
+function referenceBar() {
+  const on = (k) => Boolean(app.layers && app.layers[k]);
+  return (
+    '<div class="ref-overlays" role="group" aria-label="Reference overlays">' +
+    '<span class="ref-label">Reference</span>' +
+    REF_OVERLAYS.map(
+      (o) =>
+        '<button class="chip tiny' + (on(o.key) ? ' primary' : '') + '" data-ref="' + o.key +
+        '" aria-pressed="' + (on(o.key) ? 'true' : 'false') + '">' + esc(o.label) + '</button>'
+    ).join('') +
+    '</div>' +
+    '<p class="foot-note">Overlays draw on top of whichever map is painted; they are the same layers the Explore drawer owns.</p>'
+  );
+}
+
+function wireReferenceBar(box) {
+  if (!box) return;
+  box.querySelectorAll('[data-ref]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const key = btn.dataset.ref;
+      const want = !(app.layers && app.layers[key]);
+      const spec = REF_OVERLAYS.find((o) => o.key === key);
+      if (want && app.hooks.ensureLayer) {
+        try {
+          await app.hooks.ensureLayer({ [key]: true });
+        } catch (err) {
+          console.error('reference overlay', key, err);
+        }
+      }
+      layers.setVisibility(key, want);
+      if (spec && spec.grid) layers.ensureGrid();
+      /* the Explore drawer's own checkbox and the legend follow, so the two
+         places never disagree about what is on */
+      const drawerBox = document.querySelector('[data-layer="' + key + '"]');
+      if (drawerBox) drawerBox.checked = want;
+      if (app.hooks.refreshLayerCounts) app.hooks.refreshLayerCounts();
+      layers.renderLegend();
+      btn.classList.toggle('primary', want);
+      btn.setAttribute('aria-pressed', String(want));
+    });
+  });
+}
+
 export function renderCatalog(container, mode) {
   if (!container) return;
   const maps = mapsFor(mode);
@@ -318,7 +376,10 @@ export function renderCatalog(container, mode) {
           )
           .join('')
       : '<p class="foot-note">No maps in this mode yet.</p>') +
+    referenceBar() +
     '<p class="foot-note">Each map is a published state-level series; the source and year sit under the legend.</p>';
+
+  wireReferenceBar(container);
 
   const input = container.querySelector('.catalog-filter input');
   input.addEventListener('input', () => {
@@ -458,8 +519,11 @@ export function renderHistoryPanel(box) {
            </details>`
         : ''
     }
+    ${referenceBar()}
     <p class="foot-note">Pins come from published site coordinates; sites outside present-day India are drawn in grey.</p>
   `;
+
+  wireReferenceBar(box);
 
   box.querySelectorAll('[data-set]').forEach((chip) => {
     chip.addEventListener('click', () => {
