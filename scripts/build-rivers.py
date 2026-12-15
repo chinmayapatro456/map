@@ -31,9 +31,30 @@ SIMPLIFY = 0.004                       # ~400 m: keeps the shape of a river at c
 MIN_KM = 25                            # drop fragments shorter than this
 
 
+# Natural Earth's own spellings, corrected to the names an Indian syllabus uses.
+# The source transliterates and truncates: 'Mahäna Nadï' becomes 'Mahana Nadi' once the
+# diacritics are stripped, and several rivers carry a short local form ('Sapt' for the
+# Sapt Kosi, 'Mamas' for the Manas). Each entry below is a spelling fix only — the
+# geometry is untouched, so the line on the map is still Natural Earth's.
 ALIAS = {
     'Ganges': 'Ganga',
     'Ganges Delta': 'Ganga delta',
+    'Mahana Nadi': 'Mahanadi',
+    'Sapt': 'Kosi',
+    'Mamas': 'Manas',
+    'Luhit': 'Lohit',
+    'Kolidam': 'Kollidam',
+    'Penner': 'Pennar',
+}
+
+# Natural Earth leaves a handful of centre lines unnamed. Two of them inside India are
+# identifiable from their course alone (rise, course and mouth all match a published
+# river), so they are named here rather than drawn as anonymous lines. Keyed on the
+# first coordinate of the line, rounded to 0.01°, so a source update that moves the
+# geometry simply stops matching instead of mislabelling a different river.
+UNNAMED = {
+    '85.19,23.31': 'Subarnarekha',   # rises near Ranchi, mouth at the Bay of Bengal off Digha
+    '77.77,13.12': 'Ponnaiyar',      # rises in the Nandi Hills, mouth south of Puducherry
 }
 
 
@@ -137,10 +158,13 @@ def main():
             if km < MIN_KM:
                 dropped += 1
                 continue
+            name = clean_name(props.get('name_en') or props.get('name'))
+            if not name:
+                name = UNNAMED.get(f'{cleaned[0][0]:.2f},{cleaned[0][1]:.2f}')
             feats.append({
                 'type': 'Feature',
                 'properties': {
-                    'name': clean_name(props.get('name_en') or props.get('name')),
+                    'name': name,
                     'kind': props.get('featurecla'),
                     'rank': int(props.get('scalerank') or 0),
                     'length_km': round(km, 1),
@@ -176,6 +200,11 @@ def main():
         m['properties']['rank'] = min(m['properties']['rank'], f['properties']['rank'])
 
     feats = list(merged.values())
+    # Lines the source never named, and that the table above could not identify, are
+    # dropped: a line with no name draws no label, cannot be searched and cannot be
+    # asked about, so it is ink without information.
+    unnamed = sum(1 for f in feats if not f['properties']['name'])
+    feats = [f for f in feats if f['properties']['name']]
     feats.sort(key=lambda f: (f['properties']['rank'], -f['properties']['length_km']))
     out = {
         'type': 'FeatureCollection',
@@ -186,7 +215,8 @@ def main():
             'note': ('Clipped to the subcontinent window (60-99E, 5-40N) so the Indus, the Ganga '
                      'and the Brahmaputra appear from their sources, simplified to about 400 m. '
                      'length_km is the length of the drawn segment inside the window, not the '
-                     'whole river.'
+                     'whole river. Spellings follow the Indian syllabus name, not the source '
+                     'transliteration; unnamed centre lines are dropped.'
                      if extent == 'subcontinent' else
                      'Clipped to the India outline in data/india-states.geojson, simplified to about 400 m. '
                      'length_km is the length of the drawn segment inside India, not the whole river.'),
@@ -199,6 +229,7 @@ def main():
 
     named = sum(1 for f in feats if f['properties']['name'])
     print(f'{kept} segments kept, {dropped} fragments dropped (<{MIN_KM} km)')
+    print(f'{unnamed} unnamed lines dropped')
     print(f'{named} named segments')
     print('size:', round(os.path.getsize(path) / 1024), 'KB')
     top = sorted(feats, key=lambda f: -f['properties']['length_km'])[:8]

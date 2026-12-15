@@ -189,7 +189,8 @@ def main():
         qs = questions.get("questions", questions) if isinstance(questions, dict) else questions
         seen = set()
         bad = []
-        types = {"map-click", "identify-highlighted", "name-it", "locate-in-region"}
+        types = {"map-click", "identify-highlighted", "name-it", "locate-in-region",
+                 "order", "pairs"}
         for q in qs:
             qid = q.get("id")
             if not qid:
@@ -216,6 +217,28 @@ def main():
                     bad.append(f"{qid}: answer_code {code!r} does not resolve to a state, district, country or feature id")
             if q.get("pyq"):
                 bad.append(f"{qid}: carries a pyq tag — PYQ links must be verified against upsc.gov.in first")
+            # the two multi-feature types carry their own answer key
+            if q.get("type") == "order":
+                order = q.get("answer_order") or []
+                if len(order) < 2:
+                    bad.append(f"{qid}: order question without an answer_order of 2+ codes")
+                for c in order:
+                    if str(c) not in feature_ids and str(c) not in all_codes and str(c) not in set(st_codes):
+                        bad.append(f"{qid}: answer_order code {c!r} does not resolve")
+                opts = q.get("options") or []
+                if len(opts) != len(order):
+                    bad.append(f"{qid}: {len(opts)} options for an order of {len(order)}")
+            if q.get("type") == "pairs":
+                pairs = q.get("pairs") or []
+                if len(pairs) < 2:
+                    bad.append(f"{qid}: pairs question with {len(pairs)} pairs")
+                right = sum(1 for p in pairs if p.get("ok"))
+                if q.get("answer_count") != right:
+                    bad.append(f"{qid}: answer_count {q.get('answer_count')!r} but {right} pairs are marked ok")
+                for p in pairs:
+                    c = str(p.get("code"))
+                    if c not in feature_ids and c not in all_codes and c not in set(st_codes):
+                        bad.append(f"{qid}: pair code {c!r} does not resolve")
         if bad:
             for b in bad[:25]:
                 fail(b)

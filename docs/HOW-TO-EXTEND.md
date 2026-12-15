@@ -164,8 +164,9 @@ path with no stub back into the atlas. Add a view and you get all three by addin
 
 ## 7. Add questions to the drill engine
 
-Practice mode is `assets/js/practice.js` (the session) plus `assets/js/progress.js`
-(scores, accuracy by topic, the 1 / 3 / 7-day ladder). Adding a question is a data
+Practice mode is `assets/js/quiz.js` (the engine: deck, grading, progress) plus
+`assets/js/quiz-ui.js` (the panel, the map highlight, the timer). The Leitner ladder
+lives in `quiz.js` (`INTERVALS = [0, 1, 3, 7, 14]`). Adding a question is a data
 edit: append it to `data/meta/questions.json` and run `scripts/audit-data.py`, which
 checks the id is unique, the `answer_code` resolves against this build, and no answer
 is keyed on a name.
@@ -189,6 +190,14 @@ Key on `answer_code`, never on a name. The engine reads the code and scores it:
 | `map-click` | `country` | asked as a typed answer — the world atlas is a separate screen |
 | `identify-highlighted` | `state` | four state names from `choices` |
 | `name-it` | `capital` / `river` / `range` | typed, matched against `feature-ids.json` |
+| `order` | any level with codes | four features put in sequence; `answer_order` is the key and `options` is what is shown |
+| `pairs` | `state` / `park` / `ramsar` | count the correctly matched pairs; `pairs[].ok` is the key and `answer_count` must equal the number of `ok` entries |
+
+The two multi-feature types are checked by `scripts/audit-data.py` as well: an `order`
+must have an `answer_order` whose codes resolve and the same number of `options`, and a
+`pairs` question's `answer_count` must equal its `ok` flags. `scripts/build-questions-v2.py`
+generates both kinds from the shipped layers, so a rebuild of `capitals.json`,
+`parks.geojson` or `ramsar.geojson` is followed by a re-run of that script.
 
 `topic` is the first entry of `tags`, which is what the topic filter, the accuracy
 table and the deep link (`#/practice?topic=rivers`) all read. Write 30 questions

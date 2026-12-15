@@ -508,6 +508,10 @@ function renderPlay() {
     box.appendChild(target);
     box.appendChild(tray);
     answer.appendChild(box);
+  } else if (item.type === 'order') {
+    renderOrder(q, answer);
+  } else if (item.type === 'pairs') {
+    renderPairs(q, answer);
   } else if (item.type === 'blank-outline') {
     answer.appendChild(hint('Mark the place on the map from memory. Nothing is labelled.'));
     clearMark();
@@ -548,6 +552,105 @@ function hint(text) {
   return p;
 }
 
+/* Ordering: tap the names in the order asked for. A tapped name moves into the
+   numbered sequence above, and tapping it again puts it back. */
+function renderOrder(q, answer) {
+  clearMark();
+  const opts = (q.options || []).map((o) => ({
+    code: o.code,
+    name: o.label || (quiz.resolveFeature(q.level, o.code) || {}).name || o.code,
+  }));
+  const picked = [];
+  answer.appendChild(hint(q.hint || 'Tap the names in the order asked for, first at the top.'));
+  const seq = document.createElement('ol');
+  seq.className = 'quiz-order-seq';
+  const tray = document.createElement('div');
+  tray.className = 'quiz-options';
+  const check = document.createElement('button');
+  check.type = 'button';
+  check.className = 'chip primary';
+  check.textContent = 'Check the order';
+  check.disabled = true;
+
+  const paint = () => {
+    seq.innerHTML = '';
+    picked.forEach((code, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quiz-order-slot';
+      b.textContent = i + 1 + '. ' + (opts.find((o) => o.code === code) || {}).name;
+      b.addEventListener('click', () => {
+        if (!state.awaiting) return;
+        picked.splice(picked.indexOf(code), 1);
+        paint();
+      });
+      li.appendChild(b);
+      seq.appendChild(li);
+    });
+    tray.querySelectorAll('button').forEach((b) => {
+      b.disabled = !state.awaiting || picked.includes(b.dataset.code);
+    });
+    check.disabled = !state.awaiting || picked.length !== opts.length;
+  };
+
+  opts.forEach((o) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'quiz-option';
+    b.dataset.code = o.code;
+    b.textContent = o.name;
+    b.addEventListener('click', () => {
+      if (!state.awaiting || picked.includes(o.code)) return;
+      picked.push(o.code);
+      paint();
+    });
+    tray.appendChild(b);
+  });
+  check.addEventListener('click', () => {
+    if (!state.awaiting || picked.length !== opts.length) return;
+    check.disabled = true;
+    submit({ order: picked.slice() });
+  });
+
+  answer.appendChild(seq);
+  answer.appendChild(tray);
+  answer.appendChild(check);
+  paint();
+}
+
+/* "How many pairs are correctly matched?" — the UPSC statement question, answered
+   with a count and marked at +2 / −0.66. */
+function renderPairs(q, answer) {
+  clearMark();
+  const pairs = q.pairs || [];
+  answer.appendChild(hint('Count the pairs that are correctly matched.'));
+  const list = document.createElement('ol');
+  list.className = 'quiz-pair-list';
+  pairs.forEach((p) => {
+    const li = document.createElement('li');
+    li.textContent = p.label;
+    list.appendChild(li);
+  });
+  answer.appendChild(list);
+  const grid = document.createElement('div');
+  grid.className = 'quiz-options quiz-pair-count';
+  for (let n = 0; n <= pairs.length; n += 1) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'quiz-option';
+    b.textContent = n === 0 ? 'None' : n === 1 ? 'Only 1' : 'Only ' + n;
+    b.addEventListener('click', () => {
+      if (!state.awaiting) return;
+      grid.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+      b.classList.add(n === q.answer_count ? 'is-right' : 'is-wrong');
+      submit({ count: n });
+    });
+    grid.appendChild(b);
+  }
+  answer.appendChild(grid);
+}
+
 function showFeedback(res, item) {
   state.awaiting = false;
   stopTimer();
@@ -565,7 +668,7 @@ function showFeedback(res, item) {
     fb.appendChild(d);
   }
   const target = quiz.resolveFeature(q.level, q.answer_code);
-  if (!res.correct && target) {
+  if (!res.correct && target && item.type !== 'order' && item.type !== 'pairs') {
     const p = document.createElement('p');
     p.className = 'quiz-detail';
     p.textContent = 'Answer: ' + target.name;
@@ -578,6 +681,14 @@ function showFeedback(res, item) {
     p.className = 'quiz-explain';
     p.textContent = q.explain;
     fb.appendChild(p);
+  }
+  /* the mark this answer earned under UPSC marking, shown only where the
+     question is marked that way */
+  if (item.type === 'pairs') {
+    const mark = document.createElement('p');
+    mark.className = 'quiz-mark';
+    mark.textContent = (res.correct ? '+' + quiz.UPSC.right : quiz.UPSC.wrong.toFixed(2)) + ' marks';
+    fb.appendChild(mark);
   }
   $('quiz-next').hidden = false;
   $('quiz-skip').hidden = true;
@@ -729,6 +840,10 @@ function finishRound() {
     [s.best, 'best streak'],
     [s.avgMs ? (s.avgMs / 1000).toFixed(1) + 's' : '—', 'per question'],
   ];
+  /* a round that asked UPSC-marked questions also shows the paper score */
+  if ((round.answers || []).some((a) => a.type === 'pairs')) {
+    stats.push([(s.upsc > 0 ? '+' : '') + s.upsc, 'UPSC score (+2 / −0.66)']);
+  }
   stats.forEach(([big, small]) => {
     const d = document.createElement('div');
     d.className = 'quiz-stat';

@@ -179,6 +179,53 @@ def build_highways(src, land, simplify=0.012, min_km=8):
 # ----------------------------------------------------------------- ranges
 RANGE_CLASSES = {'Range/mtn', 'Plateau'}
 
+# Natural Earth writes its region names in the shorthand of a 1:10m label: 'Arvalli Ra.',
+# 'KARAKORAM RA.', 'Chota Nägpur Plateau', 'Central Bruhui Range'. These are the same
+# features with the spelling and casing an Indian syllabus uses. Keyed on the source
+# name so a source update that renames a region simply stops matching.
+RANGE_NAMES = {
+    'Arvalli Ra.': 'Aravalli Range',
+    'Central Bruhui Range': 'Central Brahui Range',
+    'Chota Nägpur Plateau': 'Chota Nagpur Plateau',
+    'KARAKORAM RA.': 'Karakoram Range',
+    'Kirthar Ra.': 'Kirthar Range',
+    'Paropamisus Ra.': 'Paropamisus Range',
+    'Salt Ra.': 'Salt Range',
+    'Sulaiman Ra.': 'Sulaiman Range',
+    'Siwalik Hills': 'Shivalik Hills',
+    'DECCAN PLATEAU': 'Deccan Plateau',
+    'EASTERN GHATS': 'Eastern Ghats',
+    'HIMALAYAS': 'Himalayas',
+    'HINDU KUSH': 'Hindu Kush',
+    'KUNLUN MOUNTAINS': 'Kunlun Mountains',
+    'PAMIRS': 'Pamir Mountains',
+    'PLATEAU OF TIBET': 'Plateau of Tibet',
+    'QUILIAN MOUNTAINS': 'Qilian Mountains',
+    'SHAN PLATEAU': 'Shan Plateau',
+    'TIAN SHAN': 'Tian Shan',
+    'ALTUN MTS.': 'Altun Mountains',
+    'WESTERN GHATS': 'Western Ghats',
+    'YUNGUI PLATEAU': 'Yungui Plateau',
+}
+
+
+def range_name(raw):
+    """Title-case a Natural Earth region name and expand its label shorthand."""
+    if not raw:
+        return 'Unnamed'
+    if raw in RANGE_NAMES:
+        return RANGE_NAMES[raw]
+    words = []
+    for w in raw.split():
+        if w in ('Ra.', 'RA.', 'Mts.', 'MTS.', 'Mt.', 'MTS'):
+            words.append('Range' if 'R' in w else 'Mountains')
+        elif w.isupper() and len(w) > 2:
+            words.append(w.title())
+        else:
+            words.append(w)
+    return ' '.join(words)
+
+
 
 def build_ranges(src, land, simplify=0.03):
     path = source(src, 'ne_10m_geography_regions_polys')
@@ -198,7 +245,7 @@ def build_ranges(src, land, simplify=0.03):
         feats.append({
             'type': 'Feature',
             'properties': {
-                'name': prop(p, 'name') or prop(p, 'label') or 'Unnamed',
+                'name': range_name(prop(p, 'name') or prop(p, 'label')),
                 'kind': 'Plateau' if prop(p, 'featurecla') == 'Plateau' else 'Range',
                 'rank': prop(p, 'scalerank'),
             },

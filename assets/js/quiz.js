@@ -45,7 +45,22 @@ export const MODES = {
   daily: { label: 'Daily 10', type: null, blurb: 'Ten questions, the same for everyone today.' },
   label: { label: 'Label the map', type: 'label-map', blurb: 'Drag and drop names onto highlighted map features.' },
   sketch: { label: 'Blank outline', type: 'blank-outline', blurb: 'Mark each place from memory, then reveal.' },
+  order: { label: 'Ordering', type: 'order', blurb: 'Put four features in order — north to south, or west to east.' },
+  pairs: { label: 'How many pairs', type: 'pairs', blurb: 'UPSC statement style: count the correctly matched pairs, +2 for a hit and −0.66 for a miss.' },
 };
+
+/* UPSC Prelims marking, as the commission publishes it: +2 for a right answer,
+   one-third of 2 off for a wrong one, nothing for a question left alone. */
+export const UPSC = { right: 2, wrong: -2 / 3 };
+
+export function upscScore(answers) {
+  let s = 0;
+  (answers || []).forEach((a) => {
+    if (a.skipped) return;
+    s += a.correct ? UPSC.right : UPSC.wrong;
+  });
+  return Math.round(s * 100) / 100;
+}
 
 /* A level's questions can only be served if its data is on the map. */
 const SOURCE_OF = {
@@ -479,6 +494,15 @@ export function isLevelReady(level) {
 export function available(q) {
   if (!q) return false;
   if (!isLevelReady(q.level)) return false;
+  /* a multi-feature question is servable only if every feature it names is on the map */
+  if (q.type === 'order') {
+    const order = q.answer_order || [];
+    return order.length > 1 && order.every((c) => !!resolveFeature(q.level, c));
+  }
+  if (q.type === 'pairs') {
+    const pairs = q.pairs || [];
+    return pairs.length > 1 && pairs.every((p) => !!resolveFeature(q.level, p.code));
+  }
   return !!resolveFeature(q.level, q.answer_code);
 }
 
@@ -530,7 +554,22 @@ export function buildDeck(opts = {}) {
 
   /* a mode that forces a type keeps only the questions that can be asked that
      way — identify and name-it need a highlighted feature, which every level
-     here has */
+     here has. Ordering and pair-counting questions are their own thing and are
+     kept only for their own mode. */
+  const forcedType = MODES[mode] && MODES[mode].type;
+  if (forcedType) {
+    pool = pool.filter((q) => {
+      const t = q.type || 'map-click';
+      if (t === 'order' || t === 'pairs') return t === forcedType;
+      return true;
+    });
+    /* ordering lives on one level (capitals) and pair-counting on three, so a
+       mode picked before its level would otherwise open an empty round. Fall back
+       to every question of that type rather than show nothing. */
+    if (!pool.length) {
+      pool = allQuestions().filter((q) => (q.type || '') === forcedType && available(q));
+    }
+  }
   if (opts.ids && opts.ids.length) {
     const want = new Set(opts.ids);
     pool = pool.filter((q) => want.has(q.id));
@@ -599,6 +638,30 @@ export function grade(q, value, type, toleranceKm = 75) {
     const ok = (best && norm(best) === nTarget) || nText === nTarget || aliasText === nTarget || nText === aliasTarget || aliasText === aliasTarget;
     return { correct: !!ok, detail: ok ? '' : best ? 'Closest was ' + best + '.' : '' };
   }
+  if (kind === 'order') {
+    const want = (q.answer_order || []).map(norm);
+    const got = ((value && value.order) || []).map(norm);
+    const ok = got.length === want.length && got.every((c, i) => c === want[i]);
+    let detail = '';
+    if (!ok) {
+      const names = (q.answer_order || [])
+        .map((c) => (resolveFeature(q.level, c) || {}).name || c)
+        .join(' → ');
+      detail = 'Right order: ' + names + '.';
+    }
+    return { correct: ok, detail };
+  }
+  if (kind === 'pairs') {
+    const want = Number(q.answer_count);
+    const got = Number(value && value.count);
+    const ok = got === want;
+    const flags = q.pairs || [];
+    const right = flags.filter((p) => p.ok).map((p) => p.label);
+    return {
+      correct: ok,
+      detail: ok ? '' : right.length ? 'Right: ' + right.join('; ') + '.' : 'None of them matched.',
+    };
+  }
   if (kind === 'blank-outline') {
     const target = resolveFeature(q.level, q.answer_code);
     if (!target || !value || !value.lngLat) return { correct: false, detail: '' };
@@ -649,7 +712,7 @@ export function answerQuestion(round, value, ms = 0, toleranceKm = 75) {
 
 /* Weakest first: wrong answers, then the slowest right ones. */
 export function roundSummary(round) {
-  if (!round) return { total: 0, correct: 0, accuracy: 0, avgMs: 0, best: 0, review: [] };
+  if (!round) return { total: 0, correct: 0, accuracy: 0, avgMs: 0, best: 0, upsc: 0, review: [] };
   const answers = round.answers.slice();
   const correct = answers.filter((a) => a.correct).length;
   const avgMs = answers.length ? Math.round(answers.reduce((s, a) => s + a.ms, 0) / answers.length) : 0;
@@ -666,6 +729,7 @@ export function roundSummary(round) {
     accuracy: answers.length ? Math.round((correct / answers.length) * 100) : 0,
     avgMs,
     best: round.best,
+    upsc: upscScore(answers),
     review,
   };
 }

@@ -62,7 +62,7 @@ settles it:
 * which states the Tropic of Cancer crosses → line-polygon intersection at 23.5°N;
 * which state a Ramsar site or park sits in → the layer's own attributes.
 
-255 of the 337 questions are derived. When a fact is not in a layer, write it as
+255 of the 337 hand-written questions are derived; the 106 generated ones (ordering and pair-counting) are derived from the layers by construction. When a fact is not in a layer, write it as
 `curated` and name the source — an Act, a ministry list, NCERT — in `source`.
 
 ## 4. District notes

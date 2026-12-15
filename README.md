@@ -23,8 +23,8 @@ This is an independent personal study project, not affiliated with that site.
 | 787 districts in 36 per-state files, loaded only when clicked, with a boundary-vintage badge | `data/districts/*.geojson` |
 | Study panel: capital, districts, mapped area, physiographic zone, drainage, forest, exam notes, heritage sites | `data/notes/states-notes.json` |
 | District study panel: notes keyed by `dt_code` for the 150 districts that host a capital, Ramsar site, park, UNESCO site, dam or GI product | `data/notes/districts-notes.json` |
-| **Question bank: 337 map-practice questions** (map-click, identify-highlighted, name-it) in the `HOW-TO-EXTEND` §7 schema, every answer keyed on a code | `data/meta/questions.json` |
-| **Practice mode**: a drill engine over the question bank — topic and type filters, map-click / four-choice / typed answering, keyboard answering, a session summary, accuracy by topic, a wrong-answer queue on a 1 / 3 / 7-day ladder, and deep links (`#/practice?topic=rivers&type=map-click`) | `assets/js/practice.js`, `assets/js/progress.js` |
+| **Question bank: 443 map-practice questions** (map-click, identify-highlighted, name-it, north–south / west–east ordering, and UPSC "how many pairs" items marked +2 / −0.66) in the `HOW-TO-EXTEND` §7 schema, every answer keyed on a code | `data/meta/questions.json` |
+| **Practice mode**: a drill engine over the question bank — topic and type filters, map-click / four-choice / typed / drag-to-label / blank-outline answering, north–south and west–east **ordering** drills, UPSC **"how many pairs"** items marked **+2 / −0.66**, keyboard answering, a session summary with a paper score, accuracy by topic, a wrong-answer queue on a 1 / 3 / 7 / 14-day ladder, and deep links (`#/practice?topic=rivers&type=map-click`) | `assets/js/quiz.js`, `assets/js/quiz-ui.js` |
 | **UPSC overlays**: passes, dams, tiger reserves, biosphere reserves (UNESCO MAB shaded separately), UNESCO sites, ports and waterways, places in news, and world physical — each with an exam note on hover and a per-row loading state | `assets/js/upsc-layers.js`, `data/themes/` |
 | State-PSC deep-dive packs for Odisha, Uttar Pradesh, Bihar, Maharashtra and Rajasthan | `data/notes/state-psc/<st_code>.json` |
 | **Data & sources modal**: per-layer source, licence, retrieval date, vintage, count basis and limitations | `data/meta/provenance.json`, `assets/js/sources.js` |
@@ -32,7 +32,7 @@ This is an independent personal study project, not affiliated with that site.
 | Instant search over 5,205 entries — states, districts, rivers, ranges, parks, Ramsar sites, heritage pins, countries, blocs, cities, peaks, physiographic zones, seas, passes, dams, ports and places in news — with filter chips and match counts | `assets/js/search.js` |
 | Data shading: districts per state, mapped area (choropleth + legend) | `data/meta/indicators.json` |
 | Capitals layer (42 points, including second/winter capitals) | `data/meta/capitals.json` |
-| Rivers layer: 89 rivers as one merged line per name, drawn across the **South Asian subcontinent** so the Indus, Ganga and Brahmaputra run from their sources, labels at two zoom bands, hover shows length inside the window | `data/themes/rivers.geojson` |
+| Rivers layer: 79 rivers as one merged line per name (unnamed centre lines dropped, spellings normalised to the syllabus name), drawn across the **South Asian subcontinent** so the Indus, Ganga and Brahmaputra run from their sources, labels at two zoom bands, hover shows length inside the window | `data/themes/rivers.geojson` |
 | National Highways layer: 8,105 MoRTH segments, hover shows name, state and length | `data/themes/highways.geojson` |
 | Ranges & plateaus (29 named, Himalaya to the Tibetan plateau), glaciers and icefields (344) | `data/themes/ranges.geojson`, `glaciers.geojson` |
 | National parks and wildlife sanctuaries (615 MoEFCC polygons of the 683 the ministry counts) behind **two switches**, one per category, so either half can be drawn on its own — hover for area and year notified | `data/themes/parks.geojson` |
@@ -113,7 +113,7 @@ map/
 │   │   ├── indicators.json       districts + mapped area, computed from geometry
 │   │   ├── capitals.json         42 capital points
 │   │   ├── search-index.json     823 search rows (36 states + 787 districts)
-│   │   ├── questions.json        337 questions, answers keyed on codes
+│   │   ├── questions.json        443 questions, answers keyed on codes
 │   │   ├── feature-ids.json      780 stable ids for rivers, ranges, parks, wetlands, capitals
 │   │   ├── district-codes.json   the dt_code registry (787 entries)
 │   │   └── provenance.json       per-layer source, licence, vintage, count basis, limitations

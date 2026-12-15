@@ -315,3 +315,23 @@
   position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 60;
   display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px;
 }
+
+/* ---- ordering and pair-counting questions (UPSC drill types) ---------------- */
+.quiz-order-seq {
+  list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-direction: column; gap: 4px;
+  counter-reset: none;
+}
+.quiz-order-slot {
+  width: 100%; text-align: left; padding: 7px 11px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--accent, #9a5b18); background: rgba(154, 91, 24, 0.08);
+  color: inherit; font-size: 13px; font-weight: 600;
+}
+.quiz-order-slot:hover { background: rgba(154, 91, 24, 0.16); }
+.quiz-pair-list {
+  margin: 0 0 10px; padding-left: 20px; font-size: 13px; line-height: 1.5;
+}
+.quiz-pair-count { grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); }
+.quiz-mark {
+  margin: 6px 0 0; font-weight: 700; font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}

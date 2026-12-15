@@ -16,6 +16,8 @@ Open it with the **Practice** button in the header (or `#/quiz` on the end of th
 | **Timed 60s** | As many as you can in a minute; the deck is weakest-first | any |
 | **Daily 10** | Ten questions, seeded by the date, so two people on the same day get the same ten | any |
 | **Blank outline** | Labels and fills are hidden; mark each place from memory, then reveal | `blank-outline` |
+| **Ordering** | Four capitals, put in order north→south or west→east, using their own coordinates | `order` |
+| **How many pairs** | UPSC statement style: count the correctly matched state–capital, park–state, wetland–state or heritage–state pairs | `pairs` |
 
 Levels: state/UT, district, river, range/plateau, park/sanctuary, Ramsar wetland,
 national highway, capital, world country. Only the levels whose data is loaded can
@@ -28,6 +30,15 @@ Feedback is immediate: the map shows the right answer, the `explain` text is
 printed under it, and a wrong answer goes back on a retry queue that the end-of-round
 review puts first. Scores are accuracy, streak and time per question.
 
+## UPSC marking
+
+A `pairs` question is marked the way the commission marks a Prelims question: **+2**
+for the right count, **−0.66** (one-third of 2) for a wrong one, nothing for a question
+left alone. The mark appears under the feedback, and a round that asked any of these
+adds a `UPSC score (+2 / −0.66)` stat to the scorecard. `quiz.js` exports the constants
+(`UPSC`) and the scorer (`upscScore`) so the number in the panel and the number in any
+later report come from one place.
+
 ## Files
 
 | File | Job |
@@ -36,6 +47,7 @@ review puts first. Scores are accuracy, streak and time per question.
 | `assets/js/quiz-ui.js` | the panel, the map highlight, the click capture, the round timer |
 | `assets/css/quiz.css` | the panel and the mobile bottom-sheet layout |
 | `data/meta/questions.seed.json` | 48 verified questions (the roadmap's "write 30 first" rule) |
+| `scripts/build-questions-v2.py` | generates the ordering and pair-counting questions from the shipped data (ids q338 onwards) |
 | `docs/QUIZ.md` | this page |
 
 Shared files got small, commented additions only: `index.html` (the panel and two

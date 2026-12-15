@@ -185,12 +185,6 @@
   "state": "Bihar",
   "st_code": "10"
  },
- "cap:port-blair": {
-  "layer": "capitals",
-  "name": "Port Blair",
-  "state": "Andaman and Nicobar Islands",
-  "st_code": "35"
- },
  "cap:puducherry": {
   "layer": "capitals",
   "name": "Puducherry",
@@ -226,6 +220,12 @@
   "name": "Silvassa",
   "state": "Dadra and Nagar Haveli and Daman and Diu",
   "st_code": "26"
+ },
+ "cap:sri-vijaya-puram": {
+  "layer": "capitals",
+  "name": "Sri Vijaya Puram",
+  "state": "Andaman and Nicobar Islands",
+  "st_code": "35"
  },
  "cap:srinagar-summer": {
   "layer": "capitals",
@@ -3654,6 +3654,11 @@
   "name": "Yashwant Sagar",
   "state": "Madhya Pradesh"
  },
+ "riv:amu-darya": {
+  "layer": "rivers",
+  "name": "Amu  Darya",
+  "state": null
+ },
  "riv:balak": {
   "layer": "rivers",
   "name": "Balak",
@@ -3679,6 +3684,11 @@
   "name": "Bhima",
   "state": null
  },
+ "riv:bogcang": {
+  "layer": "rivers",
+  "name": "Bogcang",
+  "state": null
+ },
  "riv:brahmani": {
   "layer": "rivers",
   "name": "Brahmani",
@@ -3687,6 +3697,11 @@
  "riv:brahmaputra": {
   "layer": "rivers",
   "name": "Brahmaputra",
+  "state": null
+ },
+ "riv:buh": {
+  "layer": "rivers",
+  "name": "Buh",
   "state": null
  },
  "riv:cauvery": {
@@ -3702,6 +3717,21 @@
  "riv:chenab": {
   "layer": "rivers",
   "name": "Chenab",
+  "state": null
+ },
+ "riv:chindwin": {
+  "layer": "rivers",
+  "name": "Chindwin",
+  "state": null
+ },
+ "riv:dam": {
+  "layer": "rivers",
+  "name": "Dam",
+  "state": null
+ },
+ "riv:damqogkanbab": {
+  "layer": "rivers",
+  "name": "Damqogkanbab",
   "state": null
  },
  "riv:dihang": {
@@ -3729,6 +3759,21 @@
   "name": "Godavari",
   "state": null
  },
+ "riv:harirud": {
+  "layer": "rivers",
+  "name": "Harirud",
+  "state": null
+ },
+ "riv:helmand": {
+  "layer": "rivers",
+  "name": "Helmand",
+  "state": null
+ },
+ "riv:huang": {
+  "layer": "rivers",
+  "name": "Huang",
+  "state": null
+ },
  "riv:indravati": {
   "layer": "rivers",
   "name": "Indravati",
@@ -3737,6 +3782,16 @@
  "riv:indus": {
   "layer": "rivers",
   "name": "Indus",
+  "state": null
+ },
+ "riv:irrawaddy": {
+  "layer": "rivers",
+  "name": "Irrawaddy",
+  "state": null
+ },
+ "riv:irrawaddy-delta": {
+  "layer": "rivers",
+  "name": "Irrawaddy Delta",
   "state": null
  },
  "riv:jhelum": {
@@ -3749,9 +3804,14 @@
   "name": "Kaladan",
   "state": null
  },
- "riv:kolidam": {
+ "riv:kollidam": {
   "layer": "rivers",
-  "name": "Kolidam",
+  "name": "Kollidam",
+  "state": null
+ },
+ "riv:kosi": {
+  "layer": "rivers",
+  "name": "Kosi",
   "state": null
  },
  "riv:krishna": {
@@ -3759,14 +3819,24 @@
   "name": "Krishna",
   "state": null
  },
- "riv:luhit": {
+ "riv:lohit": {
   "layer": "rivers",
-  "name": "Luhit",
+  "name": "Lohit",
   "state": null
  },
- "riv:mahana-nadi": {
+ "riv:mae-klong": {
   "layer": "rivers",
-  "name": "Mahana Nadi",
+  "name": "Mae Klong",
+  "state": null
+ },
+ "riv:mahanadi": {
+  "layer": "rivers",
+  "name": "Mahanadi",
+  "state": null
+ },
+ "riv:mahaweli": {
+  "layer": "rivers",
+  "name": "Mahaweli",
   "state": null
  },
  "riv:mahi": {
@@ -3774,9 +3844,24 @@
   "name": "Mahi",
   "state": null
  },
- "riv:mamas": {
+ "riv:manas": {
   "layer": "rivers",
-  "name": "Mamas",
+  "name": "Manas",
+  "state": null
+ },
+ "riv:mekong": {
+  "layer": "rivers",
+  "name": "Mekong",
+  "state": null
+ },
+ "riv:mytinge": {
+  "layer": "rivers",
+  "name": "Mytinge",
+  "state": null
+ },
+ "riv:mytitha": {
+  "layer": "rivers",
+  "name": "Mytitha",
   "state": null
  },
  "riv:narmada": {
@@ -3784,9 +3869,29 @@
   "name": "Narmada",
   "state": null
  },
+ "riv:nmai": {
+  "layer": "rivers",
+  "name": "Nmai",
+  "state": null
+ },
+ "riv:nu": {
+  "layer": "rivers",
+  "name": "Nu",
+  "state": null
+ },
  "riv:palar": {
   "layer": "rivers",
   "name": "Palar",
+  "state": null
+ },
+ "riv:pamir": {
+  "layer": "rivers",
+  "name": "Pamir",
+  "state": null
+ },
+ "riv:panj": {
+  "layer": "rivers",
+  "name": "Panj",
   "state": null
  },
  "riv:parbati": {
@@ -3794,9 +3899,29 @@
   "name": "Parbati",
   "state": null
  },
- "riv:penner": {
+ "riv:pennar": {
   "layer": "rivers",
-  "name": "Penner",
+  "name": "Pennar",
+  "state": null
+ },
+ "riv:ping": {
+  "layer": "rivers",
+  "name": "Ping",
+  "state": null
+ },
+ "riv:ponnaiyar": {
+  "layer": "rivers",
+  "name": "Ponnaiyar",
+  "state": null
+ },
+ "riv:qarqan": {
+  "layer": "rivers",
+  "name": "Qarqan",
+  "state": null
+ },
+ "riv:qumar": {
+  "layer": "rivers",
+  "name": "Qumar",
   "state": null
  },
  "riv:ravi": {
@@ -3804,19 +3929,34 @@
   "name": "Ravi",
   "state": null
  },
+ "riv:salween": {
+  "layer": "rivers",
+  "name": "Salween",
+  "state": null
+ },
  "riv:sankh": {
   "layer": "rivers",
   "name": "Sankh",
   "state": null
  },
- "riv:sapt": {
+ "riv:shiquan": {
   "layer": "rivers",
-  "name": "Sapt",
+  "name": "Shiquan",
+  "state": null
+ },
+ "riv:sittong": {
+  "layer": "rivers",
+  "name": "Sittong",
   "state": null
  },
  "riv:son": {
   "layer": "rivers",
   "name": "Son",
+  "state": null
+ },
+ "riv:subarnarekha": {
+  "layer": "rivers",
+  "name": "Subarnarekha",
   "state": null
  },
  "riv:sutlej": {
@@ -3839,9 +3979,19 @@
   "name": "Tista",
   "state": null
  },
+ "riv:tongtian": {
+  "layer": "rivers",
+  "name": "Tongtian",
+  "state": null
+ },
  "riv:tungabhadra": {
   "layer": "rivers",
   "name": "Tungabhadra",
+  "state": null
+ },
+ "riv:tuotuo": {
+  "layer": "rivers",
+  "name": "Tuotuo",
   "state": null
  },
  "riv:wainganga": {
@@ -3849,14 +3999,79 @@
   "name": "Wainganga",
   "state": null
  },
+ "riv:yalong": {
+  "layer": "rivers",
+  "name": "Yalong",
+  "state": null
+ },
  "riv:yamuna": {
   "layer": "rivers",
   "name": "Yamuna",
   "state": null
  },
- "rng:arvalli-ra": {
+ "riv:yangtze": {
+  "layer": "rivers",
+  "name": "Yangtze",
+  "state": null
+ },
+ "riv:yarkant": {
+  "layer": "rivers",
+  "name": "Yarkant",
+  "state": null
+ },
+ "riv:yurungkax": {
+  "layer": "rivers",
+  "name": "Yurungkax",
+  "state": null
+ },
+ "riv:za": {
+  "layer": "rivers",
+  "name": "Za",
+  "state": null
+ },
+ "riv:za-gya": {
+  "layer": "rivers",
+  "name": "Za’gya",
+  "state": null
+ },
+ "riv:zarafshon": {
+  "layer": "rivers",
+  "name": "Zarafshon",
+  "state": null
+ },
+ "riv:zayu": {
+  "layer": "rivers",
+  "name": "Zayu",
+  "state": null
+ },
+ "riv:zi": {
+  "layer": "rivers",
+  "name": "Zi",
+  "state": null
+ },
+ "rng:altun-mountains": {
   "layer": "ranges",
-  "name": "Arvalli Ra.",
+  "name": "Altun Mountains",
+  "state": null
+ },
+ "rng:arakan-yoma": {
+  "layer": "ranges",
+  "name": "Arakan Yoma",
+  "state": null
+ },
+ "rng:aravalli-range": {
+  "layer": "ranges",
+  "name": "Aravalli Range",
+  "state": null
+ },
+ "rng:central-brahui-range": {
+  "layer": "ranges",
+  "name": "Central Brahui Range",
+  "state": null
+ },
+ "rng:central-makran": {
+  "layer": "ranges",
+  "name": "Central Makran",
   "state": null
  },
  "rng:chin-hills": {
@@ -3864,34 +4079,34 @@
   "name": "Chin Hills",
   "state": null
  },
- "rng:chota-n-gpur-plateau": {
+ "rng:chota-nagpur-plateau": {
   "layer": "ranges",
-  "name": "Chota Nägpur Plateau",
+  "name": "Chota Nagpur Plateau",
   "state": null
  },
  "rng:deccan-plateau": {
   "layer": "ranges",
-  "name": "DECCAN PLATEAU",
+  "name": "Deccan Plateau",
   "state": null
  },
  "rng:eastern-ghats": {
   "layer": "ranges",
-  "name": "EASTERN GHATS",
+  "name": "Eastern Ghats",
   "state": null
  },
  "rng:himalayas": {
   "layer": "ranges",
-  "name": "HIMALAYAS",
+  "name": "Himalayas",
   "state": null
  },
  "rng:hindu-kush": {
   "layer": "ranges",
-  "name": "HINDU KUSH",
+  "name": "Hindu Kush",
   "state": null
  },
- "rng:karakoram-ra": {
+ "rng:karakoram-range": {
   "layer": "ranges",
-  "name": "KARAKORAM RA.",
+  "name": "Karakoram Range",
   "state": null
  },
  "rng:khasi-hills": {
@@ -3899,19 +4114,44 @@
   "name": "Khasi Hills",
   "state": null
  },
+ "rng:kirthar-range": {
+  "layer": "ranges",
+  "name": "Kirthar Range",
+  "state": null
+ },
+ "rng:kunlun-mountains": {
+  "layer": "ranges",
+  "name": "Kunlun Mountains",
+  "state": null
+ },
  "rng:naga-hills": {
   "layer": "ranges",
   "name": "Naga Hills",
   "state": null
  },
- "rng:plateau-of-tibet": {
+ "rng:pamir-mountains": {
   "layer": "ranges",
-  "name": "PLATEAU OF TIBET",
+  "name": "Pamir Mountains",
   "state": null
  },
- "rng:salt-ra": {
+ "rng:paropamisus-range": {
   "layer": "ranges",
-  "name": "Salt Ra.",
+  "name": "Paropamisus Range",
+  "state": null
+ },
+ "rng:plateau-of-tibet": {
+  "layer": "ranges",
+  "name": "Plateau of Tibet",
+  "state": null
+ },
+ "rng:qilian-mountains": {
+  "layer": "ranges",
+  "name": "Qilian Mountains",
+  "state": null
+ },
+ "rng:salt-range": {
+  "layer": "ranges",
+  "name": "Salt Range",
   "state": null
  },
  "rng:satpura-range": {
@@ -3919,14 +4159,24 @@
   "name": "Satpura Range",
   "state": null
  },
- "rng:siwalik-hills": {
+ "rng:shan-plateau": {
   "layer": "ranges",
-  "name": "Siwalik Hills",
+  "name": "Shan Plateau",
+  "state": null
+ },
+ "rng:shivalik-hills": {
+  "layer": "ranges",
+  "name": "Shivalik Hills",
   "state": null
  },
  "rng:southern-ghats": {
   "layer": "ranges",
   "name": "Southern Ghats",
+  "state": null
+ },
+ "rng:sulaiman-range": {
+  "layer": "ranges",
+  "name": "Sulaiman Range",
   "state": null
  },
  "rng:vindhya-range": {
@@ -3936,7 +4186,12 @@
  },
  "rng:western-ghats": {
   "layer": "ranges",
-  "name": "WESTERN GHATS",
+  "name": "Western Ghats",
+  "state": null
+ },
+ "rng:yungui-plateau": {
+  "layer": "ranges",
+  "name": "Yungui Plateau",
   "state": null
  }
 }

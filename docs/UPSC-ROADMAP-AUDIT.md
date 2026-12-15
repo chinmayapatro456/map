@@ -18,7 +18,7 @@ built from real, licensable data.
 
 **Roughly a third of the roadmap is already built, and the document understates it.**
 The atlas is not a layer collection waiting to be started; it is a working atlas with
-17,755 mapped features, a 5,205-entry search index, 337 practice questions, a study
+17,755 mapped features, a 5,205-entry search index, 443 practice questions, a study
 dossier for all 36 states and UTs, a blank-map challenge, an outline-map exporter and
 a 58-layer provenance register.
 
@@ -218,7 +218,7 @@ Two things need doing, and neither is a rebuild:
 | Roadmap feature | Status | Evidence |
 |---|---|---|
 | Blank Map Challenge | **Shipped** | `tools.js` — `toggleBlankMap`, `peekBlank`, `blankMapOn`. |
-| Map practice and quizzes | **Shipped** | `practice.js` + `progress.js` + 337 questions keyed on codes, with a 1/3/7-day wrong-answer ladder. |
+| Map practice and quizzes | **Shipped** | `quiz.js` + `quiz-ui.js` + 443 questions keyed on codes, with a 0/1/3/7/14-day review ladder, ordering and pair-counting drills, and UPSC +2 / −0.66 marking. |
 | Downloadable maps | **Shipped** | `export.js` (`png`, `resultCard`) and `tools.js` (`exportOutlineMap`). |
 | Layer stacking | **Shipped** | 29 India toggles, 7 world toggles, plus `thematic.js` presets. |
 | Layer comparison (two layers side by side) | **Partial** | Layers can be stacked; there is no compare view. |
