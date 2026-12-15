@@ -1741,6 +1741,18 @@ function wireGroups() {
       setGroupOpen(group, group.classList.contains('is-closed'), true);
     });
 
+    /* the ⓘ beside the group name is the only way to the prose about that
+       group: the switches above it stay a list of switches */
+    const info = group.querySelector('.group-info');
+    const infoNotes = info ? document.getElementById(info.getAttribute('aria-controls')) : null;
+    if (info && infoNotes) {
+      info.addEventListener('click', () => {
+        const open = infoNotes.hidden;
+        infoNotes.hidden = !open;
+        info.setAttribute('aria-expanded', String(open));
+      });
+    }
+
     /* the master switch walks the same rows the preset walker does, so a layer
        that needs a file still gets its file */
     const all = group.querySelector('[data-all]');
@@ -2016,6 +2028,16 @@ function wireUI() {
           if (hit) shown += 1;
         });
         group.hidden = shown === 0;
+        /* a filter is a hunt for a switch, not for the prose: close any open
+           note so the matches sit next to each other */
+        if (q) {
+          const info = group.querySelector('.group-info');
+          const notes = info && document.getElementById(info.getAttribute('aria-controls'));
+          if (notes && !notes.hidden) {
+            notes.hidden = true;
+            info.setAttribute('aria-expanded', 'false');
+          }
+        }
         /* a filtered group is opened: hiding the row inside a closed disclosure
            would look like no match at all */
         if (q && shown) setGroupOpen(group, true, false);

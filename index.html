@@ -43,6 +43,7 @@
   <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4.2-1L20 7.2a1.6 1.6 0 0 0 0-2.3l-1-1a1.6 1.6 0 0 0-2.3 0L5 15.8 4 20Z"/><path d="m14.6 6 3.4 3.4"/></symbol>
   <symbol id="i-ellipsis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.4a2.5 2.5 0 1 1 4 2c-.9.7-1.6 1.2-1.6 2.4"/><circle cx="12" cy="16.9" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.1v5.3"/><path d="M12 7.7v.1"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9.6 13.6 4.8-3.2M9.6 10.4l4.8 3.2"/><circle cx="17.6" cy="6.6" r="2.4"/><circle cx="6.6" cy="12" r="2.4"/><circle cx="17.6" cy="17.4" r="2.4"/></symbol>
   <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></symbol>
   <symbol id="i-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 20v-5h5M15 4v5h5M9 20v-5H4"/></symbol>
@@ -266,6 +267,9 @@
           <span class="count" data-count></span>
           <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
         </button>
+        <button class="group-info" type="button" aria-expanded="false" aria-controls="notes-political" title="About these layers" aria-label="About these layers">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        </button>
         <label class="group-all" title="Turn every layer in this group on or off">
           <input type="checkbox" data-all="political" aria-label="All layers in Political geography" />
           <span>All</span>
@@ -278,6 +282,10 @@
         <label class="row"><input type="checkbox" data-layer="capitals" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Capitals</span><span class="tag">42</span></label>
         <label class="row"><input type="checkbox" data-layer="cities" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Major cities</span><span class="tag">100</span></label>
         <label class="row"><input type="checkbox" data-layer="urban-areas" /><i class="sw sw-park" aria-hidden="true"></i><span class="row-name">Urban areas (built-up)</span><span class="tag">671</span></label>
+        <div class="group-notes" id="notes-political" hidden>
+          <p class="layer-note">Capitals include second and winter capitals. Major cities are the 100 largest urban places in Natural Earth 1:10m — an agglomeration estimate, not a Census count.</p>
+        </div>
+      </div>
     </section>
 
 
@@ -289,6 +297,9 @@
           <span class="count" data-count></span>
           <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
         </button>
+        <button class="group-info" type="button" aria-expanded="false" aria-controls="notes-physical" title="About these layers" aria-label="About these layers">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        </button>
         <label class="group-all" title="Turn every layer in this group on or off">
           <input type="checkbox" data-all="physical" aria-label="All layers in Physical geography" />
           <span>All</span>
@@ -298,6 +309,10 @@
         <label class="row"><input type="checkbox" data-layer="ranges" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Ranges &amp; plateaus</span><span class="tag">29</span></label>
         <label class="row"><input type="checkbox" data-layer="glaciers" /><i class="sw sw-glacier" aria-hidden="true"></i><span class="row-name">Glaciers &amp; icefields</span><span class="tag">344</span></label>
         <label class="row"><input type="checkbox" data-layer="peaks" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Peaks with an elevation</span><span class="tag">88</span></label>
+        <div class="group-notes" id="notes-physical" hidden>
+          <p class="layer-note">Named ranges, plateaus, peaks and glaciated areas from Natural Earth 1:10m, drawn across the <b>subcontinent</b>: the Himalaya, Karakoram, Pamir, Hindu Kush and Tibetan plateau are whole, and Everest, K2, Kangchenjunga, Nanga Parbat and Namcha Barwa are in the peak layer. For elevation shading use <strong>Geographical</strong> at the bottom left.</p>
+        </div>
+      </div>
     </section>
 
 
@@ -309,6 +324,9 @@
           <span class="count" data-count></span>
           <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
         </button>
+        <button class="group-info" type="button" aria-expanded="false" aria-controls="notes-relief" title="About these layers" aria-label="About these layers">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        </button>
         <label class="group-all" title="Turn every layer in this group on or off">
           <input type="checkbox" data-all="relief" aria-label="All layers in Relief, plains &amp; seas" />
           <span>All</span>
@@ -317,6 +335,10 @@
       <div class="group-rows" id="grp-relief">
         <label class="row"><input type="checkbox" data-layer="physiography" /><i class="sw sw-range" aria-hidden="true"></i><span class="row-name">Physiographic zones</span><span class="tag">12</span></label>
         <label class="row"><input type="checkbox" data-layer="maritime" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Seas, gulfs &amp; straits</span><span class="tag">11</span></label>
+        <div class="group-notes" id="notes-relief" hidden>
+          <p class="layer-note">Plains, plateaus, deserts, deltas, coasts, valleys and wetlands as named regions in Natural Earth 1:10m across the subcontinent — the Thar, the Ganga plain, the Indus and Ganga deltas, the Deccan and Chota Nagpur plateaus, Balochistan’s Rigestan — plus the seas, gulfs and straits that carry the maritime questions, from the Gulf of Oman to the Strait of Malacca. Drawn as published, not as a surveyed boundary.</p>
+        </div>
+      </div>
     </section>
 
 
@@ -328,6 +350,9 @@
           <span class="count" data-count></span>
           <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
         </button>
+        <button class="group-info" type="button" aria-expanded="false" aria-controls="notes-water" title="About these layers" aria-label="About these layers">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        </button>
         <label class="group-all" title="Turn every layer in this group on or off">
           <input type="checkbox" data-all="water" aria-label="All layers in Drainage &amp; water bodies" />
           <span>All</span>
@@ -337,6 +362,12 @@
         <label class="row"><input type="checkbox" data-layer="rivers" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Rivers &amp; lake centrelines</span><span class="tag">89</span></label>
         <label class="row"><input type="checkbox" data-layer="lakes" /><i class="sw sw-wet" aria-hidden="true"></i><span class="row-name">Lakes &amp; reservoirs</span><span class="tag">56</span></label>
         <label class="row"><input type="checkbox" data-layer="ramsar" /><i class="sw sw-wet" aria-hidden="true"></i><span class="row-name">Ramsar wetlands</span><span class="tag">99</span></label>
+        <div class="group-notes" id="notes-water" hidden>
+          <p class="layer-note">Major rivers and lakes from Natural Earth 1:10m, clipped to the <b>South Asian subcontinent</b> — so the Indus and the Sutlej run from their sources, and the Ganga and Brahmaputra enter from Tibet and Nepal. Wetlands of international importance come from Bharatmaps. Hover one for its name and district.</p>
+          <p class="layer-note"><b>56 lakes:</b> the larger water bodies Natural Earth carries (Tibet included), plus the lakes a syllabus names — Wular, Dal, Chilika, Sambhar, Pulicat, Kolleru, Loktak, Vembanad, Tso Moriri, Nainital, Rara, Phewa — as points from their published locations. A point marks the lake, not its shore.</p>
+          <p class="layer-note"><b>99 mapped of 103 designated.</b> India had 103 sites on 15 Oct 2026 (PIB); this layer is a snapshot at 99 and is four designations behind.</p>
+        </div>
+      </div>
     </section>
 
 
@@ -348,6 +379,9 @@
           <span class="count" data-count></span>
           <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
         </button>
+        <button class="group-info" type="button" aria-expanded="false" aria-controls="notes-parks" title="About these layers" aria-label="About these layers">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        </button>
         <label class="group-all" title="Turn every layer in this group on or off">
           <input type="checkbox" data-all="parks" aria-label="All layers in Environment &amp; biodiversity" />
           <span>All</span>
@@ -356,6 +390,11 @@
       <div class="group-rows" id="grp-parks">
         <label class="row"><input type="checkbox" data-layer="national-parks" /><i class="sw sw-park" aria-hidden="true"></i><span class="row-name">National parks</span></label>
         <label class="row"><input type="checkbox" data-layer="sanctuaries" /><i class="sw sw-park" aria-hidden="true"></i><span class="row-name">Wildlife sanctuaries</span></label>
+        <div class="group-notes" id="notes-parks" hidden>
+          <p class="layer-note">One MoEFCC source, two switches: tick either half or both. Hover a boundary for its area and the year it was notified.</p>
+          <p class="layer-note"><b>615 mapped</b> of the 683 national parks and sanctuaries in the ministry’s 2024-25 count — a subset of the published layer, excluding conservation, community, biosphere and tiger reserves.</p>
+        </div>
+      </div>
     </section>
 
 
@@ -366,6 +405,9 @@
           <span class="group-title">Coal, minerals &amp; oil</span>
           <span class="count" data-count></span>
           <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="group-info" type="button" aria-expanded="false" aria-controls="notes-mining" title="About these layers" aria-label="About these layers">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
         </button>
         <label class="group-all" title="Turn every layer in this group on or off">
           <input type="checkbox" data-all="mining" aria-label="All layers in Coal, minerals and oil" />
@@ -378,6 +420,10 @@
         <label class="row"><input type="checkbox" data-layer="mineral-deposits" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Mineral deposits</span><span class="tag">476</span></label>
         <label class="row"><input type="checkbox" data-layer="hydrocarbon-blocks" /><i class="sw sw-area" aria-hidden="true"></i><span class="row-name">Oil &amp; gas blocks</span><span class="tag">810</span></label>
         <label class="row"><input type="checkbox" data-layer="critical-minerals" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Critical minerals</span><span class="tag">590</span></label>
+        <div class="group-notes" id="notes-mining" hidden>
+          <p class="layer-note">Geological Survey of India data from the National Geoscience Data Repository, redistributed CC0. Coalfields are coloured by the age the source gives them — Gondwana (Permian) or Tertiary. Hover any feature for its coalfield, commodity, reserve or basin.</p>
+          <p class="layer-note"><b>Where the seam is, not how much is mined.</b> These are the source's own block and deposit records, not a production series: for production by state use the <strong>Economy</strong> mode.</p>
+        </div>
       </div>
     </section>
 
@@ -389,6 +435,9 @@
           <span class="count" data-count></span>
           <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
         </button>
+        <button class="group-info" type="button" aria-expanded="false" aria-controls="notes-borders" title="About these layers" aria-label="About these layers">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        </button>
         <label class="group-all" title="Turn every layer in this group on or off">
           <input type="checkbox" data-all="borders" aria-label="All layers in Borders &amp; coastline" />
           <span>All</span>
@@ -397,6 +446,10 @@
       <div class="group-rows" id="grp-borders">
         <label class="row"><input type="checkbox" data-layer="intl-borders" /><i class="sw sw-line" aria-hidden="true"></i><span class="row-name">International borders</span><span class="tag">6</span></label>
         <label class="row"><input type="checkbox" data-layer="coastline" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Coastline</span></label>
+        <div class="group-notes" id="notes-borders" hidden>
+          <p class="layer-note">Each land border is cut from this atlas’s own outline, and the popup gives the length in km as mapped here — close to the surveyed figure, not equal to it. The coastline is Natural Earth 1:10m.</p>
+        </div>
+      </div>
     </section>
 
 
@@ -408,6 +461,9 @@
           <span class="count" data-count></span>
           <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
         </button>
+        <button class="group-info" type="button" aria-expanded="false" aria-controls="notes-infra" title="About these layers" aria-label="About these layers">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        </button>
         <label class="group-all" title="Turn every layer in this group on or off">
           <input type="checkbox" data-all="infra" aria-label="All layers in Infrastructure &amp; trade" />
           <span>All</span>
@@ -417,6 +473,11 @@
         <label class="row"><input type="checkbox" data-layer="highways" /><i class="sw sw-road" aria-hidden="true"></i><span class="row-name">National Highways</span><span class="tag">MoRTH</span></label>
         <label class="row"><input type="checkbox" data-layer="railways" /><i class="sw sw-line" aria-hidden="true"></i><span class="row-name">Rail network</span><span class="tag">461</span></label>
         <label class="row"><input type="checkbox" data-layer="airports" /><i class="sw sw-point" aria-hidden="true"></i><span class="row-name">Airports</span><span class="tag">51</span></label>
+        <div class="group-notes" id="notes-infra" hidden>
+          <p class="layer-note"><b>8,105 mapped road segments</b> from the MoRTH layer — not a count of numbered highways. India has several hundred numbered NHs, so treat this as a network map, not an NH count.</p>
+          <p class="layer-note">The rail layer is a network of mapped segments from Natural Earth, which records whether a segment is electrified but no line names. Airports carry their IATA or GPS code, which is also what the search box matches.</p>
+        </div>
+      </div>
     </section>
 
 
@@ -470,11 +531,17 @@
           <span class="count" data-count></span>
           <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
         </button>
+        <button class="group-info" type="button" aria-expanded="false" aria-controls="notes-shading" title="About these layers" aria-label="About these layers">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        </button>
       </div>
       <div class="group-rows" id="grp-shading">
         <label class="row radio"><input type="radio" name="shade" value="none" checked /><i class="sw sw-none" aria-hidden="true"></i><span class="row-name">No shading</span></label>
         <label class="row radio"><input type="radio" name="shade" value="districts" /><i class="sw sw-ramp" aria-hidden="true"></i><span class="row-name">Districts per state</span></label>
         <label class="row radio"><input type="radio" name="shade" value="area_km2" /><i class="sw sw-ramp" aria-hidden="true"></i><span class="row-name">Mapped area (km²)</span></label>
+        <div class="group-notes" id="notes-shading" hidden>
+          <p class="layer-note">Shaded from this atlas’s own boundary file. The legend under the map shows the breaks and the unit.</p>
+        </div>
       </div>
     </section>
     </div><!-- /explore -->
@@ -496,7 +563,7 @@
     <p class="foot-note">Shading numbers are computed from the boundary file itself.</p>
     <p class="foot-note" id="vintage-badge">Districts: <b>787</b> mapped · Local Government Directory listed 790 on 13 Dec 2026 · boundaries 2026 vintage, OSM-derived. <button class="linkish" data-open-sources>Data &amp; sources</button></p>
     <footer class="drawer-foot">
-      <span id="build-stamp">Updated 15 Dec 2026 · build 15</span>
+      <span id="build-stamp">Updated 15 Dec 2026 · build 16</span>
       <button class="linkish" id="drawer-feedback">Report a mistake</button>
     </footer>
   </div>
@@ -587,9 +654,15 @@
           <span class="count" data-count></span>
           <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
         </button>
+        <button class="group-info" type="button" aria-expanded="false" aria-controls="notes-w-upsc" title="About these layers" aria-label="About these layers">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        </button>
       </div>
       <div class="group-rows" id="grp-w-upsc">
       <div id="upsc-world-rows"></div>
+        <div class="group-notes" id="notes-w-upsc" hidden>
+          <p class="layer-note">Straits, seas, deserts and ocean currents. Warm currents are drawn warm, cold currents cool.</p>
+        </div>
       </div>
     </section>
 
@@ -602,6 +675,9 @@
           <span class="count" data-count></span>
           <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
         </button>
+        <button class="group-info" type="button" aria-expanded="false" aria-controls="notes-w-physical" title="About these layers" aria-label="About these layers">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        </button>
       </div>
       <div class="group-rows" id="grp-w-physical">
       <label class="row"><input type="checkbox" data-world-layer="rivers" /><i class="sw sw-river" aria-hidden="true"></i><span class="row-name">Rivers</span><span class="tag">449</span></label>
@@ -611,6 +687,10 @@
       <label class="row"><input type="checkbox" data-world-layer="seas" /><i class="sw sw-area" aria-hidden="true"></i><span class="row-name">Seas, gulfs &amp; bays</span><span class="tag">199</span></label>
       <label class="row"><input type="checkbox" data-world-layer="straits" /><i class="sw sw-line" aria-hidden="true"></i><span class="row-name">Straits &amp; channels</span><span class="tag">73</span></label>
       <label class="row"><input type="checkbox" data-world-layer="deeps" /><i class="sw sw-area" aria-hidden="true"></i><span class="row-name">Ocean deeps (7,000 m+)</span><span class="tag">59</span></label>
+        <div class="group-notes" id="notes-w-physical" hidden>
+          <p class="layer-note">The physical world, layer by layer: rivers at 1:50m, lakes, peaks and marine areas at 1:10m, and every volcano the Smithsonian lists as active in the last 12,000 years. Natural Earth does not name trenches, so the deepest layer is bathymetry — everything below 7,000 m, which is where the Mariana, Tonga and Java trenches lie.</p>
+          <p class="layer-note">These layers appear in World mode only, and each one is fetched the first time you tick it.</p>
+        </div>
       </div>
     </section>
 

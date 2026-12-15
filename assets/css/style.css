@@ -2154,6 +2154,31 @@ html[data-theme="dark"] .study-actions .primary:hover { color: #06221f; }
 .group-rows[hidden] { display: none; }
 .group-rows { padding-bottom: 2px; }
 
+/* The prose about a group — provenance, caveats, what a count does and does not
+   mean — is still there, one tap away. It stays out of the list so a learner
+   reading the switches sees only switches. */
+.group-info {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; padding: 0; margin: 0;
+  border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.group-info .ico { width: 13px; height: 13px; opacity: .8; }
+.group-info:hover { color: var(--ink); background: var(--accent-soft); }
+.group-info:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.group-info[aria-expanded="true"] { color: var(--accent); background: var(--accent-soft); }
+.group-info[aria-expanded="true"] .ico { opacity: 1; }
+.group-notes {
+  margin: 4px 0 6px 31px; padding: 6px 9px 6px 10px;
+  border-left: 2px solid var(--accent-soft); border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+}
+.group-notes[hidden] { display: none; }
+.group-notes .layer-note { margin: 0 0 5px; }
+.group-notes .layer-note:last-child { margin-bottom: 0; }
+#layers .group.is-folded .group-notes,
+#world .group.is-folded .group-notes { display: none; }
+
 /* the drawer's own expand/collapse-all control */
 #groups-toggle .ico { transform: rotate(90deg); }
 #groups-toggle[aria-expanded="false"] .ico { transform: rotate(-90deg); }
