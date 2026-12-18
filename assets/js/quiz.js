@@ -373,7 +373,10 @@ export async function loadQuestions() {
       }
     } catch (err) { /* optional feature-ids */ }
 
-    const files = ['/meta/questions.json', '/meta/questions.seed.json'];
+    /* questions.json is the register. A `questions.seed.json` used to be listed
+       here as an optional second file, but it was never shipped: every reader
+       paid a 404 in the console for it. One file, one source. */
+    const files = ['/meta/questions.json'];
     const seen = new Set();
     const all = [];
     for (const file of files) {

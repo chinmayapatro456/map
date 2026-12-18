@@ -1,7 +1,7 @@
 /* smoke.spec.mjs — the site loads, the country is there, a link restores a view. */
 
 import { test, expect } from '@playwright/test';
-import { openAtlas, expectCleanConsole, stateCount } from './helpers.mjs';
+import { openAtlas, expectCleanConsole, stateCount, openSearch } from './helpers.mjs';
 
 test('the atlas loads with all 36 states and no console errors', async ({ page }) => {
   const logs = await openAtlas(page);
@@ -40,7 +40,10 @@ test('a shared link restores layers and the selected state', async ({ page }) =>
   await expect(page.locator('#study')).toBeVisible();
   await expect(page.locator('#study-title')).toContainText('Kerala');
   await expect(page.locator('[data-layer="rivers"]')).toBeChecked();
-  await expect(page.locator('[data-layer="parks"]')).not.toBeChecked();
+  /* `parks` is a layer key with no checkbox of its own: the drawer exposes the
+     two halves, national parks and sanctuaries. Assert on the one a reader can
+     actually see. */
+  await expect(page.locator('[data-layer="national-parks"]')).not.toBeChecked();
 
   /* and the address bar still describes the same view */
   expect(page.url()).toContain('s=kerala');
@@ -62,7 +65,8 @@ test('theme and label size switch without breaking the map', async ({ page }) =>
 
 test('search finds a district and opens it', async ({ page }) => {
   const logs = await openAtlas(page);
-  await page.locator('#search').fill('Bhopal');
+  const search = await openSearch(page);
+  await search.fill('Bhopal');
   const hit = page.locator('#search-results .hit').first();
   await expect(hit).toBeVisible();
   await hit.click();

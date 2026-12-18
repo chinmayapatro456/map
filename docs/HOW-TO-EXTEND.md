@@ -202,3 +202,33 @@ generates both kinds from the shipped layers, so a rebuild of `capitals.json`,
 `topic` is the first entry of `tags`, which is what the topic filter, the accuracy
 table and the deep link (`#/practice?topic=rivers`) all read. Write 30 questions
 before trusting a new type — if you cannot write 30, the feature is not ready.
+
+## 8. Keep the 2D engine in step
+
+The atlas has two renderers behind one API. `assets/js/fallback-map.js` is a
+canvas renderer that runs when the browser has no WebGL2 — see
+[BUILD-20.md](BUILD-20.md) for why it exists.
+
+When you add a layer, the MapLibre path needs nothing extra. The 2D path needs
+the layer *type* to be one the fallback knows: `fill`, `line`, `circle`, `symbol`
+or `background`. If you reach for `raster`, `heatmap`, `fill-extrusion` or
+`hillshade`, the 2D renderer draws nothing for it — so either build the layer out
+of the five supported types, or add the type to `drawFill`/`drawLine`/… in
+`fallback-map.js` and to the hit test in `queryRenderedFeatures`.
+
+Expressions are evaluated by `evalExpression`. It understands `get`, `match`,
+`case`, `step`, `interpolate`, `coalesce`, `==`/`!=`/`<`/`>`/`<=`/`>=`, `all`,
+`any`, `!`, `in`, `to-string`, `to-number`, `upcase`, `downcase`, `concat`,
+`literal`, `has` and `zoom`. A new expression operator returns `undefined`, and
+every caller treats that as "leave this alone", so the layer still draws — just
+without that property. Add the operator there if the property matters.
+
+Two rules that keep the two paths honest:
+
+1. Nothing in `assets/js/` may construct a `maplibregl.Map`. Engines are built in
+   `createEngine()` in `app.js`, and nowhere else.
+2. Anything that binds to a map belongs in `initMapBoundUI()`, not in
+   `initShellUI()`. The shell runs before the engine on purpose.
+
+`tests/fallback.spec.mjs` runs the whole smoke path with WebGL switched off; a
+layer or an interaction that only works on the GPU path fails there.

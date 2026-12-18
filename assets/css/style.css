@@ -2898,3 +2898,82 @@ body.is-blind-map.is-peeking .maplibregl-canvas { opacity: 1; }
     max-height: 52vh;
   }
 }
+
+/* ==========================================================================
+   Build 20 — audit fixes
+   ========================================================================== */
+
+/* ---------------------------------------------------------- 1. the drawer
+   The layer drawer is 300 px and its preset rail was a nowrap scroll strip
+   under a fade mask, so five of the nine presets sat off-screen and "Ecology"
+   read as "Eco…" — a half-cut label reads as a broken control, not as "more".
+   The rail wraps onto two rows instead, and the group headers are allowed a
+   second line rather than being cut to "POLITICAL GEOGRAP…". */
+:root { --drawer-w: 320px; }
+
+.presets {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  scroll-snap-type: none;
+  padding-bottom: 2px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.presets .chip { flex: 0 1 auto; }
+.presets .chip.quiet {
+  position: static;
+  box-shadow: none;
+  margin-left: auto;
+}
+
+.group-toggle .group-title {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  line-height: 1.3;
+}
+
+/* ------------------------------------------------------- 2. the tool dock
+   The dock duplicates the header and the drawer on a desktop, and it is the
+   only thing standing on the map's bottom edge. Above 900 px it becomes an
+   icon rail: every control is still one click away, at a third of the height. */
+@media (min-width: 901px) {
+  #dock { bottom: calc(var(--attrib-h, 40px) + 8px); gap: 0; padding: 3px; border-radius: 12px; }
+  .dock-btn { padding: 6px 9px; min-height: 30px; }
+  .dock-btn span { display: none; }
+  .dock-btn .dock-count { display: inline-block; }
+  #dock .dock-btn svg { width: 17px; height: 17px; }
+}
+
+/* ------------------------------------------------ 3. the 2D fallback engine
+   Shown when the browser has no WebGL2. The canvas is the map; the badge says
+   which renderer drew it, in the corner, without an alert in the way. */
+#map .bm-fallback-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#map .bm-fallback-canvas.is-dragging { cursor: grabbing; }
+#map .bm-fallback-canvas.is-over-feature { cursor: pointer; }
+
+.bm-fallback-badge {
+  position: absolute; left: 12px; top: calc(var(--hdr, 64px) + 10px);
+  z-index: 5;
+  padding: 3px 8px; border-radius: 999px;
+  font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); background: var(--panel);
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+/* a phone has no room for a badge: the boot status line already said it */
+@media (max-width: 700px) {
+  .bm-fallback-badge { display: none; }
+}
+
+/* the 3D relief and the globe belong to the GPU renderer */
+html[data-engine="2d"] #relief-toggle,
+html[data-engine="2d"] #world-globe,
+html[data-engine="2d"] [data-ctrl="pan"] { display: none; }

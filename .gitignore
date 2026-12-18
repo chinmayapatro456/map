@@ -11,3 +11,7 @@ node_modules/
 # data/ is tracked on purpose (it is the product), but the mapshaper
 # intermediates are not.
 *.topojson
+
+# Playwright artefacts from a local run
+test-results/
+playwright-report/

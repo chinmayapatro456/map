@@ -3,6 +3,9 @@
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
 import { DATA, STYLES, INDIA_BOUNDS, INDIA_CENTER, BUILD, FEEDBACK_EMAIL, MODES } from './config.js';
 import { app, getJSON, setStatus, DEFAULT_LAYERS } from './state.js';
+/* The 2D engine. MapLibre needs WebGL2; on a machine without it this renderer
+   draws the same sources and layers on a canvas, so the atlas still works. */
+import { webgl2Available, createFallbackMap } from './fallback-map.js';
 import * as layers from './layers.js';
 import * as historyTimeline from './history-timeline.js';
 import * as study from './study-panel.js';
@@ -174,7 +177,122 @@ function loadAtlasData() {
 /* one-time wiring, so a retry can rebuild the map without binding every
    listener a second time */
 let wired = false;
+let mapBoundWired = false;
+let searchWired = false;
+/* the UPSC overlay module binds to a live map; it must bind exactly once */
+let upscBound = false;
 let booting = false;
+
+/* ------------------------------------------------------------ the shell UI */
+/* Everything that is not the map: the header, the menus, the drawers, the dock,
+   the guide and the tools. It runs BEFORE any renderer exists, so a machine
+   without WebGL2 — or a browser that refuses to build a map at all — still gets
+   a working atlas around the missing map. This is the whole point of the split:
+   the map is one component, not the front door to the other nineteen. */
+function initShellUI() {
+  if (wired) return;
+  wired = true;
+  wireUI();
+  world.bindPanel();
+  wireGuide();
+  initTools();
+  /* these two were imported and never called, so the skip link, the keyboard
+     map, the colour-blind toggle, the install button and the offline worker
+     were all dead code. They are DOM-only, so they belong to the shell. */
+  try { initA11y(); } catch (err) { console.warn('a11y init', err); }
+  try { initPWA(); } catch (err) { console.warn('pwa init', err); }
+  updateScalebar();
+}
+
+/* -------------------------------------------------- the numbers in the copy */
+/* Every count the interface states is read from the data it describes, so a map
+   that ships — or is parked as unavailable — cannot leave the menu claiming a
+   number the register no longer holds. The static text in index.html is the
+   no-JS fallback and says the same thing. */
+function syncModeMenuCounts() {
+  const maps = (app.catalog && app.catalog.maps) || [];
+  const of = (mode) => maps.filter((m) => m.mode === mode);
+  const live = (mode) => of(mode).filter((m) => m.kind !== 'unavailable').length;
+  const set = (mode, text) => {
+    const el = document.querySelector('#thematic-menu [data-mode="' + mode + '"] small');
+    if (el && text) el.textContent = text;
+  };
+
+  const mapsPlus = of('mapsplus').length;
+  if (mapsPlus) {
+    const up = live('mapsplus');
+    set('mapsplus', up === mapsPlus
+      ? mapsPlus + ' topic maps of India'
+      : up + ' of ' + mapsPlus + ' topic maps live');
+  }
+
+  const eco = of('economy').length;
+  if (eco) {
+    const up = live('economy');
+    set('economy', up === eco
+      ? eco + ' economy maps'
+      : up + ' of ' + eco + ' economy maps live');
+  }
+
+  try {
+    const cols = thematic.historyCollections();
+    const pins = cols.reduce((n, c) => n + (c.count || 0), 0);
+    if (pins) set('history', pins + ' heritage pins, ' + cols.length + ' collections');
+  } catch (err) { /* the history register is optional at boot */ }
+}
+
+/* the pieces that need a live map instance */
+async function initMapBoundUI() {
+  if (mapBoundWired) return;
+  mapBoundWired = true;
+  layers.initFeatureCards(app.map);
+  worldPhysical.init(app.map);
+  /* the search index is 70 KB: it is fetched once, and a retry reuses it */
+  if (!searchWired) {
+    searchWired = true;
+    await initSearch();
+  }
+}
+
+/* ------------------------------------------------------------- the engine */
+/* Two engines, one API. MapLibre draws with the GPU; fallback-map.js draws the
+   same GeoJSON sources and layers on a 2D canvas. Everything downstream reads
+   `app.map` and cannot tell which one it got. */
+function createEngine(style) {
+  if (webgl2Available()) {
+    try {
+      const map = new maplibregl.Map({
+        container: 'map',
+        style,
+        center: INDIA_CENTER,
+        zoom: 3.6,
+        minZoom: 1.2,
+        maxZoom: 12,
+        /* hash: false — router.js owns the fragment so the URL can describe the
+           mode, layers and bloc, not just the camera */
+        hash: false,
+        preserveDrawingBuffer: true,
+        attributionControl: { compact: true },
+      });
+      app.engine = 'gl';
+      delete document.documentElement.dataset.engine;
+      return map;
+    } catch (err) {
+      /* a driver can hand out a WebGL2 context and still fail to draw with it */
+      console.warn('MapLibre could not start; drawing the atlas in 2D instead:', err);
+    }
+  }
+  app.engine = '2d';
+  document.documentElement.dataset.engine = '2d';
+  return createFallbackMap({
+    container: 'map',
+    style,
+    center: INDIA_CENTER,
+    zoom: 3.6,
+    minZoom: 1.2,
+    maxZoom: 12,
+  });
+}
 
 async function boot() {
   if (booting) return;
@@ -190,6 +308,11 @@ async function bootOnce() {
   /* tell the guard in index.html that the code arrived: from here on, "nothing
      happened" means the map, not the download */
   if (typeof window.__bmAlive === 'function') window.__bmAlive();
+
+  /* 1 — the interface first. Whatever happens to the map below, the header,
+     the menus, the quiz, the study notes and the router are already alive. */
+  initShellUI();
+
   setStatus('Drawing the basemap…');
 
   /* a hidden tab or a zero-height container is a real, nameable failure */
@@ -204,28 +327,24 @@ async function bootOnce() {
 
   const dataPromise = loadAtlasData();
 
-  if (window.BharatMap && window.BharatMap.install) {
-    try { window.BharatMap.install(maplibregl); } catch (err) { console.warn(err); }
+  /* 2 — which engine can this browser run? */
+  const hasGL = webgl2Available();
+  let style = fallbackStyle(app.theme);
+  if (hasGL) {
+    if (window.BharatMap && window.BharatMap.install) {
+      try { window.BharatMap.install(maplibregl); } catch (err) { console.warn(err); }
+    }
+    const wanted = await fixedStyle(app.theme);
+    const reachable = await probeStyle(wanted);
+    style = reachable ? wanted : fallbackStyle(app.theme);
+    app.basemapDegraded = !reachable;
+  } else {
+    /* no GPU: the atlas draws its own sea, land and coastline, so the base map
+       is not "missing", it is simply ours — basemap.js is told so */
+    app.basemapDegraded = true;
   }
 
-  const wanted = await fixedStyle(app.theme);
-  const reachable = await probeStyle(wanted);
-  const style = reachable ? wanted : fallbackStyle(app.theme);
-  app.basemapDegraded = !reachable;
-
-  app.map = new maplibregl.Map({
-    container: 'map',
-    style,
-    center: INDIA_CENTER,
-    zoom: 3.6,
-    minZoom: 1.2,
-    maxZoom: 12,
-    /* hash: false — router.js owns the fragment so the URL can describe the
-       mode, layers and bloc, not just the camera */
-    hash: false,
-    preserveDrawingBuffer: true,
-    attributionControl: { compact: true },
-  });
+  app.map = createEngine(style);
 
   const map = app.map;
 
@@ -267,6 +386,7 @@ async function bootOnce() {
       app.indicators = indicators;
       layers.loadStates(statesGeo);
       await thematic.initCatalog();
+      syncModeMenuCounts();
       app.ready = true;
       if (typeof window.__bmBooted === 'function') window.__bmBooted();
       /* a phone cannot show the country at the desktop framing — fit it */
@@ -274,6 +394,13 @@ async function bootOnce() {
         map.fitBounds(INDIA_BOUNDS, { padding: { top: 54, bottom: 62, left: 6, right: 6 }, duration: 0 });
       }
       setStatus('');
+      /* a reader on a machine without WebGL2 is told once, in words, that the
+         map in front of them is drawn differently — rather than left to wonder
+         why the relief toggle and the globe are missing */
+      if (app.engine === '2d') {
+        setStatus('2D view — no WebGL2 in this browser; every layer, note and round still works.');
+        setTimeout(() => setStatus(''), 9000);
+      }
       router.onChange(applyHash);
       /* a real path (/economy/rice-production) arrives through 404.html and
          sessionStorage; a hash link is read directly */
@@ -308,17 +435,7 @@ async function bootOnce() {
     if (app.blank) setTimeout(() => { if (app.blank) toggleBlankMap(app.map, true); }, 0);
   });
 
-  if (!wired) {
-    wired = true;
-    wireUI();
-    world.bindPanel();
-    wireGuide();
-    initTools();
-    layers.initFeatureCards(app.map);
-    worldPhysical.init(app.map);
-    updateScalebar();
-    await initSearch();
-  }
+  await initMapBoundUI();
   map.on('moveend', queueHash);
 }
 
@@ -335,6 +452,10 @@ window.__bmRetry = async function () {
   app.ready = false;
   app.basemapDegraded = false;
   app.basemapError = '';
+  /* the map-bound handlers hold a reference to the engine that was just
+     removed, so they are re-bound against the new one */
+  mapBoundWired = false;
+  upscBound = false;
   setStatus('');
   await boot();
 };
@@ -665,6 +786,14 @@ async function setTheme(name) {
   document.querySelectorAll('[data-theme-btn]').forEach((b) =>
     b.classList.toggle('is-active', b.dataset.themeBtn === name)
   );
+  /* the 2D engine has no tile style to probe and no border plugin to patch:
+     it draws the atlas's own base, so a theme change is a repaint */
+  if (app.engine === '2d') {
+    app.basemapDegraded = true;
+    app.map.setStyle(fallbackStyle(name));
+    await basemap.reapply(app.map, name, { degraded: true });
+    return;
+  }
   /* a theme change is a style swap, so it takes the same path as boot: probe
      first, and fall back to the plain background rather than to a blank map if
      the basemap host is down */
@@ -1468,10 +1597,20 @@ async function loadUpscLayers() {
     worldGroup.hidden = false;
   }
 
-  /* the rows are in the DOM now, so the module can bind them */
+  /* the rows are in the DOM now, so the module can bind them — but the bind
+     needs a live map. The rows are built by the shell UI, which runs before the
+     engine on purpose, so the first call usually has no map yet: it returns and
+     the `load` handler calls this again once the map exists. Without this guard
+     the whole overlay suite was lost to one TypeError. */
+  if (!app.map || upscBound) {
+    refreshGroupCounts();
+    return;
+  }
+  upscBound = true;
   try {
     mod.initUpscLayers(app.map, app);
   } catch (err) {
+    upscBound = false;
     console.error('upsc-layers: init failed', err);
     if (note) note.textContent = 'The overlay module started but could not attach to the map. Reload to try again.';
     return;

@@ -88,6 +88,19 @@ export function expectCleanConsole(logs) {
   expect(logs.errors, 'console errors').toEqual([]);
 }
 
+/* On a phone the search box is collapsed into the dock: a test that needs it
+   opens it the way a reader does — one tap on Search — instead of assuming a
+   desktop layout. Returns the input, ready to fill. */
+export async function openSearch(page) {
+  const box = page.locator('#search');
+  const width = await box.evaluate((el) => el.getBoundingClientRect().width);
+  if (width < 40) {
+    await page.locator('[data-dock="search"]').click();
+    await expect(box).toBeVisible();
+  }
+  return box;
+}
+
 /* On a phone the drawers start collapsed, so a test that needs the layer panel
    opens it the way a user would. */
 export async function openLayersPanel(page) {

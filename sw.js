@@ -11,7 +11,7 @@
  *   { type: 'CACHE_DATA', url }   — proactively cache an enabled thematic layer
  */
 
-const VERSION = 'v28';
+const VERSION = 'v29';
 const SHELL = 'bm-shell-' + VERSION;
 const DATA = 'bm-data-' + VERSION;
 const KEEP = [SHELL, DATA];
@@ -27,6 +27,7 @@ const SHELL_FILES = [
   './assets/css/study.css',
   './assets/css/mobile.css',
   './assets/js/app.js',
+  './assets/js/fallback-map.js',
   './assets/js/router.js',
   './assets/js/config.js',
   './assets/js/state.js',

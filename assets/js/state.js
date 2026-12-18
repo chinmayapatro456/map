@@ -72,6 +72,9 @@ export const DEFAULT_LAYERS = {
 
 export const app = {
   map: null,
+  /* 'gl' — MapLibre draws with the GPU; '2d' — assets/js/fallback-map.js draws
+     the same layers on a canvas because this browser has no WebGL2 */
+  engine: 'gl',
   statesGeo: null,
   index: [],
   notes: {},

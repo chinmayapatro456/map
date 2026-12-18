@@ -25,6 +25,9 @@ export default defineConfig({
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['list']],
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
+    /* CI uses the browser `npx playwright install` fetched. A local run can
+       point at any Chromium it already has: BM_CHROMIUM=/usr/bin/chromium. */
+    launchOptions: { executablePath: process.env.BM_CHROMIUM || undefined },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
