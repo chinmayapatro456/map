@@ -424,13 +424,13 @@
    ],
    "kind": "derived",
    "count": 36,
-   "count_basis": "One record per state/UT. `districts` and `area_km2` are computed from this atlas's boundary geometry by scripts/build-data.py; every other field (population, literacy, sex ratio, scheduled-caste and scheduled-tribe shares, forest cover, power capacity, crop and mineral output, HDI) comes from a dated series whose source is printed in data/meta/catalog.json and shown under the legend.",
+   "count_basis": "One record per state/UT. `districts` and `area_km2` are computed from this atlas's boundary geometry by scripts/build-data.py; every other field (population, literacy, sex ratio, scheduled-caste and scheduled-tribe shares, forest cover, power capacity, crop and mineral output, HDI, livestock and poultry counts, net irrigated area, tourist visits, value of mineral production) comes from a dated series whose source is printed in data/meta/catalog.json and shown under the legend.",
    "source": "Geometry-derived fields computed in this repository; thematic series from the tables in data/raw/indicators-source.json, each with its own source name, URL and year",
    "source_url": "https://github.com/chinmayapatro456/map/blob/main/scripts/build-data.py",
    "licence": "Inherits the boundary licence (ODbL 1.0)",
    "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "retrieved": "2026-12-15",
-   "vintage": "Mixed: Census 2011, ISFR 2023, IMD normals, and the vintages recorded per series in data/meta/catalog.json",
+   "vintage": "Mixed: Census 2011, ISFR 2023, IMD normals, 20th Livestock Census 2019, Land Use Statistics 2022-23, Indian Minerals Yearbook 2023-24 and the vintages recorded per series in data/meta/catalog.json",
    "as_of": "2026",
    "limitations": [
     "Mapped area is spherical geometry area of the simplified polygon: it is systematically smaller than the official state area and must not be quoted as an area figure.",
@@ -438,7 +438,10 @@
     "The thematic series are dated 2011-2025 depending on the field; the year is shown per map in the drawer, not in this file.",
     "A boundary rebuild updates `districts` and `area_km2` only — the other fields are carried over untouched by design.",
     "forest_cover_km2 and forest_cover_pct now carry ISFR 2023 (published Dec 2024); rainfall_mm is new in this build.",
-    "The seismic-zone series in data/meta/categories.json is the highest zone present in each state/UT, not a state-wide zone; its basis is recorded in that file’s _meta."
+    "The livestock, poultry, irrigation, tourism and mineral series added in this build were transcribed by scripts/build-economy-maps.py, which sums every column and compares it with the publisher's all-India total; a table that does not reconcile is refused, not shipped.",
+    "Net irrigated area covers 31 of 36 units because the RBI table names 31; the 25 thousand hectares that separates the listed units from the published all-India total are the five small UTs it omits, and that residual is stated rather than spread across them.",
+    "Value of mineral production excludes atomic, fuel and minor minerals by the source's own definition, so it is not comparable with a state's total mining output.",
+    "The seismic-zone and majority-religion series in data/meta/categories.json are recorded with their basis in that file's _meta."
    ],
    "status": "live"
   },

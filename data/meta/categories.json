@@ -1,121 +1,359 @@
 {
- "_meta": {
-  "note": "Categorical series, keyed by Census st_code, for maps that are classes rather than numbers (seismic zone, soil order, forest type, climate region). `seismic_zone` is filled in; the rest stay empty rather than guessed.",
-  "shape": {
-   "23": {
-    "seismic_zone": "III",
-    "soil_order": "Alfisols"
-   }
-  },
-  "add_one": "Put the classes here, add {id, mode, group, title, kind: 'category', key: 'soil_order', classes: [{label: 'Alfisols'}, ...]} to data/meta/catalog.json, and the drawer, the paint and the legend all follow.",
-  "seismic_zone_note": "The HIGHEST seismic zone (IS 1893) that any part of the state or UT falls in, not the zone of the whole state: most large states span two or three zones. Basis: Press Information Bureau release of 5 February 2021 (PRID 1695612) giving the state- and area-wise breakdown of Zones II-V, read against the BIS zonation map. Where that release names a city rather than a state (Chandigarh), the city's zone is used; where it names neither (Puducherry, Dadra and Nagar Haveli and Daman and Diu), the zone of the state or coast that surrounds it is used and the map note says so. No state or UT has Zone II as its highest zone: the peninsular states that are largely Zone II all carry a Zone III patch."
- },
  "01": {
-  "seismic_zone": "V"
+  "buddhist_pct": 0.9,
+  "christian_pct": 0.28,
+  "hindu_pct": 28.44,
+  "majority_religion": "Muslim",
+  "majority_religion_pct": 68.31,
+  "muslim_pct": 68.31,
+  "seismic_zone": "V",
+  "sikh_pct": 1.87
  },
  "02": {
-  "seismic_zone": "V"
+  "buddhist_pct": 1.15,
+  "christian_pct": 0.18,
+  "hindu_pct": 95.17,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 95.17,
+  "muslim_pct": 2.18,
+  "seismic_zone": "V",
+  "sikh_pct": 1.16
  },
  "03": {
-  "seismic_zone": "IV"
+  "buddhist_pct": 0.12,
+  "christian_pct": 1.26,
+  "hindu_pct": 38.49,
+  "majority_religion": "Sikh",
+  "majority_religion_pct": 57.69,
+  "muslim_pct": 1.93,
+  "seismic_zone": "IV",
+  "sikh_pct": 57.69
  },
  "04": {
-  "seismic_zone": "IV"
+  "buddhist_pct": 0.11,
+  "christian_pct": 0.83,
+  "hindu_pct": 80.78,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 80.78,
+  "muslim_pct": 4.87,
+  "seismic_zone": "IV",
+  "sikh_pct": 13.11
  },
  "05": {
-  "seismic_zone": "V"
+  "buddhist_pct": 0.15,
+  "christian_pct": 0.37,
+  "hindu_pct": 82.97,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 82.97,
+  "muslim_pct": 13.95,
+  "seismic_zone": "V",
+  "sikh_pct": 2.34
  },
  "06": {
-  "seismic_zone": "IV"
+  "buddhist_pct": 0.03,
+  "christian_pct": 0.2,
+  "hindu_pct": 87.46,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 87.46,
+  "muslim_pct": 7.03,
+  "seismic_zone": "IV",
+  "sikh_pct": 4.91
  },
  "07": {
-  "seismic_zone": "IV"
+  "buddhist_pct": 0.11,
+  "christian_pct": 0.87,
+  "hindu_pct": 81.68,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 81.68,
+  "muslim_pct": 12.86,
+  "seismic_zone": "IV",
+  "sikh_pct": 3.4
  },
  "08": {
-  "seismic_zone": "IV"
+  "buddhist_pct": 0.02,
+  "christian_pct": 0.14,
+  "hindu_pct": 88.49,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 88.49,
+  "muslim_pct": 9.07,
+  "seismic_zone": "IV",
+  "sikh_pct": 1.27
  },
  "09": {
-  "seismic_zone": "IV"
+  "buddhist_pct": 0.1,
+  "christian_pct": 0.18,
+  "hindu_pct": 79.73,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 79.73,
+  "muslim_pct": 19.26,
+  "seismic_zone": "IV",
+  "sikh_pct": 0.32
  },
  "10": {
-  "seismic_zone": "V"
+  "buddhist_pct": 0.02,
+  "christian_pct": 0.12,
+  "hindu_pct": 82.69,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 82.69,
+  "muslim_pct": 16.87,
+  "seismic_zone": "V",
+  "sikh_pct": 0.02
  },
  "11": {
-  "seismic_zone": "IV"
+  "buddhist_pct": 27.39,
+  "christian_pct": 9.91,
+  "hindu_pct": 57.76,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 57.76,
+  "muslim_pct": 1.62,
+  "seismic_zone": "IV",
+  "sikh_pct": 0.31
  },
  "12": {
-  "seismic_zone": "V"
+  "buddhist_pct": 11.77,
+  "christian_pct": 30.26,
+  "hindu_pct": 29.04,
+  "majority_religion": "Christian",
+  "majority_religion_pct": 30.26,
+  "muslim_pct": 1.95,
+  "seismic_zone": "V",
+  "sikh_pct": 0.24
  },
  "13": {
-  "seismic_zone": "V"
+  "buddhist_pct": 0.34,
+  "christian_pct": 87.93,
+  "hindu_pct": 8.75,
+  "majority_religion": "Christian",
+  "majority_religion_pct": 87.93,
+  "muslim_pct": 2.47,
+  "seismic_zone": "V",
+  "sikh_pct": 0.1
  },
  "14": {
-  "seismic_zone": "V"
+  "buddhist_pct": 0.25,
+  "christian_pct": 41.29,
+  "hindu_pct": 41.39,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 41.39,
+  "muslim_pct": 8.4,
+  "seismic_zone": "V",
+  "sikh_pct": 0.05
  },
  "15": {
-  "seismic_zone": "V"
+  "buddhist_pct": 8.51,
+  "christian_pct": 87.16,
+  "hindu_pct": 2.75,
+  "majority_religion": "Christian",
+  "majority_religion_pct": 87.16,
+  "muslim_pct": 1.35,
+  "seismic_zone": "V",
+  "sikh_pct": 0.03
  },
  "16": {
-  "seismic_zone": "V"
+  "buddhist_pct": 3.41,
+  "christian_pct": 4.35,
+  "hindu_pct": 83.4,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 83.4,
+  "muslim_pct": 8.6,
+  "seismic_zone": "V",
+  "sikh_pct": 0.03
  },
  "17": {
-  "seismic_zone": "V"
+  "buddhist_pct": 0.33,
+  "christian_pct": 74.59,
+  "hindu_pct": 11.53,
+  "majority_religion": "Christian",
+  "majority_religion_pct": 74.59,
+  "muslim_pct": 4.4,
+  "seismic_zone": "V",
+  "sikh_pct": 0.1
  },
  "18": {
-  "seismic_zone": "V"
+  "buddhist_pct": 0.18,
+  "christian_pct": 3.74,
+  "hindu_pct": 61.47,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 61.47,
+  "muslim_pct": 34.22,
+  "seismic_zone": "V",
+  "sikh_pct": 0.07
  },
  "19": {
-  "seismic_zone": "IV"
+  "buddhist_pct": 0.31,
+  "christian_pct": 0.72,
+  "hindu_pct": 70.54,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 70.54,
+  "muslim_pct": 27.01,
+  "seismic_zone": "IV",
+  "sikh_pct": 0.07
  },
  "20": {
-  "seismic_zone": "III"
+  "buddhist_pct": 0.03,
+  "christian_pct": 4.3,
+  "hindu_pct": 67.83,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 67.83,
+  "muslim_pct": 14.53,
+  "seismic_zone": "III",
+  "sikh_pct": 0.22
  },
  "21": {
-  "seismic_zone": "III"
+  "buddhist_pct": 0.03,
+  "christian_pct": 2.77,
+  "hindu_pct": 93.63,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 93.63,
+  "muslim_pct": 2.17,
+  "seismic_zone": "III",
+  "sikh_pct": 0.05
  },
  "22": {
-  "seismic_zone": "III"
+  "buddhist_pct": 0.28,
+  "christian_pct": 1.92,
+  "hindu_pct": 93.25,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 93.25,
+  "muslim_pct": 2.02,
+  "seismic_zone": "III",
+  "sikh_pct": 0.27
  },
  "23": {
-  "seismic_zone": "III"
+  "buddhist_pct": 0.3,
+  "christian_pct": 0.29,
+  "hindu_pct": 90.89,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 90.89,
+  "muslim_pct": 6.57,
+  "seismic_zone": "III",
+  "sikh_pct": 0.21
  },
  "24": {
-  "seismic_zone": "V"
+  "buddhist_pct": 0.05,
+  "christian_pct": 0.52,
+  "hindu_pct": 88.57,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 88.57,
+  "muslim_pct": 9.67,
+  "seismic_zone": "V",
+  "sikh_pct": 0.1
  },
  "26": {
-  "seismic_zone": "III"
+  "buddhist_pct": 0.14,
+  "christian_pct": 1.35,
+  "hindu_pct": 92.51,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 92.51,
+  "muslim_pct": 5.49,
+  "seismic_zone": "III",
+  "sikh_pct": 0.07
  },
  "27": {
-  "seismic_zone": "IV"
+  "buddhist_pct": 5.81,
+  "christian_pct": 0.96,
+  "hindu_pct": 79.83,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 79.83,
+  "muslim_pct": 11.54,
+  "seismic_zone": "IV",
+  "sikh_pct": 0.2
  },
  "29": {
-  "seismic_zone": "III"
+  "buddhist_pct": 0.16,
+  "christian_pct": 1.87,
+  "hindu_pct": 84.0,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 84.0,
+  "muslim_pct": 12.92,
+  "seismic_zone": "III",
+  "sikh_pct": 0.05
  },
  "30": {
-  "seismic_zone": "III"
+  "buddhist_pct": 0.08,
+  "christian_pct": 25.1,
+  "hindu_pct": 66.08,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 66.08,
+  "muslim_pct": 8.33,
+  "seismic_zone": "III",
+  "sikh_pct": 0.1
  },
  "31": {
-  "seismic_zone": "III"
+  "buddhist_pct": 0.02,
+  "christian_pct": 0.49,
+  "hindu_pct": 2.77,
+  "majority_religion": "Muslim",
+  "majority_religion_pct": 96.58,
+  "muslim_pct": 96.58,
+  "seismic_zone": "III",
+  "sikh_pct": 0.01
  },
  "32": {
-  "seismic_zone": "III"
+  "buddhist_pct": 0.01,
+  "christian_pct": 18.38,
+  "hindu_pct": 54.73,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 54.73,
+  "muslim_pct": 26.56,
+  "seismic_zone": "III",
+  "sikh_pct": 0.01
  },
  "33": {
-  "seismic_zone": "III"
+  "buddhist_pct": 0.02,
+  "christian_pct": 6.12,
+  "hindu_pct": 87.58,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 87.58,
+  "muslim_pct": 5.86,
+  "seismic_zone": "III",
+  "sikh_pct": 0.02
  },
  "34": {
-  "seismic_zone": "III"
+  "buddhist_pct": 0.04,
+  "christian_pct": 6.29,
+  "hindu_pct": 87.3,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 87.3,
+  "muslim_pct": 6.05,
+  "seismic_zone": "III",
+  "sikh_pct": 0.02
  },
  "35": {
-  "seismic_zone": "V"
+  "buddhist_pct": 0.09,
+  "christian_pct": 21.28,
+  "hindu_pct": 69.45,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 69.45,
+  "muslim_pct": 8.52,
+  "seismic_zone": "V",
+  "sikh_pct": 0.34
  },
  "36": {
   "seismic_zone": "III"
  },
  "37": {
-  "seismic_zone": "III"
+  "buddhist_pct": 0.04,
+  "christian_pct": 1.34,
+  "hindu_pct": 88.46,
+  "majority_religion": "Hindu",
+  "majority_religion_pct": 88.46,
+  "muslim_pct": 9.56,
+  "seismic_zone": "III",
+  "sikh_pct": 0.05
  },
  "38": {
   "seismic_zone": "IV"
+ },
+ "_meta": {
+  "add_one": "Put the classes here, add {id, mode, group, title, kind: 'category', key: 'soil_order', classes: [{label: 'Alfisols'}, ...]} to data/meta/catalog.json, and the drawer, the paint and the legend all follow.",
+  "note": "Categorical series, keyed by Census st_code, for maps that are classes rather than numbers (seismic zone, soil order, forest type, climate region, majority religion). `seismic_zone` and `majority_religion` are filled in; soil order, forest type and climate region stay empty rather than guessed.",
+  "seismic_zone_note": "The HIGHEST seismic zone (IS 1893) that any part of the state or UT falls in, not the zone of the whole state: most large states span two or three zones. Basis: Press Information Bureau release of 5 February 2021 (PRID 1695612) giving the state- and area-wise breakdown of Zones II-V, read against the BIS zonation map. Where that release names a city rather than a state (Chandigarh), the city's zone is used; where it names neither (Puducherry, Dadra and Nagar Haveli and Daman and Diu), the zone of the state or coast that surrounds it is used and the map note says so. No state or UT has Zone II as its highest zone: the peninsular states that are largely Zone II all carry a Zone III patch.",
+  "shape": {
+   "23": {
+    "seismic_zone": "III",
+    "soil_order": "Alfisols"
+   }
+  }
  }
 }

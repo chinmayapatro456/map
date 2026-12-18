@@ -69,6 +69,15 @@ export function applyMap(map) {
     clearThematic();
     return;
   }
+  /* a `layer` map is an Explore layer wearing a catalog row. Leaving one on
+     while another map paints would stack two answers on the same shape, so the
+     previous overlay goes out first. */
+  if (app.activeOverlay && app.activeOverlay !== map.key) {
+    layers.setVisibility(app.activeOverlay, false);
+    const prev = document.querySelector('[data-layer="' + app.activeOverlay + '"]');
+    if (prev) prev.checked = false;
+    app.activeOverlay = null;
+  }
   if (map.kind === 'numeric') {
     if (!hasNumericSeries(map.key)) {
       setStatus('No data bundled for “' + map.title + '” yet.', true);
@@ -81,6 +90,21 @@ export function applyMap(map) {
   } else if (map.kind === 'sites') {
     layers.setNumeric('none', null);
     setSiteCollections([map.collection]);
+  } else if (map.kind === 'layer') {
+    /* the file is the Explore layer's own file; this only turns it on and keeps
+       the drawer's checkbox and its on/total count in step */
+    layers.setNumeric('none', null);
+    app.activeOverlay = map.key;
+    const box = document.querySelector('[data-layer="' + map.key + '"]');
+    if (app.hooks.ensureLayer) {
+      Promise.resolve(app.hooks.ensureLayer({ [map.key]: true }))
+        .then(() => {
+          layers.setVisibility(map.key, true);
+          if (box) box.checked = true;
+          if (app.hooks.refreshLayerCounts) app.hooks.refreshLayerCounts();
+        })
+        .catch((err) => console.error('thematic layer ' + map.key, err));
+    }
   }
   app.activeMap = map;
   renderActiveBar();
@@ -94,8 +118,21 @@ export function resetMapInfo() {
   renderMapInfo(null);
 }
 
+/* a `layer` map borrows an Explore layer, so it has to give it back. Called on
+   every mode change as well as from clearThematic, or the polygons would outlive
+   the drawer row that asked for them. */
+export function clearOverlay() {
+  if (!app.activeOverlay) return;
+  layers.setVisibility(app.activeOverlay, false);
+  const box = document.querySelector('[data-layer="' + app.activeOverlay + '"]');
+  if (box) box.checked = false;
+  if (app.hooks.refreshLayerCounts) app.hooks.refreshLayerCounts();
+  app.activeOverlay = null;
+}
+
 export function clearThematic() {
   layers.setNumeric('none', null);
+  clearOverlay();
   app.activeMap = null;
   renderActiveBar();
   renderMapInfo(null);
@@ -277,7 +314,8 @@ function mapRow(m) {
   const unavailable = m.kind === 'unavailable';
   return `
     <button class="map-row ${unavailable ? 'is-off' : ''}" data-map="${esc(m.id)}"
-            ${unavailable ? 'disabled' : ''} aria-pressed="false">
+            ${unavailable ? 'disabled' : ''} aria-pressed="false"
+            ${unavailable && m.blocker ? 'title="' + esc(m.blocker) + '"' : ''}>
       <span class="map-title">${esc(m.title)}</span>
       ${tag ? '<span class="map-tag">' + esc(tag) + '</span>' : ''}
       ${unavailable ? '<span class="map-tag warn">not bundled</span>' : ''}

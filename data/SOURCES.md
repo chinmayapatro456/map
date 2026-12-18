@@ -1,6 +1,6 @@
 # Data Sources, Licences, and Verification Status
 
-**Last audited:** 2026-12-15  
+**Last audited:** 2026-12-18  
 **Scope:** All vector boundaries, thematic layers, world atlas datasets, and study notes shipped under `/data/`.
 
 Every dataset whose geometry or coordinates cannot be independently verified against an authoritative Survey of India / Government of India primary release is explicitly marked **`UNVERIFIED`** both inside the data file (`_meta.verification_status` / `properties.verification_status`) and in the application UI.
@@ -31,6 +31,28 @@ Every dataset whose geometry or coordinates cannot be independently verified aga
 | `data/themes/soils.geojson` (6) | ICAR / NCERT Class XI (*India: Physical Environment*) | Schematic regional zones | Educational schematic | 2026-12-15 | **UNVERIFIED** (schematic polygons; NBSS&LUP vector shapefile not openly licensed) |
 | `data/themes/climate-zones.geojson` (8) | Köppen Climate Classification of India (NCERT Class XI / IMD) | Schematic regional zones | Educational schematic | 2026-12-15 | **UNVERIFIED** (schematic polygons; pending Beck et al. / IMD vector polygons) |
 | `data/themes/power-plants.geojson` (22) | Central Electricity Authority (CEA) / NPCIL / NTPC public lists | 2026 | Public factual reference | 2026-12-15 | **UNVERIFIED** (approximate station coordinates; verify against CEA / OSM) |
+
+## Thematic Map Series (Economy)
+
+Every series below is a state table transcribed into `data/meta/indicators.json`
+(numeric) or `data/meta/categories.json` (categorical) by
+`scripts/build-economy-maps.py`, which sums each column and compares it with the
+all-India total the publisher prints. A table that does not reconcile is refused,
+not shipped.
+
+| Series | File / key | Source | Vintage | Licence | Retrieval | Verification |
+|---|---|---|---|---|---|---|
+| Livestock, poultry | `indicators.json` `livestock_total`, `poultry_total` (35 units) | Department of Animal Husbandry & Dairying, 20th Livestock Census 2019, state table as reproduced in the Annual Report 2025-26, Table 47 | 2019 | Government of India, factual table | 2026-12-18 | VERIFIED — all 13 columns sum to the published national totals |
+| Net irrigated area | `indicators.json` `net_irrigated_area_kha` (31 units) | Land Use Statistics 2022-23, Ministry of Agriculture & Farmers Welfare, via RBI Handbook of Statistics, Table 61 | 2022-23 (provisional) | Government of India, factual table | 2026-12-18 | VERIFIED — 79,287 listed vs 79,312 published; residual of 25 thousand ha is the five UTs the table omits |
+| Domestic and foreign tourist visits | `indicators.json` `tourism_domestic_million`, `tourism_foreign_million` (36 units) | Ministry of Tourism, India Tourism Data Compendium 2024, Table 4.1.2 | 2023 | Government of India, factual table | 2026-12-18 | VERIFIED — sums to 2,509.66 / 19.25 million against published 2,509.63 / 19.25; 0.03 is the source's rounding |
+| Value of mineral production | `indicators.json` `mineral_value_crore` (20 units) | Indian Bureau of Mines, Indian Minerals Yearbook 2024, Table 1 | 2023-24 (provisional) | Government of India, factual table | 2026-12-18 | VERIFIED — sums to ₹1,41,803 crore, the published total. Excludes atomic, fuel and minor minerals |
+| Majority religion | `categories.json` `majority_religion` (34 units) | Census of India 2011, Table C-01 | 2011 | Government of India, factual table | 2026-12-18 | VERIFIED — every row sums to 100.00 ± 0.15 |
+
+Two Maps+ rows now point at layers that already existed rather than at new data:
+`mapsplus-soils` and `mapsplus-koppen` are catalog entries of kind `layer`, which
+turn on `data/themes/soils.geojson` and `data/themes/climate-zones.geojson` from
+inside the drawer. Both stay **UNVERIFIED** schematic polygons, and the row title
+says "schematic".
 
 ## Study Notes & Practice Bank
 

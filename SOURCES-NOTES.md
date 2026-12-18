@@ -90,6 +90,47 @@ claim about how many national highways exist, because the layer cannot support o
 
 ---
 
+### 2.5 Net irrigated area: a residual that is stated, not spread
+
+| Source | Figure | As of |
+|---|---|---|
+| **Land Use Statistics via RBI Handbook, Table 61** — *used* | **79,312** thousand ha | 2022-23 |
+| Sum of the 31 units the same table lists | 79,287 | 2022-23 |
+| **Residual** | **25** | five UTs the table omits |
+
+The table names 31 states and UTs and prints an all-India total that is inclusive
+of every unit. The five it omits — Andaman and Nicobar Islands, Chandigarh, Dadra
+and Nagar Haveli and Daman and Diu, Ladakh, Lakshadweep — carry about 25 thousand
+hectares between them. The atlas records the residual in the map's note instead of
+distributing it across the five, because a distributed figure would be invented
+data wearing a real source's name. The map says "31 of 36" under the legend.
+
+### 2.6 Tourist visits: 0.03 million of rounding, and what a "visit" is
+
+The 36 state rows of the India Tourism Data Compendium 2024 sum to 2,509.66
+million domestic visits against a published 2,509.63 million. The difference is
+the source's own rounding to two decimals in millions, not a transcription error,
+and it is inside the published figure's precision.
+
+More important than the 0.03: a **visit is a trip to a state, not a person**. One
+traveller crossing three states is three visits, which is why the national total
+exceeds India's population, and why this series must not be quoted as "tourists".
+The ministry also notes that states count differently — some count arrivals at
+registered accommodation, some estimate — so the map is partly a map of counting
+practice. The blurb says so.
+
+### 2.7 The Köppen vector file that was rejected
+
+A public repository (GFA-DIU/BEAT-ALCBT, Apache-2.0 code) redistributes a
+vectorised Beck et al. (2018) Köppen–Geiger set under CC BY 4.0, which is the
+right licence and the right upstream. Measured against this atlas's own state
+polygons, its 16 India polygons cover **45% of India's area** and put **18% of
+their own area outside the country**. Shipping it would have replaced an honest
+grey row with a map that is half blank and partly in the wrong place, so it was
+rejected and the schematic layer already in the repository was wired to the drawer
+instead, badged UNVERIFIED. The measurement is reproducible: intersect the file
+with `data/india-states.geojson`.
+
 ## 3. Licence notes and obligations
 
 | Layer | Licence | Obligation carried in the UI |

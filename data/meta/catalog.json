@@ -1,5 +1,5 @@
 {
- "note": "One entry per map the drawer offers. Every numeric series is a key in data/meta/indicators.json; every entry carries the source and year it came from. Every entry also carries `blurb` (two or three sentences: what the map shows, the year, the pattern to notice and one exam hook).",
+ "note": "One entry per map the drawer offers. Every numeric series is a key in data/meta/indicators.json; every categorical series is a key in data/meta/categories.json; a `layer` entry points at an Explore layer that is already drawn. Every entry carries the source and year it came from, and every `unavailable` entry carries `blocker` — the reason no dataset ships — so a grey row explains itself instead of just being grey.",
  "maps": [
   {
    "id": "density_2011",
@@ -246,19 +246,31 @@
    "id": "mapsplus-koppen",
    "mode": "mapsplus",
    "group": "Climate & Monsoon",
-   "title": "Köppen climate regions",
-   "kind": "unavailable",
-   "note": "Not bundled yet: the Köppen-Geiger polygons (Beck et al. 2023, CC BY 4.0) are a 1 km raster, and the atlas ships no raster-to-polygon build step. Bundling a hand-drawn set of climate polygons would be a guess, so nothing is drawn.",
-   "blurb": "Köppen climate regions, planned as a Maps+ layer. Not bundled yet: the classification needs a raster or a polygon set with its station period named, and neither is in the repository."
+   "title": "Köppen climate regions (schematic)",
+   "kind": "layer",
+   "key": "climate-zones",
+   "year": "schematic",
+   "source": "Authored for this atlas from the Köppen–Geiger classification as taught in NCERT Class XI and used by IMD, drawn as regional zones",
+   "source_url": "https://github.com/chinmayapatro456/map/blob/main/data/themes/climate-zones.geojson",
+   "coverage": "8 climate zones",
+   "note": "Schematic, badged UNVERIFIED. The open authoritative product is Beck et al. (2018, 2023), a 1 km raster under CC BY 4.0, and there is no raster-to-polygon step in this build. The only vector copy of it reachable on a public repository covered 45% of India's area and put 18% of its own area outside the country, so it was rejected rather than shipped; this schematic set is more complete. The layer is the same one the Explore drawer offers under 'Climate zones (Köppen)'.",
+   "blurb": "Eight Köppen zones — Amw, As, Aw, BWh, BSh, BWh, Cwa, Cwb, Cfa and ET — drawn as the regions each describes. The monsoon types (Am, Amw, As, Aw) cover the peninsula and the plain, the dry types (BWh, BSh) cover the Thar and the rain-shadow, Cwa and Cwb cover the Ganga plain and the hills, and ET survives only above the snow line. Exam hook: Köppen is coded, not named — the first letter is the group (A tropical, B dry, C temperate, D continental, E polar), the second is the rainfall rhythm and the third the heat — so reading the code is the exam skill, not memorising the zones.",
+   "legend_note": "One colour per zone. Boundaries are schematic regional limits, not the 1 km Beck et al. classification; the layer is badged UNVERIFIED."
   },
   {
    "id": "mapsplus-soils",
    "mode": "mapsplus",
    "group": "Soils, Forests & Vegetation",
-   "title": "Soil distribution",
-   "kind": "unavailable",
-   "note": "Not bundled yet: the national soil-order map (NBSS&LUP) is published as a raster and as printed maps, not as an open vector file, so no polygon set can be attributed here. A state-level soil-order table would be a different map and is not in the source.",
-   "blurb": "Soil distribution from the National Bureau of Soil Survey, planned as a Maps+ layer. Not bundled yet: the NBSS&LUP polygons are not openly licensed for redistribution, so this waits on a licence."
+   "title": "Soil distribution (schematic)",
+   "kind": "layer",
+   "key": "soils",
+   "year": "schematic",
+   "source": "Authored for this atlas from the NCERT Class XI soil classification and the ICAR/NBSS&LUP soil-order scheme, as regional polygons",
+   "source_url": "https://github.com/chinmayapatro456/map/blob/main/data/themes/soils.geojson",
+   "coverage": "6 soil groups",
+   "note": "Schematic, badged UNVERIFIED, and drawn as regional polygons rather than a soil survey: the national soil-order map (NBSS&LUP) is published as raster and print and is not openly licensed for redistribution. The polygons show where each group dominates, not the boundary of a mapped soil unit, and no area figure is attached because the areas are not surveyed areas. The layer is the same one the Explore drawer offers under 'Soils'.",
+   "blurb": "Six soil groups — alluvial, black (regur), red, laterite, arid and mountain — drawn as the regions where each dominates. Alluvial soil fills the Indo-Gangetic-Brahmaputra plain and the coastal deltas, black regur sits on the Deccan Traps, laterite on the high-rainfall western edge and the eastern plateau. Exam hook: the pair to keep straight is khadar and bhangar, the new and old alluvium of the same plain, and the fact that black soil's moisture retention — not its fertility — is why it holds cotton.",
+   "legend_note": "One colour per soil group. The boundaries are schematic regional limits, not surveyed soil-unit boundaries; the layer is badged UNVERIFIED and carries no area figure."
   },
   {
    "id": "mapsplus-forest-types",
@@ -267,7 +279,8 @@
    "title": "NCERT forest types",
    "kind": "unavailable",
    "note": "Not bundled yet: Champion and Seth forest types are mapped as regions; the classification is textual, so the layer needs a hand-built polygon set with a citation per type, and none is bundled rather than guessed.",
-   "blurb": "Champion and Seth forest types as NCERT teaches them, planned as a Maps+ layer. Not bundled yet: the classification is textual, so it needs a hand-built polygon set with a citation per type."
+   "blurb": "Champion and Seth forest types as NCERT teaches them, planned as a Maps+ layer. Not bundled yet: the classification is textual, so it needs a hand-built polygon set with a citation per type.",
+   "blocker": "Champion & Seth is a textual regional classification. FSI publishes forest-type plates as print and PDF; there is no open vector file to attribute, and hand-building the polygon set would invent the type boundaries."
   },
   {
    "id": "history-1947",
@@ -276,7 +289,8 @@
    "title": "India at Independence, 1947",
    "kind": "unavailable",
    "note": "The 1947 provincial boundaries are not in this repository and could not be sourced; drawing them from memory would be a guess, so the map is not offered.",
-   "blurb": "India at Independence, 1947 — provinces and some 560 princely states, planned as a History layer. Not bundled yet: the period boundaries have to come from a historical GIS with a stated source, not from redrawing a modern boundary file."
+   "blurb": "India at Independence, 1947 — provinces and some 560 princely states, planned as a History layer. Not bundled yet: the period boundaries have to come from a historical GIS with a stated source, not from redrawing a modern boundary file.",
+   "blocker": "No open vector of the 1947 provinces and the 565 princely states exists. Hand-drawing them would be invention, not data."
   },
   {
    "id": "history-1956",
@@ -285,7 +299,8 @@
    "title": "India in 1956 (14 states)",
    "kind": "unavailable",
    "note": "Same reason as 1947: no boundary geometry could be sourced, and an invented outline would be worse than an absent one.",
-   "blurb": "India in 1956, the fourteen states and six union territories after the States Reorganisation Act, planned as a History layer. Not bundled yet: the same rule as 1947 — a sourced historical boundary set, not a recoloured modern one."
+   "blurb": "India in 1956, the fourteen states and six union territories after the States Reorganisation Act, planned as a History layer. Not bundled yet: the same rule as 1947 — a sourced historical boundary set, not a recoloured modern one.",
+   "blocker": "No open vector of the States Reorganisation Act 1956 boundaries exists; the fourteen-state map survives only as printed maps."
   },
   {
    "id": "st_pct_2011",
@@ -328,7 +343,8 @@
    "title": "Geology, formations, faults and thrusts",
    "kind": "unavailable",
    "note": "Not bundled yet: the Geological Survey of India publishes its geological map as printed sheets and PDFs, not as an open vector file, and no polygon set of the Archaean, Dharwar, Cuddapah, Vindhyan and Gondwana formations could be attributed here. Drawing formation boundaries from memory would be a guess, so nothing is drawn.",
-   "blurb": "India’s rock systems from Archaean gneiss to the Deccan Trap, with the major faults and thrusts, planned as a Maps+ layer. Waits on a GSI vector file or a written licence to derive one."
+   "blurb": "India’s rock systems from Archaean gneiss to the Deccan Trap, with the major faults and thrusts, planned as a Maps+ layer. Waits on a GSI vector file or a written licence to derive one.",
+   "blocker": "GSI publishes its geological map as printed sheets and PDFs, not an open vector file, so no formation polygon can be attributed. Searched public GitHub and Zenodo on 18 Dec 2026: only app repositories carrying unlicensed copies."
   },
   {
    "id": "mapsplus-temperature-pressure",
@@ -337,7 +353,8 @@
    "title": "Temperature and pressure",
    "kind": "unavailable",
    "note": "Not bundled yet: temperature and pressure normals live in IMD gridded datasets and in its printed normals atlas. Neither is a vector layer this atlas can draw, and a state-average table would be a different map from the isotherms the printed atlases show.",
-   "blurb": "Mean temperature and pressure across India, planned as a Maps+ layer. Waits on an IMD gridded product with a stated licence and a raster-to-polygon step."
+   "blurb": "Mean temperature and pressure across India, planned as a Maps+ layer. Waits on an IMD gridded product with a stated licence and a raster-to-polygon step.",
+   "blocker": "IMD gridded normals are raster and not openly licensed for redistribution; WorldClim and CHELSA are CC BY but sit behind hosts this build cannot reach. A state average would not be the isotherm map the printed atlas shows, so it is not offered as one."
   },
   {
    "id": "mapsplus-winds",
@@ -346,7 +363,8 @@
    "title": "Winds and wind roses",
    "kind": "unavailable",
    "note": "Not bundled yet: seasonal wind direction is published as station wind roses and gridded reanalysis, not as a vector layer. A wind map drawn without the station periods named would mislead more than it teaches.",
-   "blurb": "Prevailing winds by season, planned as a Maps+ layer. Waits on IMD or reanalysis data with the period stated."
+   "blurb": "Prevailing winds by season, planned as a Maps+ layer. Waits on IMD or reanalysis data with the period stated.",
+   "blocker": "Station wind roses are point observations, not a vector layer, and IMD does not publish them as open data. The rainfall half of this title is live under 'Annual rainfall normals'."
   },
   {
    "id": "mapsplus-humidity",
@@ -355,7 +373,8 @@
    "title": "Relative humidity",
    "kind": "unavailable",
    "note": "Not bundled yet: relative humidity normals are an IMD gridded product with no vector equivalent in the repository. The annual rainfall normals map beside this one covers precipitation only.",
-   "blurb": "Relative humidity by month or annual mean, planned as a Maps+ layer. Waits on an IMD gridded humidity product."
+   "blurb": "Relative humidity by month or annual mean, planned as a Maps+ layer. Waits on an IMD gridded humidity product.",
+   "blocker": "Same blocker as temperature: IMD publishes relative humidity as a gridded raster with no open vector release, and a state average is not an isohyet."
   },
   {
    "id": "mapsplus-biogeographic",
@@ -364,7 +383,8 @@
    "title": "Bio-geographic zones",
    "kind": "unavailable",
    "note": "Not bundled yet: the Wildlife Institute of India’s ten bio-geographic zones are published as a map in its report, and no openly licensed polygon file of them is in the repository. The reserves, parks and Ramsar layers show individual sites, not the zones.",
-   "blurb": "The ten bio-geographic zones of India, planned as a Maps+ layer. Waits on a licensed polygon set from WII."
+   "blurb": "The ten bio-geographic zones of India, planned as a Maps+ layer. Waits on a licensed polygon set from WII.",
+   "blocker": "The ten Wildlife Institute of India bio-geographic zones exist as printed maps and book chapters, not as an open vector dataset. The wildlife half of this title is live as the parks, tiger-reserve, biosphere-reserve and Ramsar layers."
   },
   {
    "id": "mapsplus-basins",
@@ -373,25 +393,40 @@
    "title": "Drainage basins",
    "kind": "unavailable",
    "note": "Not bundled yet: basin and sub-basin boundaries are an India-WRIS product and their reuse terms have not been read. The rivers layer carries centrelines only, so it cannot be dissolved into basins without inventing the divides.",
-   "blurb": "Major river basins and the east- and west-flowing split, planned as a Maps+ layer. Waits on India-WRIS basin polygons and a licence read."
+   "blurb": "Major river basins and the east- and west-flowing split, planned as a Maps+ layer. Waits on India-WRIS basin polygons and a licence read.",
+   "blocker": "Basin polygons need a watershed dataset. Centrelines cannot be dissolved into basins without inventing divides, and no licensed basin file is reachable from this build — HydroBASINS is not on GitHub and hydrosheds.org is not reachable."
   },
   {
    "id": "economy-irrigation",
    "mode": "economy",
    "group": "Agriculture, Crops & Irrigation",
-   "title": "Irrigation and net irrigated area",
-   "kind": "unavailable",
-   "note": "Not bundled yet: net irrigated area by state is published as tables by the Directorate of Economics and Statistics and in India-WRIS. The values have not been transcribed or checked against a citable edition, and a state-level table would also not show canal, tank and groundwater sources separately.",
-   "blurb": "Net irrigated area by state, planned as an Economy layer. Waits on a citable state table; source-wise split needs a second table."
+   "title": "Net irrigated area",
+   "kind": "numeric",
+   "key": "net_irrigated_area_kha",
+   "unit": "thousand hectares",
+   "year": "2022-23",
+   "source": "Reserve Bank of India, Handbook of Statistics on the Indian Economy, Table 61 'State-wise pattern of land use — net irrigated area', from Land Use Statistics, Ministry of Agriculture & Farmers Welfare",
+   "source_url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=22849",
+   "coverage": "31 of 36 states/UTs",
+   "note": "31 of 36 states/UTs. The table names 31 units and prints an all-India total that includes every one; the five it omits (Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Ladakh, Lakshadweep) carry about 25 thousand hectares between them, which is exactly the residual against the published 79,312. That residual is recorded, not distributed. 2022-23 figures are provisional in the source.",
+   "blurb": "Net irrigated area — the land sown and watered at least once, counted once — for 2022-23, the latest year in the table. Uttar Pradesh (14,044 thousand hectares), Madhya Pradesh (12,930) and Rajasthan (9,500) hold the largest absolute areas. Exam hook: absolute area and irrigation intensity are different maps. Punjab's 4,082 thousand hectares is close to its entire net sown area, while Madhya Pradesh's larger figure waters a small share of a much bigger cultivated area — which is why Punjab is the canal-and-tubewell state and Madhya Pradesh the one still building.",
+   "legend_note": "Five quantile classes. The unit is thousand hectares, so Uttar Pradesh's 14,044 is 1.40 crore hectares, not 14,044 hectares."
   },
   {
    "id": "economy-livestock",
    "mode": "economy",
    "group": "Agriculture, Crops & Irrigation",
-   "title": "Livestock, milk and fisheries",
-   "kind": "unavailable",
-   "note": "Not bundled yet: the 20th Livestock Census and the Department of Animal Husbandry’s milk and fisheries statistics are published as PDF tables. None has been transcribed, and a state total for livestock is a different map from the density the printed atlases show.",
-   "blurb": "Livestock population, milk production and fish catch by state, planned as an Economy layer. Waits on transcribed census tables."
+   "title": "Livestock population",
+   "kind": "numeric",
+   "key": "livestock_total",
+   "unit": "animals",
+   "year": "2019",
+   "source": "Department of Animal Husbandry & Dairying, 20th Livestock Census 2019 — state/UT-wise total livestock and poultry table, as reproduced in the department's Annual Report 2025-26, Table 47",
+   "source_url": "https://www.dahd.gov.in/static/uploads/2026/04/29232c53442fadce97015a62fd715e74.pdf",
+   "coverage": "35 of 36 states/UTs",
+   "note": "35 of 36 states/UTs. Jammu and Kashmir is the 2019 count for the undivided state, so Ladakh has no separate value; Delhi's count is carried forward from the 19th Census (2012) because the 20th round was not completed there. The 35 units sum to 53,67,61,343, the published all-India total, which scripts/build-economy-maps.py checks.",
+   "blurb": "Animals counted in the 20th Livestock Census, 2019: cattle, buffaloes, sheep, goats, pigs, horses, mules, donkeys, camels, yaks and mithun. The ranking is not the population ranking — Uttar Pradesh holds 6.80 crore animals, Rajasthan 5.68 crore and Madhya Pradesh 4.06 crore, while the dense industrial states fall away. Exam hook: the species leaders are different states — West Bengal holds the most cattle (1.91 crore) and Uttar Pradesh the most buffaloes (3.30 crore) — and that split is what decides which state leads in milk.",
+   "legend_note": "Five quantile classes, so each colour holds about a fifth of the units that report a count; the ticks are class boundaries, not round numbers. Absolute counts, not density — a large state will always outrank a small one."
   },
   {
    "id": "economy-cash-crops",
@@ -400,16 +435,24 @@
    "title": "Cash crops",
    "kind": "unavailable",
    "note": "Not bundled yet: the rice and wheat maps beside this one come from a state production table already in the repository. Cotton, sugarcane, jute, oilseeds, tea and coffee are not in that table, so they cannot be drawn without a second source.",
-   "blurb": "Cotton, sugarcane, jute, oilseeds, tea and coffee by state, planned as an Economy layer. Waits on a state production table covering them."
+   "blurb": "Cotton, sugarcane, jute, oilseeds, tea and coffee by state, planned as an Economy layer. Waits on a state production table covering them.",
+   "blocker": "Agricultural Statistics at a Glance prints the top ten states per crop with an all-India total, not all 36. A ten-state choropleth would leave most of the country blank while implying zero, so it is not drawn."
   },
   {
    "id": "economy-mineral-production",
    "mode": "economy",
    "group": "Minerals, Fuels & Atomic",
-   "title": "Mineral production",
-   "kind": "unavailable",
-   "note": "Not bundled yet: the Indian Bureau of Mines Yearbook carries metallic and non-metallic production as PDF tables. The mineral layers in Explore show where deposits are, not how much is produced, and production is the figure the exam asks for.",
-   "blurb": "Metallic and non-metallic mineral production by state, planned as an Economy layer. Waits on the IBM Yearbook tables being transcribed."
+   "title": "Value of mineral production",
+   "kind": "numeric",
+   "key": "mineral_value_crore",
+   "unit": "₹ crore",
+   "year": "2023-24",
+   "source": "Indian Bureau of Mines, Indian Minerals Yearbook 2024, Table 1 'Value of mineral production, by States & Union Territory'",
+   "source_url": "https://ibm.gov.in/writereaddata/files/177426215469c1178a48453IMYB_2024_EBookFinal.pdf",
+   "coverage": "20 of 36 states/UTs",
+   "note": "20 of 36 states/UTs — the units that reported production under the MCDR in 2023-24. The value excludes atomic minerals, fuel minerals (coal, lignite, crude oil, natural gas) and minor minerals, so it is not the whole extractive economy: coal alone would put Jharkhand and Chhattisgarh far higher, and those two are shown here only for their non-fuel minerals. The 20 units sum to ₹1,41,803 crore, the published all-India total. 2023-24 figures are provisional.",
+   "blurb": "The ex-mine value of metallic and non-metallic minerals reported under the Mineral Conservation and Development Rules, 2023-24. Odisha alone accounts for ₹63,942 crore of the ₹1,41,803 crore national total — 45% — followed by Rajasthan (₹21,671 crore), Chhattisgarh (₹20,164 crore) and Karnataka (₹16,104 crore); eight states hold almost all of it. Exam hook: read this with the coal map. Odisha leads on non-fuel minerals, but the fuel minerals this table excludes are what make Jharkhand and Chhattisgarh coal states, and the two rankings are not the same ranking.",
+   "legend_note": "Five quantile classes over the 20 reporting units. Values are ex-mine, not market value, and a state that reports no production is left unshaded rather than shown as zero."
   },
   {
    "id": "economy-industries",
@@ -418,25 +461,61 @@
    "title": "Industrial regions and development",
    "kind": "unavailable",
    "note": "Not bundled yet: industrial regions are a published map rather than a dataset, and the Annual Survey of Industries gives state totals of factories and output, not a spatial layer. Nothing in the repository carries plant locations.",
-   "blurb": "Industrial regions and levels of industrial development, planned as an Economy layer. Waits on plant-level locations or a state ASI table."
+   "blurb": "Industrial regions and levels of industrial development, planned as an Economy layer. Waits on plant-level locations or a state ASI table.",
+   "blocker": "ASI gives state totals of factories and workers, not plant locations, and there is no spatial layer. The state annexure is a PDF that has not been transcribed."
   },
   {
    "id": "economy-religions-languages",
    "mode": "economy",
    "group": "Population, Society & HDI",
-   "title": "Religions and languages",
-   "kind": "unavailable",
-   "note": "Not bundled yet: the Census 2011 C-8 and C-9 tables carry religion and language by state, but they have not been transcribed here. The population, literacy and sex-ratio maps beside this one come from tables already in the repository.",
-   "blurb": "Religious and linguistic composition by state, planned as an Economy layer. Waits on the C-8 and C-9 tables being transcribed."
+   "title": "Religions",
+   "kind": "category",
+   "key": "majority_religion",
+   "year": "2011",
+   "source": "Census of India 2011, Table C-01 'Population by religious community', Office of the Registrar General & Census Commissioner, India",
+   "source_url": "https://censusindia.mha.gov.in/nada/index.php/catalog/11361",
+   "coverage": "34 of 36 states/UTs",
+   "note": "34 of 36 states/UTs. The 2011 Census predates the creation of Telangana and Ladakh, so neither has a figure of its own: their populations sit inside Andhra Pradesh and Jammu and Kashmir in this table, and shading a 2011 Andhra Pradesh majority on today's Andhra Pradesh outline would be wrong by Telangana's population. Dadra and Nagar Haveli and Daman and Diu were two UTs in 2011 and are added here. Languages are not bundled: Census C-8 needs the same transcription and is not in this build.",
+   "blurb": "The religious community with the largest share of each state's and UT's population, Census 2011. Hindus are the largest community in 27 of the 34 units with a figure, Christians in four (Nagaland 87.9%, Mizoram 87.2%, Meghalaya 74.6%, Arunachal Pradesh 30.3%), Muslims in two (Lakshadweep 96.6%, Jammu and Kashmir 68.3%) and Sikhs in one (Punjab 57.7%). Exam hook: the two closest calls in the country are Arunachal Pradesh, where Christians (30.26%) edge Hindus (29.04%), and Manipur, where Hindus lead Christians by 0.10 of a point (41.39% to 41.29%) — margins that a rounding error would flip.",
+   "legend_note": "One colour per community, in the order the Census prints them. The class is the largest share in that state, not a majority: Arunachal Pradesh's 30.26% is a plurality, and four of the 34 units are won on less than half the population.",
+   "classes": [
+    {
+     "label": "Hindu",
+     "color": "#b45309"
+    },
+    {
+     "label": "Muslim",
+     "color": "#0f766e"
+    },
+    {
+     "label": "Christian",
+     "color": "#4f46e5"
+    },
+    {
+     "label": "Sikh",
+     "color": "#c2410c"
+    },
+    {
+     "label": "Buddhist",
+     "color": "#7c3aed"
+    }
+   ]
   },
   {
    "id": "economy-tourism",
    "mode": "economy",
    "group": "Population, Society & HDI",
-   "title": "Tourism",
-   "kind": "unavailable",
-   "note": "Not bundled yet: domestic and foreign tourist visits by state are published by the Ministry of Tourism as annual PDF tables. Nothing in the repository carries them, and the UNESCO layer shows sites rather than visitors.",
-   "blurb": "Tourist visits by state, planned as an Economy layer. Waits on the ministry’s state tables."
+   "title": "Domestic tourist visits",
+   "kind": "numeric",
+   "key": "tourism_domestic_million",
+   "unit": "million visits",
+   "year": "2023",
+   "source": "Ministry of Tourism, India Tourism Data Compendium 2024, Table 4.1.2 'State/UT-wise domestic and foreign tourist visits'",
+   "source_url": "https://data.tourism.gov.in/tourismdata",
+   "coverage": "36 of 36 states/UTs",
+   "note": "36 of 36 states/UTs. A visit is a trip to a state, not a unique person: one tourist crossing three states is three visits, which is why the national figure exceeds India's population. The 36 units sum to 2,509.66 million against the published 2,509.63 million; the 0.03 difference is the source's own rounding to two decimals in millions. Figures are the states' own returns, and the ministry notes that states count differently — some count arrivals at accommodation, some estimate.",
+   "blurb": "Domestic tourist visits to each state and UT in 2023, the last year in the compendium. Uttar Pradesh leads with 478.53 million visits (19.1%), ahead of Tamil Nadu (286.01) and Karnataka (284.12); the top five states take about 60% of the national total. Exam hook: this map is a measure of how states count as much as of how many people travel — the leaders are the large pilgrimage states, and a state that counts every arrival at a temple will outrank one that counts hotel check-ins.",
+   "legend_note": "Five quantile classes over 36 units. The unit is million visits; Uttar Pradesh's 478.53 is 47.85 crore visits."
   },
   {
    "id": "mapsplus-hazards",
@@ -445,7 +524,40 @@
    "title": "Flood, drought, cyclone and landslide",
    "kind": "unavailable",
    "note": "Not bundled yet: the seismic zone map beside this one is the only hazard layer with data here. Flood and cyclone hazard maps are Bhuvan products whose terms forbid derivative works and redistribution, and drought and landslide susceptibility have no open vector source in the repository.",
-   "blurb": "Flood, drought, cyclone and landslide exposure, planned as Maps+ layers. Blocked on licensing for the Bhuvan sets and on a source for the rest."
+   "blurb": "Flood, drought, cyclone and landslide exposure, planned as Maps+ layers. Blocked on licensing for the Bhuvan sets and on a source for the rest.",
+   "blocker": "The Bhuvan/NRSC hazard sets forbid derivative works and republication, and the flood, drought, cyclone and landslide layers have no open vector source this atlas may redistribute. The seismic half of this title is live."
+  },
+  {
+   "id": "economy-poultry",
+   "mode": "economy",
+   "group": "Agriculture, Crops & Irrigation",
+   "title": "Poultry population",
+   "kind": "numeric",
+   "key": "poultry_total",
+   "unit": "birds",
+   "year": "2019",
+   "source": "Department of Animal Husbandry & Dairying, 20th Livestock Census 2019 — total poultry column of the state/UT table, as reproduced in the department's Annual Report 2025-26, Table 47",
+   "source_url": "https://www.dahd.gov.in/static/uploads/2026/04/29232c53442fadce97015a62fd715e74.pdf",
+   "coverage": "35 of 36 states/UTs",
+   "note": "35 of 36 states/UTs, with the same Jammu and Kashmir and Delhi caveats as the livestock map. The 35 units sum to 85,18,09,931 birds, the published all-India total.",
+   "blurb": "Backyard and farm poultry counted in the 20th Livestock Census, 2019. This is the one livestock series the south dominates outright: Tamil Nadu holds 12.08 crore birds, Andhra Pradesh 10.79 crore and Telangana 8.00 crore, against 1.25 crore in Uttar Pradesh. Exam hook: poultry is a contract-farming industry clustered round feed mills and integrators, which is why the map follows the maize belt and not the cattle belt.",
+   "legend_note": "Five quantile classes over the units that report a count. Poultry outnumbers livestock roughly 1.6 to 1 nationally, so the two maps are not on a shared scale."
+  },
+  {
+   "id": "economy-tourism-foreign",
+   "mode": "economy",
+   "group": "Population, Society & HDI",
+   "title": "Foreign tourist visits",
+   "kind": "numeric",
+   "key": "tourism_foreign_million",
+   "unit": "million visits",
+   "year": "2023",
+   "source": "Ministry of Tourism, India Tourism Data Compendium 2024, Table 4.1.2 'State/UT-wise domestic and foreign tourist visits'",
+   "source_url": "https://data.tourism.gov.in/tourismdata",
+   "coverage": "36 of 36 states/UTs",
+   "note": "36 of 36 states/UTs. The 36 units sum to 19.25 million, the published total. Foreign visits are counted on the same visit basis as the domestic series, so the two are comparable but neither is a count of people. Chhattisgarh, Haryana, Arunachal Pradesh, Mizoram, Manipur and Lakshadweep report 0.00 at this precision.",
+   "blurb": "Foreign tourist visits to each state and UT in 2023. Maharashtra leads with 3.39 million, ahead of Gujarat (2.81) and West Bengal (2.71), and the five leading states take about two-thirds of all foreign visits. Exam hook: the foreign map and the domestic map have almost no states in common at the top. Maharashtra and Gujarat lead on foreign arrivals through Mumbai and Ahmedabad airports, while Uttar Pradesh and Tamil Nadu lead on domestic pilgrimage — the gateway decides the foreign map, the shrine decides the domestic one.",
+   "legend_note": "Five quantile classes over 36 units, on a scale forty times smaller than the domestic map: 19.25 million foreign visits against 2,509.66 million domestic."
   }
  ]
 }

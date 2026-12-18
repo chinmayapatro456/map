@@ -560,6 +560,7 @@ async function setMode(mode, opts = {}) {
     if (changed) {
       thematic.clearSites();
       layers.setNumeric('none', null);
+      thematic.clearOverlay();
       thematic.renderActiveBar();
       thematic.resetMapInfo();
     }
